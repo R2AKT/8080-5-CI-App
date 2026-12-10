@@ -1,0 +1,77 @@
+{
+  "revision": "58eef42275a7a3beea98d4c4b96c431d0a8e63fc",
+  "files": {
+    "bin/ccp.bin": {
+      "size": 1913,
+      "sha256": "497430bede4c62a60944100110a341997781dfbd1900c753a94398467363ac9d"
+    },
+    "bin/bdos.bin": {
+      "size": 3584,
+      "sha256": "9b15e719cb3a8cac9f5a4efffae03b69e8272807796c636756d21d95c16f9802"
+    },
+    "bin/bios.bin": {
+      "size": 554,
+      "sha256": "847df9e1c187c9184ca5db0bb78365c880bd0721c06988f22d4b4f4248bace35"
+    },
+    "bin/term.bin": {
+      "size": 346,
+      "sha256": "030475b134b2460896c63b2bf876c7da18d85119e1b2b883115a486e0df13be9"
+    },
+    "bin/loader.bin": {
+      "size": 11998,
+      "sha256": "70c3662e981a83cdd5b270507c90eb22fdd3e77f0e9e111addeca906d24b3484"
+    },
+    "com/BASIC.COM": {
+      "size": 24320,
+      "sha256": "244cbc57f82e9597ade4c151ebf95ae73ae7811f53631970e8816ae4d18a9a28"
+    },
+    "com/ch.com": {
+      "size": 926,
+      "sha256": "9787acd888622640e6e0f070f2bcb7e9a02a50e69d8221e8746f096b83b1f20c"
+    },
+    "com/dump.com": {
+      "size": 372,
+      "sha256": "f4f748c9c9a16eaa7fd096b13d9feb2dd710fe2686364980125c66a6249d6bc1"
+    },
+    "com/power.com": {
+      "size": 14848,
+      "sha256": "45d462aaed34f99ee030b081416c07fae34096eb4fb88c4bfd1141cc365b8532"
+    },
+    "com/pwretool.com": {
+      "size": 1792,
+      "sha256": "4e209e513927bec39c6880997f3f4dd8605e9512ae97229a4043fff11be1582f"
+    },
+    "com/romdisk.com": {
+      "size": 154,
+      "sha256": "81bab071b5011127c1e3302b42df0e4ac30d4986beceeef1bfdb542a106950b4"
+    },
+    "com/stat.com": {
+      "size": 5120,
+      "sha256": "4904ef1b914c784fd05c4bbfb143f3df23bec5b9a014119441ea33e4db1ac7a3"
+    },
+    "src/vt52term/vt52term.asm": {
+      "size": 7180,
+      "sha256": "d0b02b141fd071176d47be851cb61dc51676458464996c34375c917722e9d75e"
+    },
+    "src/monterm/monterm.asm": {
+      "size": 860,
+      "sha256": "bd8253f5d61b3056805de5be81b660c7367a24a8742e179c15dd18bd632bc4f0"
+    },
+    "docs/diskformat.md": {
+      "size": 4299,
+      "sha256": "10d473367b8ae5b399b3ad799e8ed16046d66451baa5c0097e6fdc6c524c8d76"
+    },
+    "docs/diskdef.md": {
+      "size": 8673,
+      "sha256": "ae14ccc8c533b6c8968e5352cfde1e9e3c0aeb6acc970ca54e7abe5a48353f96"
+    },
+    "inc/cfg.inc": {
+      "size": 1830,
+      "sha256": "a92e798d1e86e1ca4c09df9ca13dd6df3a94ae6b58b608adb81c7eb6a0c84ae7"
+    },
+    "src/vt52term/info.txt": {
+      "size": 3432,
+      "sha256": "d9e3106b676ac15d6b6eaa0b96c952765b1e5480adda579dd15c0609cf6edf94"
+    }
+  }
+}

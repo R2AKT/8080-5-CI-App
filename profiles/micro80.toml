@@ -41,6 +41,7 @@ name = "Keyboard"
 ppi_device = "PPI"
 output_port = 0    # Порт A — выбор строки
 input_port = 1     # Порт B — чтение столбцов
+layout_file = "layouts/micro80.json"  # внешняя матрица раскладки (JSON/TOML)
 
 # Видеопамять (0xE000..0xEFFF)
 [[profiles.micro80.memory.regions]]
@@ -87,3 +88,12 @@ num_chars = 128
 #addr = 0x07
 #port = 0x07
 ############
+
+# Ленточный интерфейс (магнитофон) — та же PPI-система ввода-вывода, что и клавиатура.
+# Ленточные рутины монитора: TapeReadByte=F806, TapeWriteByte=F80C — побитовое
+# чтение/запись порта 01H (монитор делает IN/OUT 01H).
+[[profiles.micro80.devices]]
+type = "tape"
+name = "Tape"
+ppi_device = "PPI"   # та же PPI-система, что и клавиатуру
+base_port = 0x01

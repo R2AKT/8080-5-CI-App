@@ -1,10 +1,10 @@
 # СРЕЗ ПРОЕКТА (PROJECT SNAPSHOT)
 
-> Сгенерировано: 2026-11-11 16:33:22
+> Сгенерировано: 2026-12-10 16:52:04
 > Корень проекта: `c:\Мега-80\8080-5 CI\i8080-5_CI-AI-analysis`
-> Код: 177 файлов, 36218 строк
-> Тесты: 78 файлов, 12082 строк
-> Профили: 44 файлов, 1686 строк
+> Код: 243 файлов, 39495 строк
+> Тесты: 81 файлов, 12898 строк
+> Профили: 66 файлов, 2621 строк
 
 ---
 
@@ -13,7 +13,1632 @@
 ```
 ├── .github/
 │   └── workflows/
-│       └── build-linux.yml  [51 строк]
+│       └── build.yml  [107 строк]
+├── .xerj-data/
+│   ├── .xerj-memory-i8080-5-ci-ai-analysis-edges/
+│   │   ├── segments/
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.fst  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.meta  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.post  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.post  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.meta  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.post  [5 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.post  [4 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.fst  [32 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.meta  [4 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.post  [7 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.meta  [3 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.post  [5 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dv  [269 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.fst  [34 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.post  [9 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.fst  [37 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.meta  [5 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.post  [5 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.meta  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.post  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.ftsan  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.ids  [73 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.meta  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.post  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.meta  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.post  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.fst  [3 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.post  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.post  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.seg  [441 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.sidx  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.fst  [19 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.meta  [5 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.post  [9 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.fst  [8 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.meta  [3 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.post  [10 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.fst  [3 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.post  [3 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.post  [4 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.fst  [4 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.meta  [3 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.post  [3 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.fst  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.meta  [2 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.norms  [1 строк]
+│   │   │   ├── 039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.post  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.brain.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.brain.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.brain.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.brain.post  []
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.complete  [4 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.post  [3 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.meta  [2 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.post  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.detector.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.detector.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.detector.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.detector.post  [7 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst.fst  [33 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst.meta  [4 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst.post  [10 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.fst  [2 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.post  [8 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.dv  [462 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.fst  [41 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.meta  [2 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.post  [15 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.fst  [60 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.meta  [2 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.post  [5 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.post  []
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.ftsan  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.ids  [145 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.post  []
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.post  []
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.post  []
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.meta  [2 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.post  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.seg  [578 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.sidx  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src.fst  [38 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src.meta  [6 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src.post  [10 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.fst  [19 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.meta  [4 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.post  [7 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.fst  [2 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.meta  [2 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.post  [4 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.type.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.type.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.type.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.type.post  [7 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.fst  [25 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.meta  [3 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.post  [5 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.weight.fst  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.weight.meta  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.weight.norms  [1 строк]
+│   │   │   ├── 986d192f-f16f-4a7c-84f7-125d08dc8139.weight.post  [7 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.post  []
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.complete  [6 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.post  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.meta  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.post  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.post  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.fst  [39 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.meta  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.post  [11 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.fst  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.post  [10 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dv  [435 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.fst  [38 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.meta  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.post  [11 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.fst  [77 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.meta  [3 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.post  [14 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.post  []
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.ftsan  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.ids  [184 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.post  []
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.post  []
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.post  []
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.meta  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.post  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.seg  [571 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.sidx  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.fst  [32 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.meta  [3 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.post  [9 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.fst  [18 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.post  [5 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.post  [7 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.post  [2 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.fst  [16 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.norms  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.post  [6 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.fst  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.meta  [1 строк]
+│   │   │   ├── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.norms  [1 строк]
+│   │   │   └── ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.post  [4 строк]
+│   │   ├── wal/
+│   │   │   ├── 0000000000000007.wal  [1679 строк]
+│   │   │   └── 0000000000000008.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [66 строк]
+│   │   ├── schema.json  [333 строк]
+│   │   ├── settings.json  [5 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_alert_fires/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [88 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_alert_rules/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [88 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_api_tokens/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [90 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_audit/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [88 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_cluster_state/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [75 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_connections/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [101 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_dashboards/
+│   │   ├── segments/
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.post  []
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.complete  [12 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.post  []
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.dv  [15 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.post  []
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.ftsan  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.group.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.group.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.group.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.group.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.id.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.id.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.id.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.id.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.ids  [2 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.name.fst  [3 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.name.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.name.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.name.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.fst  [6 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.norms  [2 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.post  [3 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.section.fst  [2 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.section.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.section.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.section.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.seg  [76 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.sidx  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.post  []
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.post  [3 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.version.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.version.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.version.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.version.post  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.fst  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.meta  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.norms  [1 строк]
+│   │   │   ├── b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.post  []
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.complete  [5 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.post  []
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.dv  [5 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.post  []
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.ftsan  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.ids  [3 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.post  []
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.post  [3 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.fst  [5 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.post  []
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seg  [45 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.sidx  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.post  []
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.norms  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.post  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.fst  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.meta  [1 строк]
+│   │   │   ├── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.norms  [1 строк]
+│   │   │   └── b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.post  [1 строк]
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000001.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000001.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [579 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_idp_config/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [36 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_magic_links/
+│   │   ├── segments/
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.complete  [3 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.post  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.post  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.dv  [4 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.post  []
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.post  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.ftsan  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.ids  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.post  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.post  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.seg  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.sidx  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.post  []
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.norms  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.post  []
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.fst  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.meta  [1 строк]
+│   │   │   ├── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.norms  [1 строк]
+│   │   │   └── 9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.post  []
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000001.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [145 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_passkeys/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [76 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_prefs/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [23 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_sessions/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [117 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_users/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [89 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_views/
+│   │   ├── segments/
+│   │   ├── wal/
+│   │   │   ├── s0/
+│   │   │   │   └── 0000000000000000.wal  [1 строк]
+│   │   │   └── s1/
+│   │   │       └── 0000000000000000.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── schema.json  [75 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── autoindex-catalog/
+│   │   ├── segments/
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.fst  [14 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.meta  [7 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.post  [7 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.post  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.post  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.fst  [5 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.meta  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.dv  [326 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.fst  [25 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.meta  [10 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.post  [21 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.fst  [31 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.meta  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.post  [9 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.post  [7 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.ftsan  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.ids  [68 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.post  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.fst  [46 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.post  [8 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.post  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.fst  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.meta  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.norms  [13 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.post  [5 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.fst  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.post  [9 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.meta  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.post  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.meta  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.post  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.seg  [338 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sidx  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.norms  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.norms  [3 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.fst  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.meta  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.post  [2 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.post  []
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.norms  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.post  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.fst  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.meta  [1 строк]
+│   │   │   ├── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.norms  [1 строк]
+│   │   │   └── e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.post  []
+│   │   ├── wal/
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [137 строк]
+│   │   ├── schema.json  [2144 строк]
+│   │   ├── settings.json  [5 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-asm-for-test/
+│   │   ├── segments/
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.fst  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.meta  [2 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.post  [3 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.fst  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.meta  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.post  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.fst  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.meta  [2 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.post  [3 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.fst  [4 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.meta  [6 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.post  [39 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.fst  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.meta  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.post  [3 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.fst  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.meta  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.post  [3 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.fst  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.meta  [2 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.post  [3 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.fst  [102 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.meta  [6 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.post  [40 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.fst  [167 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.meta  [5 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.post  [35 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.dv  [457 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ftsan  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ids  [89 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.fst  [2 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.meta  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.norms  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.post  [5 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.seg  [1141 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.sidx  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.fst  [2 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.meta  [1 строк]
+│   │   │   ├── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.norms  [1 строк]
+│   │   │   └── b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.post  [1 строк]
+│   │   ├── wal/
+│   │   │   ├── 0000000000000001.wal  [160 строк]
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [31 строк]
+│   │   ├── schema.json  [184 строк]
+│   │   ├── settings.json  [6 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-asm-for-test-2/
+│   │   ├── segments/
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.post  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.post  [3 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.post  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.fst  [6 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.meta  [7 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.post  [17 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.fst  [2 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.post  [4 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.fst  [2 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.post  [4 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.post  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.fst  [27 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.meta  [3 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.post  [11 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.fst  [30 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.meta  [3 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.norms  [13 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.post  [35 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.post  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.post  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.post  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.dv  [99 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ftsan  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.ids  [139 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.path.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.path.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.path.norms  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.path.post  [3 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.seg  [266 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.sidx  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.title.fst  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.title.meta  [1 строк]
+│   │   │   ├── 1365860f-5b7e-4e90-88db-2d575fce86c9.title.norms  [1 строк]
+│   │   │   └── 1365860f-5b7e-4e90-88db-2d575fce86c9.title.post  [1 строк]
+│   │   ├── wal/
+│   │   │   ├── 0000000000000001.wal  [47 строк]
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [40 строк]
+│   │   ├── schema.json  [223 строк]
+│   │   ├── settings.json  [13 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-asm-for-test-3/
+│   │   ├── segments/
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.meta  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.post  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_file.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_file.meta  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_file.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_file.post  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_format.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_format.meta  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_format.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_format.post  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_locator.fst  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_locator.meta  [3 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_locator.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_locator.post  [5 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_path.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_path.meta  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_path.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_path.post  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_paths.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_paths.meta  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_paths.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_paths.post  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_run.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_run.meta  [2 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_run.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ax_run.post  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_1.fst  [17 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_1.meta  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_1.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_1.post  [6 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_2.fst  [34 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_2.meta  [12 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_2.norms  [12 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_2.post  [24 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_3.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_3.meta  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_3.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.col_3.post  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.dv  [46 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ftsan  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.ids  [50 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.path.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.path.meta  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.path.norms  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.path.post  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.seg  [126 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.sidx  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.title.fst  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.title.meta  [1 строк]
+│   │   │   ├── 95696162-f91a-492c-b18d-6f95229d7144.title.norms  [1 строк]
+│   │   │   └── 95696162-f91a-492c-b18d-6f95229d7144.title.post  [1 строк]
+│   │   ├── wal/
+│   │   │   ├── 0000000000000001.wal  [21 строк]
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [34 строк]
+│   │   ├── schema.json  [197 строк]
+│   │   ├── settings.json  [13 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-asm-for-test-adrio/
+│   │   ├── segments/
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.post  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.complete  [2 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.dv  [4 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ftsan  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.ids  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.path.fst  [2 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.path.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.path.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.path.post  [3 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.seg  [2 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.sidx  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.title.fst  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.title.meta  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.title.norms  [1 строк]
+│   │   │   ├── 70f3aca8-27e4-4942-a479-6df7011b5e0b.title.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.post  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.complete  [2 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.dv  [4 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ftsan  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.ids  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.path.fst  [2 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.path.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.path.norms  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.path.post  [3 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.seg  [2 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.sidx  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.title.fst  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.title.meta  [1 строк]
+│   │   │   ├── a77ad287-9674-4112-b8fe-b7d39fb74496.title.norms  [1 строк]
+│   │   │   └── a77ad287-9674-4112-b8fe-b7d39fb74496.title.post  [1 строк]
+│   │   ├── wal/
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [28 строк]
+│   │   ├── schema.json  [171 строк]
+│   │   ├── settings.json  [6 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-docs/
+│   │   ├── segments/
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.fst  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.meta  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.post  [3 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.fst  [34 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.meta  [2 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.post  [22 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.fst  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.meta  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.post  [9 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.fst  [383 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.meta  [5 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.post  [85 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.fst  [37 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.meta  [7 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.post  [22 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.fst  [56 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.meta  [3 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.norms  [5 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.post  [16 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.fst  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.meta  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.post  [3 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.fst  [956 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.meta  [293 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.norms  [30 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.post  [4584 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.fst  [186 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.meta  [28 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.norms  [52 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.post  [169 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.fst  [130 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.meta  [10 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.norms  [22 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.post  [71 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.dv  [1109 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.fst  [76 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.meta  [22 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.post  [104 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ftsan  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.ids  [172 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.fst  [519 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.meta  [124 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.norms  [47 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.post  [1761 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.fst  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.meta  [3 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.post  [12 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.fst  [2 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.meta  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.post  [5 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.fst  [20 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.meta  [10 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.post  [31 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.fst  [136 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.meta  [8 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.post  [45 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.fst  [37 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.meta  [7 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.post  [22 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.fst  [3 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.meta  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.post  [5 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.seg  [19434 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.sidx  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.fst  [79 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.meta  [16 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.post  [92 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.fst  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.meta  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.post  [8 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.fst  [139 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.meta  [3 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.norms  [21 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.post  [29 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.fst  [911 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.meta  [313 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.norms  [1 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.post  [6159 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.fst  [161 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.meta  [12 строк]
+│   │   │   ├── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.norms  [13 строк]
+│   │   │   └── 44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.post  [66 строк]
+│   │   ├── wal/
+│   │   │   └── 0000000000000003.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── embedding_execution.json  [5 строк]
+│   │   ├── es_mapping.json  [71 строк]
+│   │   ├── schema.json  [427 строк]
+│   │   ├── settings.json  [13 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-html/
+│   │   ├── segments/
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.fst  [3 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.post  [5 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.dv  [13 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.fts-layout-v3  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ftsan  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.ids  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.path.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.path.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.path.norms  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.path.post  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.seg  [20 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.sidx  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.title.fst  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.title.meta  [1 строк]
+│   │   │   ├── 3fb9d19d-2753-49d8-bffa-788a17add379.title.norms  [1 строк]
+│   │   │   └── 3fb9d19d-2753-49d8-bffa-788a17add379.title.post  [1 строк]
+│   │   ├── wal/
+│   │   │   ├── 0000000000000001.wal  [5 строк]
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [31 строк]
+│   │   ├── schema.json  [184 строк]
+│   │   ├── settings.json  [13 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-ref-micro80-github/
+│   │   ├── segments/
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.fst  [9 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.meta  [5 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.norms  [11 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.post  [3 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.meta  [2 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.post  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.meta  [2 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.post  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.meta  [2 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.post  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.fst  [3 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.meta  [2 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.post  [5 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.meta  [2 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.post  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.meta  [2 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.post  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.meta  [2 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.post  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.fst  [7 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.meta  [3 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.post  [4 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.dv  [25 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.fst  [6 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.meta  [3 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.post  [5 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.fts-layout-v3  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ftsan  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ids  [41 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.meta  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.norms  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.post  [4 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.seg  [82 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.sidx  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.fst  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.meta  [1 строк]
+│   │   │   ├── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.norms  [1 строк]
+│   │   │   └── 7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.post  [1 строк]
+│   │   ├── wal/
+│   │   │   ├── 0000000000000001.wal  [11 строк]
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [34 строк]
+│   │   ├── schema.json  [197 строк]
+│   │   ├── settings.json  [13 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── i8080ci-xml/
+│   │   ├── segments/
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.fst  [2 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.post  [2 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.dv  [11 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ftsan  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.height.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.height.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.height.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.height.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ids  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.path.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.path.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.path.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.path.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.seg  [20 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.sidx  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.title.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.title.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.title.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.title.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.width.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.width.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.width.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.width.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.x.fst  [2 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.x.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.x.norms  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.x.post  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.y.fst  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.y.meta  [1 строк]
+│   │   │   ├── a89f2331-c0af-475d-b7b6-ca298a7446ca.y.norms  [1 строк]
+│   │   │   └── a89f2331-c0af-475d-b7b6-ca298a7446ca.y.post  [1 строк]
+│   │   ├── wal/
+│   │   │   ├── 0000000000000001.wal  [4 строк]
+│   │   │   └── 0000000000000002.wal  [1 строк]
+│   │   ├── analysis-binding.json  [1 строк]
+│   │   ├── created_at.json  [3 строк]
+│   │   ├── es_mapping.json  [55 строк]
+│   │   ├── schema.json  [288 строк]
+│   │   ├── settings.json  [6 строк]
+│   │   ├── snapshot.json  [1 строк]
+│   │   └── xerj_meta.json  [1 строк]
+│   ├── .xerj_master_key  [1 строк]
+│   ├── audit.jsonl  [1204 строк]
+│   ├── node.lock  []
+│   └── node.lock.pid  [1 строк]
+├── _ref_micro80/
+│   ├── github/
+│   │   ├── bin/
+│   │   │   ├── bdos.bin  [25 строк]
+│   │   │   ├── bios.bin  [1 строк]
+│   │   │   ├── ccp.bin  [11 строк]
+│   │   │   ├── loader.bin  [63 строк]
+│   │   │   └── term.bin  [3 строк]
+│   │   ├── com/
+│   │   │   ├── BASIC.COM  [540 строк]
+│   │   │   ├── ch.com  [14 строк]
+│   │   │   ├── dump.com  [7 строк]
+│   │   │   ├── power.com  [212 строк]
+│   │   │   ├── pwretool.com  [36 строк]
+│   │   │   ├── romdisk.com  [3 строк]
+│   │   │   └── stat.com  [60 строк]
+│   │   ├── docs/
+│   │   │   ├── diskdef.md  [181 строк]
+│   │   │   └── diskformat.md  [64 строк]
+│   │   ├── inc/
+│   │   │   ├── cfg.inc  [32 строк]
+│   │   │   ├── dskdef.mac  [366 строк]
+│   │   │   └── syscalls.inc  [34 строк]
+│   │   ├── src/
+│   │   │   ├── bios/
+│   │   │   │   └── bios.asm  [497 строк]
+│   │   │   ├── monterm/
+│   │   │   │   └── monterm.asm  [17 строк]
+│   │   │   └── vt52term/
+│   │   │       ├── info.txt  [65 строк]
+│   │   │       └── vt52term.asm  [297 строк]
+│   │   └── manifest.json  [77 строк]
+│   ├── docs__mpsis.md  [70 строк]
+│   ├── inc__cfg.inc  [32 строк]
+│   ├── manifest.json  [25 строк]
+│   ├── Mikro-80.cfg  [93 строк]
+│   └── src__bios__bios.asm  [497 строк]
 ├── ASM_FOR_TEST/
 │   ├── 4KBAS.ASM  [2300 строк]
 │   ├── 8080EX1.MAC  [1367 строк]
@@ -205,23 +1830,29 @@
 │   ├── automation.py  [736 строк]
 │   ├── bus_worker.py  [249 строк]
 │   ├── disassembler.py  [233 строк]
-│   ├── headless_host.py  [316 строк]
+│   ├── headless_host.py  [324 строк]
 │   ├── i18n.py  [4 строк]
 │   ├── intelhex.py  [51 строк]
-│   ├── main_window.py  [4203 строк]
+│   ├── main_window.py  [4211 строк]
 │   └── slip.py  [61 строк]
 ├── images/
-│   └── cf_ide.bin  [1 строк]
+│   ├── cf_ide.bin  [1 строк]
+│   ├── micro80_cpm.img  [93 строк]
+│   ├── micro80_cpm_boot.img  [74 строк]
+│   └── micro80_cpm_boot0.bin  [1 строк]
+├── layouts/
+│   ├── micro80.json  [262 строк]
+│   └── radio86rk.json  [262 строк]
 ├── modules/
 │   ├── config/
 │   │   ├── __init__.py  [5 строк]
-│   │   ├── device_config.py  [469 строк]
+│   │   ├── device_config.py  [507 строк]
 │   │   └── system_profiles.py  [134 строк]
 │   ├── io/
 │   │   ├── __init__.py  [23 строк]
 │   │   ├── am9511.py  [408 строк]
 │   │   ├── bitmap_video.py  [92 строк]
-│   │   ├── cf_ide.py  [482 строк]
+│   │   ├── cf_ide.py  [523 строк]
 │   │   ├── ch376s.py  [1055 строк]
 │   │   ├── chargen.py  [303 строк]
 │   │   ├── cube3d.py  [119 строк]
@@ -239,21 +1870,23 @@
 │   │   ├── i8279.py  [299 строк]
 │   │   ├── iodevice.py  [43 строк]
 │   │   ├── keyboard8279_adapter.py  [76 строк]
-│   │   ├── keyboard8x8.py  [213 строк]
+│   │   ├── keyboard8x8.py  [334 строк]
 │   │   ├── lcd1602.py  [190 строк]
 │   │   ├── lcd2004.py  [54 строк]
+│   │   ├── quasi_disk.py  [187 строк]
+│   │   ├── tape.py  [105 строк]
 │   │   └── tft8080.py  [171 строк]
 │   ├── memory/
 │   │   ├── __init__.py  [9 строк]
 │   │   ├── banked.py  [167 строк]
-│   │   ├── memory_bus.py  [262 строк]
+│   │   ├── memory_bus.py  [307 строк]
 │   │   ├── mmio.py  [56 строк]
 │   │   ├── paged.py  [95 строк]
 │   │   ├── segmented.py  [75 строк]
 │   │   ├── segmentedpaged.py  [85 строк]
 │   │   └── shadow.py  [177 строк]
 │   ├── __init__.py  [18 строк]
-│   └── system.py  [496 строк]
+│   └── system.py  [508 строк]
 ├── Plugins/
 │   ├── i8080_ci-vscode/
 │   │   ├── data/
@@ -332,10 +1965,11 @@
 │   ├── empty8085.toml  [12 строк]
 │   ├── full.toml  [102 строк]
 │   ├── lvovpk01.toml  [32 строк]
-│   ├── micro80.toml  [89 строк]
+│   ├── micro80.toml  [99 строк]
+│   ├── micro80_cpm.toml  [142 строк]
 │   ├── microsha.toml  [41 строк]
 │   ├── orion128.toml  [42 строк]
-│   ├── radio86rk.toml  [72 строк]
+│   ├── radio86rk.toml  [73 строк]
 │   ├── specialist.toml  [58 строк]
 │   └── vector06c.toml  [40 строк]
 ├── Release/
@@ -385,6 +2019,46 @@
 │   ├── SCRIPTS_GUIDE.md  [551 строк]
 │   ├── SHA256SUMS.txt  [43 строк]
 │   └── USER_GUIDE.md  [1451 строк]
+├── release-win/
+│   ├── profiles/
+│   │   ├── template/
+│   │   │   ├── 01_basic_ram_rom.toml  [20 строк]
+│   │   │   ├── 02_radio86rk.toml  [25 строк]
+│   │   │   ├── 03_mikro80.toml  [23 строк]
+│   │   │   ├── 04_banked_ram_io.toml  [16 строк]
+│   │   │   ├── 05_banked_ram_addr.toml  [16 строк]
+│   │   │   ├── 06_banked_rom.toml  [27 строк]
+│   │   │   ├── 07_shadow_rom_io.toml  [26 строк]
+│   │   │   ├── 08_shadow_rom_mem.toml  [24 строк]
+│   │   │   └── 09_shadow_rom_disable.toml  [24 строк]
+│   │   ├── apogey.toml  [41 строк]
+│   │   ├── display_test.toml  [40 строк]
+│   │   ├── empty8080.toml  [12 строк]
+│   │   ├── empty8085.toml  [12 строк]
+│   │   ├── full.toml  [102 строк]
+│   │   ├── lvovpk01.toml  [32 строк]
+│   │   ├── micro80.toml  [89 строк]
+│   │   ├── microsha.toml  [41 строк]
+│   │   ├── orion128.toml  [42 строк]
+│   │   ├── radio86rk.toml  [72 строк]
+│   │   ├── specialist.toml  [58 строк]
+│   │   └── vector06c.toml  [40 строк]
+│   ├── roms/
+│   │   ├── micro80_font.rom  [1 строк]
+│   │   ├── micro80_monitor.bin  [19 строк]
+│   │   ├── radio86rk_font.rom  [1 строк]
+│   │   └── radio86rk_monitor.bin  [27 строк]
+│   ├── ASSEMBLER_GUIDE.md  [1375 строк]
+│   ├── CHANGES.md  [2862 строк]
+│   ├── i8080_CI.exe  [594697 строк]
+│   ├── INSTALL.md  [60 строк]
+│   ├── LICENSE  [21 строк]
+│   ├── logo.png  [1161 строк]
+│   ├── MCP_GUIDE.md  [356 строк]
+│   ├── OPCODE_REFERENCE.md  [484 строк]
+│   ├── README.md  [406 строк]
+│   ├── SCRIPTS_GUIDE.md  [551 строк]
+│   └── USER_GUIDE.md  [1451 строк]
 ├── roms/
 │   ├── micro80_font.rom  [1 строк]
 │   ├── micro80_monitor.bin  [19 строк]
@@ -425,6 +2099,7 @@
 │   ├── test_ch376s.py  [269 строк]
 │   ├── test_ch376s_fs.py  [339 строк]
 │   ├── test_config.py  [283 строк]
+│   ├── test_cpm_boot.py  [310 строк]
 │   ├── test_disasm_layout.py  [101 строк]
 │   ├── test_disasm_range_autoload.py  [82 строк]
 │   ├── test_displays.py  [168 строк]
@@ -459,6 +2134,7 @@
 │   ├── test_memory_models.py  [153 строк]
 │   ├── test_ori_equ.py  [86 строк]
 │   ├── test_port_invert.py  [201 строк]
+│   ├── test_quasi_disk.py  [419 строк]
 │   ├── test_roundtrip_256.py  [85 строк]
 │   ├── test_set_symbols_check.py  [52 строк]
 │   ├── test_shadow_rom.py  [146 строк]
@@ -481,6 +2157,9 @@
 │   └── serial_terminal.py  [244 строк]
 ├── .gitignore  [18 строк]
 ├── .mcp.json  [13 строк]
+├── .xerj_index.log  [77 строк]
+├── .xerj_index2.log  [141 строк]
+├── .xerj_node.log  [318 строк]
 ├── 8080-5 CI_app.png  [170 строк]
 ├── 8080-5 CI_app_device.png  [666 строк]
 ├── 8080-5 CI_app_disas.png  [325 строк]
@@ -489,15 +2168,47 @@
 ├── 8080-5 CI_app_Micro-80.png  [530 строк]
 ├── 8080-5 CI_app_Specialist.png  [305 строк]
 ├── 8080-5 CI_app_trace.png  [331 строк]
+├── _apply_build_fix.py  [36 строк]
 ├── _audit_and_version.py  [84 строк]
+├── _baseline_after.json  [118 строк]
+├── _baseline_after2.json  [104 строк]
+├── _baseline_before.json  [115 строк]
+├── _baseline_check.py  [83 строк]
+├── _bt_out.txt  [11 строк]
+├── _build_img.py  [94 строк]
+├── _ccp_src.asm  [1328 строк]
+├── _ch_analyze.py  [45 строк]
+├── _ch_analyze2.py  [29 строк]
+├── _ch_analyze3.py  [17 строк]
+├── _ch_disasm.txt  [546 строк]
+├── _ch_out.txt  []
+├── _check_dir.py  [57 строк]
 ├── _check_exe.py  [15 строк]
+├── _check_img_cat.py  [17 строк]
 ├── _cycle1.py  [402 строк]
 ├── _deep_analysis.py  [176 строк]
 ├── _diag.py  [106 строк]
 ├── _diag_ds.py  [6 строк]
 ├── _diag_tail.py  [27 строк]
+├── _disasm_apps.py  [21 строк]
+├── _disasm_apps2.py  [33 строк]
+├── _disasm_bdos.py  [23 строк]
+├── _disasm_bdos2.py  [34 строк]
+├── _disasm_bios.py  [16 строк]
+├── _disasm_d6da.py  [18 строк]
+├── _disasm_flow.py  [25 строк]
+├── _disasm_func18.py  [23 строк]
+├── _disasm_helpers.py  [24 строк]
+├── _disasm_helpers2.py  [18 строк]
+├── _disasm_ret.py  [21 строк]
+├── _disasm_search.py  [19 строк]
+├── _disasm_tail.py  [20 строк]
+├── _disk_fmt.py  [15 строк]
 ├── _dl_linux.py  [89 строк]
 ├── _dl_linux2.py  [81 строк]
+├── _dskdef.py  [29 строк]
+├── _dump_cat.py  [35 строк]
+├── _extract_dpb.py  [38 строк]
 ├── _final_fixes.py  [134 строк]
 ├── _fix_addend.py  [250 строк]
 ├── _fix_alias_table.py  [41 строк]
@@ -507,6 +2218,7 @@
 ├── _fix_docs.py  [373 строк]
 ├── _fix_en.py  [50 строк]
 ├── _fix_hextail.py  [38 строк]
+├── _fix_layout.py  [13 строк]
 ├── _fix_notes.py  [41 строк]
 ├── _fix_readme.py  [47 строк]
 ├── _fix_runtests.py  [17 строк]
@@ -520,10 +2232,43 @@
 ├── _fix_stax_alias2.py  [82 строк]
 ├── _fix_stax_ldax_alias.py  [68 строк]
 ├── _fix_tests.py  [93 строк]
+├── _gh_check.py  [25 строк]
+├── _gh_fetch.py  [42 строк]
+├── _gh_mon.py  [39 строк]
+├── _gh_read.py  [26 строк]
+├── _inspect_build.py  [51 строк]
+├── _inspect_docs.py  [33 строк]
+├── _inspect_notes_tail.py  [25 строк]
+├── _kbd_debug2.py  [73 строк]
+├── _kbd_perf.py  [83 строк]
+├── _kbd_perf1.py  [18 строк]
+├── _kbd_perf2.py  [80 строк]
+├── _kbd_perf_out.txt  []
+├── _kbd_probe.py  [62 строк]
+├── _kbd_rom_dis.py  [73 строк]
+├── _kbd_rom_full.py  [30 строк]
+├── _kbd_rom_scan.py  [18 строк]
+├── _kbd_scan2.py  [30 строк]
 ├── _make_source_tarball.py  [47 строк]
+├── _mon_tail.txt  [741 строк]
 ├── _parse_ref.py  [16 строк]
+├── _patch_build.py  [50 строк]
 ├── _patch_debug.py  [29 строк]
+├── _patch_disk.py  [39 строк]
+├── _patch_kbd.py  [138 строк]
+├── _patch_kbd8.py  [120 строк]
+├── _patch_micro80prof.py  [29 строк]
+├── _patch_perf.py  [39 строк]
+├── _patch_profile.py  [35 строк]
+├── _patch_profiles2.py  [37 строк]
+├── _patch_run.py  [35 строк]
+├── _peek_bios.py  [39 строк]
+├── _peek_bios2.py  [18 строк]
+├── _peek_com.py  [6 строк]
+├── _peek_snapshot.py  [8 строк]
+├── _peek_stat.py  [23 строк]
 ├── _prep_release_paths.py  [82 строк]
+├── _probe_ch.py  [78 строк]
 ├── _read_alus.py  [4 строк]
 ├── _read_case.py  [8 строк]
 ├── _read_code.py  [37 строк]
@@ -546,6 +2291,8 @@
 ├── _run_all_tests.py  [94 строк]
 ├── _run_remaining_tests.py  [65 строк]
 ├── _show_struct.py  [8 строк]
+├── _tape_probe.py  [136 строк]
+├── _tape_rw_test.py  [87 строк]
 ├── _test_addend.py  [104 строк]
 ├── _test_alu2_push.py  [28 строк]
 ├── _test_alu_imm.py  [131 строк]
@@ -560,16 +2307,23 @@
 ├── _test_reloc.py  [166 строк]
 ├── _test_reloc_undefined.py  [177 строк]
 ├── _test_source_debug.py  [18 строк]
-├── _update_docs.py  [61 строк]
+├── _test_tape_base.py  [62 строк]
+├── _trace_disk.py  [101 строк]
+├── _update_docs.py  [122 строк]
 ├── _update_release_body.py  [14 строк]
 ├── _upload_release.py  [104 строк]
 ├── _upload_release2.py  [107 строк]
+├── _verify_cat.py  [17 строк]
 ├── _verify_fixes.py  [43 строк]
+├── _verify_profiles.py  [15 строк]
+├── _verify_tape.py  [45 строк]
+├── _verify_tape_hier.py  [39 строк]
 ├── _wait_linux_build.py  [114 строк]
 ├── Addendum.txt  [81 строк]
-├── AGENTS.md  [65 строк]
+├── AGENTS.md  [75 строк]
 ├── ANALYSIS.md  [536 строк]
 ├── ANALYSIS_ASSEMBLER.md  [341 строк]
+├── ANALYSIS_REPORT_2026-11-11.md  [95 строк]
 ├── ASSEMBLER_AUDIT_REPORT.md  [177 строк]
 ├── ASSEMBLER_GUIDE.md  [1375 строк]
 ├── audit_cycle1.py  [135 строк]
@@ -579,7 +2333,7 @@
 ├── audit_cycle3.py  [206 строк]
 ├── audit_cycle4.py  [153 строк]
 ├── build_linux.sh  [42 строк]
-├── CHANGES.md  [2839 строк]
+├── CHANGES.md  [2889 строк]
 ├── claude_desktop_config.json  [7 строк]
 ├── clean_pycache.py  [87 строк]
 ├── config.json  [10 строк]
@@ -589,10 +2343,11 @@
 ├── gen_refs.py  [93 строк]
 ├── I18N_AUDIT.md  [310 строк]
 ├── i8080_CI.py  [20 строк]
-├── i8080_CI.spec  [39 строк]
-├── i8080_emulator.py  [2000 строк]
+├── i8080_CI.spec  [38 строк]
+├── i8080_emulator.py  [2030 строк]
 ├── INSTALL.md  [60 строк]
 ├── LICENSE  [21 строк]
+├── LICENSE-SUPPLEMENT.md  [106 строк]
 ├── logo.png  [1161 строк]
 ├── logo.svg  [154 строк]
 ├── make.cmd  [1 строк]
@@ -601,12 +2356,13 @@
 ├── mcp_server.py  [1213 строк]
 ├── md2html.py  [372 строк]
 ├── micro-80_bp_preset.json  [77 строк]
+├── NOTES.md  [435 строк]
 ├── OPCODE_REFERENCE.md  [484 строк]
 ├── PROJECT_SNAPSHOT.md  [59897 строк]
 ├── pyproject.toml  [61 строк]
 ├── README.md  [406 строк]
 ├── requirements.txt  [22 строк]
-├── run_tests.py  [100 строк]
+├── run_tests.py  [101 строк]
 ├── SCRIPTS_GUIDE.md  [551 строк]
 ├── USER_GUIDE.html  [1475 строк]
 ├── USER_GUIDE.md  [1451 строк]
@@ -616,6 +2372,15 @@
 ---
 
 ■ РАЗДЕЛ 2: ОПИСАНИЕ МОДУЛЕЙ
+
+### `_apply_build_fix.py` (36 строк)
+
+> Точечные правки _build_img.py: стандартная раскладка записи каталога CP/M 2.2.
+
+**Импорты (1):**
+- `sys`
+
+---
 
 ### `_audit_and_version.py` (84 строк)
 
@@ -627,11 +2392,110 @@
 
 ---
 
+### `_baseline_check.py` (83 строк)
+
+> Baseline родного micro80 ПОСЛЕ правок (CP/M-образ + RAMRegion.initial_data).
+
+**Импорты (4):**
+- `sys`
+- `json`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+
+**Функции (1):**
+- `get(d, path)`
+
+**Константы:** FIELDS
+
+---
+
+### `_build_img.py` (94 строк)
+
+> Сборка images/micro80_cpm.img из компонентов GitHub prokushev/micro-80-cpm @ 58eef422.
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `hashlib`
+
+**Функции (2):**
+- `place(addr, data)`
+- `dir_entry(name, ext, rc, nblk, first_blk)`
+
+**Константы:** G, CAT, DATA, BLK, FILES
+
+---
+
+### `_ch_analyze.py` (45 строк)
+
+> Анализ ch.com: релокация + дизассемблирование + поиск IN/OUT (PPI) и BDOS.
+
+**Импорты (4):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+- `re`
+
+**Константы:** P
+
+---
+
+### `_ch_analyze2.py` (29 строк)
+
+> Анализ 2: монитор ROM (F806/F80C), BIOS из образа, байты вспомогательных р outин CH.
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Константы:** P
+
+---
+
+### `_ch_analyze3.py` (17 строк)
+
+> Анализ 3: хвост монитора ROM (FA00-FFFF) — FD95, FDE6, FE60 и др.
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Константы:** P
+
+---
+
+### `_check_dir.py` (57 строк)
+
+> Проверка каталога образа и вывода DIR.
+
+**Импорты (4):**
+- `sys`
+- `os`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+
+**Функции (2):**
+- `run_until(done, cap)`
+- `key(row, col, hold, settle)`
+
+---
+
 ### `_check_exe.py` (15 строк)
 
 **Импорты (2):**
 - `sys`
 - `from PyInstaller.archive.readers import CArchiveReader`
+
+---
+
+### `_check_img_cat.py` (17 строк)
+
+**Импорты (1):**
+- `sys`
+
+**Константы:** CAT
 
 ---
 
@@ -697,6 +2561,203 @@
 
 ---
 
+### `_disasm_apps.py` (21 строк)
+
+> Дизассемблер ch.com и dump.com — понять что они делают.
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `disasm(name, base, maxlen)`
+
+---
+
+### `_disasm_apps2.py` (33 строк)
+
+> Строки + код по адресу JMP для ch.com и dump.com.
+
+**Импорты (4):**
+- `os`
+- `sys`
+- `re`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `analyze(name, base)`
+
+---
+
+### `_disasm_bdos.py` (23 строк)
+
+> Disassemble BDOS dispatch + directory-search area to understand dir read flow.
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_bdos2.py` (34 строк)
+
+> Extended BDOS disassembly: full searchn/searchcom flow 0xD600-0xD7FF.
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_bios.py` (16 строк)
+
+> Disassemble bios.bin around 0xDAE8-0xDAFA + show github disk files.
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Константы:** BIOS_BASE
+
+---
+
+### `_disasm_d6da.py` (18 строк)
+
+> Disassemble around 0xD6DA in bdos.bin to identify the buff-clear routine.
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_flow.py` (25 строк)
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_func18.py` (23 строк)
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_helpers.py` (24 строк)
+
+> Disassemble BDOS search helpers: D58B, D298, and surrounding search region.
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_helpers2.py` (18 строк)
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_ret.py` (21 строк)
+
+**Импорты (3):**
+- `os`
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_search.py` (19 строк)
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disasm_tail.py` (20 строк)
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Функции (1):**
+- `show(start, length, label)`
+
+**Константы:** BDOS_BASE
+
+---
+
+### `_disk_fmt.py` (15 строк)
+
+> Формат диска: diskformat.md (cp866) + DPB/DISKDEF из bios.asm.
+
+**Импорты (2):**
+- `sys`
+- `re`
+
+---
+
 ### `_dl_linux.py` (89 строк)
 
 > Download Linux artifact and upload to release.
@@ -736,6 +2797,44 @@
   - Методы (1): redirect_request(self, req, fp, code, msg, headers, newurl)
 
 **Константы:** TOKEN, BASE, REL_ID, RUN_ID, ART_ID
+
+---
+
+### `_dskdef.py` (29 строк)
+
+> dskdef.mac (макрос DISKDEF) + diskformat.md (cp1251) + DPB bios.asm.
+
+**Импорты (4):**
+- `sys`
+- `os`
+- `urllib.request`
+- `json`
+
+**Константы:** REV, BASE
+
+---
+
+### `_dump_cat.py` (35 строк)
+
+> Dump catalog + data regions from the built image.
+
+**Импорты (1):**
+- `sys`
+
+**Функции (1):**
+- `dump(base, n, label)`
+
+---
+
+### `_extract_dpb.py` (38 строк)
+
+> Extract DPB from bdos.bin/bios.bin; check reference manifest for diskdef params.
+
+**Импорты (4):**
+- `sys`
+- `os`
+- `json`
+- `re`
 
 ---
 
@@ -846,6 +2945,13 @@
 - `py_compile`
 
 **Константы:** ROOT
+
+---
+
+### `_fix_layout.py` (13 строк)
+
+**Импорты (1):**
+- `sys`
 
 ---
 
@@ -982,6 +3088,225 @@
 
 ---
 
+### `_gh_check.py` (25 строк)
+
+> Проверка актуальной ревизии prokushev/micro-80-cpm через GitHub API.
+
+**Импорты (3):**
+- `sys`
+- `json`
+- `urllib.request`
+
+**Функции (1):**
+- `api(url)`
+
+---
+
+### `_gh_fetch.py` (42 строк)
+
+> Скачивание компонентов prokushev/micro-80-cpm @ 58eef422 в _ref_micro80/github/.
+
+**Импорты (5):**
+- `sys`
+- `os`
+- `json`
+- `hashlib`
+- `urllib.request`
+
+**Функции (1):**
+- `fetch(path)`
+
+**Константы:** REV, BASE, DEST, FILES
+
+---
+
+### `_gh_mon.py` (39 строк)
+
+> Анализ: точки входа МОНИТОРа для VT52-консоли CP/M.
+
+**Импорты (6):**
+- `sys`
+- `os`
+- `json`
+- `hashlib`
+- `urllib.request`
+- `re`
+
+**Константы:** REV, BASE
+
+---
+
+### `_gh_read.py` (26 строк)
+
+> Чтение README.md, make.cmd и списка src/ из prokushev/micro-80-cpm @ 58eef422.
+
+**Импорты (3):**
+- `sys`
+- `json`
+- `urllib.request`
+
+**Функции (2):**
+- `raw(path)`
+- `api(url)`
+
+**Константы:** REV
+
+---
+
+### `_inspect_build.py` (51 строк)
+
+> 1) Проверка таблицы переходов micro80_monitor.bin против syscalls.inc.
+
+**Импорты (1):**
+- `sys`
+
+**Константы:** SYSCALLS
+
+---
+
+### `_inspect_docs.py` (33 строк)
+
+**Импорты (2):**
+- `io`
+- `sys`
+
+---
+
+### `_inspect_notes_tail.py` (25 строк)
+
+**Импорты (4):**
+- `io`
+- `sys`
+- `glob`
+- `os`
+
+---
+
+### `_kbd_debug2.py` (73 строк)
+
+> Отладка: нажатие клавиши в GUI-контексте — состояние PPI/клавиатуры/видео.
+
+**Импорты (5):**
+- `sys`
+- `time`
+- `from PySide6.QtWidgets import QApplication`
+- `from i8080_ci.main_window import MainWindow`
+- `from collections import Counter`
+
+**Функции (3):**
+- `video_line0()`
+- `gui_tick(n)`
+- `tracing_io_read(port)`
+
+---
+
+### `_kbd_perf.py` (83 строк)
+
+> Бенчмарк производительности GUI (шаги с flush-печатями).
+
+**Импорты (5):**
+- `sys`
+- `time`
+- `from PySide6.QtWidgets import QApplication`
+- `from i8080_ci.main_window import MainWindow`
+- `from ui.display_widgets import CRTWidget`
+
+**Функции (2):**
+- `video_text()`
+- `timed(fn, n)`
+
+---
+
+### `_kbd_perf1.py` (18 строк)
+
+> Шаг 1: только инициализация MainWindow + load_profile, с flush и таймингами.
+
+**Импорты (4):**
+- `sys`
+- `time`
+- `from PySide6.QtWidgets import QApplication`
+- `from i8080_ci.main_window import MainWindow`
+
+---
+
+### `_kbd_perf2.py` (80 строк)
+
+> Бенчмарк 2: чистая латентность клавиатуры после загрузки CCP (GUI-паттерн тиков).
+
+**Импорты (4):**
+- `sys`
+- `time`
+- `from PySide6.QtWidgets import QApplication`
+- `from i8080_ci.main_window import MainWindow`
+
+**Функции (2):**
+- `video_text()`
+- `gui_tick()`
+
+---
+
+### `_kbd_probe.py` (62 строк)
+
+> Эмпирический зонд декодера монитора micro-80: какие символы эcho для (row,col).
+
+**Импорты (4):**
+- `sys`
+- `time`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+
+**Функции (3):**
+- `video_text()`
+- `run(n)`
+- `probe(row, col)`
+
+---
+
+### `_kbd_rom_dis.py` (73 строк)
+
+> Дизассемблирование участков монитора: FF40-FF70, FF80-FFA0, FFCE-FFD0, FFF0-1000.
+
+**Импорты (1):**
+- `sys`
+
+**Функции (1):**
+- `disasm(addr_range)`
+
+**Константы:** MN
+
+---
+
+### `_kbd_rom_full.py` (30 строк)
+
+> Полный дизассемблер монитора ПЗУ + проверка трамплинов F800-F83F.
+
+**Импорты (2):**
+- `sys`
+- `from disassembler import I8080Disassembler`
+
+---
+
+### `_kbd_rom_scan.py` (18 строк)
+
+> Скан монитора ПЗУ на IN/OUT-порты (DB nn / D3 nn).
+
+**Импорты (2):**
+- `sys`
+- `from collections import Counter`
+
+---
+
+### `_kbd_scan2.py` (30 строк)
+
+> Скан radio86rk_monitor.bin на IN/OUT-порты + поиск dir.com/layout в smallc и repo.
+
+**Импорты (3):**
+- `sys`
+- `os`
+- `from collections import Counter`
+
+---
+
 ### `_make_source_tarball.py` (47 строк)
 
 > Сборка исходного архива i8080-5_CI_v<ver>_source.tar.gz в Release/.
@@ -1008,11 +3333,170 @@
 
 ---
 
+### `_patch_build.py` (50 строк)
+
+> Правка _build_img.py: запись каталога CP/M 2.2 (стандартная раскладка).
+
+**Импорты (1):**
+- `sys`
+
+**Константы:** P
+
+---
+
 ### `_patch_debug.py` (29 строк)
 
 **Импорты (2):**
 - `io`
 - `sys`
+
+---
+
+### `_patch_disk.py` (39 строк)
+
+> Patch _build_img.py (COMAD offsets) + device_config.py (image into bank 0 AND bank 1).
+
+**Импорты (1):**
+- `sys`
+
+**Функции (1):**
+- `patch(path, edits)`
+
+---
+
+### `_patch_kbd.py` (138 строк)
+
+> Фикс keyboard8x8: декодирование active-low one-hot выбора строки + load_layout().
+
+**Импорты (2):**
+- `sys`
+- `ast`
+
+---
+
+### `_patch_kbd8.py` (120 строк)
+
+> Правка keyboard8x8.py: очередь = единственный источник подачи,
+
+**Импорты (1):**
+- `sys`
+
+**Константы:** P
+
+---
+
+### `_patch_micro80prof.py` (29 строк)
+
+> Patch micro80.toml: add layout_file to keyboard8x8.
+
+**Импорты (4):**
+- `io`
+- `sys`
+- `from modules.system import ComputerSystem`
+- `from modules.io.keyboard8x8 import Keyboard8x8`
+
+**Константы:** PATH, ANCHOR
+
+---
+
+### `_patch_perf.py` (39 строк)
+
+> Фикс производительности GUI: INSTRUCTIONS_PER_TICK 300->1500 + layout_file в _apply_device_params.
+
+**Импорты (2):**
+- `sys`
+- `ast`
+
+**Функции (1):**
+- `patch(path, pairs)`
+
+---
+
+### `_patch_profile.py` (35 строк)
+
+> Patch profiles/micro80_cpm.toml: add layout_file to keyboard8x8 device.
+
+**Импорты (5):**
+- `io`
+- `ast`
+- `sys`
+- `from modules.system import ComputerSystem`
+- `from modules.io.keyboard8x8 import Keyboard8x8`
+
+**Константы:** PATH
+
+---
+
+### `_patch_profiles2.py` (37 строк)
+
+> Patch radio86rk.toml + micro80.toml: add layout_file to keyboard8x8.
+
+**Импорты (4):**
+- `io`
+- `sys`
+- `from modules.system import ComputerSystem`
+- `from modules.io.keyboard8x8 import Keyboard8x8`
+
+**Константы:** ANCHOR, JOBS
+
+---
+
+### `_patch_run.py` (35 строк)
+
+> Фикс run(): пакетное выполнение без emit на инструкцию (один state_changed в конце).
+
+**Импорты (2):**
+- `sys`
+- `ast`
+
+---
+
+### `_peek_bios.py` (39 строк)
+
+> Disassemble bios.bin disk code to determine track->offset mapping.
+
+**Импорты (2):**
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Константы:** BASE
+
+---
+
+### `_peek_bios2.py` (18 строк)
+
+> Disassemble BIOS disk handlers (DAB8..) to determine track->offset mapping.
+
+**Импорты (2):**
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
+
+**Константы:** BASE
+
+---
+
+### `_peek_com.py` (6 строк)
+
+**Импорты (1):**
+- `sys`
+
+---
+
+### `_peek_snapshot.py` (8 строк)
+
+**Импорты (2):**
+- `io`
+- `sys`
+
+---
+
+### `_peek_stat.py` (23 строк)
+
+> Disassemble stat.com, find CALL instructions (BDOS convention).
+
+**Импорты (2):**
+- `sys`
+- `from i8080_ci.disassembler import I8080Disassembler`
 
 ---
 
@@ -1026,6 +3510,27 @@
 
 **Функции (1):**
 - `patch(path, old, new)`
+
+---
+
+### `_probe_ch.py` (78 строк)
+
+> Быстрая проверка: запуск CH из A> (интерактивный файловый менеджер CHANGER).
+
+**Импорты (5):**
+- `os`
+- `sys`
+- `from PySide6.QtWidgets import QApplication`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+
+**Функции (4):**
+- `vid()`
+- `show(v, label)`
+- `type_key(row, col, hold)`
+- `type_string(s)`
+
+**Константы:** P, VIDEO_BASE, CHUNK
 
 ---
 
@@ -1226,6 +3731,27 @@
 
 ---
 
+### `_tape_probe.py` (136 строк)
+
+> Проверка ленточного интерфейса CH (CHANGER) — порт 0x01 (монитор Micro-80).
+
+**Импорты (5):**
+- `os`
+- `sys`
+- `from PySide6.QtWidgets import QApplication`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+
+**Функции (4):**
+- `vid()`
+- `show(v, label)`
+- `type_key(row, col, hold)`
+- `type_string(s)`
+
+**Константы:** P, VIDEO_BASE, CHUNK, CAP, MESSAGES
+
+---
+
 ### `_test_addend.py` (104 строк)
 
 > Test: verify label+addend and $ replacement fixes.
@@ -1411,10 +3937,54 @@
 
 ---
 
-### `_update_docs.py` (61 строк)
+### `_test_tape_base.py` (62 строк)
 
-**Импорты (1):**
+> 1) Проверка портов ленточных рутин монитора (эталон). 2) Тест TapePort на base 3 и 4.
+
+**Импорты (5):**
 - `sys`
+- `os`
+- `from i8080_ci.disassembler import I8080Disassembler`
+- `from modules.io.tape import TapePort`
+- `from modules.memory.memory_bus import MemoryBus`
+
+**Функции (1):**
+- `show_routine(name, addr, length)`
+
+**Константы:** P
+
+---
+
+### `_trace_disk.py` (101 строк)
+
+> Trace QuasiDisk stack reads to learn the BIOS track->bank/offset mapping.
+
+**Импорты (5):**
+- `os`
+- `sys`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+- `from collections import defaultdict`
+
+**Функции (4):**
+- `video_text(bus)`
+- `has_prompt(b)`
+- `traced(addr, is_write)`
+- `type_key_gui(row, col, hold_ticks, rel_ticks)`
+
+**Константы:** VIDEO_BASE, CHUNK
+
+---
+
+### `_update_docs.py` (122 строк)
+
+> Обновление NOTES.md (статус + раздел 12 «Лента») и CHANGES.md (запись).
+
+**Импорты (2):**
+- `io`
+- `sys`
+
+**Константы:** TAPE_ROW, SECTION_12, CHANGES_ENTRY
 
 ---
 
@@ -1465,11 +4035,60 @@
 
 ---
 
+### `_verify_cat.py` (17 строк)
+
+**Импорты (1):**
+- `sys`
+
+**Константы:** CAT
+
+---
+
 ### `_verify_fixes.py` (43 строк)
 
 **Импорты (2):**
 - `sys`
 - `py_compile`
+
+---
+
+### `_verify_profiles.py` (15 строк)
+
+> Verify radio86rk + micro80 profiles load with layouts.
+
+**Импорты (3):**
+- `sys`
+- `from modules.system import ComputerSystem`
+- `from modules.io.keyboard8x8 import Keyboard8x8`
+
+---
+
+### `_verify_tape.py` (45 строк)
+
+> Проверка: оба профиля Микро-80 загружаются, устройство tape создано и работает.
+
+**Импорты (5):**
+- `io`
+- `sys`
+- `os`
+- `from PySide6.QtWidgets import QApplication`
+- `from modules.system import ComputerSystem`
+
+**Константы:** P
+
+---
+
+### `_verify_tape_hier.py` (39 строк)
+
+> Проверка иерархии: tape подключён к PPI (как клавиатура) в обоих профилях.
+
+**Импорты (4):**
+- `sys`
+- `os`
+- `from PySide6.QtWidgets import QApplication`
+- `from modules.system import ComputerSystem`
+
+**Константы:** P
 
 ---
 
@@ -1643,7 +4262,7 @@
 
 ---
 
-### `i8080_emulator.py` (2000 строк)
+### `i8080_emulator.py` (2030 строк)
 
 > Эмулятор процессора Intel 8080
 
@@ -1657,8 +4276,8 @@
   - Методы (2): __init__(self, getter), __getitem__(self, key)
 - **I8080Emulator**(QObject)
   - Эмулятор процессора Intel 8080
-  - Методы (58): __init__(self, memory, parent), reset(self), set_wait(self, active), set_pc(self, addr), get_reg_pair(self, pair), set_reg_pair(self, pair, value), get_reg(self, reg), set_reg(self, reg, value), read_byte(self, addr), write_byte(self, addr, value), read_word(self, addr), write_word(self, addr, value), push(self, value), pop(self), set_flags(self, value, check_carry, carry)
-    - ... и ещё 43
+  - Методы (60): __init__(self, memory, parent), reset(self), set_wait(self, active), set_pc(self, addr), get_reg_pair(self, pair), set_reg_pair(self, pair, value), get_reg(self, reg), set_reg(self, reg, value), read_byte(self, addr), write_byte(self, addr, value), read_word(self, addr), write_word(self, addr, value), _stack_read_byte(self, addr), _stack_write_byte(self, addr, value), push(self, value)
+    - ... и ещё 45
   - Атрибуты: state_changed, breakpoint_hit, log_message
 
 **Функции (1):**
@@ -1726,7 +4345,7 @@
 
 ---
 
-### `run_tests.py` (100 строк)
+### `run_tests.py` (101 строк)
 
 > Run all unit tests as scripts and collect results.
 
@@ -2220,7 +4839,7 @@
 
 ---
 
-### `i8080_ci/headless_host.py` (316 строк)
+### `i8080_ci/headless_host.py` (324 строк)
 
 > HeadlessHost — «утка» под MainWindow для MCP-сервера без GUI.
 
@@ -2284,7 +4903,7 @@
 
 ---
 
-### `i8080_ci/main_window.py` (4203 строк)
+### `i8080_ci/main_window.py` (4211 строк)
 
 > Main application window.
 
@@ -2481,7 +5100,7 @@
 
 ---
 
-### `modules/system.py` (496 строк)
+### `modules/system.py` (508 строк)
 
 > ComputerSystem — инкапсуляция полной компьютерной системы.
 
@@ -2512,7 +5131,7 @@
 
 ---
 
-### `modules/config/device_config.py` (469 строк)
+### `modules/config/device_config.py` (507 строк)
 
 **Классы (2):**
 - **DeviceConfig**
@@ -2520,7 +5139,7 @@
   - Методы (8): __init__(self), load_from_dict(self, config_dict), load_from_file(self, path), load_from_string(self, toml_string), _parse(self, data), _parse_addr(value), validate(self), to_dict(self)
 - **DeviceFactory**
   - Фабрика устройств: создаёт устройства из конфигурации
-  - Методы (6): get_port_count(cls, device_type), create_device(cls, dev_config, memory_bus), _create_instance(cls, dev_type, base_port, name), _apply_optional_params(device, config, keys), create_memory_region(cls, mem_config), _load_rom_file(path, start_addr)
+  - Методы (7): get_port_count(cls, device_type), create_device(cls, dev_config, memory_bus), _create_instance(cls, dev_type, base_port, name), _apply_optional_params(device, config, keys), create_memory_region(cls, mem_config), _load_rom_file(path, start_addr), _load_ram_file(path, start_addr, end_addr)
   - Атрибуты: PORT_COUNTS
 
 ---
@@ -2600,7 +5219,7 @@
 
 ---
 
-### `modules/io/cf_ide.py` (482 строк)
+### `modules/io/cf_ide.py` (523 строк)
 
 > CF IDE — CompactFlash в режиме ATA/IDE.
 
@@ -2611,9 +5230,9 @@
 **Классы (1):**
 - **CFIDE**(IODevice)
   - CF IDE — CompactFlash в режиме ATA/IDE
-  - Методы (19): __init__(self, base_port, name), reset(self), set_disk_image(self, path, size_mb), _read_sector(self, lba), _write_sector(self, lba, data), _get_lba(self), io_read(self, port), io_write(self, port, value), _execute_command(self), _cmd_identify(self), _cmd_read_sectors(self), _cmd_write_sectors(self), _complete_write(self), _after_sector_read(self), set_emulate_delay(self, enabled)
-    - ... и ещё 4
-  - Атрибуты: CMD_IDENTIFY_DEVICE, CMD_READ_SECTORS, CMD_READ_SECTORS_NI, CMD_WRITE_SECTORS, CMD_WRITE_SECTORS_NI, STATUS_BSY, STATUS_DRDY, STATUS_DRQ, STATUS_ERR, ERROR_ABRT
+  - Методы (20): __init__(self, base_port, name), reset(self), set_disk_image(self, path, size_mb), _read_sector(self, lba), _write_sector(self, lba, data), _get_lba(self), io_read(self, port), io_write(self, port, value), _execute_command(self), _cmd_identify(self), _cmd_read_sectors(self), _cmd_write_sectors(self), _cmd_set_features(self), _complete_write(self), _after_sector_read(self)
+    - ... и ещё 5
+  - Атрибуты: CMD_IDENTIFY_DEVICE, CMD_READ_SECTORS, CMD_READ_SECTORS_NI, CMD_WRITE_SECTORS, CMD_WRITE_SECTORS_NI, CMD_SET_FEATURES, STATUS_BSY, STATUS_DRDY, STATUS_DRQ, STATUS_ERR
 
 ---
 
@@ -2896,14 +5515,17 @@
 
 ---
 
-### `modules/io/keyboard8x8.py` (213 строк)
+### `modules/io/keyboard8x8.py` (334 строк)
 
 > Клавиатурная матрица 8×8 для Радио-86РК / Микро-80.
+
+**Импорты (1):**
+- `from collections import deque`
 
 **Классы (1):**
 - **Keyboard8x8**
   - Клавиатурная матрица 8×8.
-  - Методы (9): __init__(self, name), connect_to_ppi(self, ppi, output_port, input_port), _update_input_port(self), scan_row(self, row), press_key(self, row, col), release_key(self, row, col), release_all(self), get_char_at(self, row, col), get_state(self)
+  - Методы (13): __init__(self, name), connect_to_ppi(self, ppi, output_port, input_port), _decode_selected_rows(self, value), _update_input_port(self), scan_row(self, row), press_key(self, row, col), release_key(self, row, col), release_all(self), _enqueue_key(self, row, col), _consume_key(self, row, col), get_char_at(self, row, col), load_layout(self, path), get_state(self)
 
 **Константы:** RADIO86RK_KEYMAP
 
@@ -2936,6 +5558,37 @@
   - LCD2004 — символьный дисплей 20×4
   - Методы (4): __init__(self, base_port, name), reset(self), _update_cursor_from_addr(self), get_display_text(self)
   - Атрибуты: LINE_ADDRS
+
+---
+
+### `modules/io/quasi_disk.py` (187 строк)
+
+> Квазидиск Микро-80 (электронный "квазидиск" из МПСиС №4, 1984).
+
+**Импорты (2):**
+- `from iodevice import IODevice`
+- `from modules.memory.memory_bus import RAMRegion`
+
+**Классы (1):**
+- **QuasiDisk**(IODevice)
+  - Восемь банков по 64 КиБ; порт 40H — маска выбора банка для стековых циклов.
+  - Методы (18): __init__(self, base_port, name, num_banks, bank_size), _bank_for_mask(self, mask), select_bank_for_mask(self, mask), set_mask(self, mask), get_mask(self), stack_bank_provider(self, addr, is_write), io_write(self, port, value), io_read(self, port), load_bank(self, bank, data), load_bank_file(self, bank, path), read_bank(self, bank, addr), write_bank(self, bank, addr, value), read_sector(self, bank, sector_offset, size), write_sector(self, bank, sector_offset, data), clear_banks(self)
+    - ... и ещё 3
+  - Атрибуты: DOCUMENTED_MASKS
+
+---
+
+### `modules/io/tape.py` (105 строк)
+
+> TapePort — ленточный интерфейс (магнитофон) Микро-80.
+
+**Импорты (1):**
+- `from iodevice import IODevice`
+
+**Классы (1):**
+- **TapePort**(IODevice)
+  - Ленточный интерфейс Микро-80: побитовый чтение/запись порта 0x01.
+  - Методы (7): __init__(self, base_port, name, loopback), io_write(self, port, value), io_read(self, port), connect_to_ppi(self, ppi), decode_punch(self), reset(self), get_state(self)
 
 ---
 
@@ -2983,7 +5636,7 @@
 
 ---
 
-### `modules/memory/memory_bus.py` (262 строк)
+### `modules/memory/memory_bus.py` (307 строк)
 
 > Шина памяти и IO для i8080-5 CI.
 
@@ -2993,8 +5646,8 @@
   - Методы (3): __init__(self), read(self, port), write(self, port, value)
 - **MemoryBus**
   - Шина памяти и IO.
-  - Методы (16): __init__(self, size), register_memory(self, region), unregister_memory(self, region), register_io(self, port, device), unregister_io(self, port), read(self, addr), write(self, addr, value), read_word(self, addr), write_word(self, addr, value), io_read(self, port), io_write(self, port, value), add_mmio_region(self, region), build_mmio_index(self), clear_mmio(self), reset(self)
-    - ... и ещё 1
+  - Методы (19): __init__(self, size), register_memory(self, region), unregister_memory(self, region), register_io(self, port, device), unregister_io(self, port), read(self, addr), write(self, addr, value), read_word(self, addr), write_word(self, addr, value), enable_stack_bank_routing(self, provider), read_stack(self, addr), write_stack(self, addr, value), io_read(self, port), io_write(self, port, value), add_mmio_region(self, region)
+    - ... и ещё 4
 - **MemoryRegion**
   - Базовый регион памяти (абстрактный).
   - Методы (5): __init__(self, start, end, name), contains(self, addr), read(self, addr), write(self, addr, value), reset(self)
@@ -3224,6 +5877,49 @@
 
 ■ РАЗДЕЛ 3: ПОЛНЫЙ КОД КЛЮЧЕВЫХ ФАЙЛОВ
 
+### `_apply_build_fix.py` (36 строк)
+
+<!-- FILE: _apply_build_fix.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Точечные правки _build_img.py: стандартная раскладка записи каталога CP/M 2.2.
+Безопасно: каждая замена проверяется на единственность (assert count==1)."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+p = "_build_img.py"
+s = open(p, encoding="utf-8").read()
+
+repls = [
+    # docstring: стандартные смещения RC/ALV
+    ("USR[12] RC[13] ALV[14:31]", "USR[12] S1/S2[13:15] RC[15] ALV[16:31]"),
+    # dir_entry: RC в [15], ALV в [16:31] (16 байт, по 1 Б на блок)
+    ("e[13] = rc", "e[15] = rc"),
+    ("min(nblk, 18)", "min(nblk, 16)"),
+    ("e[14 + j]", "e[16 + j]"),
+    # первый блок данных = 1 (блок 0 занят каталогом)
+    ("first_data_blk = 0", "first_data_blk = 1"),
+    # плотная раскладка записей (шаг 32 Б) через enumerate
+    ("for name, ext, fn in FILES:", "for i, (name, ext, fn) in enumerate(FILES):"),
+    ("ent = CAT + FILES.index((name, ext, fn)) * 128", "ent = CAT + i * 32"),
+    # свободные записи каталога: маркер E5
+    ("    blk_cursor += nblk\n",
+     "    blk_cursor += nblk\n"
+     "# Остальные записи каталога (4..63) — свободные: маркер E5 в первом байте.\n"
+     "for i in range(len(FILES), 64):\n"
+     "    img[CAT + i * 32] = 0xE5\n"),
+]
+
+for old, new in repls:
+    n = s.count(old)
+    assert n == 1, "не найдено или дубль (%d): %r" % (n, old)
+    s = s.replace(old, new)
+
+open(p, "w", encoding="utf-8").write(s)
+print("OK: правки _build_img.py внесены (%d замен)" % len(repls))
+```
+<!-- END FILE: _apply_build_fix.py -->
+
 ### `_audit_and_version.py` (84 строк)
 
 <!-- FILE: _audit_and_version.py -->
@@ -3315,6 +6011,373 @@ print("\n=== DONE ===")
 ```
 <!-- END FILE: _audit_and_version.py -->
 
+### `_baseline_check.py` (83 строк)
+
+<!-- FILE: _baseline_check.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Baseline родного micro80 ПОСЛЕ правок (CP/M-образ + RAMRegion.initial_data).
+
+Снимает карту памяти, устройства, заголовок/контрольную сумму ROM монитора и
+прогон 500 инструкций из PC=0xF800; сравнивает 17 полей с _baseline_before.json.
+Exit 0 — поведение родного профиля не изменилось.
+"""
+import sys, json
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, '.')
+
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+system = ComputerSystem()
+system.load_profile("micro80")
+emu = I8080Emulator({})
+system.connect_cpu(emu)
+bus = system.bus
+
+devices = []
+for name, dev in system.devices.items():
+    bp = getattr(dev, 'base_port', None)
+    devices.append({
+        "name": name,
+        "type": type(dev).__name__,
+        "base_port": f"0x{bp:02X}" if isinstance(bp, int) and bp >= 0 else "-",
+    })
+
+rom_head = [bus.read(0xF800 + i) for i in range(16)]
+rom_sum = sum(bus.read(0xF800 + i) for i in range(2048)) & 0xFFFF
+
+emu.set_pc(0xF800)
+opcodes = []
+for _ in range(500):
+    opcodes.append(bus.read(emu.pc))
+    emu.step()
+
+result = {
+    "profile": "micro80",
+    "memory_map": bus.get_memory_map(),
+    "devices": devices,
+    "rom_head_F800": rom_head,
+    "rom_checksum": rom_sum,
+    "run": {
+        "start_pc": 0xF800, "limit": 500, "executed": len(opcodes),
+        "first_opcodes": opcodes[:24],
+        "A": emu.a, "B": emu.b, "C": emu.c, "D": emu.d, "E": emu.e,
+        "H": emu.h, "L": emu.l, "SP": emu.sp, "PC": emu.pc,
+        "cycles": emu.cycles, "halted": emu.halted,
+    },
+}
+
+before = json.load(open('_baseline_before.json', encoding='utf-8'))
+
+FIELDS = [
+    "memory_map", "devices", "rom_head_F800", "rom_checksum",
+    "run.executed", "run.first_opcodes", "run.A", "run.B", "run.C", "run.D",
+    "run.E", "run.H", "run.L", "run.SP", "run.PC", "run.cycles", "run.halted",
+]
+
+def get(d, path):
+    for k in path.split('.'):
+        d = d[k]
+    return d
+
+ok = fail = 0
+for f in FIELDS:
+    a, b = get(result, f), get(before, f)
+    if a == b:
+        ok += 1
+        print(f"  [OK ] {f}")
+    else:
+        fail += 1
+        print(f"  [DIFF] {f}")
+        print(f"         before={b!r}")
+        print(f"         after ={a!r}")
+
+print(f"RESULT: {ok}/{ok + fail} полей совпало с baseline до правок")
+json.dump(result, open('_baseline_after2.json', 'w', encoding='utf-8'),
+          indent=1, ensure_ascii=False)
+sys.exit(1 if fail else 0)
+```
+<!-- END FILE: _baseline_check.py -->
+
+### `_build_img.py` (94 строк)
+
+<!-- FILE: _build_img.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Сборка images/micro80_cpm.img из компонентов GitHub prokushev/micro-80-cpm @ 58eef422.
+
+Схема (банки 0 и 1 квазидиска, 64 КиБ — загружается загрузчиком boot0.bin в основную RAM):
+  0000      : вектор сброса JP DA00 (на случай прямого сброса на 0)
+  C400      : ccp.bin   (CP/M CCP)
+  CC00      : bdos.bin  (CP/M BDOS)
+  DA00      : bios.bin  (CP/M BIOS: BOOT/WBOOT/консоль/диск)
+  F500      : term.bin  (эмулятор терминала VT-52)
+  F75A      : EK_ADR = E800 (адрес экрана — системная переменная монитора/VT52)
+  1800-3FFF : диск CP/M 2.2 (каталог @1800 = дорожка 6, данные @2000 = дорожка 8+)
+Монитор (F800-FFFF) — отдельный ROM-регион профиля (не в образе): бэкенд консоли VT52
+(InputSymbol F803, GetKeyboardStatus F812, PrintCharFromC F809 и др.).
+"""
+import sys, os, hashlib
+sys.stdout.reconfigure(encoding="utf-8")
+
+G = "_ref_micro80/github"
+img = bytearray(0x10000)
+
+def place(addr, data):
+    img[addr:addr + len(data)] = data
+
+# --- Компоненты CP/M ---
+place(0xC400, open(f"{G}/bin/ccp.bin", "rb").read())    # CCP
+place(0xCC00, open(f"{G}/bin/bdos.bin", "rb").read())   # BDOS
+place(0xDA00, open(f"{G}/bin/bios.bin", "rb").read())   # BIOS
+place(0xF500, open(f"{G}/bin/term.bin", "rb").read())   # VT-52 терминал
+
+# --- Вектор сброса: JP DA00 ---
+img[0x0000] = 0xC3; img[0x0001] = 0x00; img[0x0002] = 0xDA
+
+# --- EK_ADR (F75A) = E800 (видеопамять символов) ---
+img[0xF75A] = 0x00; img[0xF75B] = 0xE8
+
+# --- Диск CP/M 2.2 @ 1800-3FFF ---
+# Геометрия (DISKDEF): bls=2048, ofs=6 резервных дорожек, 8 секторов/дорожку по 128 Б.
+# Дорожка = 1024 Б. Дорожки 0-5 (ofs=6) — системные/загрузочные. Каталог (директория)
+# на дорожке 6 (offset 0x1800 => адрес 0x1800). Данные файлов с дорожки 8 (адрес 0x2000).
+CAT = 0x1800          # каталог
+DATA = 0x2000         # начало данных файлов
+BLK = 2048            # размер блока (bls)
+
+# Disk-область 1800-3FFF (16 КиБ): каталог @1800 (2 КиБ) + данные @2000-BFFF (8 КиБ
+# = 4 блока по 2048 Б). Выбраны компактные утилиты GitHub, чтобы данные нелезли на CCP.
+FILES = [
+    ("CH", "COM", "ch.com"),        # 926 Б  -> 1 блок
+    ("DUMP", "COM", "dump.com"),    # 372 Б  -> 1 блок
+    ("ROMDISK", "COM", "romdisk.com"),  # 154 Б -> 1 блок
+    ("PWRETOOL", "COM", "pwretool.com"),  # 1792 Б -> 1 блок
+]
+
+def dir_entry(name, ext, rc, nblk, first_blk):
+    """Запись каталога CP/M 2.2 (32 байта, стандартная раскладка):
+       EX[0] FN[1:9] FT[9:12] USR[12] S1/S2[13:15] RC[15] ALV[16:31].
+       CCP direct: читает имя из байтов 1-8, тип из 9-11 (ld b,1; cp 9)."""
+    e = bytearray(32)
+    e[0] = 0                                       # EX (extent 0)
+    e[1:9] = name.upper().ljust(8).encode()[:8]    # FN — имя файла
+    e[9:12] = ext.upper().ljust(3).encode()[:3]    # FT — тип файла
+    e[12] = 0                                      # USR — пользователь 0
+    e[15] = rc                                     # RC — число записей (128 Б)
+    # ALV — номера логических блоков данных (до 18 в записи)
+    for j in range(min(nblk, 16)):
+        e[16 + j] = (first_blk + j) & 0xFF
+    return bytes(e)
+
+# Размещаем файлы: каталог + данные (блоки по 2048 Б, логические блоки с 1; блок 0 занят каталогом).
+first_data_blk = 1
+blk_cursor = first_data_blk
+for i, (name, ext, fn) in enumerate(FILES):
+    data = open(f"{G}/com/{fn}", "rb").read()
+    nblk = (len(data) + BLK - 1) // BLK
+    rc = (len(data) + 127) // 128          # число 128-байтных записей
+    # запись каталога
+    ent = CAT + i * 32
+    img[ent:ent + 32] = dir_entry(name, ext, rc, nblk, blk_cursor)
+    # данные файла (блоки подряд)
+    place(DATA + (blk_cursor - first_data_blk) * BLK, data[:BLK * nblk])
+    blk_cursor += nblk
+# Остальные записи каталога (4..63) — свободные: маркер E5 в первом байте.
+for i in range(len(FILES), 64):
+    img[CAT + i * 32] = 0xE5
+
+out = "images/micro80_cpm.img"
+open(out, "wb").write(img)
+h = hashlib.sha256(img).hexdigest()
+print(f"СОБРАНО: {out}  {len(img)} Б  sha256={h}")
+print(f"  CCP @C400, BDOS @CC00, BIOS @DA00, TERM @F500, EK_ADR @F75A=E800")
+print(f"  Каталог @1800: {', '.join(n + '.' + e for n, e, _ in FILES)}")
+print(f"  Данные @2000, блоки по {BLK} Б, последний блок={blk_cursor - 1}")
+# проверка Placement
+for addr, nm in [(0xC400, "CCP"), (0xCC00, "BDOS"), (0xDA00, "BIOS"), (0xF500, "TERM")]:
+    print(f"  {nm}: {img[addr]:02X} {img[addr+1]:02X} {img[addr+2]:02X} ...")
+```
+<!-- END FILE: _build_img.py -->
+
+### `_ch_analyze.py` (45 строк)
+
+<!-- FILE: _ch_analyze.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Анализ ch.com: релокация + дизассемблирование + поиск IN/OUT (PPI) и BDOS."""
+import os, sys
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+
+from i8080_ci.disassembler import I8080Disassembler
+
+path = '_ref_micro80/github/com/ch.com'
+data = open(path, 'rb').read()
+P('size', len(data), hex(len(data)))
+
+# Загрузка в RAM @0x0100 (как делает CCP)
+ram = {0x0100 + i: b for i, b in enumerate(data)}
+# Релокатор: копия [0x014B -> 0x0100], 829 байт, вперёд (dest < src — безопасно)
+for k in range(829):
+    ram[0x0100 + k] = ram[0x014B + k]
+
+dis = I8080Disassembler(cpu_type='i8080')
+lines = dis.disassemble(ram, 0x0100, 830)
+
+P('=== ДИССЕМБЛЕР (релоцированный образ, от 0x0100) ===')
+for addr, size, mnem, args, target in lines:
+    P('%04x  %-8s %s' % (addr, mnem, args if args else ''))
+
+P('=== IN/OUT (порты PPI и др.) ===')
+for addr, size, mnem, args, target in lines:
+    if mnem in ('IN', 'OUT'):
+        P('%04x  %s %s' % (addr, mnem, args))
+
+P('=== CALL в BDOS (CD lo hi, цель 0x0005) ===')
+for addr, size, mnem, args, target in lines:
+    if mnem == 'CALL' and target == 0x0005:
+        P('%04x  CALL 0005  (args=%s)' % (addr, args))
+
+P('=== Строки в релоцированном образе ===')
+import re
+base = 0x0100
+img = bytearray(ram[base + i] for i in range(830))
+for m in re.finditer(rb'[ -~]{6,}', bytes(img)):
+    P('RAM %04x: %r' % (base + m.start(), m.group().decode()))
+```
+<!-- END FILE: _ch_analyze.py -->
+
+### `_ch_analyze2.py` (29 строк)
+
+<!-- FILE: _ch_analyze2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Анализ 2: монитор ROM (F806/F80C), BIOS из образа, байты вспомогательных р outин CH."""
+import os, sys
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+from i8080_ci.disassembler import I8080Disassembler
+dis = I8080Disassembler(cpu_type='i8080')
+
+P('=== Монитор ROM: F800-F9FF ===')
+rom = open('roms/micro80_monitor.bin', 'rb').read()
+P('rom size', len(rom), hex(len(rom)))
+# ROM отображён в F800-FFFF: файл[0] -> F800? или F800 = файл[len-...]? Проверим оба.
+# Сначала предположим: файл[0]->F800
+mem = {0xF800 + i: b for i, b in enumerate(rom)}
+for addr, size, mnem, args, target in dis.disassemble(mem, 0xF800, min(0x200, len(rom))):
+    P('%04x  %-8s %s' % (addr, mnem, args if args else ''))
+
+P('')
+P('=== RAW байты CH RAM 0x0428-0x0440 ===')
+data = open('_ref_micro80/github/com/ch.com', 'rb').read()
+ram = {0x0100 + i: b for i, b in enumerate(data)}
+for k in range(829):
+    ram[0x0100 + k] = ram[0x014B + k]
+raw = bytes(ram[0x0428 + i] for i in range(0x18))
+P('0428:', raw.hex(' '))
+```
+<!-- END FILE: _ch_analyze2.py -->
+
+### `_ch_analyze3.py` (17 строк)
+
+<!-- FILE: _ch_analyze3.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Анализ 3: хвост монитора ROM (FA00-FFFF) — FD95, FDE6, FE60 и др."""
+import os, sys
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+from i8080_ci.disassembler import I8080Disassembler
+dis = I8080Disassembler(cpu_type='i8080')
+
+rom = open('roms/micro80_monitor.bin', 'rb').read()
+mem = {0xF800 + i: b for i, b in enumerate(rom)}
+P('=== Монитор ROM: FA00-FFFF ===')
+for addr, size, mnem, args, target in dis.disassemble(mem, 0xFA00, len(rom) - 0x200):
+    P('%04x  %-8s %s' % (addr, mnem, args if args else ''))
+```
+<!-- END FILE: _ch_analyze3.py -->
+
+### `_check_dir.py` (57 строк)
+
+<!-- FILE: _check_dir.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Проверка каталога образа и вывода DIR."""
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+
+# 1) Каталог в образе @9800
+img = open('images/micro80_cpm.img', 'rb').read()
+print('=== Каталог образа @9800 (32-байтовые записи) ===')
+for i in range(0, 0x200, 32):
+    rec = img[0x9800 + i:0x9800 + i + 32]
+    if rec == b'\x00' * 32:
+        print(f'  [{i:03d}] (пусто)')
+        continue
+    name = rec[0:8].decode('latin1').rstrip()
+    typ = rec[8:11].decode('latin1').rstrip()
+    ex = rec[0]
+    rc = rec[11]
+    print(f'  [{i:03d}] EX={ex:02X} name={name!r} type={typ!r} RC={rc} raw={rec[:12].hex()}')
+
+# 2) Необработанные байты видео после DIR — только boot + DIR через эмулятор
+print('\n=== Эмуляция: boot + DIR, сырой дамп видео ===')
+import os
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication.instance() or QApplication([])
+except Exception:
+    _app = None
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+s = ComputerSystem(); s.load_profile('micro80_cpm')
+emu = I8080Emulator({}); s.connect_cpu(emu)
+bus = s.bus; kb = s.devices['Keyboard']
+rev = {}
+for (r, c), pair in kb.keymap.items():
+    a, b = pair if isinstance(pair, (list, tuple)) else (pair, pair)
+    rev.setdefault(a, (r, c)); rev.setdefault(b, (r, c))
+def run_until(done, cap):
+    st = 0
+    while st < cap:
+        emu.run(20000); st += 20000
+        if done(): break
+    return st
+emu.set_pc(0x0000)
+run_until(lambda: b'A>' in bytes(bus.read(0xE800+i) for i in range(2048)), 450000)
+def key(row, col, hold=10000, settle=5000):
+    kb.press_key(row, col); emu.run(hold); kb.release_key(row, col); emu.run(settle)
+for ch in ['D', 'I', 'R', '\r']:
+    key(*rev[ch])
+emu.run(200000)
+print('Видео E800..E8FF (первые 4 строки по 64):')
+for i in range(4):
+    row = bytes(bus.read(0xE800 + i*64 + j) for j in range(64))
+    txt = ''.join(chr(c) if 32 <= c < 127 else '.' for c in row).rstrip('.')
+    print(f'  {i}: |{txt}|')
+    print(f'     hex: {row[:32].hex()}')
+```
+<!-- END FILE: _check_dir.py -->
+
 ### `_check_exe.py` (15 строк)
 
 <!-- FILE: _check_exe.py -->
@@ -3336,6 +6399,30 @@ for n in roms:
     print('  ', n)
 ```
 <!-- END FILE: _check_exe.py -->
+
+### `_check_img_cat.py` (17 строк)
+
+<!-- FILE: _check_img_cat.py -->
+```python
+# -*- coding: utf-8 -*-
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+img = open("images/micro80_cpm.img", "rb").read()
+CAT = 0x1800
+print("Directory area 0x1800-0x1FFF (16 sectors x 128B, 4 entries each):")
+for sec in range(16):
+    off = CAT + sec * 128
+    print("\n sector %2d @ %04X:" % (sec, off))
+    for slot in range(4):
+        e = img[off + slot*32 : off + slot*32 + 32]
+        if all(x == 0 for x in e):
+            print("   slot %d: (empty)" % slot)
+        else:
+            nm = e[1:9].decode('ascii','replace').rstrip()
+            ex = e[9:12].decode('ascii','replace').rstrip()
+            print("   slot %d: %-10s %-4s rc=%02X alv0=%02X" % (slot, nm, ex, e[13], e[14]))
+```
+<!-- END FILE: _check_img_cat.py -->
 
 ### `_cycle1.py` (402 строк)
 
@@ -4089,6 +7176,414 @@ for root, dirs, files in os.walk("."):
 ```
 <!-- END FILE: _diag_tail.py -->
 
+### `_disasm_apps.py` (21 строк)
+
+<!-- FILE: _disasm_apps.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Дизассемблер ch.com и dump.com — понять что они делают."""
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+d = I8080Disassembler(cpu_type="i8080")
+
+def disasm(name, base=0x0100, maxlen=400):
+    path = os.path.join("_ref_micro80", "github", "com", name)
+    data = open(path, "rb").read()
+    print("\n########## %s (%d bytes) ##########" % (name, len(data)))
+    print("first 32 bytes:", data[:32].hex(" "))
+    mem = {base + i: b for i, b in enumerate(data)}
+    insns = d.disassemble(mem, base, min(len(data), maxlen))
+    for addr, size, mnem, args, target in insns[:80]:
+        print("  %04X: %-8s %s" % (addr, mnem, args))
+
+disasm("ch.com")
+disasm("dump.com")
+```
+<!-- END FILE: _disasm_apps.py -->
+
+### `_disasm_apps2.py` (33 строк)
+
+<!-- FILE: _disasm_apps2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Строки + код по адресу JMP для ch.com и dump.com."""
+import os, sys, re
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+d = I8080Disassembler(cpu_type="i8080")
+
+def analyze(name, base=0x0100):
+    path = os.path.join("_ref_micro80", "github", "com", name)
+    data = open(path, "rb").read()
+    print("\n########## %s (%d bytes) ##########" % (name, len(data)))
+    # strings
+    strs = re.findall(rb"[\x20-\x7e\r\n]{6,}", data)
+    print("--- strings ---")
+    for s in strs[:20]:
+        print("   ", s.decode("ascii", "replace").replace("\r", "\\r").replace("\n", "\\n"))
+    # entry header
+    print("--- header bytes 0..15 ---", data[:16].hex(" "))
+    # JMP target at offset 3
+    if data[3] == 0xC3:
+        tgt = data[4] | (data[5] << 8)
+        print("--- code at JMP target 0x%04X (offset %d) ---" % (tgt, tgt - base))
+        off = tgt - base
+        if 0 <= off < len(data):
+            mem = {base + i: b for i, b in enumerate(data)}
+            insns = d.disassemble(mem, tgt, min(len(data) - off, 200))
+            for addr, size, mnem, args, target in insns[:40]:
+                print("  %04X: %-8s %s" % (addr, mnem, args))
+
+analyze("ch.com")
+analyze("dump.com")
+```
+<!-- END FILE: _disasm_apps2.py -->
+
+### `_disasm_bdos.py` (23 строк)
+
+<!-- FILE: _disasm_bdos.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Disassemble BDOS dispatch + directory-search area to understand dir read flow."""
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n===== %s (0x%04X) =====" % (label, start))
+    res = d.disassemble(mem, start, length)
+    for addr, size, mnem, args, tgt in res:
+        t = (" -> %04X" % tgt) if tgt else ""
+        print("%04X: %-8s %s%s" % (addr, mnem, args, t))
+
+# BDOS entry / dispatch
+show(0xCC00, 0x60, "BDOS entry/dispatch")
+# directory search area around the copy routine caller
+show(0xD600, 0xC4, "search/copy area 0xD600")
+```
+<!-- END FILE: _disasm_bdos.py -->
+
+### `_disasm_bdos2.py` (34 строк)
+
+<!-- FILE: _disasm_bdos2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Extended BDOS disassembly: full searchn/searchcom flow 0xD600-0xD7FF."""
+import sys, os
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+print("bdos.bin size:", len(bdos), "hex:", hex(len(bdos)))
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n=== %s (0x%04X - 0x%04X) ===" % (label, start, start + length - 1))
+    ins = d.disassemble(mem, start, length)
+    for addr, size, mn, args, target in ins:
+        t = " ; -> 0x%04X" % target if target is not None else ""
+        print("  %04X: %s%s" % (addr, (mn + " " + args).strip(), t))
+
+show(0xD6C0, 0x140, "searchn continuation + copy routine")
+
+# Also look at what calls the search area: find JP/CALL targets pointing into 0xD6xx
+# Scan jump table at CC47 for 16-bit targets in 0xD600-0xD800
+print("\n=== jump table entries pointing to search region ===")
+for i in range(0, 42):  # up to 42 entries (21 functions max for CPI 29h)
+    off = 0xCC47 + i * 2 - BDOS_BASE
+    if off + 1 >= len(bdos): break
+    lo, hi = bdos[off], bdos[off + 1]
+    tgt = lo | (hi << 8)
+    if 0xD500 <= tgt <= 0xD900:
+        print("  func %2d -> 0x%04X" % (i, tgt))
+```
+<!-- END FILE: _disasm_bdos2.py -->
+
+### `_disasm_bios.py` (16 строк)
+
+<!-- FILE: _disasm_bios.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Disassemble bios.bin around 0xDAE8-0xDAFA + show github disk files."""
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+BIOS_BASE = 0xDA00
+bios = open(os.path.join("_ref_micro80", "github", "bin", "bios.bin"), "rb").read()
+print("bios.bin size:", len(bios), "covers 0x%04X-0x%04X" % (BIOS_BASE, BIOS_BASE + len(bios) - 1))
+mem = {BIOS_BASE + i: b for i, b in enumerate(bios)}
+d = I8080Disassembler(cpu_type="i8080")
+# window around 0xDAE8-0xDAFA
+res = d.disassemble(mem, 0xDAE0, 0x40)
+for addr, size, mnem, args, tgt in res:
+    print("%04X: %-8s %s" % (addr, mnem, args))
+```
+<!-- END FILE: _disasm_bios.py -->
+
+### `_disasm_d6da.py` (18 строк)
+
+<!-- FILE: _disasm_d6da.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Disassemble around 0xD6DA in bdos.bin to identify the buff-clear routine."""
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+print("bdos.bin size:", len(bdos), "covers 0x%04X-0x%04X" % (BDOS_BASE, BDOS_BASE + len(bdos) - 1))
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+
+d = I8080Disassembler(cpu_type="i8080")
+# disassemble a window around 0xD6DA
+start = 0xD6A0
+length = 0x90
+text = d.disassemble(mem, start, length)
+print(text)
+```
+<!-- END FILE: _disasm_d6da.py -->
+
+### `_disasm_flow.py` (25 строк)
+
+<!-- FILE: _disasm_flow.py -->
+```python
+# -*- coding: utf-8 -*-
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n===== %s (%04X) =====" % (label, start))
+    for (addr, size, mnem, args, target) in d.disassemble(mem, start, length):
+        print("%04X: %-30s" % (addr, (mnem + " " + args).strip()))
+
+show(0xCFB0, 0x50, "CFB3 region (new-block read?)")
+show(0xD1C0, 0x50, "D1C0-D20F SETDMA + D9BC init")
+show(0xD298, 0x40, "D298 read directory")
+show(0xD2AD, 0x70, "D2AD scan loop")
+show(0xD503, 0x90, "D503 + D58B setup/advance")
+show(0xD620, 0x30, "D62D func16 reset")
+show(0xD6B0, 0x30, "D6B2 func17 searchcom")
+show(0xD6DF, 0x40, "D6DF func18 searchn")
+show(0xD6CC, 0x30, "D6CC copy")
+```
+<!-- END FILE: _disasm_flow.py -->
+
+### `_disasm_func18.py` (23 строк)
+
+<!-- FILE: _disasm_func18.py -->
+```python
+import sys, os
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, os.getcwd())
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n=== %s (%04X-%04X) ===" % (label, start, start + length - 1))
+    for addr, size, mnem, args, target in d.disassemble(mem, start, length):
+        print("%04X: %-28s %s" % (addr, (mnem + " " + args).strip(), args))
+
+show(0xD6DF, 0x90, "func18 searchn continuation (D6DF-D76E)")
+show(0xD380, 0x90, "D380-D40F: directory setup / D98C init region")
+# Scan whole BDOS for instructions that write D98C/D9BC/D99B/D9BD (find initializers)
+print("\n=== writes to D98C/D9BC/D99B/D9BD/D984/D986 across BDOS ===")
+for addr, size, mnem, args, target in d.disassemble(mem, 0xCC00, 0xE00):
+    a = (mnem + " " + args)
+    if any(v in a for v in ("D98C", "D9BC", "D99B", "D9BD", "D984", "D986")):
+        print("%04X: %s" % (addr, a.strip()))
+```
+<!-- END FILE: _disasm_func18.py -->
+
+### `_disasm_helpers.py` (24 строк)
+
+<!-- FILE: _disasm_helpers.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Disassemble BDOS search helpers: D58B, D298, and surrounding search region."""
+import sys, os
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n=== %s (0x%04X - 0x%04X) ===" % (label, start, start + length - 1))
+    for addr, size, mn, args, target in d.disassemble(mem, start, length):
+        t = " ; -> 0x%04X" % target if target is not None else ""
+        print("  %04X: %s%s" % (addr, (mn + " " + args).strip(), t))
+
+# The search helpers called from searchn (D6C4 CALL D58B, D6C9 CALL D298)
+show(0xD58B, 0x40, "helper D58B (called from searchn)")
+show(0xD298, 0x40, "helper D298 (called from searchn)")
+# Broader search region context
+show(0xD500, 0x60, "search region D500 (func14 entry)")
+show(0xD5B8, 0x40, "search region D5B8 (func12/13 entries)")
+```
+<!-- END FILE: _disasm_helpers.py -->
+
+### `_disasm_helpers2.py` (18 строк)
+
+<!-- FILE: _disasm_helpers2.py -->
+```python
+import sys, os
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, os.getcwd())
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+print("bdos.bin size:", len(bdos), "covers", hex(BDOS_BASE), "-", hex(BDOS_BASE + len(bdos) - 1))
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n=== %s (%04X-%04X) ===" % (label, start, start + length - 1))
+    for addr, size, mnem, args, target in d.disassemble(mem, start, length):
+        print("%04X: %-24s %s" % (addr, (mnem + " " + args).strip(), args))
+
+show(0xD100, 0x100, "helpers D100-D1FF (D1E2/D1E9/D1D9/D16F/D14E)")
+show(0xD314, 0x60, "D314 end-of-directory path")
+```
+<!-- END FILE: _disasm_helpers2.py -->
+
+### `_disasm_ret.py` (21 строк)
+
+<!-- FILE: _disasm_ret.py -->
+```python
+# -*- coding: utf-8 -*-
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n===== %s (%04X) =====" % (label, start))
+    for (addr, size, mnem, args, target) in d.disassemble(mem, start, length):
+        print("%04X: %-24s %s" % (addr, (mnem + " " + args).strip(), ""))
+
+# scan loop + return paths
+show(0xD2A0, 0x90, "scan loop + D303 return + D314 end")
+# search setup D58B / read-next D503
+show(0xD500, 0x60, "D503 read-next-block")
+show(0xD580, 0x40, "D58B advance")
+```
+<!-- END FILE: _disasm_ret.py -->
+
+### `_disasm_search.py` (19 строк)
+
+<!-- FILE: _disasm_search.py -->
+```python
+import sys, os
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, os.getcwd())
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n=== %s (%04X-%04X) ===" % (label, start, start + length - 1))
+    for addr, size, mnem, args, target in d.disassemble(mem, start, length):
+        print("%04X: %-28s %s" % (addr, (mnem + " " + args).strip(), args))
+
+show(0xD500, 0x100, "D500-D5FF: read-next-block + advance (D503/D58B)")
+show(0xD600, 0xE0, "D600-D6DF: func16/17/18 search entries")
+show(0xD298, 0x40, "D298: read directory helper")
+show(0xD096, 0x40, "D096: FCB normalize helper")
+```
+<!-- END FILE: _disasm_search.py -->
+
+### `_disasm_tail.py` (20 строк)
+
+<!-- FILE: _disasm_tail.py -->
+```python
+import sys, os
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, os.getcwd())
+from i8080_ci.disassembler import I8080Disassembler
+
+BDOS_BASE = 0xCC00
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+mem = {BDOS_BASE + i: b for i, b in enumerate(bdos)}
+d = I8080Disassembler(cpu_type="i8080")
+
+def show(start, length, label):
+    print("\n=== %s (%04X-%04X) ===" % (label, start, start + length - 1))
+    for addr, size, mnem, args, target in d.disassemble(mem, start, length):
+        print("%04X: %-28s %s" % (addr, (mnem + " " + args).strip(), args))
+
+show(0xD1FD, 0x30, "D1FD-D22C: D9BC init + scan loop tail")
+show(0xD2D8, 0x48, "D2D8-D31F: D298 tail (sector advance)")
+show(0xCF40, 0x50, "CF40-CF8F: CF49/CF57 setup helper")
+show(0xD880, 0x40, "D880-D8BF: D984/D98C init region")
+show(0xD7C0, 0x40, "D7C0-D7FF: D98C usage")
+```
+<!-- END FILE: _disasm_tail.py -->
+
+### `_disk_fmt.py` (15 строк)
+
+<!-- FILE: _disk_fmt.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Формат диска: diskformat.md (cp866) + DPB/DISKDEF из bios.asm."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+print("===== diskformat.md (cp866) =====")
+t = open("_ref_micro80/github/docs/diskformat.md", encoding="cp866", errors="replace").read()
+print(t[:3500])
+
+print("\n===== bios.asm: DPB / DISKDEF / геометрия =====")
+b = open("_ref_micro80/github/src/bios/bios.asm", encoding="utf-8", errors="replace").read().splitlines()
+import re
+for n, l in enumerate(b):
+    if re.search(r"(DPB|DISKDEF|DSK|SECT|TRK|BLK|ALV|CSV|CAT|DIRBUF|DSKN|2048|0800H|RESERVED)", l, re.I):
+        print(f"  {n+1}: {l.rstrip()}")
+```
+<!-- END FILE: _disk_fmt.py -->
+
 ### `_dl_linux.py` (89 строк)
 
 <!-- FILE: _dl_linux.py -->
@@ -4272,6 +7767,129 @@ print(f"URL: {rel.get('html_url', '?')}")
 print(f"{'='*50}")
 ```
 <!-- END FILE: _dl_linux2.py -->
+
+### `_dskdef.py` (29 строк)
+
+<!-- FILE: _dskdef.py -->
+```python
+# -*- coding: utf-8 -*-
+"""dskdef.mac (макрос DISKDEF) + diskformat.md (cp1251) + DPB bios.asm."""
+import sys, os, urllib.request
+sys.stdout.reconfigure(encoding="utf-8")
+REV = "58eef42275a7a3beea98d4c4b96c431d0a8e63fc"
+BASE = f"https://raw.githubusercontent.com/prokushev/micro-80-cpm/{REV}/"
+
+for p in ["inc/dskdef.mac", "src/bios/dskdef.mac", "inc/syscalls.inc"]:
+    try:
+        req = urllib.request.Request(BASE + p, headers={"User-Agent": "goose"})
+        data = urllib.request.urlopen(req, timeout=20).read()
+        out = os.path.join("_ref_micro80/github", p.replace("/", os.sep))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "wb").write(data)
+        print(f"OK  {p} {len(data)} Б")
+    except Exception as e:
+        print(f"--  {p}: {type(e).__name__}")
+
+# найти dskdef.mac в дереве
+import json
+req = urllib.request.Request(f"https://api.github.com/repos/prokushev/micro-80-cpm/git/trees/{REV}?recursive=1", headers={"User-Agent": "goose"})
+tree = json.loads(urllib.request.urlopen(req, timeout=20).read())
+for t in tree.get("tree", []):
+    if "dskdef" in t["path"].lower() or "diskdef" in t["path"].lower():
+        print("NAJDEN:", t["path"], t.get("size"))
+
+print("\n===== diskformat.md (cp1251, первые 2000 зн.) =====")
+t = open("_ref_micro80/github/docs/diskformat.md", encoding="cp1251", errors="replace").read()
+print(t[:2000])
+```
+<!-- END FILE: _dskdef.py -->
+
+### `_dump_cat.py` (35 строк)
+
+<!-- FILE: _dump_cat.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Dump catalog + data regions from the built image."""
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+img = open("images/micro80_cpm.img", "rb").read()
+print("img size:", len(img))
+
+def dump(base, n, label):
+    print("\n=== %s (0x%04X, %d bytes) ===" % (label, base, n))
+    for off in range(0, n, 16):
+        row = img[base+off:base+off+16]
+        hexs = " ".join("%02X" % b for b in row)
+        asc = "".join(chr(b) if 32 <= b < 127 else "." for b in row)
+        print("  %04X  %-47s  |%s|" % (base+off, hexs, asc))
+
+# Catalog sector 0 (entries 0-3)
+dump(0x1800, 128, "catalog sector 0 (entries 0-3)")
+# Parse entries
+print("\n--- parsed catalog entries ---")
+for i in range(4):
+    e = img[0x1800 + i*32 : 0x1800 + i*32 + 32]
+    ex, fn, ft, usr, rc = e[0], e[1:9], e[9:12], e[12], e[13]
+    alv = list(e[14:31])
+    name = fn.decode('ascii', errors='replace').rstrip()
+    ext = ft.decode('ascii', errors='replace').rstrip()
+    print("  entry %d: EX=%02X FN=%r FT=%r USR=%02X RC=%02X ALV=%s" %
+          (i, ex, name, ext, usr, rc, [hex(a) for a in alv if a != 0]))
+
+# Data blocks
+print("\n--- data block headers (first bytes of each .COM) ---")
+for blk, name in [(0,"CH"),(1,"DUMP"),(2,"ROMDISK"),(3,"PWRETOOL")]:
+    off = 0x2000 + blk*2048
+    head = img[off:off+16]
+    hexs = " ".join("%02X" % b for b in head)
+    print("  block %d (%s) @0x%04X: %s" % (blk, name, off, hexs))
+```
+<!-- END FILE: _dump_cat.py -->
+
+### `_extract_dpb.py` (38 строк)
+
+<!-- FILE: _extract_dpb.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Extract DPB from bdos.bin/bios.bin; check reference manifest for diskdef params."""
+import sys, os, json, re
+sys.stdout.reconfigure(encoding='utf-8')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+bdos = open(os.path.join("_ref_micro80", "github", "bin", "bdos.bin"), "rb").read()
+bios = open(os.path.join("_ref_micro80", "github", "bin", "bios.bin"), "rb").read()
+
+# DPB layout (dskdef.mac): dw spt; db blkshf; db blkmsk; db extmsk; dw dks-1; dw dir-1;
+#                           db dirblk>>8; db dirblk&0ffh; dw cks/4; dw ofs
+# Expected for Micro-80: spt=8 -> 08 00; dks-1=252 -> FC 00; dir-1=63 -> 3F 00; cks/4=8 -> 08 00; ofs=6 -> 06 00
+cands = []
+for name, buf, base in [("bdos", bdos, 0xCC00), ("bios", bios, 0xDA00)]:
+    for i in range(len(buf) - 16):
+        # spt=8
+        if buf[i] == 0x08 and buf[i+1] == 0x00:
+            blkshf, blkmsk, extmsk = buf[i+2], buf[i+3], buf[i+4]
+            dks1 = buf[i+5] | (buf[i+6] << 8)
+            dir1 = buf[i+7] | (buf[i+8] << 8)
+            dirblk = (buf[i+9] << 8) | buf[i+10]
+            cks4 = buf[i+11] | (buf[i+12] << 8)
+            ofs = buf[i+13] | (buf[i+14] << 8)
+            # plausibility: dks 100..1000, dir 1..255, blkshf 7..14, cks/4 1..64, ofs 1..16
+            if 100 <= dks1+1 <= 1000 and 1 <= dir1+1 <= 255 and 7 <= blkshf <= 14 and 1 <= cks4 <= 64 and 1 <= ofs <= 16:
+                cands.append((name, base+i, buf[i:i+16], dict(spt=8, blkshf=blkshf, blkmsk=blkmsk,
+                    extmsk=extmsk, dks=dks1+1, dir=dir1+1, dirblk=dirblk, cks4=cks4, ofs=ofs)))
+print("DPB candidates:")
+for name, addr, raw, p in cands:
+    print("  %s @0x%04X: %s" % (name, addr, " ".join("%02X" % b for b in raw)))
+    print("     spt=%d blkshf=%d blkmsk=%02X extmsk=%02X dks=%d dir=%d dirblk=0x%04X cks/4=%d ofs=%d"
+          % (p['spt'], p['blkshf'], p['blkmsk'], p['extmsk'], p['dks'], p['dir'], p['dirblk'], p['cks4'], p['ofs']))
+
+# manifest
+mf = os.path.join("_ref_micro80", "github", "manifest.json")
+if os.path.exists(mf):
+    print("\nmanifest.json:")
+    print(open(mf, encoding='utf-8', errors='replace').read()[:2000])
+```
+<!-- END FILE: _extract_dpb.py -->
 
 ### `_final_fixes.py` (134 строк)
 
@@ -5599,6 +9217,26 @@ print("COMPILE_OK")
 ```
 <!-- END FILE: _fix_hextail.py -->
 
+### `_fix_layout.py` (13 строк)
+
+<!-- FILE: _fix_layout.py -->
+```python
+# -*- coding: utf-8 -*-
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+p = "_build_img.py"
+s = open(p, encoding="utf-8").read()
+old = "FILES.index((name, ext, fn)) * 32"
+new = "FILES.index((name, ext, fn)) * 128"
+n = s.count(old)
+print("matches:", n)
+assert n == 1, "expected exactly 1 match"
+s = s.replace(old, new)
+open(p, "w", encoding="utf-8").write(s)
+print("replaced OK")
+```
+<!-- END FILE: _fix_layout.py -->
+
 ### `_fix_notes.py` (41 строк)
 
 <!-- FILE: _fix_notes.py -->
@@ -6294,6 +9932,826 @@ print("DONE")
 ```
 <!-- END FILE: _fix_tests.py -->
 
+### `_gh_check.py` (25 строк)
+
+<!-- FILE: _gh_check.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Проверка актуальной ревизии prokushev/micro-80-cpm через GitHub API."""
+import sys, json, urllib.request
+sys.stdout.reconfigure(encoding="utf-8")
+
+def api(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "goose-i8080ci"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+try:
+    repo = api("https://api.github.com/repos/prokushev/micro-80-cpm")
+    print("REPO:", repo.get("full_name"), "| default_branch:", repo.get("default_branch"),
+          "| pushed_at:", repo.get("pushed_at"), "| license:", (repo.get("license") or {}).get("spdx_id"))
+    commits = api("https://api.github.com/repos/prokushev/micro-80-cpm/commits?per_page=5")
+    for c in commits:
+        print("COMMIT:", c["sha"][:12], c["commit"]["committer"]["date"], "|", c["commit"]["message"].splitlines()[0])
+    tree = api("https://api.github.com/repos/prokushev/micro-80-cpm/git/trees/main?recursive=1")
+    paths = [t["path"] for t in tree.get("tree", []) if t["type"] == "blob"]
+    print("BLOB COUNT:", len(paths))
+    for p in paths:
+        if p.startswith(("bin/", "com/")) or p.count("/") == 0:
+            print("FILE:", p)
+except Exception as e:
+    print("ERROR:", type(e).__name__, e)
+```
+<!-- END FILE: _gh_check.py -->
+
+### `_gh_fetch.py` (42 строк)
+
+<!-- FILE: _gh_fetch.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Скачивание компонентов prokushev/micro-80-cpm @ 58eef422 в _ref_micro80/github/."""
+import sys, os, json, hashlib, urllib.request
+sys.stdout.reconfigure(encoding="utf-8")
+REV = "58eef42275a7a3beea98d4c4b96c431d0a8e63fc"
+BASE = f"https://raw.githubusercontent.com/prokushev/micro-80-cpm/{REV}/"
+DEST = "_ref_micro80/github"
+
+FILES = [
+    # бинарные компоненты CP/M
+    "bin/ccp.bin", "bin/bdos.bin", "bin/bios.bin", "bin/term.bin", "bin/loader.bin",
+    # утилиты CP/M (.COM)
+    "com/BASIC.COM", "com/ch.com", "com/dump.com", "com/power.com",
+    "com/pwretool.com", "com/romdisk.com", "com/stat.com",
+    # ключевые исходники для анализа консоли/диска
+    "src/vt52term/vt52term.asm", "src/monterm/monterm.asm",
+    "docs/diskformat.md", "docs/diskdef.md", "inc/cfg.inc",
+    "src/vt52term/info.txt",
+]
+
+def fetch(path):
+    url = BASE + path
+    req = urllib.request.Request(url, headers={"User-Agent": "goose-i8080ci"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+manifest = {}
+for p in FILES:
+    try:
+        data = fetch(p)
+        out = os.path.join(DEST, p.replace("/", os.sep))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, "wb") as f:
+            f.write(data)
+        manifest[p] = {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        print(f"OK  {p:42s} {len(data):7d} Б  {manifest[p]['sha256'][:16]}…")
+    except Exception as e:
+        print(f"ERR {p}: {type(e).__name__} {e}")
+
+with open(os.path.join(DEST, "manifest.json"), "w", encoding="utf-8") as f:
+    json.dump({"revision": REV, "files": manifest}, f, ensure_ascii=False, indent=2)
+print("\nMANIFEST:", os.path.join(DEST, "manifest.json"), "| files:", len(manifest))
+```
+<!-- END FILE: _gh_fetch.py -->
+
+### `_gh_mon.py` (39 строк)
+
+<!-- FILE: _gh_mon.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Анализ: точки входа МОНИТОРа для VT52-консоли CP/M."""
+import sys, os, json, hashlib, urllib.request
+sys.stdout.reconfigure(encoding="utf-8")
+REV = "58eef42275a7a3beea98d4c4b96c431d0a8e63fc"
+BASE = f"https://raw.githubusercontent.com/prokushev/micro-80-cpm/{REV}/"
+
+# докачать syscalls.inc + vt52term полностью
+for p in ["inc/syscalls.inc", "src/bios/bios.asm"]:
+    try:
+        req = urllib.request.Request(BASE + p, headers={"User-Agent": "goose"})
+        data = urllib.request.urlopen(req, timeout=30).read()
+        out = os.path.join("_ref_micro80/github", p.replace("/", os.sep))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "wb").write(data)
+        print(f"OK  {p} {len(data)} Б")
+    except Exception as e:
+        print(f"ERR {p}: {e}")
+
+print("\n===== syscalls.inc (точки входа МОНИТОРа) =====")
+sc = open("_ref_micro80/github/inc/syscalls.inc", encoding="utf-8", errors="replace").read()
+print(sc[:2500])
+
+print("\n===== МОНИТОР micro80_monitor.bin: таблица переходов F800+ =====")
+mon = open("roms/micro80_monitor.bin", "rb").read()
+print(f"размер монитора: {len(mon)} Б, sha256={hashlib.sha256(mon).hexdigest()[:16]}…")
+# JP-вектора в начале (C3 lo hi)
+i = 0
+while i < min(64, len(mon) - 2):
+    if mon[i] == 0xC3:
+        print(f"  F8{i:02X}:00  JMP {0xF800 + i + 3 + (mon[i+1] | mon[i+2] << 8):04X}")
+    i += 1
+# поиск EK_ADR = 0F75A и UseCase точек входа
+print("\n===== VT52-терминал: вызовы МОНИТОРа (CALL/JP на F8xx/F7xx) =====")
+vt = open("_ref_micro80/github/src/vt52term/vt52term.asm", encoding="utf-8", errors="replace").read().splitlines()
+import re
+for n, l in enumerate(vt):
+    if re.search(r"(GetKeyboard|InputSymbol|EK_ADR|F8[0-9A-F]{2}J|CALL\s+\w+Symbol|OUTSYM|OUTCHAR|TypeSymbol)", l):
+        print(f"  {n+1}: {l.strip()}")
+```
+<!-- END FILE: _gh_mon.py -->
+
+### `_gh_read.py` (26 строк)
+
+<!-- FILE: _gh_read.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Чтение README.md, make.cmd и списка src/ из prokushev/micro-80-cpm @ 58eef422."""
+import sys, json, urllib.request
+sys.stdout.reconfigure(encoding="utf-8")
+REV = "58eef42275a7a3beea98d4c4b96c431d0a8e63fc"
+
+def raw(path):
+    url = f"https://raw.githubusercontent.com/prokushev/micro-80-cpm/{REV}/{path}"
+    req = urllib.request.Request(url, headers={"User-Agent": "goose-i8080ci"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read()
+
+def api(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "goose-i8080ci"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+tree = api(f"https://api.github.com/repos/prokushev/micro-80-cpm/git/trees/{REV}?recursive=1")
+for t in tree.get("tree", []):
+    if t["type"] == "blob" and (t["path"].startswith("src/") or t["path"].startswith("docs/")):
+        print("SRC:", t["path"], t.get("size"))
+
+print("\n===== README.md =====")
+print(raw("README.md").decode("utf-8", errors="replace")[:3000])
+print("\n===== make.cmd =====")
+print(raw("make.cmd").decode("utf-8", errors="replace")[:2000])
+```
+<!-- END FILE: _gh_read.py -->
+
+### `_inspect_build.py` (51 строк)
+
+<!-- FILE: _inspect_build.py -->
+```python
+# -*- coding: utf-8 -*-
+"""1) Проверка таблицы переходов micro80_monitor.bin против syscalls.inc.
+   2) Структура диска markercpm.img (шаблон для нового образа)."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+# --- 1. Таблица переходов монитора ---
+SYSCALLS = {
+    0xF800: "ColdBoot", 0xF803: "InputSymbol", 0xF806: "TapeReadByte",
+    0xF809: "PrintCharFromC", 0xF80C: "TapeWriteByte", 0xF80F: "ListCharFromC",
+    0xF812: "GetKeyboardStatus", 0xF815: "PrintHexByte", 0xF818: "PrintString",
+    0xF81B: "ReadKeyCode", 0xF81E: "GetCursorPos", 0xF821: "ReadVideoRAM",
+    0xF824: "TapeReadBlock", 0xF827: "TapeWriteBlock", 0xF82A: "CalcChecksum",
+    0xF82D: "InitVideo", 0xF830: "GetFreeMemAddr", 0xF833: "SetFreeMemAddr",
+    0xF83C: "SetCursorPos", 0xF83F: "Beep",
+}
+mon = open("roms/micro80_monitor.bin", "rb").read()
+print("=== МОНИТОР: слоты F800-F83F (ожидаются JP-трамплины) ===")
+ok = 0
+for addr, name in sorted(SYSCALLS.items()):
+    off = addr - 0xF800
+    if off + 2 < len(mon) and mon[off] == 0xC3:
+        tgt = mon[off + 1] | mon[off + 2] << 8
+        print(f"  {addr:04X} {name:20s} -> JMP {tgt:04X}")
+        ok += 1
+    else:
+        b = mon[off] if off < len(mon) else None
+        print(f"  {addr:04X} {name:20s} -> НЕТ JP (байт={b if b is None else hex(b)})")
+print(f"  слотов с JP: {ok}/{len(SYSCALLS)}")
+
+# --- 2. Структура диска markercpm.img ---
+img = open("images/micro80_cpm_boot.img", "rb").read()
+print("\n=== ДИСК markercpm.img (область 8000-BFFF) ===")
+disk = img[0x8000:0xC000]
+# каталог: дорожка 6 (OFS=6) => 8000 + 6*1024 = 9800
+cat_off = 6 * 1024
+print(f"каталог @9800 (off {cat_off:04X}):")
+for i in range(0, 64, 32):  # первые 2 записи каталога (по 32 Б)
+    rec = disk[cat_off + i: cat_off + i + 32]
+    name = rec[0:8].decode("ascii", errors="replace").rstrip()
+    ext = rec[8:11].decode("ascii", errors="replace").rstrip()
+    ex = rec[12]
+    rc = rec[15]
+    print(f"  запись {i//32}: '{name}.{ext}' ex={ex:02X} rc={rc:02X} bytes={list(rec[16:22])}")
+# ALV/CSV: обычно после каталога; посмотрим ненулевые области
+print("\nненулевые 256-байтные блоки диска 8000-BFFF:")
+for b in range(0, len(disk), 256):
+    blk = disk[b:b + 256]
+    if any(blk):
+        first = next((x for x in blk if x), 0)
+        print(f"  {0x8000+b:04X}: nonzero, первый байт {first:02X}")
+```
+<!-- END FILE: _inspect_build.py -->
+
+### `_inspect_docs.py` (33 строк)
+
+<!-- FILE: _inspect_docs.py -->
+```python
+import io, sys
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
+# Структура NOTES.md (заголовки + размер)
+with open("NOTES.md", encoding='utf-8') as f:
+    notes = f.readlines()
+print("=" * 70)
+print(f"NOTES.md — всего строк: {len(notes)}")
+print("=" * 70)
+for i, line in enumerate(notes, 1):
+    s = line.rstrip()
+    if s.startswith("#"):
+        print(f"  {i:4d}| {s}")
+
+print()
+print("=" * 70)
+print("PROJECT_SNAPSHOT.md — начало (первые 70 строк)")
+print("=" * 70)
+with open("PROJECT_SNAPSHOT.md", encoding='utf-8') as f:
+    for i, line in enumerate(f, 1):
+        if i > 70:
+            break
+        print("%4d| %s" % (i, line.rstrip()))
+
+print()
+print("=" * 70)
+print("CHANGES.md — начало (первые 45 строк)")
+print("=" * 70)
+with open("CHANGES.md", encoding='utf-8') as f:
+    for i, line in enumerate(f, 1):
+        if i > 45:
+            break
+        print("%4d| %s" % (i, line.rstrip()))
+```
+<!-- END FILE: _inspect_docs.py -->
+
+### `_inspect_notes_tail.py` (25 строк)
+
+<!-- FILE: _inspect_notes_tail.py -->
+```python
+import io, sys, glob, os
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
+# Конец NOTES.md
+with open("NOTES.md", encoding='utf-8') as f:
+    notes = f.readlines()
+print("=" * 70)
+print("NOTES.md — конец (строки 324-390)")
+print("=" * 70)
+for i, line in enumerate(notes[323:], 324):
+    print("%4d| %s" % (i, line.rstrip()))
+
+# Поиск скрипта генерации PROJECT_SNAPSHOT
+print()
+print("=" * 70)
+print("Поиск скрипта, генерирующего PROJECT_SNAPSHOT")
+print("=" * 70)
+for pat in ("*.py", "scripts/*.py", "tools/*.py"):
+    for p in glob.glob(pat):
+        try:
+            with open(p, encoding='utf-8', errors='ignore') as f:
+                if "PROJECT_SNAPSHOT" in f.read():
+                    print("  НАЙДЕНО:", p)
+        except Exception:
+            pass
+```
+<!-- END FILE: _inspect_notes_tail.py -->
+
+### `_kbd_debug2.py` (73 строк)
+
+<!-- FILE: _kbd_debug2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Отладка: нажатие клавиши в GUI-контексте — состояние PPI/клавиатуры/видео."""
+import sys, time
+sys.stdout.reconfigure(encoding='utf-8')
+from PySide6.QtWidgets import QApplication
+app = QApplication([])
+from i8080_ci.main_window import MainWindow
+
+w = MainWindow()
+w.load_profile('micro80_cpm')
+bus = w.memory_bus
+emu = w.emulator
+kb = w.system.devices.get('Keyboard')
+ppi = w.system.devices.get('PPI')
+
+def video_line0():
+    return ''.join(chr(bus.read(0xE800 + x)) if 0x20 <= bus.read(0xE800 + x) < 0x7F else ' ' for x in range(64)).rstrip()
+
+def gui_tick(n=300):
+    for _ in range(n):
+        if not emu.execute_instruction(silent=True):
+            break
+
+# Загрузка до A>
+for i in range(1200):
+    gui_tick()
+    if i % 10 == 0 and 'A>' in video_line0():
+        break
+print(f'загружено: PC={emu.pc:04X} строка0="{video_line0()}"', flush=True)
+
+# Состояние PPI до нажатия
+print('PPI ports до нажатия:', flush=True)
+for port in range(4):
+    try:
+        print(f'  port {port:04X}: read={bus.io_read(0x04+port):02X}', flush=True)
+    except Exception as e:
+        print(f'  port {port:04X}: err {e}', flush=True)
+print('kb.current_row getattr:', getattr(kb, 'current_row', 'НЕТ'), flush=True)
+print('kb.connect_to_ppi есть:', hasattr(kb, 'connect_to_ppi'), flush=True)
+print('ppi.on_port_change:', ppi.on_port_change, flush=True)
+
+# Нажатие
+vid_before = video_line0()
+kb.press_key(4, 4)
+print(f'\nпосле press_key(4,4): matrix[4][4]={kb.matrix[4][4]}', flush=True)
+print('scan_row(4) =', format(kb.scan_row(4), '08b'), flush=True)
+
+# Прогон и наблюдение
+for chunk in range(20):
+    gui_tick(300)
+    v = video_line0()
+    if v != vid_before:
+        print(f'видео изменилось через {chunk+1} чанков: "{v}"', flush=True)
+        break
+else:
+    print(f'видео НЕ изменилось за 6000 инстр: "{video_line0()}" PC={emu.pc:04X}', flush=True)
+
+# Проверка: читает ли CPU порт клавиатуры — трасса io_read
+reads = []
+orig_io_read = bus.io_read
+def tracing_io_read(port):
+    v = orig_io_read(port)
+    reads.append((port, v))
+    return v
+bus.io_read = tracing_io_read
+gui_tick(3000)
+bus.io_read = orig_io_read
+from collections import Counter
+c = Counter(p for p, v in reads)
+print('\nчастота io_read портов за 3000 инстр:', dict(c), flush=True)
+print('PC =', f'{emu.pc:04X}', flush=True)
+kb.release_key(4, 4)
+print('DEBUG ЗАВЕРШЁН', flush=True)
+```
+<!-- END FILE: _kbd_debug2.py -->
+
+### `_kbd_perf.py` (83 строк)
+
+<!-- FILE: _kbd_perf.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Бенчмарк производительности GUI (шаги с flush-печатями)."""
+import sys, time
+sys.stdout.reconfigure(encoding='utf-8')
+from PySide6.QtWidgets import QApplication
+app = QApplication([])
+print('QApplication ok', flush=True)
+
+from i8080_ci.main_window import MainWindow
+w = MainWindow()
+t0 = time.perf_counter(); w.load_profile('micro80_cpm')
+print(f'load_profile: {time.perf_counter()-t0:.3f} c, PC={w.emulator.pc:04X}', flush=True)
+
+bus = w.memory_bus
+emu = w.emulator
+
+def video_text():
+    out = []
+    for y in range(32):
+        row = ''.join(chr(bus.read(0xE800 + y*64 + x)) if 0x20 <= bus.read(0xE800 + y*64 + x) < 0x7F else ' ' for x in range(64))
+        out.append(row.rstrip())
+    return '\n'.join(out)
+
+# === 1. Чистая скорость CPU ===
+t0 = time.perf_counter()
+emu.run(300000)
+t_cpu = time.perf_counter() - t0
+print(f'[1] CPU 300000 инстр: {t_cpu:.3f} c => {300000/t_cpu:,.0f} инстр/с', flush=True)
+vid = video_text()
+print(f'[1] A> в видео: {"A>" in vid} | PC={emu.pc:04X}', flush=True)
+
+# === 2. Стоимость GUI-обновлений ===
+def timed(fn, n=20):
+    t0 = time.perf_counter()
+    for _ in range(n):
+        fn()
+    return (time.perf_counter() - t0) / n * 1000
+
+print(f'[2] update_emulator_ui:       {timed(w.update_emulator_ui):.2f} мс', flush=True)
+print(f'[2] refresh_trace_table:      {timed(w.refresh_trace_table):.2f} мс', flush=True)
+print(f'[2] update_emu_disasm_cursor: {timed(w.update_emu_disasm_cursor):.2f} мс', flush=True)
+print(f'[2] _save_watch_prev_values:  {timed(w._save_watch_prev_values):.2f} мс', flush=True)
+print(f'[2] _save_reg_prev_values:    {timed(w._save_reg_prev_values):.2f} мс', flush=True)
+print(f'[2] video_text:               {timed(video_text, 5):.2f} мс', flush=True)
+
+# === 3. CRTWidget paint ===
+vid_dev = w.system.devices.get('Video')
+from ui.display_widgets import CRTWidget
+crt = CRTWidget(vid_dev)
+if hasattr(vid_dev, 'refresh_from_memory'):
+    vid_dev.refresh_from_memory()
+crt.show()
+app.processEvents()
+print(f'[3] CRTWidget show+paint: {timed(lambda: (crt.update(), app.processEvents()), 10):.2f} мс/кадр', flush=True)
+
+# === 4. Сквозная латентность клавиши ===
+kb = w.system.devices.get('Keyboard')
+target = next(((r, c) for (r, c), e in kb.keymap.items() if e and e[0] == 'D'), None)
+print(f'[4] клавиша D: {target}', flush=True)
+vid_before = video_text()
+t_press = time.perf_counter()
+kb.press_key(*target)
+
+deadline = time.perf_counter() + 8
+ticks = 0
+changed_at = None
+while time.perf_counter() < deadline:
+    for _ in range(300):
+        emu.execute_instruction(silent=True)
+    ticks += 1
+    if ticks % 10 == 0 and hasattr(vid_dev, 'refresh_from_memory'):
+        vid_dev.refresh_from_memory()
+    if ticks % 25 == 0:
+        print(f'[4] тик {ticks}, PC={emu.pc:04X}, {time.perf_counter()-t_press:.2f} c', flush=True)
+    if video_text() != vid_before:
+        changed_at = time.perf_counter() - t_press
+        break
+    time.sleep(0.02)
+kb.release_key(*target)
+print(f'[4] латентность нажатие->видео: {changed_at if changed_at else ">8"} c, тиков={ticks}', flush=True)
+if changed_at:
+    print(f'[4] эффективно {ticks*300/changed_at:,.0f} инстр/с в GUI-режиме', flush=True)
+print('БЕНЧМАРК ЗАВЕРШЁН', flush=True)
+```
+<!-- END FILE: _kbd_perf.py -->
+
+### `_kbd_perf1.py` (18 строк)
+
+<!-- FILE: _kbd_perf1.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Шаг 1: только инициализация MainWindow + load_profile, с flush и таймингами."""
+import sys, time
+sys.stdout.reconfigure(encoding='utf-8')
+from PySide6.QtWidgets import QApplication
+app = QApplication([])
+print('QApplication ok', flush=True)
+t0 = time.perf_counter()
+from i8080_ci.main_window import MainWindow
+print(f'imimport MainWindow: {time.perf_counter()-t0:.2f} c', flush=True)
+t0 = time.perf_counter()
+w = MainWindow()
+print(f'MainWindow(): {time.perf_counter()-t0:.2f} c', flush=True)
+t0 = time.perf_counter()
+w.load_profile('micro80_cpm')
+print(f'load_profile: {time.perf_counter()-t0:.2f} c', flush=True)
+print('PC=%04X' % w.emulator.pc, flush=True)
+print('STEP1 OK', flush=True)
+```
+<!-- END FILE: _kbd_perf1.py -->
+
+### `_kbd_perf2.py` (80 строк)
+
+<!-- FILE: _kbd_perf2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Бенчмарк 2: чистая латентность клавиатуры после загрузки CCP (GUI-паттерн тиков)."""
+import sys, time
+sys.stdout.reconfigure(encoding='utf-8')
+from PySide6.QtWidgets import QApplication
+app = QApplication([])
+from i8080_ci.main_window import MainWindow
+
+w = MainWindow()
+w.load_profile('micro80_cpm')
+bus = w.memory_bus
+emu = w.emulator
+
+def video_text():
+    out = []
+    for y in range(32):
+        row = ''.join(chr(bus.read(0xE800 + y*64 + x)) if 0x20 <= bus.read(0xE800 + y*64 + x) < 0x7F else ' ' for x in range(64))
+        out.append(row.rstrip())
+    return '\n'.join(out)
+
+def gui_tick():
+    """Один тик GUI-паттерна: 300 silent-инструкций + UI-обновления (как _run_tick)."""
+    for _ in range(300):
+        if not emu.execute_instruction(silent=True):
+            break
+    w._save_watch_prev_values()
+    w._save_reg_prev_values()
+    w.update_emulator_ui()
+    w.refresh_trace_table()
+    w.update_emu_disasm_cursor()
+
+# === Фаза A: загрузка до «A>» ===
+t0 = time.perf_counter()
+ticks = 0
+booted = False
+while ticks < 2000:  # cap 600k инструкций
+    gui_tick()
+    ticks += 1
+    if ticks % 10 == 0:
+        if 'A>' in video_text():
+            booted = True
+            break
+t_boot = time.perf_counter() - t0
+print(f'[A] загрузка до A>: {"OK" if booted else " ТАЙМАУТ"} | тиков={ticks} ({ticks*300} инстр) | {t_boot:.2f} c', flush=True)
+print(f'[A] PC={emu.pc:04X} mask={w.system.devices.get("QuasiDisk").get_mask():02X}', flush=True)
+
+# === Фаза B: латентность клавиши ===
+kb = w.system.devices.get('Keyboard')
+target = next(((r, c) for (r, c), e in kb.keymap.items() if e and e[0] == 'D'), None)
+print(f'[B] клавиша D: {target}', flush=True)
+
+for label, keypos in [('D', target)]:
+    vid_before = video_text()
+    t_press = time.perf_counter()
+    kb.press_key(*keypos)
+    ticks2 = 0
+    changed_at = None
+    while ticks2 < 1000:  # cap 300k инструкций
+        gui_tick()
+        ticks2 += 1
+        if video_text() != vid_before:
+            changed_at = time.perf_counter() - t_press
+            break
+    kb.release_key(*keypos)
+    n_instr = ticks2 * 300
+    print(f'[B] клавиша {label}: изменение видео через {ticks2} тиков = {n_instr} инструкций | wall {changed_at:.3f} c', flush=True)
+    print(f'[B] при режиме GUI 300 инстр/20мс (15k инстр/с): задержка = {n_instr/15000:.2f} c', flush=True)
+    print(f'[B] при режиме GUI 3000 инстр/20мс (150k инстр/с): задержка = {n_instr/150000:.3f} c', flush=True)
+
+# === Фаза C: сколько инструкций уходит на idle-цикл CCP (опрос CONST) ===
+# Измерим: сколько инструкций выполняется за 1 полный опрос клавиатуры без нажатия
+vid_before = video_text()
+emu_c = emu
+start_pc = emu.pc
+n = 0
+while n < 5000:
+    emu.execute_instruction(silent=True)
+    n += 1
+print(f'[C] idle 5000 инстр: PC {start_pc:04X} -> {emu.pc:04X} (цикл CCP)', flush=True)
+print('БЕНЧМАРК 2 ЗАВЕРШЁН', flush=True)
+```
+<!-- END FILE: _kbd_perf2.py -->
+
+### `_kbd_probe.py` (62 строк)
+
+<!-- FILE: _kbd_probe.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Эмпирический зонд декодера монитора micro-80: какие символы эcho для (row,col)."""
+import sys, time
+sys.stdout.reconfigure(encoding='utf-8')
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+sys_ = ComputerSystem()
+sys_.load_profile('micro80_cpm')
+emu = I8080Emulator({})
+sys_.connect_cpu(emu)
+bus = sys_.bus
+kb = sys_.devices.get('Keyboard')
+
+def video_text():
+    out = []
+    for y in range(32):
+        row = ''.join(chr(bus.read(0xE800 + y*64 + x)) if 0x20 <= bus.read(0xE800 + y*64 + x) < 0x7F else ' ' for x in range(64))
+        out.append(row.rstrip())
+    return '\n'.join(out)
+
+def run(n):
+    emu.run(n)
+
+# Загрузка до A>
+for i in range(1500):
+    run(300)
+    if 'A>' in video_text():
+        break
+print(f'загружено до A>: PC={emu.pc:04X}', flush=True)
+
+# Зонд: нажатие одной клавиши и эхо-символ
+def probe(row, col):
+    kb.release_all()
+    before = video_text()
+    kb.press_key(row, col)
+    run(40000)          # скан + декод + задержка ROM
+    kb.release_key(row, col)
+    run(6000)           # wait-for-release + эхо
+    after = video_text()
+    # найти новый символ: diff строк
+    bl = before.split('\n')
+    al = after.split('\n')
+    new_chars = []
+    for y in range(max(len(bl), len(al))):
+        b = bl[y] if y < len(bl) else ''
+        a = al[y] if y < len(al) else ''
+        # символы только в after
+        for x in range(len(a)):
+            if x >= len(b) or a[x] != b[x]:
+                if a[x] != ' ':
+                    new_chars.append(a[x])
+    return ''.join(new_chars[:4])
+
+print('\n=== зонд декодера (row,col)->echo ===', flush=True)
+for row in range(8):
+    line = []
+    for col in range(8):
+        ch = probe(row, col)
+        line.append(f'({row},{col})={ch!r}')
+    print('  ' + '  '.join(line), flush=True)
+print('\nЗОНД ЗАВЕРШЁН', flush=True)
+```
+<!-- END FILE: _kbd_probe.py -->
+
+### `_kbd_rom_dis.py` (73 строк)
+
+<!-- FILE: _kbd_rom_dis.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Дизассемблирование участков монитора: FF40-FF70, FF80-FFA0, FFCE-FFD0, FFF0-1000."""
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+rom = open('roms/micro80_monitor.bin', 'rb').read()
+
+MN = {0x00:'NOP',0x01:'LXI B',0x02:'STAX B',0x03:'INX B',0x04:'INR B',0x05:'DCR B',0x06:'MVI B',0x07:'RLC',
+0x08:'??',0x09:'DAD B',0x0A:'LDAX B',0x0B:'DCX B',0x0C:'INR C',0x0D:'DCR C',0x0E:'MVI C',0x0F:'RRC',
+0x10:'??',0x11:'LXI D',0x12:'STAX D',0x13:'INX D',0x14:'INR D',0x15:'DCR D',0x16:'MVI D',0x17:'RAL',
+0x18:'??',0x19:'DAD D',0x1A:'LDAX D',0x1B:'DCX D',0x1C:'INR E',0x1D:'DCR E',0x1E:'MVI E',0x1F:'RAR',
+0x20:'??',0x21:'LXI H',0x22:'SHLD',0x23:'INX H',0x24:'INR H',0x25:'DCR H',0x26:'MVI H',0x27:'DAA',
+0x28:'??',0x29:'DAD H',0x2A:'LHLD',0x2B:'DCX H',0x2C:'INR L',0x2D:'DCR L',0x2E:'MVI L',0x2F:'CMA',
+0x30:'??',0x31:'LXI SP',0x32:'STA',0x33:'INX SP',0x34:'INR M',0x35:'DCR M',0x36:'MVI M',0x37:'STC',
+0x38:'??',0x39:'DAD SP',0x3A:'LDA',0x3B:'DCX SP',0x3C:'INR A',0x3D:'DCR A',0x3E:'MVI A',0x3F:'CMC',
+0x40:'MOV B,B',0x41:'MOV B,C',0x42:'MOV B,D',0x43:'MOV B,E',0x44:'MOV B,H',0x45:'MOV B,L',0x46:'MOV B,M',0x47:'MOV B,A',
+0x48:'MOV C,B',0x49:'MOV C,C',0x4A:'MOV C,D',0x4B:'MOV C,E',0x4C:'MOV C,H',0x4D:'MOV C,L',0x4E:'MOV C,M',0x4F:'MOV C,A',
+0x50:'MOV D,B',0x51:'MOV D,C',0x52:'MOV D,D',0x53:'MOV D,E',0x54:'MOV D,H',0x55:'MOV D,L',0x56:'MOV D,M',0x57:'MOV D,A',
+0x58:'MOV E,B',0x59:'MOV E,C',0x5A:'MOV E,D',0x5B:'MOV E,E',0x5C:'MOV E,H',0x5D:'MOV E,L',0x5E:'MOV E,M',0x5F:'MOV E,A',
+0x60:'MOV H,B',0x61:'MOV H,C',0x62:'MOV H,D',0x63:'MOV H,E',0x64:'MOV H,H',0x65:'MOV H,L',0x66:'MOV H,M',0x67:'MOV H,A',
+0x68:'MOV L,B',0x69:'MOV L,C',0x6A:'MOV L,D',0x6B:'MOV L,E',0x6C:'MOV L,H',0x6D:'MOV L,L',0x6E:'MOV L,M',0x6F:'MOV L,A',
+0x70:'MOV M,B',0x71:'MOV M,C',0x72:'MOV M,D',0x73:'MOV M,E',0x74:'MOV M,H',0x75:'MOV M,L',0x76:'HLT',0x77:'MOV M,A',
+0x78:'MOV A,B',0x79:'MOV A,C',0x7A:'MOV A,D',0x7B:'MOV A,E',0x7C:'MOV A,H',0x7D:'MOV A,L',0x7E:'MOV A,M',0x7F:'MOV A,A',
+0x80:'ADD B',0x81:'ADD C',0x82:'ADD D',0x83:'ADD E',0x84:'ADD H',0x85:'ADD L',0x86:'ADD M',0x87:'ADD A',
+0x88:'ADC B',0x89:'ADC C',0x8A:'ADC D',0x8B:'ADC E',0x8C:'ADC H',0x8D:'ADC L',0x8E:'ADC M',0x8F:'ADC A',
+0x90:'SUB B',0x91:'SUB C',0x92:'SUB D',0x93:'SUB E',0x94:'SUB H',0x95:'SUB L',0x96:'SUB M',0x97:'SUB A',
+0x98:'SBB B',0x99:'SBB C',0x9A:'SBB D',0x9B:'SBB E',0x9C:'SBB H',0x9D:'SBB L',0x9E:'SBB M',0x9F:'SBB A',
+0xA0:'ANA B',0xA1:'ANA C',0xA2:'ANA D',0xA3:'ANA E',0xA4:'ANA H',0xA5:'ANA L',0xA6:'ANA M',0xA7:'ANA A',
+0xA8:'XRA B',0xA9:'XRA C',0xAA:'XRA D',0xAB:'XRA E',0xAC:'XRA H',0xAD:'XRA L',0xAE:'XRA M',0xAF:'XRA A',
+0xB0:'ORA B',0xB1:'ORA C',0xB2:'ORA D',0xB3:'ORA E',0xB4:'ORA H',0xB5:'ORA L',0xB6:'ORA M',0xB7:'ORA A',
+0xB8:'CMP B',0xB9:'CMP C',0xBA:'CMP D',0xBB:'CMP E',0xBC:'CMP H',0xBD:'CMP L',0xBE:'CMP M',0xBF:'CMP A',
+0xC0:'RNZ',0xC1:'POP B',0xC2:'JNZ',0xC3:'JMP',0xC4:'CNZ',0xC5:'PUSH B',0xC6:'ADI',0xC7:'RST 0',
+0xC8:'RZ',0xC9:'RET',0xCA:'JZ',0xCB:'??',0xCC:'CZ',0xCD:'CALL',0xCE:'ACI',0xCF:'RST 1',
+0xD0:'RNC',0xD1:'POP D',0xD2:'JNC',0xD3:'OUT',0xD4:'CNC',0xD5:'PUSH D',0xD6:'SUI',0xD7:'RST 2',
+0xD8:'RRC?',0xD9:'??',0xDA:'JC',0xDB:'IN',0xDC:'CC',0xDD:'??',0xDE:'SBI',0xDF:'RST 3',
+0xE0:'RPO',0xE1:'POP H',0xE2:'JPO',0xE3:'XTHL',0xE4:'CPO',0xE5:'PUSH H',0xE6:'ANI',0xE7:'RST 4',
+0xE8:'RPE',0xE9:'PCHL',0xEA:'JPE',0xEB:'XCHG',0xEC:'CPE',0xED:'??',0xEE:'XRI',0xEF:'RST 5',
+0xF0:'RP',0xF1:'POP PSW',0xF2:'JP',0xF3:'DI',0xF4:'CP',0xF5:'PUSH PSW',0xF6:'ORI',0xF7:'RST 6',
+0xF8:'RM',0xF9:'SPHL',0xFA:'JM',0xFB:'EI',0xFC:'CM',0xFD:'??',0xFE:'CPI',0xFF:'RST 7'}
+
+def disasm(addr_range):
+    start, end = addr_range
+    i = start - 0xF800
+    out = []
+    while i < end - 0xF800 and i < len(rom):
+        addr = 0xF800 + i
+        op = rom[i]
+        mn = MN.get(op, f'?? {op:02X}')
+        if op in (0x01,0x11,0x21,0x31,0x22,0x32,0x2A,0x3A,0xC2,0xCA,0xC3,0xCC,0xCD,0xC4,0xD2,0xD4,0xDA,0xDC,0xE2,0xE4,0xEA,0xEC,0xF2,0xFA,0xFC,0xC0,0xC1,0xC5,0xD1,0xD5,0xE1,0xE5,0xF1,0xF5,0xC6,0xCE,0xD6,0xDE,0xE6,0xEE,0xF6,0xFE,0x06,0x0E,0x16,0x1E,0x26,0x2E,0x36,0x3E,0xDB,0xD3):
+            if i+2 <= len(rom):
+                lo, hi = rom[i+1], rom[i+2]
+                if op in (0xC2,0xCA,0xC3,0xCC,0xCD,0xC4,0xD2,0xD4,0xDA,0xDC,0xE2,0xE4,0xEA,0xEC,0xF2,0xFA,0xFC):
+                    txt = f'{mn} {hi:04X}' if op != 0xC3 or True else mn
+                    txt = f'{mn} {(hi<<8)|lo:04X}'
+                elif op in (0x01,0x11,0x21,0x31,0x22,0x32,0x2A,0x3A):
+                    txt = f'{mn} {(hi<<8)|lo:04X}'
+                elif op in (0xC0,0xC1,0xC5,0xD1,0xD5,0xE1,0xE5,0xF1,0xF5):
+                    txt = mn
+                else:
+                    txt = f'{mn} {lo:02X}'
+                out.append(f'{addr:04X}: {op:02X} {lo:02X} {hi:02X}   {txt}')
+                i += 3
+            else:
+                i += 1
+        else:
+            out.append(f'{addr:04X}: {op:02X}         {mn}')
+            i += 1
+    return out
+
+for region in [(0xFF40,0xFF70),(0xFF80,0xFFA8),(0xFFC8,0xFFE0),(0xFFE8,0x1000)]:
+    print(f'--- {region[0]:04X}-{region[1]:04X} ---')
+    for line in disasm(region):
+        print(line)
+    print()
+```
+<!-- END FILE: _kbd_rom_dis.py -->
+
+### `_kbd_rom_full.py` (30 строк)
+
+<!-- FILE: _kbd_rom_full.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Полный дизассемблер монитора ПЗУ + проверка трамплинов F800-F83F."""
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+rom = open('roms/micro80_monitor.bin', 'rb').read()
+
+# Трамплины F800-F83F: C3 xx xx = JMP
+print('=== Трамплины F800-F83F ===')
+i = 0
+while i < 0x40:
+    addr = 0xF800 + i
+    if rom[i] == 0xC3:
+        tgt = rom[i+1] | (rom[i+2] << 8)
+        print(f'  {addr:04X}: JMP {tgt:04X}')
+        i += 3
+    else:
+        print(f'  {addr:04X}: {rom[i]:02X} (код)')
+        i += 1
+
+# Дизассемблирование проекта
+sys.path.insert(0, 'i8080_ci')
+from disassembler import I8080Disassembler
+d = I8080Disassembler(cpu_type="i8080")
+
+mem = {0xF800 + i: b for i, b in enumerate(rom)}
+result = d.disassemble(mem, 0xF800, 0x800)
+print('=== Дизассемблер: область клавиатуры FF40-1000 ===')
+for addr, size, asm, undoc, target in result:
+    if 0xFF40 <= addr <= 0xFFFF:
+        print(f'{addr:04X}: {asm}')
+```
+<!-- END FILE: _kbd_rom_full.py -->
+
+### `_kbd_rom_scan.py` (18 строк)
+
+<!-- FILE: _kbd_rom_scan.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Скан монитора ПЗУ на IN/OUT-порты (DB nn / D3 nn)."""
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+rom = open('roms/micro80_monitor.bin', 'rb').read()
+print('размер ROM:', len(rom), 'база 0xF800')
+from collections import Counter
+ins = Counter()
+outs = Counter()
+for i, b in enumerate(rom):
+    addr = 0xF800 + i
+    if b == 0xDB and i + 1 < len(rom):
+        ins[rom[i+1]] += 1
+        print(f'  IN  {rom[i+1]:02X}  @ {addr:04X}')
+    if b == 0xD3 and i + 1 < len(rom):
+        outs[rom[i+1]] += 1
+print('\nIN порты:', {f'{p:02X}': n for p, n in ins.items()})
+print('OUT порты:', {f'{p:02X}': n for p, n in outs.items()})
+```
+<!-- END FILE: _kbd_rom_scan.py -->
+
+### `_kbd_scan2.py` (30 строк)
+
+<!-- FILE: _kbd_scan2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Скан radio86rk_monitor.bin на IN/OUT-порты + поиск dir.com/layout в smallc и repo."""
+import sys, os
+sys.stdout.reconfigure(encoding='utf-8')
+
+rom = open('roms/radio86rk_monitor.bin', 'rb').read()
+print('radio86rk_monitor.bin размер:', len(rom))
+from collections import Counter
+ins, outs = Counter(), Counter()
+for i, b in enumerate(rom):
+    if b == 0xDB and i + 1 < len(rom):
+        ins[rom[i+1]] += 1
+    if b == 0xD3 and i + 1 < len(rom):
+        outs[rom[i+1]] += 1
+print('IN порты:', {f'{p:02X}': n for p, n in sorted(ins.items())})
+print('OUT порты:', {f'{p:02X}': n for p, n in sorted(outs.items())})
+
+# Поиск dir.com / layout.kbd
+print('\n--- поиск dir/layout ---')
+for root in [r'c:\smallc', r'_ref_micro80']:
+    if not os.path.isdir(root):
+        print(f'(нет {root})')
+        continue
+    for r, ds, fs in os.walk(root):
+        for f in fs:
+            fl = f.lower()
+            if 'dir' in fl and fl.endswith('.com'):
+                print(os.path.join(r, f))
+            if 'layout' in fl and fl.endswith('.kbd'):
+                print(os.path.join(r, f))
+```
+<!-- END FILE: _kbd_scan2.py -->
+
 ### `_make_source_tarball.py` (47 строк)
 
 <!-- FILE: _make_source_tarball.py -->
@@ -6371,6 +10829,63 @@ for i, t in enumerate(tables):
 ```
 <!-- END FILE: _parse_ref.py -->
 
+### `_patch_build.py` (50 строк)
+
+<!-- FILE: _patch_build.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Правка _build_img.py: запись каталога CP/M 2.2 (стандартная раскладка).
+
+CCP direct: читает имя из байтов 1-8, тип из 9-11 (ld b,1; cp 9). Текущая
+раскладка _build_img (name[0:8] ext[8:11] ex[11]) смещена на 1 байт -> CCP
+видит пустые имена. Приводим к стандарту: EX[0] FN[1:9] FT[9:12] USR[12]
+RC[13] ALV[14:31].
+"""
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+
+P = '_build_img.py'
+src = open(P, encoding='utf-8').read()
+
+old = '''def dir_entry(name, ext, rc, nblk, first_blk):
+    """Запись каталога CP/M 2.2 (32 байта): имя[8] ext[3] ex SRO rc зарез[2] блоки[16]."""
+    e = bytearray(32)
+    e[0:8] = name.upper().ljust(8).encode()[:8]
+    e[8:11] = ext.upper().ljust(3).encode()[:3]
+    e[11] = 0            # ex (extent 0)
+    e[12] = 0            # SRO (сдвиг последнего байта)
+    e[13] = rc           # rc (число записей в последнем экстенте)
+    e[14] = 0; e[15] = 0 # резерв
+    # номера блоков (1 байт на блок) — до 16 блоков в записи
+    for j in range(min(nblk, 16)):
+        e[16 + j] = (first_blk + j) & 0xFF
+    return bytes(e)'''
+
+new = '''def dir_entry(name, ext, rc, nblk, first_blk):
+    """Запись каталога CP/M 2.2 (32 байта, стандартная раскладка):
+       EX[0] FN[1:9] FT[9:12] USR[12] RC[13] ALV[14:31].
+       CCP direct: читает имя из байтов 1-8, тип из 9-11 (ld b,1; cp 9)."""
+    e = bytearray(32)
+    e[0] = 0                                       # EX (extent 0)
+    e[1:9] = name.upper().ljust(8).encode()[:8]    # FN — имя файла
+    e[9:12] = ext.upper().ljust(3).encode()[:3]    # FT — тип файла
+    e[12] = 0                                      # USR — пользователь 0
+    e[13] = rc                                     # RC — число записей (128 Б)
+    # ALV — номера логических блоков данных (до 18 в записи)
+    for j in range(min(nblk, 18)):
+        e[14 + j] = (first_blk + j) & 0xFF
+    return bytes(e)'''
+
+n = src.count(old)
+if n != 1:
+    print(f'FAIL: найдено {n} совпадений (нужно 1)')
+    sys.exit(1)
+src = src.replace(old, new)
+open(P, 'w', encoding='utf-8').write(src)
+print('OK: dir_entry приведён к стандартной раскладке CP/M 2.2')
+```
+<!-- END FILE: _patch_build.py -->
+
 ### `_patch_debug.py` (29 строк)
 
 <!-- FILE: _patch_debug.py -->
@@ -6406,6 +10921,663 @@ else:
     sys.exit(1)
 ```
 <!-- END FILE: _patch_debug.py -->
+
+### `_patch_disk.py` (39 строк)
+
+<!-- FILE: _patch_disk.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Patch _build_img.py (COMAD offsets) + device_config.py (image into bank 0 AND bank 1)."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+def patch(path, edits):
+    data = open(path, "rb").read()
+    ok = True
+    for old, new, cnt in edits:
+        n = data.count(old)
+        if cnt is not None and n != cnt:
+            print(f"FAIL {path}: {old!r} found {n}x, expected {cnt}")
+            ok = False
+        data = data.replace(old, new)
+    if ok:
+        open(path, "wb").write(data)
+        print(f"OK   {path}")
+    else:
+        print(f"FAIL {path}: not written")
+    return ok
+
+# --- _build_img.py: COMAD addressing (dir@0x1800 = track6, data@0x2000 = track8+) ---
+b1 = patch("_build_img.py", [
+    (b"CAT = 0x9800", b"CAT = 0x1800", 1),
+    (b"DATA = 0xA000", b"DATA = 0x2000", 1),
+    (b"@9800", b"@1800", None),       # docstring/comments/prints
+    (b"@A000", b"@2000", None),
+    (b"8000-BFFF", b"1800-3FFF", None),
+])
+
+# --- device_config.py: load image into bank 0 (bootloader) AND bank 1 (BIOS disk) ---
+b2 = patch("modules/config/device_config.py", [
+    (b'device.load_bank_file(0, dev_config["file"])',
+     b'device.load_bank_file(0, dev_config["file"])\r\n'
+     b'                device.load_bank_file(1, dev_config["file"])', 1),
+])
+
+print("ALL OK" if (b1 and b2) else "SOME FAILED")
+sys.exit(0 if (b1 and b2) else 1)
+```
+<!-- END FILE: _patch_disk.py -->
+
+### `_patch_kbd.py` (138 строк)
+
+<!-- FILE: _patch_kbd.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Фикс keyboard8x8: декодирование active-low one-hot выбора строки + load_layout()."""
+import sys, ast
+sys.stdout.reconfigure(encoding='utf-8')
+path = 'modules/io/keyboard8x8.py'
+data = open(path, 'rb').read().decode('utf-8')
+eol = '\r\n' if '\r\n' in data else '\n'
+text = data.replace('\r\n', '\n')
+
+pairs = [
+# __init__: добавить _selected_rows
+("""        # Текущая выбранная строка (устанавливается через выходной порт)
+        self.current_row = 0""",
+ """        # Текущая выбранная строка (устанавливается через выходной порт)
+        self.current_row = 0
+        # Выбранные строки (список) для объединения столбцов.
+        # По умолчанию — все строки (пока CPU не выбрал конкретную).
+        self._selected_rows = list(range(8))"""),
+# on_port_change: декодировать active-low one-hot
+("""        def on_port_change(port_num, value):
+            if port_num == self._output_port:
+                # Изменилась выбранная строка
+                self.current_row = value & 0x07
+                self._update_input_port()
+            if original_callback:
+                original_callback(port_num, value)""",
+ """        def on_port_change(port_num, value):
+            if port_num == self._output_port:
+                # Изменился выбор строки. Поддержка двух соглашений:
+                #  - active-low one-hot (Микро-80 монитор: FE,FD,FB,F7,EF,DF,BF,7F
+                #    -> строки 0..7; бит N = 0 выбирает строку N);
+                #  - 0x00 -> все строки (статус «любая клавиша», GetKeyboardStatus).
+                self._selected_rows = self._decode_selected_rows(value)
+                self.current_row = self._selected_rows[0]
+                self._update_input_port()
+            if original_callback:
+                original_callback(port_num, value)"""),
+# _update_input_port: AND по выбранным строкам + метод декодирования
+("""    def _update_input_port(self):
+        \"\"\"Обновить данные на входном порте 8255\"\"\"
+        if self._ppi is None:
+            return
+        col_data = self.scan_row(self.current_row)
+        self._ppi.set_external_input(self._input_port, col_data)""",
+ """    def _decode_selected_rows(self, value):
+        \"\"\"Декодировать выбор строк из значения выходного порта.
+
+        Активный уровень — низкий: бит N = 0 выбирает строку N (one-hot).
+        value == 0x00 (все биты нулевые) -> выбраны все строки (статус любой
+        клавиши). value == 0xFF (нет нулевых бит) -> допустимое соглашение
+        «все строки». Возвращает список индексов строк 0..7.
+        \"\"\"
+        rows = [r for r in range(8) if not (value >> r) & 1]
+        if not rows:            # 0xFF: нет явного выбора -> все строки
+            rows = list(range(8))
+        return rows
+
+    def _update_input_port(self):
+        \"\"\"Обновить данные на входном порте 8255.
+
+        Столбец = 0, если нажата клавиша хотя бы в одной выбранной строке
+        (побитовое И результатов scan_row: бит столбца обнуляется, если его
+        обнулил хоть один выбранный ряд).
+        \"\"\"
+        if self._ppi is None:
+            return
+        col_data = 0xFF
+        for r in self._selected_rows:
+            col_data &= self.scan_row(r)
+        self._ppi.set_external_input(self._input_port, col_data)"""),
+]
+
+for old, new in pairs:
+    assert text.count(old) == 1, f'не найдено/дубликат: {old[:60]!r} ({text.count(old)})'
+    text = text.replace(old, new)
+
+# Добавить load_layout перед get_state
+old_gs = "    def get_state(self):\n        \"\"\"Состояние для отладки и окна устройства\"\"\""
+new_gs = '''    def load_layout(self, path):
+        """Загрузить раскладку 8×8 из внешнего файла (JSON или TOML).
+
+        Формат JSON: {"name": str, "keys": {"row,col": ["set1", "set2"], ...}}
+        Формат TOML: [keys] с ключами "row,col" = ["set1", "set2"].
+        set1/set2 — символы набора 1 (без Shift) и набора 2 (со Shift).
+        Контрольные символы задаются escape-последовательностями парсера
+        (\\\\b, \\\\t, \\\\r, \\\\u001b) — JSON/TOML декодируют их автоматически.
+        Возвращает имя раскладки (str) или None при ошибке.
+        """
+        import json
+        try:
+            with open(path, encoding='utf-8') as f:
+                raw = f.read()
+        except (OSError, UnicodeDecodeError):
+            return None
+        if path.endswith('.toml'):
+            try:
+                import tomllib
+                data = tomllib.loads(raw)
+            except Exception:
+                return None
+        else:
+            try:
+                data = json.loads(raw)
+            except Exception:
+                return None
+        if not isinstance(data, dict):
+            return None
+        keys = data.get('keys', {})
+        new_map = {}
+        for k, v in keys.items():
+            try:
+                r_str, c_str = str(k).split(',')
+                r, c = int(r_str), int(c_str)
+            except (ValueError, AttributeError):
+                continue
+            if not (0 <= r < 8 and 0 <= c < 8):
+                continue
+            if isinstance(v, str):
+                v = [v, v]
+            if not isinstance(v, (list, tuple)) or not v:
+                continue
+            s1 = str(v[0]) if len(v) > 0 else ' '
+            s2 = str(v[1]) if len(v) > 1 else s1
+            new_map[(r, c)] = (s1, s2)
+        if new_map:
+            self.keymap = new_map
+            name = data.get('name')
+            return name if isinstance(name, str) else None
+        return None
+
+    def get_state(self):
+        """Состояние для отладки и окна устройства"""'''
+assert text.count(old_gs) == 1, f'get_state не найден: {text.count(old_gs)}'
+text = text.replace(old_gs, new_gs)
+
+ast.parse(text)
+open(path, 'wb').write(text.replace('\n', eol).encode('utf-8'))
+print(f'OK {path} (eol={eol!r})')
+```
+<!-- END FILE: _patch_kbd.py -->
+
+### `_patch_kbd8.py` (120 строк)
+
+<!-- FILE: _patch_kbd8.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Правка keyboard8x8.py: очередь = единственный источник подачи,
+consume-on-detection (когда гость сканирует строку головки)."""
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+
+P = 'modules/io/keyboard8x8.py'
+src = open(P, encoding='utf-8').read()  # universal newlines -> '\n'
+
+edits = []
+
+# 1) callback: consume-on-detection после _update_input_port
+edits.append((
+"""                self._selected_rows = self._decode_selected_rows(value)
+                self.current_row = self._selected_rows[0]
+                self._update_input_port()
+            if original_callback:""",
+"""                self._selected_rows = self._decode_selected_rows(value)
+                self.current_row = self._selected_rows[0]
+                self._update_input_port()
+                # Клавиша «доставлена», когда гость выбрал конкретную строку
+                # головки (one-hot выбор = сканирование, вернёт символ). Выбор
+                # «все строки» (0x00, GetKeyboardStatus) — только статус, без
+                # расхода. Так нажатия во время задержек гостя не теряются, а
+                # каждая клавиша даётся ровно один раз (без повторного эха).
+                if self._key_queue and len(self._selected_rows) == 1:
+                    if self._selected_rows[0] == self._key_queue[0][0]:
+                        self._key_queue.popleft()
+            if original_callback:"""))
+
+# 2) _update_input_port: очередь — единственный источник подачи
+edits.append((
+"""        col_data = 0xFF
+        for r in self._selected_rows:
+            col_data &= self.scan_row(r)
+        # Очередь нажатий имеет приоритет над матрицей: подаём головку очереди
+        # (её столбец в выбранной строке), а не мгновенное состояние матрицы —
+        # нажатия между сканами гостя не теряется и сохраняется порядок нажатий.
+        if self._key_queue:
+            head_row, head_col = self._key_queue[0]
+            col_data = (0xFF & ~(1 << head_col)) if head_row in self._selected_rows else 0xFF
+        self._ppi.set_external_input(self._input_port, col_data)""",
+"""        # Очередь нажатий — единственный источник подачи: подаём головку
+        # очереди (её столбец), когда её строка выбрана гостем, иначе «пусто».
+        # Матрица хранит физическое состояние (get_state/shift), но подача идёт
+        # из очереди — каждое нажатие даётся ровно один раз, порядок сохранён.
+        if self._key_queue:
+            head_row, head_col = self._key_queue[0]
+            col_data = (0xFF & ~(1 << head_col)) if head_row in self._selected_rows else 0xFF
+        else:
+            col_data = 0xFF
+        self._ppi.set_external_input(self._input_port, col_data)"""))
+
+# 3) press_key: дедуп автоповтора по матрице
+edits.append((
+"""        if 0 <= row < 8 and 0 <= col < 8:
+            self.matrix[row][col] = True
+            self._enqueue_key(row, col)  # поставить нажатие в очередь (FIFO)
+            # АР2 (строка 4, столбец 7)
+            if row == 4 and col == 7:
+                self.shift_active = True
+            self._update_input_port()""",
+"""        if 0 <= row < 8 and 0 <= col < 8:
+            # Дедуп автоповтора: клавиша уже нажата — не ставим дубль в очередь.
+            if not self.matrix[row][col]:
+                self.matrix[row][col] = True
+                self._enqueue_key(row, col)  # поставить нажатие в очередь (FIFO)
+            # АР2 (строка 4, столбец 7)
+            if row == 4 and col == 7:
+                self.shift_active = True
+            self._update_input_port()"""))
+
+# 4) release_key: не расходовать очередь (consume-on-detection)
+edits.append((
+"""        if 0 <= row < 8 and 0 <= col < 8:
+            self.matrix[row][col] = False
+            self._consume_key(row, col)  # израсходовать нажатие из очереди (снимает залипание)
+            if row == 4 and col == 7:
+                self.shift_active = False
+            self._update_input_port()""",
+"""        if 0 <= row < 8 and 0 <= col < 8:
+            # Отпускание снимает только физическое состояние матрицы; клавиша
+            # остаётся в очереди, пока гость её не считает (consume-on-detect),
+            # поэтому нажатие во время задержки гостя не теряется.
+            self.matrix[row][col] = False
+            if row == 4 and col == 7:
+                self.shift_active = False
+            self._update_input_port()"""))
+
+# 5) _enqueue_key: дедуп переехал в press_key
+edits.append((
+"""    def _enqueue_key(self, row, col):
+        \"\"\"Поставить нажатие в очередь; без дублей подряд, с ограничением размера.\"\"\"
+        if self._key_queue and self._key_queue[0] == (row, col):
+            return  # головка уже эта клавиша — автоповтор, не дублируем
+        self._key_queue.append((row, col))
+        if len(self._key_queue) > self._queue_max:
+            self._key_queue.popleft()  # переполнение — отбросить самое старое""",
+"""    def _enqueue_key(self, row, col):
+        \"\"\"Поставить нажатие в очередь с ограничением размера (FIFO).\"\"\"
+        self._key_queue.append((row, col))
+        if len(self._key_queue) > self._queue_max:
+            self._key_queue.popleft()  # переполнение — отбросить самое старое"""))
+
+ok = True
+for i, (old, new) in enumerate(edits, 1):
+    n = src.count(old)
+    if n != 1:
+        print(f'EDIT {i}: FAIL (найдено {n} совпадений, нужно 1)')
+        ok = False
+    else:
+        src = src.replace(old, new)
+        print(f'EDIT {i}: OK')
+
+if ok:
+    open(P, 'w', encoding='utf-8', newline='').write(src)
+    print('ЗАПИСАНО', P)
+else:
+    print('НЕ ЗАПИСАНО — есть ошибки')
+    sys.exit(1)
+```
+<!-- END FILE: _patch_kbd8.py -->
+
+### `_patch_micro80prof.py` (29 строк)
+
+<!-- FILE: _patch_micro80prof.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Patch micro80.toml: add layout_file to keyboard8x8."""
+import io, sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+PATH = "profiles/micro80.toml"
+ANCHOR = 'output_port = 0    # Порт A — выбор строки\ninput_port = 1     # Порт B — чтение столбцов\n'
+
+with io.open(PATH, "r", encoding="utf-8", newline="") as f:
+    src = f.read()
+old = ANCHOR
+if old not in src:
+    old = ANCHOR.replace("\n", "\r\n")
+assert src.count(old) == 1, "anchor count=%d" % src.count(old)
+eol = "\r\n" if "\r\n" in old else "\n"
+new = old + 'layout_file = "layouts/micro80.json"  # внешняя матрица раскладки (JSON/TOML)' + eol
+src2 = src.replace(old, new)
+with io.open(PATH, "w", encoding="utf-8", newline="") as f:
+    f.write(src2)
+
+from modules.system import ComputerSystem
+from modules.io.keyboard8x8 import Keyboard8x8
+sys_ = ComputerSystem()
+sys_.load_profile("micro80")
+kb = [d for d in sys_.devices.values() if isinstance(d, Keyboard8x8)]
+assert kb, "no Keyboard8x8"
+k0 = kb[0].keymap.get((0, 0))
+assert k0 is not None and k0[0] == "0", "keymap[0,0]=%r" % (k0,)
+print("PATCH OK: micro80.toml -> layouts/micro80.json, keymap[0,0]=%r, клавиш=%d" % (k0, len(kb[0].keymap)))
+```
+<!-- END FILE: _patch_micro80prof.py -->
+
+### `_patch_perf.py` (39 строк)
+
+<!-- FILE: _patch_perf.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Фикс производительности GUI: INSTRUCTIONS_PER_TICK 300->1500 + layout_file в _apply_device_params."""
+import sys, ast
+sys.stdout.reconfigure(encoding='utf-8')
+
+def patch(path, pairs):
+    data = open(path, 'rb').read().decode('utf-8')
+    eol = '\r\n' if '\r\n' in data else '\n'
+    text = data.replace('\r\n', '\n')
+    for old, new in pairs:
+        assert text.count(old) == 1, f'{path}: не найдено/дубликат: {old[:60]!r} ({text.count(old)})'
+        text = text.replace(old, new)
+    ast.parse(text)
+    open(path, 'wb').write(text.replace('\n', eol).encode('utf-8'))
+    print(f'OK {path} (eol={eol!r}, {len(pairs)} замен)')
+
+# main_window.py: частота тиков (нормальный режим) 300 -> 1500 инстр/тик.
+# Причина: при 300 инстр/20мс GUI даёт ~15k инстр/с, а задержка ROM InputSymbol
+# (~20k инстр/нажатие: 2×CALL FFDC по 10240) -> ~1.4с на символ. 1500 инстр/тик
+# приближает эффективную скорость к CPU-bound (~30k инстр/с) -> ~0.7с.
+patch('i8080_ci/main_window.py', [
+    ("    INSTRUCTIONS_PER_TICK = MAX_SPEED_INSTRUCTIONS_PER_TICK if max_speed else 300",
+     "    INSTRUCTIONS_PER_TICK = MAX_SPEED_INSTRUCTIONS_PER_TICK if max_speed else 1500"),
+])
+
+# system.py: применение layout_file для keyboard8x8 (внешний файл раскладки).
+patch('modules/system.py', [
+    ("""        # Шрифт знакогенератора (для CRT)
+        if "font_file" in config and hasattr(device, 'load_font_from_file'):
+            device.load_font_from_file(config["font_file"])""",
+     """        # Шрифт знакогенератора (для CRT)
+        if "font_file" in config and hasattr(device, 'load_font_from_file'):
+            device.load_font_from_file(config["font_file"])
+
+        # Файл раскладки клавиатуры 8×8 (keyboard8x8): внешняя матрица раскладки
+        if "layout_file" in config and hasattr(device, 'load_layout'):
+            device.load_layout(config["layout_file"])"""),
+])
+print('DONE')
+```
+<!-- END FILE: _patch_perf.py -->
+
+### `_patch_profile.py` (35 строк)
+
+<!-- FILE: _patch_profile.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Patch profiles/micro80_cpm.toml: add layout_file to keyboard8x8 device."""
+import io, ast, sys
+
+PATH = "profiles/micro80_cpm.toml"
+with io.open(PATH, "r", encoding="utf-8", newline="") as f:
+    src = f.read()
+
+old = 'output_port = 0    # порт A — выбор строки\ninput_port = 1     # порт B — чтение столбцов\n'
+if old not in src:
+    old = old.replace("\n", "\r\n")
+assert src.count(old) == 1, "anchor not found: %d" % src.count(old)
+
+eol = "\r\n" if "\r\n" in old else "\n"
+new = old + 'layout_file = "layouts/micro80.json"  # внешняя матрица раскладки (JSON/TOML)' + eol
+
+src2 = src.replace(old, new)
+with io.open(PATH, "w", encoding="utf-8", newline="") as f:
+    f.write(src2)
+
+# verify: profile loads and keymap is micro80 layout
+sys.stdout.reconfigure(encoding="utf-8")
+from modules.system import ComputerSystem
+from modules.io.keyboard8x8 import Keyboard8x8
+
+sys_ = ComputerSystem()
+sys_.load_profile("micro80_cpm")
+kb = None
+for d in sys_.devices.values():
+    if isinstance(d, Keyboard8x8):
+        kb = d
+assert kb is not None, "Keyboard8x8 not found in profile"
+assert kb.keymap.get((0, 0), ("?", "?"))[0] == "0", "keymap not micro80 layout: %r" % (kb.keymap.get((0, 0)),)
+assert kb.keymap.get((7, 4), (None, None))[0] == "\r", "row7 special missing"
+print("PROFILE PATCH OK: keyboard8x8 layout_file=%s, keymap[0,0]=%r" % ("layouts/micro80.json", kb.keymap[(0, 0)]))
+```
+<!-- END FILE: _patch_profile.py -->
+
+### `_patch_profiles2.py` (37 строк)
+
+<!-- FILE: _patch_profiles2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Patch radio86rk.toml + micro80.toml: add layout_file to keyboard8x8."""
+import io, sys
+sys.stdout.reconfigure(encoding="utf-8")
+
+ANCHOR = 'output_port = 0    # Порт A — выбор строки\ninput_port = 1     # Порт B — чтение столбцов\n'
+
+JOBS = [
+    ("profiles/radio86rk.toml", "layouts/radio86rk.json", "Радио-86РК (КОИ-7)"),
+    ("profiles/micro80.toml",   "layouts/micro80.json",   "Микро-80 (монитор ПЗУ)"),
+]
+
+from modules.system import ComputerSystem
+from modules.io.keyboard8x8 import Keyboard8x8
+
+for path, layout, expect_name in JOBS:
+    with io.open(path, "r", encoding="utf-8", newline="") as f:
+        src = f.read()
+    old = ANCHOR
+    if old not in src:
+        old = ANCHOR.replace("\n", "\r\n")
+    assert src.count(old) == 1, "%s: anchor count=%d" % (path, src.count(old))
+    eol = "\r\n" if "\r\n" in old else "\n"
+    new = old + 'layout_file = "%s"  # внешняя матрица раскладки (JSON/TOML)' % layout + eol
+    src2 = src.replace(old, new)
+    with io.open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(src2)
+
+    # verify load
+    sys_ = ComputerSystem()
+    prof = path.split("/", 1)[1][:-5].replace("\\", "/")[:-4]  # profiles/xxx.toml -> xxx
+    prof = prof  # e.g. radio86rk
+    sys_.load_profile(prof)
+    kb = [d for d in sys_.devices.values() if isinstance(d, Keyboard8x8)]
+    assert kb, "%s: no Keyboard8x8" % path
+    assert kb[0].keymap.get((0, 0), ("?",))[0] not in ("?", "?"), "%s: keymap empty" % path
+    print("PATCH OK: %s -> %s (layout '%s'), keymap[0,0]=%r" % (path, layout, expect_name, kb[0].keymap[(0, 0)]))
+```
+<!-- END FILE: _patch_profiles2.py -->
+
+### `_patch_run.py` (35 строк)
+
+<!-- FILE: _patch_run.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Фикс run(): пакетное выполнение без emit на инструкцию (один state_changed в конце)."""
+import sys, ast
+sys.stdout.reconfigure(encoding='utf-8')
+path = 'i8080_emulator.py'
+data = open(path, 'rb').read().decode('utf-8')
+eol = '\r\n' if '\r\n' in data else '\n'
+text = data.replace('\r\n', '\n')
+old = """    def run(self, max_instructions: int = 10000) -> None:
+        self.running = True
+        instructions_executed = 0
+        while self.running and instructions_executed < max_instructions:
+            if not self.execute_instruction():
+                break
+            instructions_executed += 1
+        self.running = False
+        return instructions_executed"""
+new = """    def run(self, max_instructions: int = 10000) -> None:
+        # Пакетное выполнение: silent=True (без emit на каждую инструкцию —
+        # иначе GUI-подписчик state_changed вызывает UI-обновление на инструкцию),
+        # один state_changed в конце (аналог run_to).
+        self.running = True
+        instructions_executed = 0
+        while self.running and instructions_executed < max_instructions:
+            if not self.execute_instruction(silent=True):
+                break
+            instructions_executed += 1
+        self.running = False
+        self.state_changed.emit()
+        return instructions_executed"""
+assert text.count(old) == 1, f'не найдено: {text.count(old)}'
+text = text.replace(old, new)
+ast.parse(text)
+open(path, 'wb').write(text.replace('\n', eol).encode('utf-8'))
+print(f'OK {path} (eol={eol!r})')
+```
+<!-- END FILE: _patch_run.py -->
+
+### `_peek_bios.py` (39 строк)
+
+<!-- FILE: _peek_bios.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Disassemble bios.bin disk code to determine track->offset mapping."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+from i8080_ci.disassembler import I8080Disassembler
+
+d = open("_ref_micro80/github/bin/bios.bin", "rb").read()
+print("bios.bin:", len(d), "bytes")
+# BIOS is loaded at DA00. File offset 0 -> DA00.
+BASE = 0xDA00
+mem = {BASE + i: b for i, b in enumerate(d)}
+dis = I8080Disassembler(cpu_type="i8080")
+rows = dis.disassemble(mem, BASE, len(d))
+# Print jump table (first 15 entries, 3 bytes each = JP addr)
+print("\n=== BIOS jump table (DA00, 15 x JP) ===")
+for fn in range(15):
+    addr = BASE + fn * 3
+    b = d[fn * 3: fn * 3 + 3]
+    if len(b) == 3 and b[0] == 0xC3:
+        tgt = b[1] | (b[2] << 8)
+        print("  func %2d: JP %04X" % (fn, tgt))
+    else:
+        print("  func %2d: %s" % (fn, " ".join("%02X" % x for x in b)))
+
+# Find SETTRK (func 27=0x1B is SETTRK per CP/M; but jump table is only 15).
+# Actually CP/M BIOS jvector: 0=BOOT,1=WBOOT,2=CONST,3=CONIN,4=CONOUT,5=LIST,6=PUNCH,
+# 7=READER,8=HOME,9=SELDSK,10=SETTRK,11=SETSEC,12=SETDMA,13=READ,14=WRITE.
+# That's 15 entries (0-14). SETTRK=10, READ=13, WRITE=14.
+print("\n=== Disassembly around SETTRK/COMAD/READ ===")
+# Print all instructions, look for the disk handlers
+for addr, size, asm, undoc, target in rows:
+    pass
+# Instead, find JP targets for func 10 (SETTRK), 13 (READ), 14 (WRITE)
+for fn, name in [(10, "SETTRK"), (13, "READ"), (14, "WRITE"), (12, "SETDMA"), (11, "SETSEC")]:
+    addr = BASE + fn * 3
+    b = d[fn * 3: fn * 3 + 3]
+    if len(b) == 3 and b[0] == 0xC3:
+        tgt = b[1] | (b[2] << 8)
+        print("%s (func %d) -> %04X" % (name, fn, tgt))
+```
+<!-- END FILE: _peek_bios.py -->
+
+### `_peek_bios2.py` (18 строк)
+
+<!-- FILE: _peek_bios2.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Disassemble BIOS disk handlers (DAB8..) to determine track->offset mapping."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+from i8080_ci.disassembler import I8080Disassembler
+
+d = open("_ref_micro80/github/bin/bios.bin", "rb").read()
+BASE = 0xDA00
+mem = {BASE + i: b for i, b in enumerate(d)}
+dis = I8080Disassembler(cpu_type="i8080")
+
+# Disassemble the disk-handler region: file offset DAB8-DA00=0xB8 to end.
+start = 0xDAB8
+rows = dis.disassemble(mem, start, BASE + len(d) - start)
+print("=== BIOS disk handlers (from SETTRK @DAB8) ===")
+for addr, size, asm, undoc, target in rows:
+    t = ("  -> %04X" % target) if target is not None else ""
+    print("  %04X: %-22s %s" % (addr, asm, t))
+```
+<!-- END FILE: _peek_bios2.py -->
+
+### `_peek_com.py` (6 строк)
+
+<!-- FILE: _peek_com.py -->
+```python
+# -*- coding: utf-8 -*-
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+for f in ["stat.com", "ch.com", "dump.com", "romdisk.com", "pwretool.com"]:
+    d = open("_ref_micro80/github/com/" + f, "rb").read()
+    print(f, len(d), "bytes; head:", " ".join("%02X" % b for b in d[:32]))
+```
+<!-- END FILE: _peek_com.py -->
+
+### `_peek_snapshot.py` (8 строк)
+
+<!-- FILE: _peek_snapshot.py -->
+```python
+import io, sys
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+with open("build_snapshot.py", encoding='utf-8', errors='ignore') as f:
+    lines = f.readlines()
+print("build_snapshot.py — всего строк:", len(lines))
+print("=" * 70)
+for i, line in enumerate(lines[:55], 1):
+    print("%4d| %s" % (i, line.rstrip()))
+```
+<!-- END FILE: _peek_snapshot.py -->
+
+### `_peek_stat.py` (23 строк)
+
+<!-- FILE: _peek_stat.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Disassemble stat.com, find CALL instructions (BDOS convention)."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+from i8080_ci.disassembler import I8080Disassembler
+
+d = open("_ref_micro80/github/com/stat.com", "rb").read()
+mem = {i: b for i, b in enumerate(d)}
+dis = I8080Disassembler(cpu_type="i8080")
+rows = dis.disassemble(mem, 0x100, len(d))
+# rows: (addr, size, asm, undoc, target)
+calls = []
+for addr, size, asm, undoc, target in rows:
+    if asm.startswith("CALL") or asm.startswith("call"):
+        calls.append((addr, asm))
+print("total instrs:", len(rows))
+print("CALL instructions (first 30):")
+for addr, asm in calls[:30]:
+    print("  %04X: %s" % (addr, asm))
+# also show first 15 instructions from 0100
+print("\nFirst 15 instructions:")
+for addr, size, asm, undoc, target in rows[:15]:
+    print("  %04X: %-20s %s" % (addr, asm, ("-> %04X" % target) if target is not None else ""))
+```
+<!-- END FILE: _peek_stat.py -->
 
 ### `_prep_release_paths.py` (82 строк)
 
@@ -6495,6 +11667,91 @@ patch('modules/config/system_profiles.py',
 print("DONE")
 ```
 <!-- END FILE: _prep_release_paths.py -->
+
+### `_probe_ch.py` (78 строк)
+
+<!-- FILE: _probe_ch.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Быстрая проверка: запуск CH из A> (интерактивный файловый менеджер CHANGER).
+Цель — убедиться, что СТАНД-фикс CH работает в рантайме: программа стартует,
+рисует экран и stabilizes (не runaway/crash)."""
+import os, sys
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+from PySide6.QtWidgets import QApplication
+_app = QApplication.instance() or QApplication([])
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+VIDEO_BASE = 0xE800
+CHUNK = 20000
+
+system = ComputerSystem()
+system.load_profile("micro80_cpm")
+emu = I8080Emulator({})
+system.connect_cpu(emu)
+bus = system.bus
+kb = system.devices["Keyboard"]
+
+def vid():
+    return bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(2048))
+
+def show(v, label):
+    P(f"--- {label} ---")
+    for r in range(32):
+        row = v[r*64:(r+1)*64]
+        txt = bytes(b for b in row if 32 <= b < 127)
+        if txt:
+            P(f"  {r:02d}|{txt.decode('ascii','replace').rstrip()}")
+
+def type_key(row, col, hold=400):
+    kb.press_key(row, col); emu.run(hold); kb.release_key(row, col); emu.run(hold)
+
+def type_string(s):
+    rev = {}
+    for (r, c), (a, b) in kb.keymap.items():
+        rev.setdefault(a, (r, c)); rev.setdefault(b, (r, c))
+    for ch in s:
+        if ch in rev:
+            type_key(*rev[ch])
+
+# boot -> A>
+emu.set_pc(0x0000)
+steps = 0
+while steps < 450000:
+    emu.run(CHUNK); steps += CHUNK
+    if b"A>" in vid():
+        break
+P(f"boot: steps={steps}, A>={b'A>' in vid()}")
+
+# запуск CH
+type_string("CH")
+type_key(7, 4)  # Enter
+prev = vid()
+stable = 0
+steps = 0
+while steps < 800000:
+    emu.run(CHUNK); steps += CHUNK
+    v = vid()
+    if v == prev:
+        stable += 1
+    else:
+        stable = 0
+    prev = v
+    if stable >= 5:
+        break
+P(f"CH: steps={steps}, stable={stable}")
+show(vid(), "после запуска CH")
+P("CH_SCREEN_TEXT:" + repr(bytes(b for b in vid() if 32 <= b < 127))[:400])
+P("DONE")
+```
+<!-- END FILE: _probe_ch.py -->
 
 ### `_read_alus.py` (4 строк)
 
@@ -7309,6 +12566,149 @@ for i, l in enumerate(s.splitlines(), 1):
         print(i, l)
 ```
 <!-- END FILE: _show_struct.py -->
+
+### `_tape_probe.py` (136 строк)
+
+<!-- FILE: _tape_probe.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Проверка ленточного интерфейса CH (CHANGER) — порт 0x01 (монитор Micro-80).
+
+Найденный аппаратный интерфейс (дизассемблер roms/micro80_monitor.bin):
+  TapeReadByte  = F806 -> FD95: побитовый ЧТЕН порта 0x01 (ожидание фронта, bit0=данные)
+  TapeWriteByte = F80C -> FDE6: побитовая ЗАПИСЬ в порт 0x01 (2 фазы/бит: ~bit, bit; MSB-first)
+  (syscalls.inc:8,10: TapeReadByte EQU 0F806H, TapeWriteByte EQU 0F80CH)
+
+TapePort (эмуляция в пробнике):
+  OUT 01h: захват бит перфоратора; чётная фаза пары = бит данных -> в очередь считывателя (loopback)
+  IN 01h:  данные на bit0, тактовый фронт на bit1 (каждое чтение != предыдущего); данные стабильны 2 чтения
+"""
+import os, sys
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+from PySide6.QtWidgets import QApplication
+_app = QApplication.instance() or QApplication([])
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+VIDEO_BASE = 0xE800
+CHUNK = 50000
+CAP = 14000000
+
+system = ComputerSystem()
+system.load_profile("micro80_cpm")
+emu = I8080Emulator({})
+system.connect_cpu(emu)
+bus = system.bus
+kb = system.devices["Keyboard"]
+tape = system.devices["Tape"]   # профильное устройство tape (порт 0x01, инверсия портов)
+P(f"устройство Tape из профиля: base_port=0x{tape.base_port:02X}, loopback={tape.loopback}")
+
+def vid():
+    return bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(2048))
+
+def show(v, label):
+    P(f"--- {label} ---")
+    for r in range(32):
+        row = v[r*64:(r+1)*64]
+        txt = bytes(b for b in row if 32 <= b < 127)
+        if txt:
+            P(f"  {r:02d}|{txt.decode('ascii','replace').rstrip()}")
+
+def type_key(row, col, hold=400):
+    kb.press_key(row, col); emu.run(hold); kb.release_key(row, col); emu.run(hold)
+
+def type_string(s):
+    rev = {}
+    for (r, c), (a, b) in kb.keymap.items():
+        rev.setdefault(a, (r, c)); rev.setdefault(b, (r, c))
+    for ch in s:
+        if ch in rev:
+            type_key(*rev[ch])
+
+# Boot -> A>
+emu.set_pc(0x0000)
+steps = 0
+while steps < 450000:
+    emu.run(CHUNK); steps += CHUNK
+    if b"A>" in vid():
+        break
+P(f"boot: steps={steps}, A>={b'A>' in vid()}")
+
+# Запуск CH DUMP.COM (путь сохранения: чтение с диска -> ожидание клавиши -> перфорация на ленту)
+type_string("CH DUMP.COM")
+type_key(7, 4)
+# CH ждёт нажатия клавиши после каждого сообщения (03EE = print строки + BDOS 1 CONIN).
+# Нажимаем Enter на каждое новое сообщение (zagruzki/sohraneniq/prowerki).
+MESSAGES = [b"zagruzki", b"sohraneniq", b"prowerki"]
+answered = set()
+prev = vid()
+stable = 0
+steps = 0
+next_report = 500000
+while steps < CAP:
+    emu.run(CHUNK); steps += CHUNK
+    v = vid()
+    # Нажать Enter на новое необработанное сообщение
+    for msg in MESSAGES:
+        if msg in v and msg not in answered:
+            answered.add(msg)
+            type_key(7, 4)
+            v = vid()
+    if v == prev:
+        stable += 1
+    else:
+        stable = 0
+    prev = v
+    if steps >= next_report:
+        P(f"  ...{steps} steps, punch_bits={len(tape.raw_bits)}, A>x{v.count(b'A>')}, answered={sorted(answered)}")
+        next_report += 500000
+    if v.count(b"A>") >= 2:   # новый prompt после warm boot (RST 0)
+        break
+    # Останов, если перфорация закончилась и все сообщения обработаны (raw_bits не растёт)
+    if steps > 200000 and stable >= 3 and answered >= set(MESSAGES):
+        if len(tape.raw_bits) == getattr(type_key, '_last_bits', -1):
+            break
+        type_key._last_bits = len(tape.raw_bits)
+    else:
+        type_key._last_bits = -1
+P(f"CH DUMP.COM: steps={steps}, stable={stable}")
+P(f"PC после запуска: {emu.pc:04X}, SP={emu.sp:04X}")
+P(f"переменные: ptr(0220)={bus.read_word(0x0220):04X}, sum(0222)={bus.read_word(0x0222):04X}, len(0224)={bus.read_word(0x0224):04X}")
+P(f"punch: raw_bits={len(tape.raw_bits)}, reader_queue={len(tape.reader_bits)}")
+P("raw_bits[:48]:", ' '.join(str(b) for b in tape.raw_bits[:48]))
+# Регионы: граница sync->маркер (байт 256 => raw[4096:4112]), данные (байт 261 => raw[4176:])
+P("raw[4080:4128] (граница sync/маркер):", ' '.join(str(b) for b in tape.raw_bits[4080:4128]))
+P("raw[4160:4208] (начало данных):", ' '.join(str(b) for b in tape.raw_bits[4160:4208]))
+decoded = tape.decode_punch()
+P(f"decoded punch bytes: {len(decoded)}")
+P("decoded[:40]:", decoded[:40].hex(' '))
+P("decoded[-40:]:", decoded[-40:].hex(' '))
+show(vid(), "после CH DUMP.COM")
+
+# Сравнение данных с DUMP.COM из образа (блок @0x2800, 372 Б)
+img = open('images/micro80_cpm.img', 'rb').read()
+dumpcom = img[0x2800:0x2800+372]
+P("DUMP.COM в образе (первые 16):", dumpcom[:16].hex(' '))
+idx = decoded.find(dumpcom[:16])
+P(f"позиция данных DUMP.COM в дампе ленты: {idx}")
+if idx >= 0:
+    tail_ok = decoded[idx:idx+372] == dumpcom
+    P(f"полные 372 Б совпадают с DUMP.COM: {tail_ok}")
+    # Заголовок перед данными: [00]*256 + E6 + sumL sumH + lenL lenH
+    hdr = decoded[:idx]
+    P(f"заголовок: {len(hdr)} Б; первые 4: {hdr[:4].hex(' ')}; последние 8: {hdr[-8:].hex(' ')}")
+    s = sum(dumpcom) & 0xFFFF
+    P(f"ожидаемая сумма (checksum): {s:04X} -> L={s&0xFF:02X} H={s>>8:02X}")
+    P(f"ожидаемая длина: 372 = {372:04X} -> L={372&0xFF:02X} H={372>>8:02X}")
+P("DONE")
+```
+<!-- END FILE: _tape_probe.py -->
 
 ### `_test_addend.py` (104 строк)
 
@@ -8505,71 +13905,309 @@ print("HAS_DEBUG:", "[profiles] dir=" in text)
 ```
 <!-- END FILE: _test_source_debug.py -->
 
-### `_update_docs.py` (61 строк)
+### `_test_tape_base.py` (62 строк)
+
+<!-- FILE: _test_tape_base.py -->
+```python
+# -*- coding: utf-8 -*-
+"""1) Проверка портов ленточных рутин монитора (эталон). 2) Тест TapePort на base 3 и 4."""
+import sys, os
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+
+from i8080_ci.disassembler import I8080Disassembler
+
+# === 1) Порты ленточных рутин монитора ===
+rom = open('roms/micro80_monitor.bin', 'rb').read()
+P(f"Монитор: {len(rom)} байт, карта F800-FFFF")
+mem = {0xF800 + i: b for i, b in enumerate(rom)}
+dis = I8080Disassembler(cpu_type='i8080')
+
+def show_routine(name, addr, length):
+    P(f"\n--- {name} @ 0x{addr:04X} ---")
+    for a, sz, mn, args, tgt in dis.disassemble(mem, addr, length):
+        P(f"  {a:04X}: {mn} {args}".rstrip())
+
+# TapeReadByte: F806 -> JMP FD95; TapeWriteByte: F80C -> JMP FDE6
+show_routine("TapeReadByte (FD95)", 0xFD95, 0x20)
+show_routine("TapeWriteByte (FDE6)", 0xFDE6, 0x28)
+
+# Извлекаем все IN/OUT порты из ленточных рутин
+P("\n=== Порты IN/OUT в ленточных рутинах ===")
+for name, addr, length in [("TapeReadByte", 0xFD95, 0x50), ("TapeWriteByte", 0xFDE6, 0x30)]:
+    ports = set()
+    for a, sz, mn, args, tgt in dis.disassemble(mem, addr, length):
+        if mn in ("IN", "OUT") and args:
+            try:
+                ports.add((mn, int(args.strip(), 16)))
+            except Exception:
+                pass
+    P(f"  {name}: {sorted(ports)}")
+
+# === 2) Тест TapePort standalone на base 3 и 4 ===
+P("\n=== Тест TapePort standalone (base 3 и 4) ===")
+from modules.io.tape import TapePort
+from modules.memory.memory_bus import MemoryBus
+
+for base in (3, 4):
+    bus = MemoryBus()
+    tape = TapePort(base_port=base, name="Tape")
+    bus.register_io(base, tape)
+    # Запись (перфорация): два OUT = один бит данных
+    n0 = len(tape.raw_bits)
+    bus.io_write(base, 0x01)
+    bus.io_write(base, 0x01)
+    bus.io_write(base, 0x00)
+    bus.io_write(base, 0x00)
+    w_ok = len(tape.raw_bits) == n0 + 4
+    # Чтение (считывание): loopback должен вернуть записанные биты данных
+    r0 = bus.io_read(base)
+    r1 = bus.io_read(base)
+    P(f"  base=0x{base:02X}: запись захвачена={w_ok} (raw_bits={len(tape.raw_bits)}), "
+      f"чтение r0=0x{r0:02X} r1=0x{r1:02X}")
+P("\nDONE")
+```
+<!-- END FILE: _test_tape_base.py -->
+
+### `_trace_disk.py` (101 строк)
+
+<!-- FILE: _trace_disk.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Trace QuasiDisk stack reads to learn the BIOS track->bank/offset mapping."""
+import os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication.instance() or QApplication([])
+except Exception:
+    _app = None
+
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+VIDEO_BASE = 0xE800
+CHUNK = 20000
+
+system = ComputerSystem()
+system.load_profile("micro80_cpm")
+emu = I8080Emulator({})
+system.connect_cpu(emu)
+bus = system.bus
+kb = system.devices["Keyboard"]
+qd = system.devices["QuasiDisk"]
+
+def video_text(bus):
+    return bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(2048))
+
+def has_prompt(b):
+    return b"A>" in b
+
+# Boot
+steps = 0
+while steps < 500000:
+    emu.run(CHUNK)
+    steps += CHUNK
+    if has_prompt(video_text(bus)):
+        break
+print("boot steps:", steps, "mask after boot: %02X" % qd.get_mask())
+
+# Trace stack reads by wrapping the BUS provider (qd.stack_bank_provider is bound
+# into bus._stack_bank_provider at register_to_bus time).
+reads = []
+orig = bus._stack_bank_provider
+def traced(addr, is_write=False):
+    view = orig(addr, is_write)
+    if view is not None:
+        for bi in range(qd.num_banks):
+            if qd.bank_views[bi] is view:
+                reads.append((bi, addr & 0xFFFF, is_write))
+                break
+    return view
+bus._stack_bank_provider = traced
+
+# Type "DIR\r"
+def type_key_gui(row, col, hold_ticks=8, rel_ticks=10):
+    kb.press_key(row, col)
+    for _ in range(hold_ticks):
+        emu.run(1500)
+    kb.release_key(row, col)
+    for _ in range(rel_ticks):
+        emu.run(1500)
+
+rev = {}
+for (r, c), (a, b) in kb.keymap.items():
+    rev.setdefault(a, (r, c))
+    rev.setdefault(b, (r, c))
+for ch in "DIR\r":
+    if ch in rev:
+        r, c = rev[ch]
+        type_key_gui(r, c)
+emu.run(150000)
+
+after = video_text(bus)
+print("\n=== Video after 'DIR\\r' ===")
+for i in range(32):
+    ln = "".join(chr(c) if 32 <= c < 127 else "." for c in after[i*64:(i+1)*64])
+    if ln.strip("."):
+        print("  %02d |%s|" % (i, ln.rstrip()))
+
+from collections import defaultdict
+bank_secs = defaultdict(set)
+bank_addr = defaultdict(list)
+for bank, addr, isw in reads:
+    bank_secs[bank].add(addr // 128)
+    bank_addr[bank].append(addr)
+print("\n=== QuasiDisk stack reads during DIR ===")
+print("total:", len(reads), "mask now: %02X" % qd.get_mask())
+for bank in sorted(bank_secs):
+    addrs = bank_addr[bank]
+    secs = sorted(bank_secs[bank])
+    print("bank %d: reads=%d range 0x%04X-0x%04X sectors(//128)=%s" %
+          (bank, len(addrs), min(addrs), max(addrs), [hex(s) for s in secs[:24]]))
+
+# Bank fill overview
+print("\nbank_fill:", qd.get_state()["bank_fill"])
+# Inspect bank0 @0x1800 (expected dir per COMAD) and @0x9800 (current layout)
+for off in (0x1800, 0x9800):
+    row = bytes(qd.read_bank(0, off + i) for i in range(32))
+    print("bank0@0x%04X: %s | %r" % (off, row.hex(" "), row))
+```
+<!-- END FILE: _trace_disk.py -->
+
+### `_update_docs.py` (122 строк)
 
 <!-- FILE: _update_docs.py -->
 ```python
 # -*- coding: utf-8 -*-
-import sys
-sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+"""Обновление NOTES.md (статус + раздел 12 «Лента») и CHANGES.md (запись)."""
+import io, sys
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-# 1. version.py
-v = open('version.py', encoding='utf-8').read()
-v = v.replace('__version__ = "2.1.13"', '__version__ = "2.1.14"')
-v = v.replace('__build__ = "20261012"', '__build__ = "20261013"')
-open('version.py', 'w', encoding='utf-8', newline='').write(v)
-print("version.py -> 2.1.14 / 20261013")
+TAPE_ROW = ("| **Ленточный интерфейс (магнитофон)** | ✅ **PASS** | "
+            "`modules/io/tape.py` (TapePort, порт 01H); иерархия tape→PPI; "
+            "побитовый протокол монитора IN/OUT 01H; инверсия в родителе (PPI); "
+            "тест чтения/записи PASS |\n")
 
-# 2. README.md badge
-r = open('README.md', encoding='utf-8').read()
-r = r.replace('Version-2.1.7-orange', 'Version-2.1.14-orange')
-open('README.md', 'w', encoding='utf-8', newline='').write(r)
-print("README.md badge -> 2.1.14")
+SECTION_12 = """
+---
 
-# 3. CHANGES.md - insert new entry before v2.1.13
-c = open('CHANGES.md', encoding='utf-8').read()
-entry = """## v2.1.14 (2026-10-13)
+## 12. Ленточный интерфейс (магнитофон) — TapePort
 
-### Поддержка label+addend, безопасная замена $, эталон опкодов, чистка тестов
+Ленточный интерфейс (запись/чтение данных на магнитную ленту) добавлен в оба
+профиля Микро-80 (`micro80`, `micro80_cpm`). Реализация — `modules/io/tape.py`
+(`TapePort`, наследник `IODevice`).
 
-**Новый функционал (PROMPT_i8080_ci_addend_fix.md):**
-- **label+addend в d16/rp,d16/DW:** `LXI H, $1000+#6`, `DW TBL+2` — перенос с
-  аддитивной константой. `_parse_label_addend` + `_track_relocation(offset,size,sym,addend)`
-  (4-элементный кортеж). `Relocation.addend` в `.obj` (JSON, по умолчанию 0),
-  линкер патчит `sym_addr + addend`.
-- **Безопасная замена `$`:** regex `$(?!\\d)` — подставляется только одиночный `$`
-  (текущий PC), локальные метки `$1`/`$2` не трогаются.
+**Аппаратная основа (эталон — оригинальная прошивка монитора, не изменялась).**
+Дизассемблер `roms/micro80_monitor.bin` подтверждает побитовый протокол на порту 01H:
+- `TapeReadByte` = F806 → FD95: `IN A,01H` — ожидание фронта, bit0 = данные, bit1 = тактовый фронт.
+- `TapeWriteByte` = F80C → FDE6: `OUT 01H,A` — 2 фазы на бит (~бит, бит), порядок MSB-first.
+- `inc/syscalls.inc`: TapeReadByte EQU 0F806H, TapeWriteByte EQU 0F80CH.
 
-**Эталон опкодов (анти-галлюцинация):**
-- Создан `OPCODE_REFERENCE.md` (452 строки) — единый источник правды по опкодам/
-  мнемоникам 8080/8085 (246 команд, источник demin.ws) с обязательным промптом
-  для ИИ-агента. Подтверждено: RAL=0x17, RAR=0x1F, XTHL=0xE3, XCHG=0xEB,
-  INR M=0x34, DCR M=0x35, SIM=0x30, RIM=0x20. INR/DCR SP не существует.
+**Инверсия диапазона портов (аппаратная инверсия шины адреса Микро-80).**
+Для устройства на N портов с базовым адресом B логический порт B+k отображается
+в физический B+(N−1−k). Инверсия выполняется в **родительском** устройстве
+(PPI, `port_invert = true`): карта `0x04↔0x07, 0x05↔0x06`. У ленты собственного
+параметра инверсии **нет** — это один порт, для него инверсия тривиальна.
 
-**Чистка тестов (устаревшие ожидания, не баги ядра):**
-- `test_assembler_linker.py`: метки в UPPER (сохранение исходного регистра v2.1.12)
-  + 4-элементные кортежи relocations (addend). 57/0.
-- `test_alus_imm_verify.py`: `CMP imm` принимается как алиас `CPI` (0xFE) —
-  намеренное поведение ассемблера. 7/0.
-- `test_asm8080-8085.py`: заголовок теста SIM (0x30).
+**Иерархия устройств (как у клавиатуры).** Лента — дочернее устройство PPI:
+`connect_to_ppi(ppi)` устанавливает связь `tape._ppi → PPI`. Лента не закреплена
+«напрямую к порту» (костыль), а относится к той же PPI-подсистеме ввода-вывода,
+что и клавиатура (keyboard8x8). При этом лента владеет собственным портом 01H —
+побитовый протокол не укладывается в 8-битные параллельные порты PPI A/B/C/Ctrl.
 
-**Верификация ядра (глубокий анализ):**
-- INR/DCR: все опкоды B..M,A совпадают с эталоном; `INR SP`/`DCR SP` корректно
-  отклоняются (нет такой команды).
-- ALU two-operand (ASxxxx `op reg, #imm`): `cmp a,#5`->CPI и др. — корректно.
-- PUSH/POP: B/D/H/PSW -> C5/D5/E5/F5 (POP C1/D1/E1/F1) — корректно.
+**Размещение в профиле.** `base_port = 0x01` (порт рутины монитора), `ppi_device = "PPI"`.
+Карта портов: 0x01 — Tape; 0x04–0x07 — PPI (инверсия); 0x40 — QuasiDisk.
 
-**Тесты:** 921/0 (run_tests, 34 файла) + 203/0 (cycle1) + 57/0 (linker) +
-7/0 (alus) + 6/0 (asm8080-8085) + 44/0 (8085) + 17/0 (api snippets).
+**Модель порта (TapePort).**
+- `OUT 01H`: захват бита перфоратора; вторая фаза пары = бит данных → очередь считывателя (loopback).
+- `IN 01H`: данные на bit0, тактовый фронт на bit1 (каждое чтение ≠ предыдущего).
+- `decode_punch()`: декодирование захваченного потока в байты (MSB-first).
+- `reset()`: очистка потоков (лента — переносимый носитель).
+
+**Статус:** ✅ PASS — тест чтения/записи (`_tape_rw_test.py`): регистрация, инверсия PPI,
+иерархия tape→PPI, запись (48 фаз), decode_punch (55aa3c), чтение (тактовый фронт [0,1,0,1]) —
+все проверки пройдены; оба профиля (`micro80`, `micro80_cpm`) загружаются корректно.
+
+**Дальнейшие шаги (план):**
+1. Полный end-to-end тест CH (CHANGER wer. 1.3): перфорование DUMP.COM на ленту через монитор + обратное чтение.
+2. Формальный тест `tests/test_tape.py` (регрессия в run_tests.py).
+3. При необходимости — документирование протокола в OPCODE_REFERENCE.md.
 """
-anchor = "## v2.1.13 (2026-10-12)"
-if anchor in c:
-    c = c.replace(anchor, entry + anchor, 1)
-    open('CHANGES.md', 'w', encoding='utf-8', newline='').write(c)
-    print("CHANGES.md -> v2.1.14 entry added")
-else:
-    print("CHANGES.md anchor NOT FOUND")
-print("DONE")
+
+CHANGES_ENTRY = """## Unreleased (2026-12-10) — Микро-80 CP/M 2.2: квазидиск, лента, загрузка
+
+### Квазидиск Микро-80 (8 банков × 64 КиБ, порт 40H)
+- `modules/io/quasi_disk.py` (QuasiDisk): 8 независимых банков × 64 КиБ, порт 40H (маска банка).
+- Стек-циклы при выбранном банке идут в банк; обычные доступы — в основную карту.
+- `tests/test_quasi_disk.py` — 84/84.
+
+### Ленточный интерфейс (магнитофон)
+- `modules/io/tape.py` (TapePort): побитовый протокол монитора на порту 01H
+  (TapeReadByte `IN 01H` / TapeWriteByte `OUT 01H`, 2 фазы на бит, MSB-first).
+- Иерархия устройств: лента — дочернее устройство PPI (`connect_to_ppi`), как клавиатура.
+- Инверсия диапазона портов (аппаратная инверсия шины адреса) — в родителе (PPI);
+  у ленты собственного `port_invert` нет (один порт).
+
+### Профиль micro80_cpm + загрузка CP/M 2.2
+- `profiles/micro80_cpm.toml`: расширенная RAM (62 КиБ), квазидиск 8×64 КиБ, монитор/клавиатура/видео как в micro80.
+- Образ CP/M 2.2 собран из компонентов GitHub prokushev/micro-80-cpm @ 58eef422
+  (bin/ccp,bdos,bios,term + com/) и размещён в банках 0 и 1 квазидиска.
+- 32-байтовый загрузчик в RAM (0000) копирует банк 0 в основную карту через стековые циклы → «A>».
+- `tests/test_cpm_boot.py` — 54/54: сценарии DIR, DUMP CH.COM, ROMDISK, PWRETOOL; возврат к «A>».
+
+### Исправления
+- `i8080_emulator.py`: `reset()` сбрасывает `io_ports` только для автономного эмулятора (без шины).
+- `i8080_ci/main_window.py`, `i8080_ci/headless_host.py`: `load_profile` сеет `mem_data` из всех регионов ДО замены RAM.
+
+**Тесты:** test_cpm_boot 54/54, test_quasi_disk 84/84; регрессия run_tests.py — 0 провалов.
+
+"""
+
+# --- NOTES.md ---
+with open("NOTES.md", encoding='utf-8') as f:
+    lines = f.readlines()
+
+# 1) строка статуса после «Загрузка CP/M»
+out = []
+inserted = False
+for line in lines:
+    out.append(line)
+    if not inserted and line.lstrip().startswith("| **Загрузка CP/M**"):
+        out.append(TAPE_ROW)
+        inserted = True
+assert inserted, "не найдена строка статуса «Загрузка CP/M»"
+text = "".join(out)
+
+# 2) раздел 12 в конец
+if not text.endswith("\n"):
+    text += "\n"
+text += SECTION_12
+with open("NOTES.md", "w", encoding='utf-8') as f:
+    f.write(text)
+print("OK: NOTES.md — строка статуса + раздел 12")
+
+# --- CHANGES.md ---
+with open("CHANGES.md", encoding='utf-8') as f:
+    clines = f.readlines()
+out = []
+inserted = False
+for line in clines:
+    if not inserted and line.startswith("## v2.1."):
+        out.append(CHANGES_ENTRY)
+        inserted = True
+    out.append(line)
+assert inserted, "не найдена первая запись «## v2.1.» в CHANGES.md"
+with open("CHANGES.md", "w", encoding='utf-8') as f:
+    f.writelines(out)
+print("OK: CHANGES.md — запись Unreleased добавлена")
 ```
 <!-- END FILE: _update_docs.py -->
 
@@ -8819,6 +14457,30 @@ print(f"{'='*50}")
 ```
 <!-- END FILE: _upload_release2.py -->
 
+### `_verify_cat.py` (17 строк)
+
+<!-- FILE: _verify_cat.py -->
+```python
+# -*- coding: utf-8 -*-
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+img = open("images/micro80_cpm.img", "rb").read()
+CAT = 0x1800
+print("Catalog slots (every 128B block, first 32B entry):")
+for i in range(16):
+    off = CAT + i * 128
+    e = img[off:off+32]
+    if all(x == 0 for x in e):
+        print("  block %2d @%04X: (empty)" % (i, off))
+    else:
+        nm = e[1:9].decode('ascii','replace').rstrip()
+        ex = e[9:12].decode('ascii','replace').rstrip()
+        rc = e[13]
+        alv = e[14]
+        print("  block %2d @%04X: %s.%s rc=%02X alv0=%d" % (i, off, nm, ex, rc, alv))
+```
+<!-- END FILE: _verify_cat.py -->
+
 ### `_verify_fixes.py` (43 строк)
 
 <!-- FILE: _verify_fixes.py -->
@@ -8868,6 +14530,126 @@ print("\n=== MAIN WINDOW RETRANSLATE CALL ===")
 print(mw[max(0,idx3-100):idx3+200])
 ```
 <!-- END FILE: _verify_fixes.py -->
+
+### `_verify_profiles.py` (15 строк)
+
+<!-- FILE: _verify_profiles.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Verify radio86rk + micro80 profiles load with layouts."""
+import sys
+sys.stdout.reconfigure(encoding="utf-8")
+from modules.system import ComputerSystem
+from modules.io.keyboard8x8 import Keyboard8x8
+
+for prof, first in (("radio86rk", "1"), ("micro80", "0")):
+    sys_ = ComputerSystem()
+    sys_.load_profile(prof)
+    kb = [d for d in sys_.devices.values() if isinstance(d, Keyboard8x8)]
+    assert kb, "%s: no Keyboard8x8" % prof
+    k0 = kb[0].keymap.get((0, 0))
+    assert k0 is not None and k0[0] == first, "%s: keymap[0,0]=%r" % (prof, k0)
+    print("VERIFY OK: %s -> keymap[0,0]=%r, клавиш=%d" % (prof, k0, len(kb[0].keymap)))
+```
+<!-- END FILE: _verify_profiles.py -->
+
+### `_verify_tape.py` (45 строк)
+
+<!-- FILE: _verify_tape.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Проверка: оба профиля Микро-80 загружаются, устройство tape создано и работает."""
+import io, sys
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+import os
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+from PySide6.QtWidgets import QApplication
+_app = QApplication.instance() or QApplication([])
+from modules.system import ComputerSystem
+
+for prof in ("micro80_cpm", "micro80"):
+    P(f"=== Профиль {prof} ===")
+    s = ComputerSystem()
+    s.load_profile(prof)
+    devs = s.devices
+    P(f"  устройства: {sorted(devs.keys())}")
+    assert "Tape" in devs, f"устройство Tape отсутствует в {prof}"
+    tape = devs["Tape"]
+    P(f"  Tape: base_port=0x{tape.base_port:02X}, port_count={tape.port_count}, loopback={tape.loopback}")
+    assert tape.base_port == 0x01, "Tape base_port != 0x01"
+    # Регистрация на шине: порт 0x01 должен вести к Tape
+    assert 0x01 in s.bus.io_devices, f"порт 0x01 не зарегистрирован в {prof}"
+    assert s.bus.io_devices[0x01] is tape, f"порт 0x01 ведёт не к Tape в {prof}"
+    # Инверсия диапазона портов: 0x01 -> 0x01 (однопортовое устройство)
+    inv = s.bus._port_invert_map.get(0x01, None)
+    P(f"  _port_invert_map[0x01] = {inv}")
+    # IO-тест через шину: запись/чтение порта 0x01
+    before = len(tape.raw_bits)
+    s.bus.io_write(0x01, 0x01)   # OUT: фаза 1 (бит=1)
+    s.bus.io_write(0x01, 0x01)   # OUT: фаза 2 (бит данных=1) -> loopback в reader
+    assert len(tape.raw_bits) == before + 2, "OUT 01H не захвачен"
+    r = s.bus.io_read(0x01)      # IN: данные+фронт
+    P(f"  IO-тест: raw_bits={len(tape.raw_bits)}, первое чтение IN 01H = 0x{r:02X}")
+    assert isinstance(r, int) and 0 <= r <= 3, "чтение IN 01H вне диапазона (бит0=данные, бит1=фронт)"
+    # Декодирование перфорации
+    dec = tape.decode_punch()
+    P(f"  decode_punch: {len(dec)} байт; первые: {dec[:4].hex(' ') if dec else '(пусто)'}")
+    P(f"  {prof}: OK\n")
+
+P("=== Все проверки пройдены ===")
+```
+<!-- END FILE: _verify_tape.py -->
+
+### `_verify_tape_hier.py` (39 строк)
+
+<!-- FILE: _verify_tape_hier.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Проверка иерархии: tape подключён к PPI (как клавиатура) в обоих профилях."""
+import sys, os
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: print(*a, flush=True)
+from PySide6.QtWidgets import QApplication
+_app = QApplication.instance() or QApplication([])
+from modules.system import ComputerSystem
+
+for prof in ("micro80_cpm", "micro80"):
+    P(f"=== {prof} ===")
+    s = ComputerSystem()
+    s.load_profile(prof)
+    devs = s.devices
+    tape = devs["Tape"]
+    ppi = devs["PPI"]
+    kbd = devs["Keyboard"]
+    # Иерархия: tape связан с PPI (как keyboard)
+    assert getattr(tape, "_ppi", None) is ppi, "tape._ppi не указывает на PPI"
+    P(f"  Tape._ppi -> {tape._ppi.name} (иерархия установлена)")
+    P(f"  Keyboard._ppi -> {getattr(kbd, '_ppi', None).name if getattr(kbd, '_ppi', None) else None}")
+    # Порт tape зарегистрирован и работает
+    assert s.bus.io_devices.get(0x01) is tape, "порт 0x01 не ведёт к Tape"
+    inv = s.bus._port_invert_map.get(0x01, None)
+    P(f"  Tape: base_port=0x{tape.base_port:02X}, инверсия 0x01->{inv}, get_state={tape.get_state()}")
+    # IO-тест через шину
+    n0 = len(tape.raw_bits)
+    s.bus.io_write(0x01, 0x01); s.bus.io_write(0x01, 0x01)
+    assert len(tape.raw_bits) == n0 + 2, "OUT 01H не захвачен"
+    r = s.bus.io_read(0x01)
+    P(f"  IO-тест: raw_bits={len(tape.raw_bits)}, IN 01H=0x{r:02X}")
+    P(f"  {prof}: OK\n")
+
+P("=== Иерархия tape->PPI подтверждена в обоих профилях ===")
+```
+<!-- END FILE: _verify_tape_hier.py -->
 
 ### `_wait_linux_build.py` (114 строк)
 
@@ -10172,7 +15954,7 @@ if __name__ == "__main__":
 ```
 <!-- END FILE: i8080_CI.py -->
 
-### `i8080_emulator.py` (2000 строк)
+### `i8080_emulator.py` (2030 строк)
 
 <!-- FILE: i8080_emulator.py -->
 ```python
@@ -10279,7 +16061,12 @@ class I8080Emulator(QObject):
         self.halted = False
         self.interrupts_enabled = False
         self.cycles = 0
-        self.io_ports = {}  # ← Добавлено: сброс IO-портов
+        # Сброс IO-портов: только для автономного эмулятора (без шины системы).
+        # При подключении к системе io_ports — это _IOPortsAdapter (мост к шине);
+        # его затирание пустым dict разорывает связь OUT/IN с устройствами
+        # (например, маска банков квазидиска на порту 40H перестанет обновляться).
+        if getattr(self, 'memory_bus', None) is None:
+            self.io_ports = {}
         self.state_changed.emit()
         # === WAIT-сигнал (итерация 10.3) ===
         self.wait_signal = False
@@ -10383,18 +16170,39 @@ class I8080Emulator(QObject):
             self.memory[addr] = value & 0xFF
             self.memory[addr+1] = (value >> 8) & 0xFF
             
+    def _stack_read_byte(self, addr: int) -> int:
+        """Чтение байта в стековом цикле (СТК).
+
+        Если на шине включена стековая маршрутизация (квазидиск), доступ уходит
+        в банк; иначе ведёт себя точь-в-точь как read_byte (поведение по умолч.).
+        """
+        bus = self.memory_bus
+        if (bus is not None and getattr(bus, "stack_cycle_routing_enabled", False)
+                and hasattr(bus, "read_stack")):
+            return bus.read_stack(addr)
+        return self.read_byte(addr)
+
+    def _stack_write_byte(self, addr: int, value: int) -> None:
+        """Запись байта в стековом цикле (СТК). Зеркально _stack_read_byte."""
+        bus = self.memory_bus
+        if (bus is not None and getattr(bus, "stack_cycle_routing_enabled", False)
+                and hasattr(bus, "write_stack")):
+            bus.write_stack(addr, value)
+        else:
+            self.write_byte(addr, value)
+
     def push(self, value: int) -> None:
         """Поместить слово в стек"""
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, (value >> 8) & 0xFF)
+        self._stack_write_byte(self.sp, (value >> 8) & 0xFF)
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, value & 0xFF)
+        self._stack_write_byte(self.sp, value & 0xFF)
         
     def pop(self) -> int:
         """Извлечь слово из стека"""
-        low = self.read_byte(self.sp)
+        low = self._stack_read_byte(self.sp)
         self.sp = (self.sp + 1) & 0xFFFF
-        high = self.read_byte(self.sp)
+        high = self._stack_read_byte(self.sp)
         self.sp = (self.sp + 1) & 0xFFFF
         return (high << 8) | low
         
@@ -10670,10 +16478,10 @@ class I8080Emulator(QObject):
             
         # XTHL
         elif opcode == 0xE3:
-            low = self.read_byte(self.sp)
-            high = self.read_byte(self.sp + 1)
-            self.write_byte(self.sp, self.l)
-            self.write_byte(self.sp + 1, self.h)
+            low = self._stack_read_byte(self.sp)
+            high = self._stack_read_byte(self.sp + 1)
+            self._stack_write_byte(self.sp, self.l)
+            self._stack_write_byte(self.sp + 1, self.h)
             self.l = low
             self.h = high
             
@@ -11222,13 +17030,17 @@ class I8080Emulator(QObject):
         return False
         
     def run(self, max_instructions: int = 10000) -> None:
+        # Пакетное выполнение: silent=True (без emit на каждую инструкцию —
+        # иначе GUI-подписчик state_changed вызывает UI-обновление на инструкцию),
+        # один state_changed в конце (аналог run_to).
         self.running = True
         instructions_executed = 0
         while self.running and instructions_executed < max_instructions:
-            if not self.execute_instruction():
+            if not self.execute_instruction(silent=True):
                 break
             instructions_executed += 1
         self.running = False
+        self.state_changed.emit()
         return instructions_executed
         
     def stop(self) -> None:
@@ -11570,9 +17382,9 @@ class I8080Emulator(QObject):
 
         # Сохраняем текущий PC в стек (как при CALL)
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, (self.pc >> 8) & 0xFF)
+        self._stack_write_byte(self.sp, (self.pc >> 8) & 0xFF)
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, self.pc & 0xFF)
+        self._stack_write_byte(self.sp, self.pc & 0xFF)
 
         # Определяем адрес перехода по вектору
         if 0xC7 <= vector <= 0xFF and (vector & 0x07) == 0x07:
@@ -13893,7 +19705,7 @@ print(f"Tables: {body_html.count('<table>')}")
 ```
 <!-- END FILE: md2html.py -->
 
-### `run_tests.py` (100 строк)
+### `run_tests.py` (101 строк)
 
 <!-- FILE: run_tests.py -->
 ```python
@@ -13924,6 +19736,7 @@ unit_tests = [
     'tests/test_i8279.py', 'tests/test_integration_full.py', 'tests/test_interrupts.py',
     'tests/test_librarian_and_linker_resolving.py',
     'tests/test_memory_bus.py', 'tests/test_memory_models.py',
+    'tests/test_cpm_boot.py', 'tests/test_quasi_disk.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
     'tests/test_wait_signals.py', 'tests/test_8085.py',
@@ -13946,7 +19759,7 @@ for test_file in unit_tests:
         result = subprocess.run(
             [sys.executable, test_file],
             capture_output=True, text=True, encoding='utf-8', errors='replace',
-            timeout=60, env=env
+            timeout=120, env=env  # 120s: integration tests (CP/M boot+DIR+DUMP ~70s) fit with margin
         )
         output = result.stdout + result.stderr
         
@@ -14006,8 +19819,8 @@ for f, p, fl, s in results:
 ```python
 """Project version and build information."""
 
-__version__ = "2.1.15"
-__build__ = "20261023"
+__version__ = "2.1.16"
+__build__ = "20261111"
 __app_name__ = "i8080-5 CI"
 
 def get_version_string():
@@ -22933,7 +28746,7 @@ class I8080Disassembler:
 ```
 <!-- END FILE: i8080_ci/disassembler.py -->
 
-### `i8080_ci/headless_host.py` (316 строк)
+### `i8080_ci/headless_host.py` (324 строк)
 
 <!-- FILE: i8080_ci/headless_host.py -->
 ```python
@@ -23135,7 +28948,15 @@ class HeadlessHost:
         self.system.connect_cpu(self.emulator)
         self.memory_bus = self.system.bus
 
-        # Заменяем RAM из TOML на RAM с mem_data
+        # Заменяем RAM из TOML на RAM с mem_data. Сначала переносим в mem_data
+        # содержимое ВСЕХ регионов профиля (RAM с загрузчиком из file= и ROM с
+        # монитором), иначе профильный RAMfile= теряется при замене и старт уходит
+        # сразу на монитор (PC=F800) вместо загрузчика (PC=0000).
+        self.mem_data.clear()
+        for region in self.memory_bus.memory_regions:
+            if hasattr(region, 'data'):
+                for addr, byte in region.data.items():
+                    self.mem_data[addr] = byte
         self.memory_bus.memory_regions = [
             r for r in self.memory_bus.memory_regions
             if not isinstance(r, RAMRegion)
@@ -23324,7 +29145,7 @@ class IntelHex:
 ```
 <!-- END FILE: i8080_ci/intelhex.py -->
 
-### `i8080_ci/main_window.py` (4203 строк)
+### `i8080_ci/main_window.py` (4211 строк)
 
 <!-- FILE: i8080_ci/main_window.py -->
 ```python
@@ -26247,7 +32068,7 @@ class MainWindow(QMainWindow):
         self._save_reg_prev_values()
 
         # === ВЫПОЛНЯЕМ ПАКЕТ ИНСТРУКЦИЙ ===
-        INSTRUCTIONS_PER_TICK = MAX_SPEED_INSTRUCTIONS_PER_TICK if max_speed else 300
+        INSTRUCTIONS_PER_TICK = MAX_SPEED_INSTRUCTIONS_PER_TICK if max_speed else 1500
         executed = 0
         stopped = False
         for _ in range(INSTRUCTIONS_PER_TICK):
@@ -27408,8 +33229,16 @@ class MainWindow(QMainWindow):
             # Обновляем ссылку на шину в MainWindow
             self.memory_bus = self.system.bus
 
-            # Заменяем RAM из TOML на RAM с mem_data
+            # Заменяем RAM из TOML на RAM с mem_data. Сначала переносим в mem_data
+            # содержимое ВСЕХ регионов профиля (RAM с загрузчиком из file= и ROM с
+            # монитором), иначе при замене профильный RAMfile= теряется и старт
+            # уходит сразу на монитор (PC=F800) вместо загрузчика (PC=0000).
             from modules.memory import RAMRegion
+            self.mem_data.clear()
+            for region in self.memory_bus.memory_regions:
+                if hasattr(region, 'data'):
+                    for addr, byte in region.data.items():
+                        self.mem_data[addr] = byte
             self.memory_bus.memory_regions = [
                 r for r in self.memory_bus.memory_regions
                 if not isinstance(r, RAMRegion)
@@ -29054,7 +34883,7 @@ from .system import ComputerSystem
 ```
 <!-- END FILE: modules/__init__.py -->
 
-### `modules/system.py` (496 строк)
+### `modules/system.py` (508 строк)
 
 <!-- FILE: modules/system.py -->
 ```python
@@ -29255,6 +35084,14 @@ class ComputerSystem:
                     input_port = dev_config.get("input_port", 1)
                     kbd.connect_to_ppi(ppi, output_port, input_port)
 
+            # === Ленточный интерфейс (та же PPI-система ввода-вывода, что и клавиатуру) ===
+            if dev_type == "tape":
+                ppi_name = dev_config.get("ppi_device", "PPI")
+                ppi = self.devices.get(ppi_name)
+                tape = self.devices.get(dev_name)
+                if ppi and tape:
+                    tape.connect_to_ppi(ppi)
+
             # === Контроллер клавиатуры ===
             if dev_type == "keyboard8279":
                 i8279_name = dev_config.get("i8279_device", "KBD")
@@ -29340,6 +35177,10 @@ class ComputerSystem:
         # Шрифт знакогенератора (для CRT)
         if "font_file" in config and hasattr(device, 'load_font_from_file'):
             device.load_font_from_file(config["font_file"])
+
+        # Файл раскладки клавиатуры 8×8 (keyboard8x8): внешняя матрица раскладки
+        if "layout_file" in config and hasattr(device, 'load_layout'):
+            device.load_layout(config["layout_file"])
 
     # =============================================
     # СБРОС
@@ -29569,7 +35410,7 @@ from .system_profiles import SYSTEM_PROFILES, get_profile, get_profile_names
 ```
 <!-- END FILE: modules/config/__init__.py -->
 
-### `modules/config/device_config.py` (469 строк)
+### `modules/config/device_config.py` (507 строк)
 
 <!-- FILE: modules/config/device_config.py -->
 ```python
@@ -29772,6 +35613,8 @@ class DeviceFactory:
         "i16550": 8,            # UART: 8 регистров
         "ch376s": 2,            # USB: Data + Command
         "cf_ide": 8,            # CF IDE: 8 портов
+        "quasi_disk": 1,         # Квазидиск Микро-80: 1 порт маски (40H)
+        "tape": 1,              # Ленточный интерфейс Микро-80: 1 порт ленты (01H)
         "lcd1602": 2,           # LCD: Data + Control
         "lcd2004": 2,           # LCD: Data + Control
         "tft8080": 2,           # TFT: 2 порта
@@ -29818,6 +35661,12 @@ class DeviceFactory:
                 device.video_addr = dev_config["video_addr"]
             cls._apply_optional_params(device, dev_config,
                                        ("width", "height", "planes", "bit0_left"))
+
+        # === Параметры квазидиска Микро-80: предзагрузка образа CP/M в банк ===
+        if device is not None and dev_type == "quasi_disk":
+            if "file" in dev_config:
+                device.load_bank_file(0, dev_config["file"])
+                device.load_bank_file(1, dev_config["file"])
 
         # === ОБЩИЙ блок загрузки знакогенератора ===
         # Теперь охватывает и 8275/8276, и discrete_video
@@ -29892,6 +35741,12 @@ class DeviceFactory:
             elif dev_type == "cf_ide":
                 from modules.io.cf_ide import CFIDE
                 return CFIDE(base_port=base_port, name=name)
+            elif dev_type == "quasi_disk":
+                from modules.io.quasi_disk import QuasiDisk
+                return QuasiDisk(base_port=base_port, name=name)
+            elif dev_type == "tape":
+                from modules.io.tape import TapePort
+                return TapePort(base_port=base_port, name=name)
             elif dev_type == "ch376s":
                 from modules.io.ch376s import CH376S
                 return CH376S(base_port=base_port, name=name)
@@ -29945,7 +35800,10 @@ class DeviceFactory:
 
         if mem_type == "ram":
             from modules.memory.memory_bus import RAMRegion
-            return RAMRegion(start, end, name=name)
+            data = None
+            if file_path:
+                data = cls._load_ram_file(file_path, start, end)
+            return RAMRegion(start, end, data=data, name=name)
         elif mem_type == "rom":
             from modules.memory.memory_bus import ROMRegion
             data = {}
@@ -30039,6 +35897,27 @@ class DeviceFactory:
                 rom_data = f.read()
             for i, byte in enumerate(rom_data):
                 data[start_addr + i] = byte
+        except OSError:
+            pass
+        return data
+
+    @staticmethod
+    def _load_ram_file(path: str, start_addr: int, end_addr: int) -> dict:
+        """Загрузить бинарный образ в начальное содержимое RAM-региона.
+
+        Байты размещаются по адресам start_addr+i; байты за пределами
+        региона (start_addr..end_addr) пропускаются. При ошибке чтения
+        возвращается пустой dict (RAM без начального образа).
+        """
+        data = {}
+        try:
+            with open(path, 'rb') as f:
+                blob = f.read()
+            for i, byte in enumerate(blob):
+                addr = start_addr + i
+                if addr > end_addr:
+                    break
+                data[addr] = byte
         except OSError:
             pass
         return data
@@ -30730,7 +36609,7 @@ class BitmapVideo:
 ```
 <!-- END FILE: modules/io/bitmap_video.py -->
 
-### `modules/io/cf_ide.py` (482 строк)
+### `modules/io/cf_ide.py` (523 строк)
 
 <!-- FILE: modules/io/cf_ide.py -->
 ```python
@@ -30741,7 +36620,7 @@ CF IDE — CompactFlash в режиме ATA/IDE.
 Особенности для i8080:
 - Шина данных 8 бит (16-битные регистры читаются по 2 байта)
 - Режим 8-bit PIO для совместимости
-- LBA-адресация (без CHS)
+- LBA-адресация + CHS-геометрия (255/63) для совместимости
 
 Регистры (8 портов, base_port + offset):
   offset 0: Data (16-bit, читается как 2 байта LSB/MSB)
@@ -30759,6 +36638,7 @@ CF IDE — CompactFlash в режиме ATA/IDE.
   0x21: READ SECTORS (без прерывания)
   0x30: WRITE SECTORS (с прерыванием)
   0x31: WRITE SECTORS (без прерывания)
+  0x03: SET FEATURES (NOP=0x00, write-protect=0x05)
 
 Статусные биты (Status Register):
   Bit 7: BSY  — занят
@@ -30779,6 +36659,7 @@ class CFIDE(IODevice):
     CMD_READ_SECTORS_NI = 0x21  # без прерывания
     CMD_WRITE_SECTORS   = 0x30  # с прерыванием
     CMD_WRITE_SECTORS_NI = 0x31  # без прерывания
+    CMD_SET_FEATURES      = 0x03  # SET FEATURES
 
     # Биты статуса
     STATUS_BSY  = 0x80  # Занят
@@ -30830,6 +36711,7 @@ class CFIDE(IODevice):
         self._pending_irq = False
         self.on_wait = None  # Callback для WAIT-сигнала
         self.emulate_delay = False  # по умолчанию задержка выключена
+        self.write_protected = False  # SET FEATURES: write-protect
 
     # =============================================
     # РАБОТА С ОБРАЗОМ ДИСКА
@@ -30996,6 +36878,8 @@ class CFIDE(IODevice):
             self._cmd_read_sectors()
         elif self.command in (self.CMD_WRITE_SECTORS, self.CMD_WRITE_SECTORS_NI):
             self._cmd_write_sectors()
+        elif self.command == self.CMD_SET_FEATURES:
+            self._cmd_set_features()
         else:
             self.error_reg = self.ERROR_ABRT
             self.status = self.STATUS_DRDY | self.STATUS_ERR
@@ -31017,6 +36901,7 @@ class CFIDE(IODevice):
 
     def _cmd_identify(self):
         """IDENTIFY DEVICE (0xEC)"""
+        import os
         # Формируем Identify данные (512 байт)
         identify_data = [0x00] * 512
 
@@ -31024,9 +36909,24 @@ class CFIDE(IODevice):
         identify_data[0] = 0x84  # Fixed device, non-removable
         identify_data[1] = 0x8A
 
-        # Words 1-2: Number of logical cylinders (не используется в LBA)
-        identify_data[2] = 0x00
-        identify_data[3] = 0x00
+        # === CHS-геометрия (совместимость с FDISK/BIOS) ===
+        heads = 255
+        sectors_per_track = 63
+        sectors_per_cylinder = heads * sectors_per_track
+        cylinders = (self.total_sectors + sectors_per_cylinder - 1) // sectors_per_cylinder
+        cyl_max = cylinders - 1 if cylinders > 0 else 0
+
+        # Words 1-2: Number of logical cylinders (max = cylinders-1)
+        identify_data[2] = cyl_max & 0xFF
+        identify_data[3] = (cyl_max >> 8) & 0xFF
+
+        # Word 6: Number of heads
+        identify_data[12] = heads & 0xFF
+        identify_data[13] = (heads >> 8) & 0xFF
+
+        # Words 26-27: Sectors per track
+        identify_data[52] = sectors_per_track & 0xFF
+        identify_data[53] = (sectors_per_track >> 8) & 0xFF
 
         # Word 49: Capabilities (LBA supported)
         identify_data[98] = 0x02  # LBA supported
@@ -31048,8 +36948,12 @@ class CFIDE(IODevice):
         for i, ch in enumerate(fw[:8]):
             identify_data[46 + i] = ord(ch)
 
-        # Words 10-19: Serial number (20 символов)
-        serial = "12345678901234567890"
+        # Words 10-19: Serial number (20 символов) — имя файла без пути
+        if self.disk_file:
+            serial = os.path.basename(self.disk_file)
+        else:
+            serial = "NO-DISK"
+        serial = serial[:20].ljust(20)
         for i, ch in enumerate(serial[:20]):
             identify_data[20 + i] = ord(ch)
 
@@ -31087,6 +36991,12 @@ class CFIDE(IODevice):
         if count == 0:
             count = 256
 
+        # Проверяем write-protect
+        if self.write_protected:
+            self.error_reg = self.ERROR_ABRT
+            self.status = self.STATUS_DRDY | self.STATUS_ERR
+            return
+
         # Проверяем границы
         if lba + count > self.total_sectors:
             self.error_reg = self.ERROR_IDNF
@@ -31099,6 +37009,16 @@ class CFIDE(IODevice):
         self.data_direction = 'write'
         self.data_count = count
         self.status = self.STATUS_DRDY | self.STATUS_DRQ
+
+    def _cmd_set_features(self):
+        """SET FEATURES (0x03) — NOP или write-protect toggle"""
+        feat = self.features_reg
+        if feat == 0x00:
+            pass  # NOP
+        elif feat == 0x05:
+            self.write_protected = not self.write_protected
+        self.status = self.STATUS_DRDY
+        self._start_operation(30, self.STATUS_DRDY, generate_irq=False)
 
     def _complete_write(self):
         """Завершение записи сектора"""
@@ -37167,7 +43087,7 @@ class Keyboard8279Adapter:
 ```
 <!-- END FILE: modules/io/keyboard8279_adapter.py -->
 
-### `modules/io/keyboard8x8.py` (213 строк)
+### `modules/io/keyboard8x8.py` (334 строк)
 
 <!-- FILE: modules/io/keyboard8x8.py -->
 ```python
@@ -37187,6 +43107,8 @@ class Keyboard8279Adapter:
 
 # Раскладка Радио-86РК (набор 1 / набор 2)
 # Формат: (строка, столбец): (символ_набор1, символ_набор2)
+from collections import deque  # очередь нажатых клавиш (FIFO) для виджета
+
 RADIO86RK_KEYMAP = {
     # Строка 0: цифры и знаки
     (0, 0): ('1', '!'),
@@ -37280,6 +43202,9 @@ class Keyboard8x8:
         self.matrix = [[False] * 8 for _ in range(8)]
         # Текущая выбранная строка (устанавливается через выходной порт)
         self.current_row = 0
+        # Выбранные строки (список) для объединения столбцов.
+        # По умолчанию — все строки (пока CPU не выбрал конкретную).
+        self._selected_rows = list(range(8))
         # Раскладка
         self.keymap = dict(RADIO86RK_KEYMAP)
         # Состояние АР2 (аналог Shift)
@@ -37288,6 +43213,11 @@ class Keyboard8x8:
         self._ppi = None
         self._output_port = 0  # Порт выбора строки
         self._input_port = 1   # Порт чтения столбцов
+        # Очередь нажатых клавиш (FIFO) — источник истины о порядке нажатий.
+        # Виджет подаёт гостю головку очереди (её столбец в выбранной строке),
+        # а не мгновенное состояние матрицы: нажатия между сканами гостя не теряются.
+        self._key_queue = deque()   # ожидающие нажатия (row, col), FIFO
+        self._queue_max = 256       # ограниченный размер очереди (защита от переполнения)
     
     def connect_to_ppi(self, ppi, output_port=0, input_port=1):
         """Подключить клавиатуру к 8255.
@@ -37305,9 +43235,21 @@ class Keyboard8x8:
         
         def on_port_change(port_num, value):
             if port_num == self._output_port:
-                # Изменилась выбранная строка
-                self.current_row = value & 0x07
+                # Изменился выбор строки. Поддержка двух соглашений:
+                #  - active-low one-hot (Микро-80 монитор: FE,FD,FB,F7,EF,DF,BF,7F
+                #    -> строки 0..7; бит N = 0 выбирает строку N);
+                #  - 0x00 -> все строки (статус «любая клавиша», GetKeyboardStatus).
+                self._selected_rows = self._decode_selected_rows(value)
+                self.current_row = self._selected_rows[0]
                 self._update_input_port()
+                # Клавиша «доставлена», когда гость выбрал конкретную строку
+                # головки (one-hot выбор = сканирование, вернёт символ). Выбор
+                # «все строки» (0x00, GetKeyboardStatus) — только статус, без
+                # расхода. Так нажатия во время задержек гостя не теряются, а
+                # каждая клавиша даётся ровно один раз (без повторного эха).
+                if self._key_queue and len(self._selected_rows) == 1:
+                    if self._selected_rows[0] == self._key_queue[0][0]:
+                        self._key_queue.popleft()
             if original_callback:
                 original_callback(port_num, value)
         
@@ -37315,11 +43257,37 @@ class Keyboard8x8:
         # Первоначальное обновление
         self._update_input_port()
     
+    def _decode_selected_rows(self, value):
+        """Декодировать выбор строк из значения выходного порта.
+
+        Активный уровень — низкий: бит N = 0 выбирает строку N (one-hot).
+        value == 0x00 (все биты нулевые) -> выбраны все строки (статус любой
+        клавиши). value == 0xFF (нет нулевых бит) -> допустимое соглашение
+        «все строки». Возвращает список индексов строк 0..7.
+        """
+        rows = [r for r in range(8) if not (value >> r) & 1]
+        if not rows:            # 0xFF: нет явного выбора -> все строки
+            rows = list(range(8))
+        return rows
+
     def _update_input_port(self):
-        """Обновить данные на входном порте 8255"""
+        """Обновить данные на входном порте 8255.
+
+        Столбец = 0, если нажата клавиша хотя бы в одной выбранной строке
+        (побитовое И результатов scan_row: бит столбца обнуляется, если его
+        обнулил хоть один выбранный ряд).
+        """
         if self._ppi is None:
             return
-        col_data = self.scan_row(self.current_row)
+        # Очередь нажатий — единственный источник подачи: подаём головку
+        # очереди (её столбец), когда её строка выбрана гостем, иначе «пусто».
+        # Матрица хранит физическое состояние (get_state/shift), но подача идёт
+        # из очереди — каждое нажатие даётся ровно один раз, порядок сохранён.
+        if self._key_queue:
+            head_row, head_col = self._key_queue[0]
+            col_data = (0xFF & ~(1 << head_col)) if head_row in self._selected_rows else 0xFF
+        else:
+            col_data = 0xFF
         self._ppi.set_external_input(self._input_port, col_data)
     
     def scan_row(self, row):
@@ -37336,7 +43304,10 @@ class Keyboard8x8:
     def press_key(self, row, col):
         """Нажать клавишу"""
         if 0 <= row < 8 and 0 <= col < 8:
-            self.matrix[row][col] = True
+            # Дедуп автоповтора: клавиша уже нажата — не ставим дубль в очередь.
+            if not self.matrix[row][col]:
+                self.matrix[row][col] = True
+                self._enqueue_key(row, col)  # поставить нажатие в очередь (FIFO)
             # АР2 (строка 4, столбец 7)
             if row == 4 and col == 7:
                 self.shift_active = True
@@ -37345,6 +43316,9 @@ class Keyboard8x8:
     def release_key(self, row, col):
         """Отпустить клавишу"""
         if 0 <= row < 8 and 0 <= col < 8:
+            # Отпускание снимает только физическое состояние матрицы; клавиша
+            # остаётся в очереди, пока гость её не считает (consume-on-detect),
+            # поэтому нажатие во время задержки гостя не теряется.
             self.matrix[row][col] = False
             if row == 4 and col == 7:
                 self.shift_active = False
@@ -37355,9 +43329,23 @@ class Keyboard8x8:
         for r in range(8):
             for c in range(8):
                 self.matrix[r][c] = False
+        self._key_queue.clear()  # очистить очередь нажатий
         self.shift_active = False
         self._update_input_port()
     
+    def _enqueue_key(self, row, col):
+        """Поставить нажатие в очередь с ограничением размера (FIFO)."""
+        self._key_queue.append((row, col))
+        if len(self._key_queue) > self._queue_max:
+            self._key_queue.popleft()  # переполнение — отбросить самое старое
+
+    def _consume_key(self, row, col):
+        """Убрать нажатие из очереди: головку — сразу, иначе первое совпадение."""
+        if self._key_queue and self._key_queue[0] == (row, col):
+            self._key_queue.popleft()
+        elif (row, col) in self._key_queue:
+            self._key_queue.remove((row, col))
+
     def get_char_at(self, row, col):
         """Получить символ по координатам"""
         entry = self.keymap.get((row, col))
@@ -37365,6 +43353,58 @@ class Keyboard8x8:
             return entry[1] if self.shift_active else entry[0]
         return ' '
     
+    def load_layout(self, path):
+        """Загрузить раскладку 8×8 из внешнего файла (JSON или TOML).
+
+        Формат JSON: {"name": str, "keys": {"row,col": ["set1", "set2"], ...}}
+        Формат TOML: [keys] с ключами "row,col" = ["set1", "set2"].
+        set1/set2 — символы набора 1 (без Shift) и набора 2 (со Shift).
+        Контрольные символы задаются escape-последовательностями парсера
+        (\\b, \\t, \\r, \\u001b) — JSON/TOML декодируют их автоматически.
+        Возвращает имя раскладки (str) или None при ошибке.
+        """
+        import json
+        try:
+            with open(path, encoding='utf-8') as f:
+                raw = f.read()
+        except (OSError, UnicodeDecodeError):
+            return None
+        if path.endswith('.toml'):
+            try:
+                import tomllib
+                data = tomllib.loads(raw)
+            except Exception:
+                return None
+        else:
+            try:
+                data = json.loads(raw)
+            except Exception:
+                return None
+        if not isinstance(data, dict):
+            return None
+        keys = data.get('keys', {})
+        new_map = {}
+        for k, v in keys.items():
+            try:
+                r_str, c_str = str(k).split(',')
+                r, c = int(r_str), int(c_str)
+            except (ValueError, AttributeError):
+                continue
+            if not (0 <= r < 8 and 0 <= c < 8):
+                continue
+            if isinstance(v, str):
+                v = [v, v]
+            if not isinstance(v, (list, tuple)) or not v:
+                continue
+            s1 = str(v[0]) if len(v) > 0 else ' '
+            s2 = str(v[1]) if len(v) > 1 else s1
+            new_map[(r, c)] = (s1, s2)
+        if new_map:
+            self.keymap = new_map
+            name = data.get('name')
+            return name if isinstance(name, str) else None
+        return None
+
     def get_state(self):
         """Состояние для отладки и окна устройства"""
         pressed = []
@@ -37378,6 +43418,7 @@ class Keyboard8x8:
             "type": "Keyboard 8x8 (Radio-86RK)",
             "base_port": "-",
             "current_row": self.current_row,
+            "queued_keys": len(self._key_queue),
             "shift_active": self.shift_active,
             "pressed_keys": ", ".join(pressed) if pressed else "(нет)",
             "ppi_device": self._ppi.name if self._ppi else "не подключён",
@@ -37644,6 +43685,312 @@ class LCD2004(LCD1602):
         return lines
 ```
 <!-- END FILE: modules/io/lcd2004.py -->
+
+### `modules/io/quasi_disk.py` (187 строк)
+
+<!-- FILE: modules/io/quasi_disk.py -->
+```python
+"""
+Квазидиск Микро-80 (электронный "квазидиск" из МПСиС №4, 1984).
+
+Аппаратная основа (docs/mpsis.md, эталон 58eef42):
+- Порт 40H (регистр DD1) хранит маску выбора банков дополнительной памяти.
+- При запуске в порт пишется FFH — доступ к дополнительной памяти запрещён
+  (docs/mpsis.md:25). После завершения операции к доп. памяти снова пишется FFH
+  (docs/mpsis.md:27, bios.asm ENDI0).
+- Нулевой бит в маске выбирает банк: FE→0, FD→1, FB→2, F7→3, EF→4, DF→5, BF→6,
+  7F→7. При сигнале СТК (стековый цикл) основной ОЗУ блокируется (БЛК ВЫХ),
+  разрешается соответствующий блок доп. памяти (РАЗР N) (docs/mpsis.md:27).
+- Блок — 64 КиБ ОЗУ; имитирует НГМД: 64 дорожки × 8 секторов × 128 байт
+  (docs/mpsis.md:29,33-39).
+
+Модель в симуляторе:
+- Восемь независимых банков по 64 КиБ (разрежённые dict-хранилища).
+- Стек-циклы (PUSH/POP/XTHL/CALL/RET/RST/прерывания) при выбранном банке идут
+  в банк; обычные чтения/записи и выборка инструкций — всегда в основную карту,
+  даже когда банк выбран (маршрутизация через MemoryBus.read_stack/write_stack).
+- Маска по умолчанию 0xFF (перенаправление выключено) — как при запуске ЭВМ.
+
+Соглашение симулятора (не выводится из аппаратуры): для масок с несколькими
+нулевыми битами аппаратное поведение в документации не описано; симулятор
+детерминированно выбирает банк с младшим нулевым битом. Зафиксировано как
+упрощение (NOTES.md).
+
+Reset: маска сбрасывается в 0xFF (перенаправление выкл.), содержимое банков
+СОХРАНЯЕТСЯ (квазидиск — энергонезависимое хранилище). Отдельно clear_banks().
+"""
+
+from .iodevice import IODevice
+from modules.memory.memory_bus import RAMRegion
+
+
+class QuasiDisk(IODevice):
+    """Восемь банков по 64 КиБ; порт 40H — маска выбора банка для стековых циклов."""
+
+    # Документированные маски (один нулевой бит → банк N). Справочно.
+    DOCUMENTED_MASKS = {
+        0xFE: 0, 0xFD: 1, 0xFB: 2, 0xF7: 3,
+        0xEF: 4, 0xDF: 5, 0xBF: 6, 0x7F: 7,
+        0xFF: None,  # перенаправление выключено
+    }
+
+    def __init__(self, base_port=0x40, name="QuasiDisk",
+                 num_banks=8, bank_size=0x10000):
+        super().__init__(base_port, 1, name)  # один порт маски (40H)
+        self.num_banks = num_banks
+        self.bank_size = bank_size
+        # Банки: разрежённое хранилище {offset: byte} на каждый банк
+        self.banks = [dict() for _ in range(num_banks)]
+        # Маска по умолчанию = FF (перенаправление выключено, как при запуске)
+        self.mask = 0xFF
+        # Представления банков для шины (read_stack/write_stack → region.read/write)
+        self.bank_views = [
+            RAMRegion(0x0000, bank_size - 1, data=self.banks[i],
+                      name=f"{name}_bank{i}")
+            for i in range(num_banks)
+        ]
+
+    # =============================================
+    # МАСКА / ВЫБОР БАНКА
+    # =============================================
+    def _bank_for_mask(self, mask):
+        """Вернуть индекс банка для маски либо None (перенаправление выключено).
+
+        Нулевые биты маски selects банков: бит N → банк N. Для маски без нулевых
+        битов (0xFF) перенаправление выключено. Для масок с несколькими нулевыми
+        битами (аппаратно не описано) выбирается младший нулевой бит — соглашение
+        симулятора (см. docstring модуля).
+        """
+        mask &= 0xFF
+        for bit in range(8):
+            if not (mask & (1 << bit)):
+                return bit % self.num_banks
+        return None  # маска 0xFF — нет нулевых битов → выключено
+
+    def select_bank_for_mask(self, mask):
+        """Публичный выбор банка по маске (для тестов/отладки)."""
+        return self._bank_for_mask(mask)
+
+    def set_mask(self, mask):
+        """Установить маску явно (без записи в порт)."""
+        self.mask = mask & 0xFF
+
+    def get_mask(self):
+        return self.mask
+
+    # =============================================
+    # МАРШРУТИЗАЦИЯ СТЕКОВЫХ ЦИКЛОВ (опционально подключается к шине)
+    # =============================================
+    def stack_bank_provider(self, addr, is_write=False):
+        """Провайдер для MemoryBus.enable_stack_bank_routing.
+
+        Вернуть Views банка, выбранного маской, либо None (→ основная карта).
+        """
+        bank = self._bank_for_mask(self.mask)
+        if bank is None:
+            return None
+        return self.bank_views[bank]
+
+    # =============================================
+    # IO-ПОРТ 40H
+    # =============================================
+    def io_write(self, port, value):
+        if port == self.base_port:
+            self.mask = value & 0xFF
+
+    def io_read(self, port):
+        # Чтение порта маски возвращает текущую маску (выбор симулятора;
+        # аппаратура — выходной порт, чтение в docs/mpsis.md не описано).
+        if port == self.base_port:
+            return self.mask & 0xFF
+        return 0xFF
+
+    # =============================================
+    # ПРЕДЗАПОЛНЕНИЕ / ДОСТУП К БАНКАМ (для тестов и загрузки образа)
+    # =============================================
+    def load_bank(self, bank, data):
+        """Загрузить данные в банк. data: bytes/list/или dict {offset: byte}."""
+        if not (0 <= bank < self.num_banks):
+            raise IndexError(f"Банк {bank} вне диапазона 0..{self.num_banks - 1}")
+        if isinstance(data, dict):
+            self.banks[bank] = dict(data)
+            # перепривязать представление
+            self.bank_views[bank].data = self.banks[bank]
+        else:
+            seq = list(data)
+            self.banks[bank] = {i: b for i, b in enumerate(seq)}
+            self.bank_views[bank].data = self.banks[bank]
+
+    def load_bank_file(self, bank, path):
+        """Прочитать образ из файла в банк (предзагрузка системы CP/M на квазидиск).
+
+        Файл загружается байт-в-байт с нулевого смещения банка; байты за пределами
+        размера банка пропускаются. При OSError банк остаётся пустым (профиль
+        загружается без образа — загрузчик найдёт в банке нули).
+        """
+        try:
+            with open(path, 'rb') as f:
+                data = f.read()
+        except OSError:
+            return
+        self.load_bank(bank, data[:self.bank_size])
+
+    def read_bank(self, bank, addr):
+        return self.banks[bank].get(addr & (self.bank_size - 1), 0x00)
+
+    def write_bank(self, bank, addr, value):
+        self.banks[bank][addr & (self.bank_size - 1)] = value & 0xFF
+
+    def read_sector(self, bank, sector_offset, size=128):
+        """Прочитать сектор (128 Б по умолчанию) из банка по смещению."""
+        return [self.read_bank(bank, sector_offset + i) for i in range(size)]
+
+    def write_sector(self, bank, sector_offset, data):
+        """Записать сектор (список байт) в банк по смещению."""
+        for i, b in enumerate(data):
+            self.write_bank(bank, sector_offset + i, b)
+
+    def clear_banks(self):
+        """Полная очистка банков (данные квазидиска теряются)."""
+        for i in range(self.num_banks):
+            self.banks[i] = {}
+            self.bank_views[i].data = self.banks[i]
+
+    # =============================================
+    # РЕГИСТРАЦИЯ / RESET / СОСТОЯНИЕ
+    # =============================================
+    def register_to_bus(self, bus):
+        """Зарегистрировать порт маски и включить стековую маршрутизацию (opt-in)."""
+        super().register_to_bus(bus)
+        bus.enable_stack_bank_routing(self.stack_bank_provider)
+
+    def reset(self):
+        """Сброс: маска → 0xFF (перенаправление выкл.), банки СОХРАНЯЮТСЯ."""
+        self.mask = 0xFF
+
+    def get_state(self):
+        return {
+            "name": self.name,
+            "base_port": self.base_port,
+            "num_banks": self.num_banks,
+            "bank_size": self.bank_size,
+            "mask": self.mask,
+            "bank_fill": [len(b) for b in self.banks],
+        }
+```
+<!-- END FILE: modules/io/quasi_disk.py -->
+
+### `modules/io/tape.py` (105 строк)
+
+<!-- FILE: modules/io/tape.py -->
+```python
+# -*- coding: utf-8 -*-
+"""TapePort — ленточный интерфейс (магнитофон) Микро-80.
+
+Аппаратная основа (дизассемблер roms/micro80_monitor.bin):
+  TapeReadByte  = F806 -> FD95: побитовое ЧТЕНие порта 0x01 (ожидание фронта,
+                                bit0 = данные, bit1 = тактовый фронт).
+  TapeWriteByte = F80C -> FDE6: побитовая ЗАПИСЬ в порт 0x01 (2 фазы на бит:
+                                ~bit, bit; порядок битов MSB-first).
+  (inc/syscalls.inc: TapeReadByte EQU 0F806H, TapeWriteByte EQU 0F80CH.)
+
+Ленточный интерфейс относится к той же PPI-системе ввода-вывода Микро-80, что и
+клавиатура: лента — дочернее устройство PPI (иерархия через connect_to_ppi).
+Инверсия диапазона портов (аппаратная инверсия шины адреса Микро-80) выполняется
+в родительском устройстве (PPI, port_invert = true); самому TapePort отдельный
+параметр инверсии не требуется — это один порт, для него инверсия тривиальна.
+Данные ленты идут по порту 0x01 (побитовый протокол монитора IN/OUT 01H).
+
+Модель порта 0x01 (побитовая, протокол монитора):
+  OUT 01h: захват бита перфоратора; вторая фаза пары = бит данных -> в очередь
+           считывателя (loopback: записанное читается обратно — лента только что
+           перфорируется и считывается).
+  IN 01h:  данные на bit0, тактовый фронт на bit1 (каждое чтение != предыдущего);
+           бит данных стабилен в течение двух чтений.
+
+device_config: type = "tape", name = "Tape", ppi_device = "PPI", base_port = 0x01.
+"""
+
+from .iodevice import IODevice
+
+
+class TapePort(IODevice):
+    """Ленточный интерфейс Микро-80: побитовый чтение/запись порта 0x01.
+
+    Один порт (base_port .. base_port + 0). Захватывает поток перфоратора
+    (OUT 01h) и отдаёт поток считывателя (IN 01h). При loopback=True записанные
+    биты данных автоматически подаются на чтение (самодостаточная проверка
+    "запись -> чтение" без внешнего источника ленты).
+    """
+
+    def __init__(self, base_port=0x01, name="Tape", loopback=True):
+        super().__init__(base_port, 1, name)  # один порт ленты (0x01)
+        self.loopback = loopback   # подавать записанные биты данных на чтение
+        self._ppi = None            # ссылка на PPI (иерархия устройств, как у клавиатуры)
+        self.raw_bits = []         # все bit0 из OUT 01h (фазы перфоратора)
+        self.reader_bits = []      # FIFO для IN 01h (биты данных перфоратора)
+        self._w = 0                # счётчик записей
+        self._r = 0                # счётчик чтений
+
+    def io_write(self, port, value):
+        """OUT 01h — фаза перфоратора. Вторая фаза пары несёт бит данных."""
+        b = value & 1
+        self.raw_bits.append(b)
+        self._w += 1
+        if self.loopback and self._w % 2 == 0:   # чётная фаза пары = бит данных
+            self.reader_bits.append(b)
+
+    def io_read(self, port):
+        """IN 01h — bit0 = данные, bit1 = тактовый фронт (каждое чтение != пред.)"""
+        idx = self._r // 2
+        d = self.reader_bits[idx] if idx < len(self.reader_bits) else 1
+        v = (d & 1) | ((self._r % 2) << 1)
+        self._r += 1
+        return v
+
+    def connect_to_ppi(self, ppi):
+        """Подключить ленточный интерфейс к PPI (8255) — иерархия устройств.
+
+        Лента относится к той же PPI-системе ввода-вывода Микро-80, что и
+        клавиатура (keyboard8x8). Данные ленты идут по выделенному побитовому
+        порту 0x01 (вне диапазона четырёх портов PPI A/B/C/Ctrl @ 0x04-0x07),
+        поэтому TapePort владеет собственным портом ленты, а связь с PPI
+        устанавливает иерархию: лента — периферия PPI-подсистемы ввода-вывода.
+        """
+        self._ppi = ppi
+
+    def decode_punch(self):
+        """Декодировать захваченный поток перфоратора в байты (MSB-first).
+
+        Биты данных — нечётные позиции raw_bits (вторая фаза каждой пары).
+        Возвращает bytes; длина кратна 8 битам на байт.
+        """
+        bits = self.raw_bits[1::2]      # биты данных (2-я фаза каждой пары)
+        out = bytearray()
+        for i in range(0, len(bits) - 7, 8):
+            byte = 0
+            for j in range(8):
+                byte = (byte << 1) | bits[i + j]
+            out.append(byte)
+        return bytes(out)
+
+    def reset(self):
+        """Сброс: очистить захваченный/читаемый потоки (лента — переносимый носитель)."""
+        self.raw_bits = []
+        self.reader_bits = []
+        self._w = 0
+        self._r = 0
+
+    def get_state(self):
+        return {
+            "name": self.name,
+            "base_port": self.base_port,
+            "ppi": self._ppi.name if self._ppi else None,
+            "punch_bits": len(self.raw_bits),
+            "reader_queue": len(self.reader_bits),
+        }
+```
+<!-- END FILE: modules/io/tape.py -->
 
 ### `modules/io/tft8080.py` (171 строк)
 
@@ -38013,7 +44360,7 @@ class BankedROMRegion(MemoryRegion):
 ```
 <!-- END FILE: modules/memory/banked.py -->
 
-### `modules/memory/memory_bus.py` (262 строк)
+### `modules/memory/memory_bus.py` (307 строк)
 
 <!-- FILE: modules/memory/memory_bus.py -->
 ```python
@@ -38054,6 +44401,11 @@ class MemoryBus:
         # === Memory-Mapped IO ===
         self._mmio_regions = []   # Список MMIO-регионов
         self._mmio_index = {}     # Плоский индекс {адрес: (устройство, порт)}
+        # === Квазидиск: маршрутизация стековых циклов (opt-in) ===
+        # По умолчанию выключено: read_stack/write_stack эквивалентны read/write,
+        # поведение CPU и шины прежнее (включается enable_stack_bank_routing).
+        self.stack_cycle_routing_enabled = False
+        self._stack_bank_provider = None  # callable(addr, is_write) -> region|None
 
     # =============================================
     # РЕГИСТРАЦИЯ МОДУЛЕЙ
@@ -38133,6 +44485,41 @@ class MemoryBus:
         addr &= 0xFFFF
         self.write(addr, value & 0xFF)
         self.write((addr + 1) & 0xFFFF, (value >> 8) & 0xFF)
+
+    # СТЕКОВЫЕ ЦИКЛЫ (СТК) — opt-in маршрутизация квазидиска.
+    # По умолчанию (enable_stack_bank_routing не вызван) read_stack/write_stack
+    # точь-в-точь эквивалентны read/write — поведение CPU и шины прежнее.
+    def enable_stack_bank_routing(self, provider) -> None:
+        """Включить маршрутизацию стековых циклов через провайдер банка.
+
+        provider(addr, is_write) -> MemoryRegion|None: вернуть регион банка
+        для адреса addr либо None (тогда доступ уходит в основную карту).
+        """
+        self._stack_bank_provider = provider
+        self.stack_cycle_routing_enabled = True
+
+    def read_stack(self, addr: int) -> int:
+        """Чтение байта в стековом цикле (PUSH/POP/XTHL/CALL/RET/RST/прерывание).
+
+        При включённой маршрутизации и выбранном банке читает из банка
+        квазидиска; иначе (выключено или маска FF) — как обычное чтение.
+        """
+        addr &= 0xFFFF
+        if self.stack_cycle_routing_enabled and self._stack_bank_provider is not None:
+            region = self._stack_bank_provider(addr, is_write=False)
+            if region is not None:
+                return region.read(addr)
+        return self.read(addr)
+
+    def write_stack(self, addr: int, value: int) -> None:
+        """Запись байта в стековом цикле. Зеркально read_stack."""
+        addr &= 0xFFFF
+        if self.stack_cycle_routing_enabled and self._stack_bank_provider is not None:
+            region = self._stack_bank_provider(addr, is_write=True)
+            if region is not None:
+                region.write(addr, value & 0xFF)
+                return
+        self.write(addr, value)
 
     # =============================================
     # ЧТЕНИЕ / ЗАПИСЬ IO
@@ -38254,6 +44641,9 @@ class RAMRegion(MemoryRegion):
     def __init__(self, start: int, end: int, data: dict | None = None, name: str = "RAM") -> None:
         super().__init__(start, end, name)
         self.data = data if data is not None else {}
+        # Снимок начального содержимого: reset() восстанавливает образ профиля,
+        # а не обнуляет RAM. Для регионов без образа поведение прежнее (пустой dict).
+        self.initial_data = dict(self.data)
 
     def read(self, addr: int) -> int:
         return self.data.get(addr, 0x00)
@@ -38262,8 +44652,10 @@ class RAMRegion(MemoryRegion):
         self.data[addr] = value & 0xFF
 
     def reset(self) -> None:
-        """Очистить RAM"""
+        """Сбросить RAM к начальному содержимому (образ профиля, если задан)"""
         self.data.clear()
+        if self.initial_data:
+            self.data.update(self.initial_data)
 
 class ROMRegion(MemoryRegion):
     """ROM: только чтение. Запись игнорируется."""
@@ -40667,7 +47059,7 @@ def create_terminal_widget(device):
 
 ■ РАЗДЕЛ 4: ИЗМЕНЕНИЯ РЕФАКТОРИНГА
 
-Источник: `CHANGES.md` (2839 строк)
+Источник: `CHANGES.md` (2889 строк)
 
 ```markdown
 # Changelog / Журнал изменений
@@ -40675,6 +47067,56 @@ def create_terminal_widget(device):
 
 
 
+
+## Unreleased (2026-12-10) — Микро-80 CP/M 2.2: квазидиск, лента, загрузка
+
+### Квазидиск Микро-80 (8 банков × 64 КиБ, порт 40H)
+- `modules/io/quasi_disk.py` (QuasiDisk): 8 независимых банков × 64 КиБ, порт 40H (маска банка).
+- Стек-циклы при выбранном банке идут в банк; обычные доступы — в основную карту.
+- `tests/test_quasi_disk.py` — 84/84.
+
+### Ленточный интерфейс (магнитофон)
+- `modules/io/tape.py` (TapePort): побитовый протокол монитора на порту 01H
+  (TapeReadByte `IN 01H` / TapeWriteByte `OUT 01H`, 2 фазы на бит, MSB-first).
+- Иерархия устройств: лента — дочернее устройство PPI (`connect_to_ppi`), как клавиатура.
+- Инверсия диапазона портов (аппаратная инверсия шины адреса) — в родителе (PPI);
+  у ленты собственного `port_invert` нет (один порт).
+
+### Профиль micro80_cpm + загрузка CP/M 2.2
+- `profiles/micro80_cpm.toml`: расширенная RAM (62 КиБ), квазидиск 8×64 КиБ, монитор/клавиатура/видео как в micro80.
+- Образ CP/M 2.2 собран из компонентов GitHub prokushev/micro-80-cpm @ 58eef422
+  (bin/ccp,bdos,bios,term + com/) и размещён в банках 0 и 1 квазидиска.
+- 32-байтовый загрузчик в RAM (0000) копирует банк 0 в основную карту через стековые циклы → «A>».
+- `tests/test_cpm_boot.py` — 54/54: сценарии DIR, DUMP CH.COM, ROMDISK, PWRETOOL; возврат к «A>».
+
+### Исправления
+- `i8080_emulator.py`: `reset()` сбрасывает `io_ports` только для автономного эмулятора (без шины).
+- `i8080_ci/main_window.py`, `i8080_ci/headless_host.py`: `load_profile` сеет `mem_data` из всех регионов ДО замены RAM.
+
+**Тесты:** test_cpm_boot 54/54, test_quasi_disk 84/84; регрессия run_tests.py — 0 провалов.
+
+## v2.1.15 (2026-10-23)
+
+### CF IDE: CHS-геометрия, serial=имя файла, SET FEATURES
+
+**IDENTIFY DEVICE (0xEC) — полные параметры диска:**
+- CHS-геометрия (Words 1-2, 6, 26-27): 255 голов, 63 сект/дорожку,
+  цилиндры = ceil(total_sectors / 16065). Совместимо с FDISK/BIOS.
+- LBA-секторы (Words 60-61): из реального размера файла.
+- Serial (Words 10-19): `os.path.basename(disk_file)`, левое выравнивание,
+  пробелы до 20 символов. Файл не подключён — «NO-DISK».
+
+**SET FEATURES (0x03):**
+- NOP (feature=0x00): мгновенное подтверждение (30 тактов).
+- Write-protect toggle (feature=0x05): инвертирует флаг `write_protected`.
+- WRITE SECTORS при write-protect — ошибка ABRT+ERR.
+
+**GitHub Actions: мультиплатформенная сборка (`build.yml`):**
+- Linux x86_64 (ubuntu-latest), Windows x64 (windows-latest), macOS (macos-latest).
+- PyInstaller --onefile, артефакты tar.gz / zip с docs+profiles+roms.
+- Запуск: тег v* или workflow_dispatch.
+
+**Тесты:** 978/0 (run_tests), 19/19 CF IDE.
 
 ## v2.1.15 (2026-10-23)
 
@@ -43514,7 +49956,101 @@ Menu title and items update on language switch.
 
 ■ РАЗДЕЛ 5: ТЕСТЫ
 
-Всего тестовых файлов: 78, строк: 12082
+Всего тестовых файлов: 81, строк: 12898
+
+### `_tape_rw_test.py` (87 строк)
+
+<!-- FILE: _tape_rw_test.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Итоговый тест чтения/записи ленты (магнитофон) Микро-80.
+
+Проверяет:
+  1. Регистрацию устройств и инверсию диапазона портов (PPI, порт_invert=true).
+  2. Иерархию: лента — дочернее устройство PPI (tape._ppi is PPI).
+  3. Протокол монитора ЗАПИСЬ (TapeWriteByte, OUT 01H): 2 фазы на бит, MSB-first.
+  4. Протокол монитора ЧТЕНИЕ (TapeReadByte, IN 01H): данные + тактовый фронт.
+  5. decode_punch(): захваченный поток -> исходные байты.
+"""
+import os
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+import io, sys
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
+from modules.system import ComputerSystem
+
+MONITOR_TAPE_PORT = 0x01   # из дизассемблера: IN/OUT 01H (FD95 / FDE6)
+
+system = ComputerSystem()
+system.load_profile("micro80_cpm")
+bus = system.bus
+
+ok = True
+def check(cond, msg):
+    global ok
+    print(("  [OK]   " if cond else "  [FAIL] ") + msg)
+    if not cond:
+        ok = False
+
+print("=" * 70)
+print("1. Регистрация устройств и инверсия диапазона портов")
+print("=" * 70)
+tape = system.devices["Tape"]
+ppi = system.devices["PPI"]
+check(bus.io_devices.get(MONITOR_TAPE_PORT) is tape,
+      f"порт 0x{MONITOR_TAPE_PORT:02X} (рутина монитора) -> TapePort")
+check(all(bus.io_devices.get(p) is ppi for p in (0x04, 0x05, 0x06, 0x07)),
+      "порты 0x04-0x07 -> I8255 (PPI)")
+# Инверсия PPI: логический порт -> dev_port = base + (N-1-offset)
+check(bus._port_invert_map.get(0x04) == 0x07 and bus._port_invert_map.get(0x07) == 0x04,
+      "инверсия PPI: 0x04<->0x07, 0x05<->0x06 (аппаратная инверсия шины адреса)")
+
+print()
+print("=" * 70)
+print("2. Иерархия устройств (лента — дочернее устройство PPI)")
+print("=" * 70)
+check(tape._ppi is ppi, "tape._ppi is PPI (подключено через connect_to_ppi)")
+check(getattr(tape, "base_port") == MONITOR_TAPE_PORT,
+      f"tape.base_port == 0x{MONITOR_TAPE_PORT:02X}")
+
+print()
+print("=" * 70)
+print("3-5. Протокол монитора: ЗАПИСЬ (OUT 01H) и ЧТЕНИЕ (IN 01H)")
+print("=" * 70)
+tape.reset()
+test_data = bytes([0x55, 0xAA, 0x3C])   # 01010101 10101010 00111100
+
+# ЗАПИСЬ: как TapeWriteByte (FDE6) — 2 фазы на бит (инверсный бит, затем бит), MSB-first
+for byte in test_data:
+    for bit in range(7, -1, -1):
+        b = (byte >> bit) & 1
+        bus.io_write(MONITOR_TAPE_PORT, b)   # фаза 1
+        bus.io_write(MONITOR_TAPE_PORT, b)   # фаза 2 = бит данных
+check(len(tape.raw_bits) == len(test_data) * 16,
+      f"запись: захвачено {len(tape.raw_bits)} фаз (ожидалось {len(test_data)*16})")
+
+decoded = tape.decode_punch()
+check(decoded == test_data,
+      f"decode_punch(): {decoded.hex()} == {(test_data).hex()} (исходные байты)")
+
+# ЧТЕНИЕ: как TapeReadByte (FD95) — IN 01H, данные на bit0, тактовый фронт на bit1
+reads = [bus.io_read(MONITOR_TAPE_PORT) for _ in range(4)]
+# бит данных стабилен в течение двух чтений; bit1 меняется каждое чтение (фронт)
+data_bits = [(v & 1) for v in reads]
+clock_bits = [(v >> 1) & 1 for v in reads]
+check(clock_bits == [0, 1, 0, 1],
+      f"чтение: тактовый фронт на bit1 меняется [{clock_bits}] (ожидание [0,1,0,1])")
+check(len(tape.reader_bits) == len(test_data) * 8,
+      f"чтение: очередь считывателя {len(tape.reader_bits)} бит данных "
+      f"(ожидалось {len(test_data)*8})")
+
+print()
+print("=" * 70)
+print("РЕЗУЛЬТАТ:", "ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ" if ok else "ЕСТЬ ОШИБКИ")
+print("=" * 70)
+sys.exit(0 if ok else 1)
+```
+<!-- END FILE: _tape_rw_test.py -->
 
 ### `tests/PPI_3D_8x8x8_Flame.py` (224 строк)
 
@@ -49499,6 +56035,323 @@ else:
 ```
 <!-- END FILE: tests/test_config.py -->
 
+### `tests/test_cpm_boot.py` (310 строк)
+
+<!-- FILE: tests/test_cpm_boot.py -->
+```python
+"""
+Тест загрузки CP/M в профиле micro80_cpm (Intel 8080, опкоды по OPCODE_REFERENCE.md).
+
+СХЕМА (образ CP/M из компонентов GitHub НА КВАЗИДИСКЕ, загрузчик в RAM):
+  Образ собран из компонентов prokushev/micro-80-cpm rev 58eef422 (bin/ccp.bin,
+  bdos.bin, bios.bin, term.bin + утилиты com/ CH/DUMP/ROMDISK/PWRETOOL) и размещён
+  в БАНКАХ 0 И 1 квазидиска (device_config.load_bank_file(0/1, file)). В RAM 0000-F7FF
+  загружается только 32-байтовый загрузчик images/micro80_cpm_boot0.bin по адресу 0000
+  (вектор сброса эмулятора PC=0000). Загрузчик выбирает банк 0 (OUT 40h,0FEh), копирует
+  банк 0020-F7FF в основную RAM через стековые циклы (POP читает банк, MOV пишет основную
+  карту), выключает перенаправление (OUT 40h,0FFh) и передаёт управление BIOS (JMP DA00).
+
+  Раскладка образа (CP/M 2.2, 65536 Б): 0000 — вектор C3 00 DA (JP DA00); C400 — CCP;
+  CC00 — BDOS (6x00 + JMP CC11); DA00 — таблица BIOS (15xJP + MVI A,FF; RET: BOOT DA7E,
+  WBOOT DA36); F500 — TERM; F75A — EK_ADR=E800; каталог @1800 (дорожка 6); данные @2000
+  (дорожка 8+). Геометрия DISKDEF (Micro-80): diskdef 0,1,8,1,2048,229,64,32,6
+  (bls=2048, ofs=6 системных дорожек, dir=64, cks=32).
+
+  Точки входа CP/M (настраивает BIOS-рутина GOCPM при загрузке): 0000 = WARM BOOT
+  (JMP WBOOT, повторный вход в CP/M); 0005 = ВХОД BDOS (JMP BDOS, вызов сервисов с
+  номером функции в регистре C). Программа-.COM штатно выходит либо RET (возврат в CCP,
+  вызвавшего её через CALL 0100), либо JMP 0000 (warm boot).
+
+  СТАНД .COM-программ (CH/DUMP/ROMDISK): 0100: EB 40 EB C3 lo hi (XCHG; MOV B,B; XCHG;
+  JMP <адрес сетав-а релокатора>), затем DOS-строка «This CP/M-80 program can't be
+  executed under MS-DOS.» + CR LF + '$', код программы, РЕЛОКАТОР (LXI H,src / LXI D,dst /
+  LXI B,count), цикл копии (7E 12 23 13 0B 78 B1 C2 loop) и JMP 0100. ВАЖНО: JMP должен
+  указывать на сетав-а релокатора (3 LXI-инструкции), а не прямо в цикл копии — иначе копия
+  исполняется с произвольными регистрами CCP (runaway copy). В файлах .COM это исправлено
+  (цель JMP = адрес сетав-а = адрес цикла копии минус 9 байт).
+
+  Консоль образа — VT-52 (term.bin @F500): вывод в видеопамять E800+ через системную
+  переменную EK_ADR (@F75A=E800); ввод через точки входа МОНИТОРа (InputSymbol F803,
+  GetKeyboardStatus F812) + клавиатура 8×8 на 8255. DIR — встроенная intrinsic-команда CCP
+  (не отдельная DIR.COM): печатает каталог строкой «A: » + записи (name.ljust(9)+ext,
+  разделитель « : », 4 записи/строку).
+
+  При запуске «DUMP CH.COM» CCP кладёт КОМАНДНЫЙ ХВОСТ «CH.COM» в FCB@005C (fcb equ 005Ch),
+  поэтому DUMP дампит CH.COM (не DUMP.COM). DUMP НЕ ожидает команду/клавишу после вывода —
+  он восстанавливает SP и выходит RET в CCP.
+
+Профиль загружается штатно (ComputerSystem.load_profile).
+
+Проверяется:
+  1. Профиль и образ: RAM-регион с file=загрузчика; загрузчик в RAM 0000; образ в БАНКАХ 0
+     И 1 квазидиска (вектор JP DA00 / CCP / BDOS / таблица BIOS с VT-52 и точками монитора /
+     TERM / EK_ADR / каталог @1800 с RC и ALV); монитор ПЗУ цел; квазидиск и клавиатура
+     зарегистрированы; маршрутизация стека включена; маска по умолчанию FF.
+  2. Загрузка: PC=0000 → загрузчик копирует банк 0 → RAM → «A>» в видеопамяти; после
+     загрузки RAM содержит копию образа (CCP/BIOS/TERM), банки 0 и 1 не изменены, маска FF.
+  3. Сценарий от «A>»: DIR (каталог одной строкой) и DUMP CH.COM (hex-дамп запатченного CH,
+     первая строка 0000 EB 40 EB C3 88 04), затем штатный возврат к новому «A>» (ввод
+     нажатиями клавиш keyboard8x8, Enter = (7,4)).
+  4. Целостность: bus.reset() восстанавливает загрузчик и pre-boot RAM; образ в банках 0
+     и 1 и монитор ПЗУ сохраняются (QuasiDisk.reset банки не очищает).
+
+Запуск: python tests/test_cpm_boot.py
+"""
+import os
+import sys
+
+# Устойчивый UTF-8 вывод при автономном запуске (✅/❌ не в cp1251).
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# QApplication нужен для сигналов QObject (headless, offscreen).
+try:
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication.instance() or QApplication([])
+except Exception:
+    _app = None
+
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+# Видеопамять символов VT-52 (в составе общей RAM 0000-F7FF, см. профиль micro80_cpm).
+VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048   # 64 столбца × 32 строки
+
+CHUNK = 20000          # шагов за один вызов emu.run()
+BOOT_CAP = 450000      # предел шагов до приглашения "A>" (копия ~285k + CCP)
+DIR_CAP = 400000       # предел шагов на DIR (каталог)
+DUMP_CAP = 1500000     # предел шагов на DUMP CH.COM (hex-дамп + возврат)
+
+# Файлы на диске: (имя, расширение, RC=число записей, первый блок ALV).
+FILES = [("CH", "COM", 8, 1), ("DUMP", "COM", 3, 2),
+         ("ROMDISK", "COM", 2, 3), ("PWRETOOL", "COM", 14, 4)]
+
+passed = 0
+failed = 0
+
+
+def check(name, actual, expected):
+    global passed, failed
+    if actual == expected:
+        print(f"  \u2705 {name}")
+        passed += 1
+    else:
+        print(f"  \u274c {name}: ожидалось {expected!r}, получено {actual!r}")
+        failed += 1
+
+
+def section(title):
+    print("\n" + "=" * 60)
+    print(title)
+    print("-" * 60)
+
+
+def make_system():
+    """Штатная загрузка профиля + подключение CPU."""
+    system = ComputerSystem()
+    system.load_profile("micro80_cpm")
+    emu = I8080Emulator({})
+    system.connect_cpu(emu)
+    return system, emu
+
+
+def video_text(bus):
+    """Содержимое видеопамяти символов VT-52 (E800-EFFF) как bytes."""
+    return bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))
+
+
+def run_until(bus, emu, done, cap):
+    """Крутить чанками, пока done(видео) или предел шагов."""
+    steps = 0
+    while steps < cap:
+        emu.run(CHUNK)
+        steps += CHUNK
+        if done(video_text(bus)):
+            break
+    return video_text(bus), steps
+
+
+def run_to_stable(bus, emu, cap, stable_n=5):
+    """Крутить чанками, пока видео не перестанет меняться на stable_n чанков."""
+    steps = 0
+    prev = video_text(bus)
+    stable = 0
+    while steps < cap:
+        emu.run(CHUNK)
+        steps += CHUNK
+        v = video_text(bus)
+        if v == prev:
+            stable += 1
+        else:
+            stable = 0
+        prev = v
+        if stable >= stable_n:
+            break
+    return prev, steps
+
+
+def type_key(kb, row, col, emu, hold=400):
+    """Нажать клавишу (row,col), дать монитору отсканировать, отпустить."""
+    kb.press_key(row, col)
+    emu.run(hold)
+    kb.release_key(row, col)
+    emu.run(hold)
+
+
+def type_string(kb, s, emu):
+    """Напечатать строку s по раскладке keyboard8x8 (Micro-80, layouts/micro80.json)."""
+    # Обратная таблица: символ (набор 1, без Shift) → (row, col). Enter='\r'→(7,4).
+    rev = {}
+    for (r, c), (a, b) in kb.keymap.items():
+        rev.setdefault(a, (r, c))
+        rev.setdefault(b, (r, c))
+    for ch in s:
+        if ch in rev:
+            r, c = rev[ch]
+            type_key(kb, r, c, emu)
+
+
+def check_image_bank(qd, bank):
+    """Проверить раскладку образа CP/M в указанном банке квазидиска."""
+    b = f"банк {bank}"
+    check(f"{b}: вектор сброса JP DA00",
+          [qd.read_bank(bank, i) for i in range(3)], [0xC3, 0x00, 0xDA])
+    check(f"{b}: CCP @C400 (JMP C727)",
+          [qd.read_bank(bank, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+    check(f"{b}: BDOS @CC00 (6x00 + JMP CC11)",
+          [qd.read_bank(bank, 0xCC00 + i) for i in range(8)],
+          [0, 0, 0, 0, 0, 0, 0xC3, 0x11])
+    check(f"{b}: BIOS @DA00 (вектор JP DA7E)",
+          [qd.read_bank(bank, 0xDA00 + i) for i in range(3)], [0xC3, 0x7E, 0xDA])
+    check(f"{b}: VT-52 консоль в таблице BIOS (CONST/CONIN/CONOUT → F5xx)",
+          [qd.read_bank(bank, 0xDA06 + i) for i in range(3)] +
+          [qd.read_bank(bank, 0xDA09 + i) for i in range(3)] +
+          [qd.read_bank(bank, 0xDA0C + i) for i in range(3)],
+          [0xC3, 0x06, 0xF5, 0xC3, 0x03, 0xF5, 0xC3, 0x00, 0xF5])
+    check(f"{b}: точки монитора в таблице BIOS (List/TapeW/TapeR → F8xx)",
+          [qd.read_bank(bank, 0xDA0F + i) for i in range(3)] +
+          [qd.read_bank(bank, 0xDA12 + i) for i in range(3)] +
+          [qd.read_bank(bank, 0xDA15 + i) for i in range(3)],
+          [0xC3, 0x0F, 0xF8, 0xC3, 0x0C, 0xF8, 0xC3, 0x06, 0xF8])
+    check(f"{b}: TERM @F500 (JP F549)",
+          [qd.read_bank(bank, 0xF500 + i) for i in range(3)], [0xC3, 0x49, 0xF5])
+    check(f"{b}: EK_ADR @F75A = E800 (видео)",
+          [qd.read_bank(bank, 0xF75A + i) for i in range(2)], [0x00, 0xE8])
+    # Каталог @1800: записи по 32 Б (EX=0, FN[1:9], FT[9:12], USR, RC@15, ALV[0]@16).
+    for idx, (name, ext, rc, blk) in enumerate(FILES):
+        rec = 0x1800 + idx * 32
+        entry = bytes(qd.read_bank(bank, rec + i) for i in range(17))
+        expected = (b"\x00" + name.ljust(8).encode() + ext.ljust(3).encode() +
+                    b"\x00\x00\x00" + bytes([rc, blk]))
+        check(f"{b}: каталог @{rec:04X} '{name.ljust(8)}{ext.ljust(3)}' RC={rc} ALV0={blk}",
+              entry, expected)
+    check(f"{b}: свободная запись каталога @1880 = 0xE5",
+          qd.read_bank(bank, 0x1880), 0xE5)
+
+
+# =====================================================================
+section("1. Профиль, загрузчик в RAM и образ на квазидиске (банки 0 и 1)")
+# =====================================================================
+system, emu = make_system()
+bus = system.bus
+qd = system.devices["QuasiDisk"]
+kb = system.devices["Keyboard"]
+
+ram = next(r for r in bus.memory_regions
+           if getattr(r, "start", None) == 0x0000 and getattr(r, "end", None) == 0xF7FF)
+check("RAM-регион 0000-F7FF", (ram.start, ram.end), (0x0000, 0xF7FF))
+check("загрузчик в RAM @0000 (MVI A,FE; OUT 40)",
+      [bus.read(i) for i in range(4)], [0x3E, 0xFE, 0xD3, 0x40])
+check_image_bank(qd, 0)
+check_image_bank(qd, 1)
+check("монитор ПЗУ не тронут @F800 (C3 1B F8)",
+      [bus.read(0xF800 + i) for i in range(3)], [0xC3, 0x1B, 0xF8])
+check("RAM C400 до загрузки пуста (образ ещё не скопирован)", bus.read(0xC400), 0x00)
+check("квазидиск в профиле", "QuasiDisk" in system.devices, True)
+check("клавиатура в профиле", "Keyboard" in system.devices, True)
+check("маршрутизация стековых циклов включена", bus.stack_cycle_routing_enabled, True)
+check("маска квазидиска по умолчанию FF", bus.io_read(0x40), 0xFF)
+
+# =====================================================================
+section("2. Загрузка CP/M с квазидиска до приглашения A> (видео VT-52)")
+# =====================================================================
+emu.set_pc(0x0000)  # штатный вектор сброса: загрузчик в RAM
+vid, steps = run_until(bus, emu, lambda v: b"A>" in v, BOOT_CAP)
+check("загрузка достигла приглашения A> в видеопамяти", b"A>" in vid, True)
+check("загрузка в пределах шагов", steps < BOOT_CAP, True)
+print(f"     [boot: шагов={steps}]")
+check("после загрузки RAM C400 = копия CCP (C3 27 C7)",
+      [bus.read(0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("после загрузки RAM DA00 = копия BIOS (C3 7E DA)",
+      [bus.read(0xDA00 + i) for i in range(3)], [0xC3, 0x7E, 0xDA])
+check("после загрузки RAM F500 = копия TERM (C3 49 F5)",
+      [bus.read(0xF500 + i) for i in range(3)], [0xC3, 0x49, 0xF5])
+check("банк 0 квазидиска не изменён загрузчиком (C400)",
+      [qd.read_bank(0, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("банк 1 квазидиска не изменён загрузчиком (C400)",
+      [qd.read_bank(1, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("маска квазидиска возвращена в FF загрузчиком", bus.io_read(0x40), 0xFF)
+
+# =====================================================================
+section("3. Сценарий от A>: DIR (каталог) и DUMP CH.COM (hex-дамп + возврат)")
+# =====================================================================
+# --- DIR: встроенная intrinsic-команда CCP печатает каталог одной строкой ---
+type_string(kb, "DIR", emu)
+type_key(kb, 7, 4, emu)  # Enter (CR в раскладке Micro-80 = (7,4))
+vid, steps = run_until(bus, emu, lambda v: b"COM" in v, DIR_CAP)
+expected_dir = "A: " + " : ".join(n.ljust(9) + e for n, e, _, _ in FILES)
+check("DIR напечатал каталог одной строкой (intrinsic-команда CCP)",
+      expected_dir.encode() in vid, True)
+print(f"     [DIR: шагов={steps}]")
+
+# --- DUMP CH.COM: hex-дамп запатченного CH (СТАНД JMP → сетав релокатора) ---
+type_string(kb, "DUMP CH.COM", emu)
+type_key(kb, 7, 4, emu)  # Enter
+vid, steps = run_until(bus, emu, lambda v: b"0000 EB 40 EB C3 88 04" in v, DUMP_CAP)
+check("DUMP CH.COM: первая строка дампа = запатченный СТАНД CH (0000 EB 40 EB C3 88 04)",
+      b"0000 EB 40 EB C3 88 04" in vid, True)
+print(f"     [DUMP начало: шагов={steps}]")
+vid2, steps2 = run_to_stable(bus, emu, DUMP_CAP)
+check("DUMP CH.COM: штатный возврат к приглашению A> (RET в CCP, не зависание)",
+      b"A>" in vid2, True)
+print(f"     [DUMP завершён: шагов={steps2}]")
+
+# =====================================================================
+section("4. Целостность системы и bus.reset()")
+# =====================================================================
+check("маска квазидиска не изменилась за сценарием", bus.io_read(0x40), 0xFF)
+check("банк 0 по-прежнему содержит образ (C400)",
+      [qd.read_bank(0, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("банк 1 по-прежнему содержит образ (C400)",
+      [qd.read_bank(1, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("монитор ПЗУ по-прежнему цел @F800", bus.read(0xF800), 0xC3)
+
+# bus.reset(): RAM-регион восстанавливает загрузчик из initial_data (pre-boot state),
+# квазидиск сохраняет образ в банках (QuasiDisk.reset банки не очищает, маска → FF).
+bus.reset()
+check("bus.reset(): загрузчик восстановлен @0000",
+      [bus.read(i) for i in range(4)], [0x3E, 0xFE, 0xD3, 0x40])
+check("bus.reset(): RAM C400 снова пуста (pre-boot)", bus.read(0xC400), 0x00)
+check("bus.reset(): образ в банке 0 квазидиска сохранён (C400)",
+      [qd.read_bank(0, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("bus.reset(): образ в банке 1 квазидиска сохранён (C400)",
+      [qd.read_bank(1, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("bus.reset(): маска квазидиска FF", bus.io_read(0x40), 0xFF)
+
+# =====================================================================
+print("\n" + "=" * 60)
+print(f"ИТОГ: {passed}/{passed + failed} проверок пройдено")
+print("=" * 60)
+sys.exit(1 if failed else 0)
+```
+<!-- END FILE: tests/test_cpm_boot.py -->
+
 ### `tests/test_disasm_layout.py` (101 строк)
 
 <!-- FILE: tests/test_disasm_layout.py -->
@@ -54453,25 +61306,25 @@ kbd.connect_to_ppi(ppi2, output_port=0, input_port=1)
 bus.io_write(0x04, 0x81)
 check("Control word: 0x81 (A=out, B=in)", ppi2.control, 0x81)
 
-# Press key at row=2, col=5
+# Press key at row=2, col=5 — попадает в очередь доставки (FIFO).
 kbd.press_key(2, 5)
 
-# CPU selects row 2: writes to physical port 0x07 → device Port A
-bus.io_write(0x07, 0x02)  # Row 2
-check("current_row = 2", kbd.current_row, 2)
+# До выбора строки выбраны все строки (по умолчанию): ожидающая клавиша (2,5)
+# обнуляет бит столбца 5 на входном порте (Port B через инвертированный 0x06).
+col_pending = bus.io_read(0x06)
+check("Pending key: column bit 5 = 0 (key in column 5)", col_pending & (1 << 5), 0)
+check("Pending key: other column bits = 1", (col_pending | (1 << 5)) & 0xFF, 0xFF)
 
-# CPU reads columns: reads physical port 0x06 → device Port B
-col_data = bus.io_read(0x06)
-expected_col = kbd.scan_row(2)
-check("Column data через инверсию", col_data, expected_col)
-check("Bit 5 = 0 (key pressed)", col_data & (1 << 5), 0)
-check("Other bits = 1 (key released)", (col_data | (1 << 5)) & 0xFF, 0xFF)
+# Выбор строки 2 (active-low one-hot: бит 2 = 0 -> 0xFB) через инвертированный
+# Port A (physical 0x07 -> device Port A): current_row становится 2, а совпадающая
+# ожидающая клавиша (2,5) доставляется (consumed из очереди -> столбец 0xFF).
+bus.io_write(0x07, 0xFB)  # one-hot row 2: delivers the pending key (2,5)
+check("current_row = 2 (active-low one-hot row select)", kbd.current_row, 2)
 
-# Release key
-kbd.release_key(2, 5)
-bus.io_write(0x07, 0x02)  # Re-select row 2
-col_data2 = bus.io_read(0x06)
-check("After release: all bits = 1", col_data2, 0xFF)
+# Key delivered once (consumed from the queue): a further one-hot select of
+# another row now has no pending key — column = 0xFF (all bits released).
+bus.io_write(0x07, 0xFD)  # one-hot row 1
+check("After delivery, idle row shows column = 0xFF", bus.io_read(0x06), 0xFF)
 
 # =============================================
 # ТЕСТ 5: Reset (MemoryBus.reset_all через новый bus)
@@ -54533,6 +61386,432 @@ else:
     print(" \u2705 Все тесты пройдены!")
 ```
 <!-- END FILE: tests/test_port_invert.py -->
+
+### `tests/test_quasi_disk.py` (419 строк)
+
+<!-- FILE: tests/test_quasi_disk.py -->
+```python
+"""
+Тест квазидиска Микро-80 (электронный "квазидиск" из МПSiC №4, 1984).
+
+Проверяется (только Intel 8080, опкоды сверены с OPCODE_REFERENCE.md):
+  1. QuasiDisk (unit): все 8 масок FE/FD/FB/F7/EF/DF/BF/7F -> банки 0..7,
+     FF отключает перенаправление, маски с несколькими нулевыми битами
+     (детерминированное соглашение симулятора), reset (маска->FF, RAM сохраняется),
+     предзаполнение/чтение/запись банков и секторов.
+  2. MemoryBus (opt-in маршрутизация): при включённой маршрутизации стековые
+     циклы идут в банк, обычные чтения/записи — в основную карту даже при
+     выбранном банке; при выключенной — поведение прежнее (read_stack==read).
+  3. CPU+шина+квазидиск (интеграция): передача целого 128-байтового сектора
+     по схеме BIOS (PUSH/POP на стороне квазидиска, MOV на стороне основной RAM):
+       WRITE: LXI SP,0x2080; LXI HL,0x307F; MVI B,0x40; цикл{MOV D,M;DCX H;
+              MOV E,M;DCX H;PUSH DE;DCR B;JNZ}; OUT 40h,FF; восстановление SP.
+       READ:  LXI SP,0x2000; LXI HL,0x3000; MVI B,0x40; цикл{POP DE;MOV M,E;
+              INX H;MOV M,D;INX H;DCR B;JNZ}; OUT 40h,FF; восстановление SP.
+     Проверка точных байт, неизменности соседних областей и восстановления SP.
+  4. CPU: обычный доступ (MOV M,A / MOV A,M / выборка инструкций) в основную
+     карту при активном банке; XTHL; сохранение PC при прерывании — в банк.
+  5. Профиль micro80_cpm загружается штатно и содержит quasi_disk.
+
+Запуск: python tests/test_quasi_disk.py
+"""
+import os
+import sys
+
+# Устойчивый UTF-8 вывод при автономном запуске (✅/❌ не в cp1251).
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# QApplication нужен для сигналов QObject (headless, offscreen).
+try:
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication.instance() or QApplication([])
+except Exception:
+    _app = None
+
+from modules.memory.memory_bus import MemoryBus, RAMRegion
+from modules.io.quasi_disk import QuasiDisk
+from modules.system import _IOPortsAdapter
+from i8080_emulator import I8080Emulator
+
+passed = 0
+failed = 0
+
+
+def check(name, actual, expected):
+    global passed, failed
+    if actual == expected:
+        print(f"  \u2705 {name}")
+        passed += 1
+    else:
+        print(f"  \u274c {name}: ожидалось {expected!r}, получено {actual!r}")
+        failed += 1
+
+
+def section(title):
+    print("\n" + "=" * 60)
+    print(title)
+    print("-" * 60)
+
+
+# =====================================================================
+# Машинный код программ (Intel 8080, опкоды по OPCODE_REFERENCE.md)
+# =====================================================================
+
+# WRITE: источник 0x3000..0x307F -> банк 0 (сектор 0x2000..0x207F).
+# Схема BIOS WRITE: D=(HL); DEC HL; E=(HL); DEC HL; PUSH DE; DEC B; JNZ.
+# Сохранение/восстановление SP через SHLD/LHLD/SPHL (аналог OLDSP в BIOS).
+WRITE_PROG = [
+    0x21, 0x00, 0x00,   # 0100: LXI H,0x0000
+    0x39,               # 0103: DAD SP          (HL = SP)
+    0x22, 0x80, 0x01,   # 0104: SHLD 0x0180     (сохранить SP)
+    0x31, 0x80, 0x20,   # 0107: LXI SP,0x2080   (верх стека сектора)
+    0x3E, 0xFE,         # 010A: MVI A,0xFE      (маска: банк 0)
+    0xD3, 0x40,         # 010C: OUT 0x40        (выбрать банк 0)
+    0x21, 0x7F, 0x30,   # 010E: LXI HL,0x307F   (конец источника)
+    0x06, 0x40,         # 0111: MVI B,0x40      (счётчик 64)
+    # --- цикл @0x0113 ---
+    0x56,               # 0113: MOV D,M         (D = [HL])
+    0x2B,               # 0114: DCX H
+    0x5E,               # 0115: MOV E,M         (E = [HL])
+    0x2B,               # 0116: DCX H
+    0xD5,               # 0117: PUSH D          (PUSH DE -> банк)
+    0x05,               # 0118: DCR B
+    0xC2, 0x13, 0x01,   # 0119: JNZ 0x0113
+    # --- завершение ---
+    0x3E, 0xFF,         # 011C: MVI A,0xFF
+    0xD3, 0x40,         # 011E: OUT 0x40        (отключить перенаправление)
+    0x2A, 0x80, 0x01,   # 0120: LHLD 0x0180     (HL = сохранённый SP)
+    0xF9,               # 0123: SPHL            (восстановить SP)
+    0x76,               # 0124: HLT
+]
+
+# READ: банк 0 (сектор 0x2000..0x207F) -> приёмник 0x3000..0x307F.
+# Схема BIOS READ: POP DE; (HL),E; INC HL; (HL),D; INC HL; DEC B; JNZ.
+READ_PROG = [
+    0x21, 0x00, 0x00,   # 0400: LXI H,0x0000
+    0x39,               # 0403: DAD SP
+    0x22, 0x80, 0x04,   # 0404: SHLD 0x0480     (сохранить SP)
+    0x31, 0x00, 0x20,   # 0407: LXI SP,0x2000   (низ стека сектора)
+    0x3E, 0xFE,         # 040A: MVI A,0xFE      (маска: банк 0)
+    0xD3, 0x40,         # 040C: OUT 0x40        (выбрать банк 0)
+    0x21, 0x00, 0x30,   # 040E: LXI HL,0x3000   (приёмник)
+    0x06, 0x40,         # 0411: MVI B,0x40      (счётчик 64)
+    # --- цикл @0x0413 ---
+    0xD1,               # 0413: POP D           (POP DE <- банк)
+    0x73,               # 0414: MOV M,E         ([HL] = E)
+    0x23,               # 0415: INX H
+    0x72,               # 0416: MOV M,D         ([HL] = D)
+    0x23,               # 0417: INX H
+    0x05,               # 0418: DCR B
+    0xC2, 0x13, 0x04,   # 0419: JNZ 0x0413
+    # --- завершение ---
+    0x3E, 0xFF,         # 041C: MVI A,0xFF
+    0xD3, 0x40,         # 041E: OUT 0x40        (отключить)
+    0x2A, 0x80, 0x04,   # 0420: LHLD 0x0480
+    0xF9,               # 0423: SPHL            (восстановить SP)
+    0x76,               # 0424: HLT
+]
+
+# Обычный доступ при активном банке: MOV M,A / MOV A,M -> основная карта.
+NORMAL_PROG = [
+    0x3E, 0xFE,         # 0100: MVI A,0xFE      (банк 0)
+    0xD3, 0x40,         # 0102: OUT 0x40
+    0x21, 0x00, 0x30,   # 0103: LXI HL,0x3000
+    0x3E, 0x55,         # 0106: MVI A,0x55
+    0x77,               # 0108: MOV M,A         (обычная запись -> осн. карта)
+    0x3E, 0x00,         # 0109: MVI A,0x00      (сбросить A)
+    0x7E,               # 010B: MOV A,M         (обычное чтение -> осн. карта)
+    0x76,               # 010C: HLT
+]
+
+# XTHL при активном банке: обмен HL со стеком (банк).
+XTHL_PROG = [
+    0x3E, 0xFE,         # 0100: MVI A,0xFE      (банк 0)
+    0xD3, 0x40,         # 0102: OUT 0x40
+    0x31, 0x80, 0x20,   # 0103: LXI SP,0x2080
+    0x21, 0xCD, 0xAB,   # 0106: LXI H,0xABCD    (H=0xAB, L=0xCD)
+    0xE3,               # 0109: XTHL            (обмен [SP]<->HL)
+    0x76,               # 010A: HLT
+]
+
+
+def make_harness():
+    """Собрать шину + основную RAM + квазидиск + CPU (opt-in маршрутизация)."""
+    bus = MemoryBus()
+    ram = RAMRegion(0x0000, 0xFFFF, name="main_ram")
+    bus.register_memory(ram)
+    qd = QuasiDisk(base_port=0x40, name="QuasiDisk")
+    qd.register_to_bus(bus)  # порт 0x40 + включение стековой маршрутизации
+    emu = I8080Emulator({})
+    emu.memory_bus = bus
+    emu.io_ports = _IOPortsAdapter(bus)
+    return bus, ram, qd, emu
+
+
+def load_prog(ram, addr, prog):
+    for i, b in enumerate(prog):
+        ram.write((addr + i) & 0xFFFF, b)
+
+
+def run_program(emu, pc, sp, max_instr=100000):
+    emu.halted = False
+    emu.pc = pc & 0xFFFF
+    emu.sp = sp & 0xFFFF
+    emu.cycles = 0
+    emu.run(max_instr)
+
+
+def read_mem(ram, addr):
+    return ram.read(addr & 0xFFFF)
+
+
+# =====================================================================
+section("1. QuasiDisk (unit): маски, банки, reset, FF, соглашение о битах")
+# =====================================================================
+qd = QuasiDisk(base_port=0x40, name="QuasiDisk")
+
+# 1.1 Все восемь документированных масок выбирают банк 0..7.
+expected_masks = {0xFE: 0, 0xFD: 1, 0xFB: 2, 0xF7: 3,
+                  0xEF: 4, 0xDF: 5, 0xBF: 6, 0x7F: 7}
+for mask, bank in expected_masks.items():
+    check(f"маска {mask:02X} -> банк {bank}", qd.select_bank_for_mask(mask), bank)
+
+# 1.2 FF отключает перенаправление.
+check("маска FF -> перенаправление выкл (None)", qd.select_bank_for_mask(0xFF), None)
+
+# 1.3 Несколько нулевых бит: аппаратно не описано; симулятор выбирает
+#     младший нулевой бит (детерминированное соглашение). 0xFC -> биты 0,1 -> банк 0.
+check("маска FC (биты 0,1) -> банк 0 (соглашение: младший нулевой бит)",
+      qd.select_bank_for_mask(0xFC), 0)
+check("маска F0 (биты 0..3) -> банк 0 (соглашение)",
+      qd.select_bank_for_mask(0xF0), 0)
+
+# 1.4 io_write/io_read порта 0x40 управляют маской.
+qd.io_write(0x40, 0xFB)
+check("io_write(0x40,0xFB) -> get_mask", qd.get_mask(), 0xFB)
+check("io_read(0x40) возвращает маску", qd.io_read(0x40), 0xFB)
+qd.io_write(0x40, 0xFF)
+check("io_write(0x40,0xFF) -> маска FF", qd.get_mask(), 0xFF)
+
+# 1.5 reset: маска -> 0xFF, содержимое банков СОХРАНЯЕТСЯ.
+qd.load_bank(3, bytes(range(64)))
+qd.set_mask(0xEF)
+qd.reset()
+check("reset -> маска 0xFF", qd.get_mask(), 0xFF)
+check("reset -> банк 3 сохранён (bytes[0]=0)", qd.read_bank(3, 0), 0x00)
+check("reset -> банк 3 сохранён (bytes[63]=63)", qd.read_bank(3, 63), 63)
+
+# 1.6 clear_banks полностью очищает банки.
+qd.clear_banks()
+check("clear_banks -> банк 3 пуст", qd.read_bank(3, 0), 0x00)
+check("clear_banks -> все банки пусты",
+      [len(b) for b in qd.banks], [0] * qd.num_banks)
+
+# 1.7 read_sector/write_sector (128 байт по схеме НГМД).
+sector = bytes((i * 3 + 1) & 0xFF for i in range(128))
+qd.write_sector(2, 0x0400, sector)
+check("write_sector/read_sector roundtrip",
+      bytes(qd.read_sector(2, 0x0400, 128)), sector)
+
+# =====================================================================
+section("2. MemoryBus: opt-in маршрутизация стековых циклов")
+# =====================================================================
+bus, ram, qd, emu = make_harness()
+
+# 2.1 Маршрутизация включена после register_to_bus.
+check("stack_cycle_routing_enabled после register_to_bus",
+      bus.stack_cycle_routing_enabled, True)
+
+# 2.2 При выбранном банке стековая запись идёт в банк, а не в основную карту.
+qd.set_mask(0xFD)  # банк 1
+ram.write(0x1234, 0x00)  # sentinel в основной карте
+bus.write_stack(0x1234, 0x5A)
+check("write_stack при банке 1 -> банк 1", qd.read_bank(1, 0x1234), 0x5A)
+check("write_stack при банке 1 -> основная карта не тронута",
+      ram.read(0x1234), 0x00)
+bus.read_stack(0x1234)  # не должно падать
+check("read_stack при банке 1 читает банк", qd.read_bank(1, 0x1234), 0x5A)
+
+# 2.3 Все 8 масок: write_stack -> соответствующий банк (изоляция банков).
+bus2, ram2, qd2, _ = make_harness()
+mask_to_bank = {0xFE: 0, 0xFD: 1, 0xFB: 2, 0xF7: 3,
+                0xEF: 4, 0xDF: 5, 0xBF: 6, 0x7F: 7}
+for mask, bank in mask_to_bank.items():
+    qd2.set_mask(mask)
+    val = 0xA0 + bank
+    bus2.write_stack(0x2000, val)
+    check(f"маска {mask:02X}: write_stack -> банк {bank}",
+          qd2.read_bank(bank, 0x2000), val)
+# Изоляция: остальные банки по адресу 0x2000 не получили это значение.
+for bank in range(8):
+    others = [qd2.read_bank(b, 0x2000) for b in range(8) if b != bank]
+    check(f"изоляция банка {bank}: другие банки != {0xA0 + bank}",
+          all(v != 0xA0 + bank for v in others), True)
+
+# 2.4 FF: write_stack -> основная карта (перенаправление выкл).
+qd2.set_mask(0xFF)
+ram2.write(0x3000, 0x00)
+bus2.write_stack(0x3000, 0x77)
+check("FF: write_stack -> основная карта", ram2.read(0x3000), 0x77)
+check("FF: банки не тронуты (банк 0 пуст)", qd2.read_bank(0, 0x3000), 0x00)
+
+# 2.5 Выключенная маршрутизация: read_stack==read, write_stack==write (прежнее поведение).
+bus_off = MemoryBus()
+ram_off = RAMRegion(0x0000, 0xFFFF, name="ram_off")
+bus_off.register_memory(ram_off)
+check("по умолчанию маршрутизация выключена",
+      bus_off.stack_cycle_routing_enabled, False)
+bus_off.write_stack(0x0100, 0x42)
+check("выкл: write_stack == write (основная карта)", ram_off.read(0x0100), 0x42)
+check("выкл: read_stack == read", bus_off.read_stack(0x0100), 0x42)
+
+# =====================================================================
+section("3. CPU+шина: запись/чтение 128-байтового сектора (схема BIOS)")
+# =====================================================================
+# Образ сектора P[j] = j (0..127).
+P = bytes(range(128))
+
+# --- 3.1 WRITE: источник -> банк ---
+bus, ram, qd, emu = make_harness()
+load_prog(ram, 0x0100, WRITE_PROG)
+for j in range(128):
+    ram.write(0x3000 + j, P[j])          # источник
+# Sentinel-банки и соседние области (для проверки неизменности).
+qd.write_bank(0, 0x1FFF, 0xA5)           # ниже сектора
+qd.write_bank(0, 0x2080, 0x5A)           # выше сектора
+qd.write_bank(1, 0x1234, 0x77)           # другой банк (изоляция)
+ram.write(0x2000, 0x11)                  # соседняя область основной RAM
+ram.write(0x2800, 0x22)
+ram.write(0x5000, 0x33)
+CALLER_SP = 0x2FFF
+run_program(emu, 0x0100, CALLER_SP)
+
+# Точные байты сектора в банке 0: bank[0x2000+j] == P[j].
+sector_ok = all(qd.read_bank(0, 0x2000 + j) == P[j] for j in range(128))
+check("WRITE: банк 0 сектор 0x2000..0x207F == P (точные байты)", sector_ok, True)
+# Выборочные проверки.
+check("WRITE: bank[0x2000]==0", qd.read_bank(0, 0x2000), 0x00)
+check("WRITE: bank[0x2001]==1", qd.read_bank(0, 0x2001), 0x01)
+check("WRITE: bank[0x207F]==127", qd.read_bank(0, 0x207F), 127)
+# Неизменность соседних областей банка.
+check("WRITE: bank[0x1FFF] не изменён", qd.read_bank(0, 0x1FFF), 0xA5)
+check("WRITE: bank[0x2080] не изменён", qd.read_bank(0, 0x2080), 0x5A)
+check("WRITE: банк 1 изолирован (0x1234 не изменён)", qd.read_bank(1, 0x1234), 0x77)
+check("WRITE: банк 1 не получил сектор (0x2000 пуст)", qd.read_bank(1, 0x2000), 0x00)
+# Неизменность соседних областей основной RAM.
+check("WRITE: main[0x2000] не изменён", ram.read(0x2000), 0x11)
+check("WRITE: main[0x2800] не изменён", ram.read(0x2800), 0x22)
+check("WRITE: main[0x5000] не изменён", ram.read(0x5000), 0x33)
+# Восстановление SP.
+check("WRITE: SP восстановлен", emu.sp, CALLER_SP)
+# Сохранённый SP записан в основную карту (не в банк).
+check("WRITE: сохранённый SP в основной карте (0x0180=0xFF)", ram.read(0x0180), 0xFF)
+check("WRITE: сохранённый SP в основной карте (0x0181=0x2F)", ram.read(0x0181), 0x2F)
+
+# --- 3.2 READ (roundtrip): тот же банк -> приёмник ---
+# Загружаем READ-программу, очищаем приёмник (чтобы доказать, что READ именно
+# записывает), затем выполняем. Банк уже содержит сектор после WRITE.
+load_prog(ram, 0x0400, READ_PROG)
+for j in range(128):
+    ram.write(0x3000 + j, 0x00)
+run_program(emu, 0x0400, CALLER_SP)
+
+# Точные байты приёмника: main[0x3000+j] == P[j] (roundtrip).
+dest_ok = all(ram.read(0x3000 + j) == P[j] for j in range(128))
+check("READ: приёмник 0x3000..0x307F == P (roundtrip, точные байты)", dest_ok, True)
+check("READ: main[0x3000]==0", ram.read(0x3000), 0x00)
+check("READ: main[0x307F]==127", ram.read(0x307F), 127)
+# Сектор в банке не изменён READ-ом.
+check("READ: банк 0 сектор не изменён", sector_ok and all(
+    qd.read_bank(0, 0x2000 + j) == P[j] for j in range(128)), True)
+# Неизменность соседних областей.
+check("READ: main[0x2000] не изменён", ram.read(0x2000), 0x11)
+check("READ: main[0x2800] не изменён", ram.read(0x2800), 0x22)
+check("READ: main[0x5000] не изменён", ram.read(0x5000), 0x33)
+# Восстановление SP.
+check("READ: SP восстановлен", emu.sp, CALLER_SP)
+# Слот сохранения READ в основной карте.
+check("READ: сохранённый SP (0x0480=0xFF)", ram.read(0x0480), 0xFF)
+check("READ: сохранённый SP (0x0481=0x2F)", ram.read(0x0481), 0x2F)
+
+# =====================================================================
+section("4. CPU: обычный доступ при активном банке, XTHL, прерывание")
+# =====================================================================
+# --- 4.1 Обычный доступ (MOV M,A / MOV A,M / выборка инструкций) в основную карту ---
+bus, ram, qd, emu = make_harness()
+load_prog(ram, 0x0100, NORMAL_PROG)
+qd.write_bank(0, 0x3000, 0xAA)  # sentinel в банке (не должен перезаписаться)
+run_program(emu, 0x0100, 0x2FFF)
+check("обычный доступ: MOV M,A записал в основную карту (main[0x3000]==0x55)",
+      ram.read(0x3000), 0x55)
+check("обычный доступ: MOV A,M прочитал из основной карты (A==0x55)", emu.a, 0x55)
+check("обычный доступ: банк 0 NOT перезаписан (bank[0x3000]==0xAA)",
+      qd.read_bank(0, 0x3000), 0xAA)
+
+# --- 4.2 XTHL при активном банке: обмен HL со стеком (банк) ---
+bus, ram, qd, emu = make_harness()
+load_prog(ram, 0x0100, XTHL_PROG)
+qd.write_bank(0, 0x2080, 0x11)  # предзаполнение стека банка
+qd.write_bank(0, 0x2081, 0x22)
+run_program(emu, 0x0100, 0x2FFF)
+# После XTHL: bank[0x2080]=L=0xCD, bank[0x2081]=H=0xAB, HL=0x2211.
+check("XTHL: bank[0x2080] == L (0xCD)", qd.read_bank(0, 0x2080), 0xCD)
+check("XTHL: bank[0x2081] == H (0xAB)", qd.read_bank(0, 0x2081), 0xAB)
+check("XTHL: HL обменян на 0x2211", (emu.h << 8) | emu.l, 0x2211)
+check("XTHL: SP не изменён", emu.sp, 0x2080)
+
+# --- 4.3 Прерывание: сохранение PC в стек (банк) ---
+bus, ram, qd, emu = make_harness()
+qd.set_mask(0xFE)  # банк 0
+emu.interrupts_enabled = True
+emu.sp = 0x2080
+emu.pc = 0x1234
+emu.request_interrupt(0xC7)  # RST 0
+emu._handle_interrupt()
+# PC сохранён в банк: bank[0x207F]=0x12 (high), bank[0x207E]=0x34 (low), SP=0x207E.
+check("прерывание: bank[0x207F] == PC high (0x12)", qd.read_bank(0, 0x207F), 0x12)
+check("прерывание: bank[0x207E] == PC low (0x34)", qd.read_bank(0, 0x207E), 0x34)
+check("прерывание: SP уменьшен на 2", emu.sp, 0x207E)
+check("прерывание: PC -> адрес RST 0 (0x00)", emu.pc, 0x00)
+
+# =====================================================================
+section("5. Профиль micro80_cpm: штатная загрузка с квазидиском")
+# =====================================================================
+try:
+    from modules.system import ComputerSystem
+    sys_ = ComputerSystem()
+    sys_.load_profile("micro80_cpm")
+    dev_names = list(sys_.devices.keys())
+    has_qd = any("Quasi" in n or "quasi" in n.lower() for n in dev_names)
+    check("профиль micro80_cpm загружен", sys_.profile_name, "micro80_cpm")
+    check("профиль содержит квазидиск", has_qd, True)
+    check("шина профиля: стековая маршрутизация включена",
+          sys_.bus.stack_cycle_routing_enabled, True)
+    # Карта: расширенная RAM + монитор ROM.
+    region_names = [r.name for r in sys_.memory_regions]
+    check("профиль: есть Monitor ROM", any("Monitor" in n for n in region_names), True)
+except Exception as e:
+    check(f"профиль micro80_cpm загружен (исключение: {e})", False, True)
+
+# =====================================================================
+# Итог
+# =====================================================================
+print("\n" + "=" * 60)
+total = passed + failed
+print(f"ИТОГ: {passed}/{total} тестов пройдено"
+      + (f", {failed} провалено" if failed else ""))
+print("=" * 60)
+
+sys.exit(1 if failed else 0)
+```
+<!-- END FILE: tests/test_quasi_disk.py -->
 
 ### `tests/test_roundtrip_256.py` (85 строк)
 
@@ -56148,7 +63427,7 @@ else:
 
 ■ РАЗДЕЛ 6: СИСТЕМНЫЕ ПРОФИЛИ
 
-Всего профилей: 44
+Всего профилей: 66
 
 ### `pyproject.toml` (61 строк)
 
@@ -56160,7 +63439,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "i8080-5-ci"
-version = "2.1.15"
+version = "2.1.16"
 description = "i8080-5 Master Controller — GUI, emulator, MCP server and Arduino bridge for i8080-based hardware"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -57496,7 +64775,7 @@ base_port = 0x04
 ```
 <!-- END FILE: profiles/lvovpk01.toml -->
 
-### `profiles/micro80.toml` (89 строк)
+### `profiles/micro80.toml` (99 строк)
 
 <!-- FILE: profiles/micro80.toml -->
 ```toml
@@ -57543,6 +64822,7 @@ name = "Keyboard"
 ppi_device = "PPI"
 output_port = 0    # Порт A — выбор строки
 input_port = 1     # Порт B — чтение столбцов
+layout_file = "layouts/micro80.json"  # внешняя матрица раскладки (JSON/TOML)
 
 # Видеопамять (0xE000..0xEFFF)
 [[profiles.micro80.memory.regions]]
@@ -57589,8 +64869,166 @@ num_chars = 128
 #addr = 0x07
 #port = 0x07
 ############
+
+# Ленточный интерфейс (магнитофон) — та же PPI-система ввода-вывода, что и клавиатура.
+# Ленточные рутины монитора: TapeReadByte=F806, TapeWriteByte=F80C — побитовое
+# чтение/запись порта 01H (монитор делает IN/OUT 01H).
+[[profiles.micro80.devices]]
+type = "tape"
+name = "Tape"
+ppi_device = "PPI"   # та же PPI-система, что и клавиатуру
+base_port = 0x01
 ```
 <!-- END FILE: profiles/micro80.toml -->
+
+### `profiles/micro80_cpm.toml` (142 строк)
+
+<!-- FILE: profiles/micro80_cpm.toml -->
+```toml
+# Микро-80 CP/M — расширенный профиль рабочего micro80 для запуска CP/M 2.2.
+#
+# Аппаратная основа (эталон prokushev/micro-80-cpm, rev 58eef42):
+#   Mikro-80.cfg:  mem1 size=F800 (основная RAM 0000-F7FF), bios ROM F800-FFFF,
+#                  mem3 = 512 КиБ (8 банков × 64 КиБ) квазидиска, port[40]=pagemask.
+#   inc/cfg.inc:   CCP=C400h, BDOS=CC00h, BIOS=DA00h, TERM=F500h.
+#
+# СОХРАНЕНО из рабочего профиля micro80 (не изменяется):
+#   монитор (ROM F800-FFFF), клавиатура (8255 + keyboard8x8), дискретное видео.
+#
+# РАСШИРЕНИЕ основной RAM под CP/M:
+#   штатных 16 КиБ (0000-3FFF) недостаточно — CCP/BDOS/BIOS/терминал располагаются
+#   в диапазоне C400-F7FF. Основная RAM расширена до 62 КиБ (0000-F7FF), что точно
+#   соответствует upstream mem1 (size=F800).
+#
+# ЯВНОЕ РАЗРЕШЕНИЕ КОНФЛИКТА RAM vs ВИДЕОПАМЯТЬ:
+#   видеопамять символов (E800+) и атрибутов/курсора (E000+) ЯВЛЯЕТСЯ частью общей
+#   RAM 0000-F7FF (как upstream vid: mem=mem1[E800], mem2=mem1[E000]). Устройство
+#   discrete_video читает её через шину по video_addr/attr_addr. Каждый адрес покрыт
+#   РОВНО ОДНИМ регионом памяти — переопределений нет, порядок перекрывающихся
+#   регионов не используется. Отдельный регион "Video RAM" не заводится намеренно.
+#
+# СПОСОБ ЗАГРУЗКИ CP/M (реализованный путь — образ CP/M НА КВАЗИДИСКЕ, загрузчик в RAM):
+#   Образ CP/M-системы размещён в БАНКАХ 0 И 1 квазидиска (quasi_disk file= ниже,
+#   предзагрузка через QuasiDisk.load_bank_file). В RAM 0000-F7FF загружается только
+#   небольшой загрузчик images/micro80_cpm_boot0.bin (32 байта по адресу 0000 — вектор
+#   сброса эмулятора PC=0000). Загрузчик (Intel 8080, опкоды по OPCODE_REFERENCE.md):
+#     1. OUT 40h,0FEh — выбрать банк 0 (стековые циклы направляются в банк);
+#     2. цикл POP D / MOV M,E / MOV M,D — скопировать банк 0020-F7FF в основную RAM
+#        (POP читает банк через стековый цикл, MOV пишет основную карту — обычный доступ);
+#     3. OUT 40h,0FFh — выключить перенаправление;
+#     4. JMP 0DA00h — передать управление BIOS образа (BOOT → SETUP → CCP "A>").
+#   Тем самым образ CP/M ФАКТИЧЕСКИ лежит на квазидиске и не подгружается целиком в
+#   RAM из дампа: в RAM попадает лишь 32-байтовый загрузчик + копия образа, созданная
+#   загрузчиком через стековые циклы квазидиска. Загрузчик НЕ подменяет CCP/BDOS:
+#   в образе настоящие CCP/BDOS/BIOS/TERM из bin/ prokushev/micro-80-cpm rev 58eef422
+#   + утилиты com/ (CH, DUMP, ROMDISK, PWRETOOL). Консоль — VT-52 (term.bin @F500):
+#   вывод в видеопамять E800+ через системную переменную EK_ADR @F75A, ввод через
+#   точки входа монитора ПЗУ (InputSymbol F803, GetKeyboardStatus F812). Монитор,
+#   клавиатура и видео сохранены И ИСПОЛЬЗУЮТСЯ в сборке CP/M при работе.
+#   Ответ на вопрос «нужен ли загрузчик»: ДА — штатные средства монитора (консольный
+#   ввод/вывод, командный цикл) не знают о порт 40H квазидиска и не могут считать с него
+#   образ; поэтому нужен минимальный загрузчик в RAM (32 байта), использующий штатную
+#   маршрутизацию стековых циклов квазидиска (POP → банк).
+#
+# АЛЬТЕРНАТИВНЫЙ (родной) путь загрузки, не реализованный в профиле:
+#   монитор (ROM F800, JMP F81B) грузит CP/M с ленты (tape-recorder, как upstream cas)
+#   либо с ROM-диска (romdisk.rom); WBOOT догружает CCP+BDOS с дорожек квазидиска.
+#   Носители (лента/romdisk.rom) в проекте отсутствуют — это не блокер запуска CP/M,
+#   так как образ системы размещён в банках 0 и 1 квазидиска (см. выше и NOTES.md).
+#
+# ПРОИСХОЖДЕНИЕ ОБРАЗА И ЛИЦЕНЗИЯ:
+#   images/micro80_cpm.img (65536 байт) собран ИЗ КОМПОНЕНТОВ репозитория
+#   prokushev/micro-80-cpm rev 58eef422: bin/ccp.bin + bin/bdos.bin + bin/bios.bin +
+#   bin/term.bin + утилиты com/ (CH, DUMP, ROMDISK, PWRETOOL) по стандартной раскладке
+#   CP/M 2.2: вектор @0000 (JP DA00), CCP @C400, BDOS @CC00, BIOS @DA00, TERM @F500,
+#   EK_ADR @F75A=E800, каталог @1800 (дорожка 6), данные файлов @2000 (блоки по
+#   2048 Б, дорожка 8+). SHA-256: f6df04cd5b3cc945a2b0f661c3bb7887cc0624c0f1a58b88b286689902fb02e6.
+#   В корне указанной ревизии upstream НЕТ файла LICENSE — лицензия не проверена,
+#   образ используется только локально для проверки и не коммитится в репозиторий
+#   до проверки лицензии (см. LICENSE-SUPPLEMENT.md и NOTES.md).
+
+[profiles.micro80_cpm]
+description = "Микро-80 CP/M 2.2 — расширенная RAM (62 КиБ), квазидиск 8×64 КиБ, монитор/клавиатура/видео как в micro80"
+
+[profiles.micro80_cpm.system]
+name = "Микро-80 CP/M"
+cpu = "i8080"  # только Intel 8080 (проверено по OPCODE_REFERENCE.md)
+clock_mhz = 1.78
+
+# Основная RAM 62 КиБ (0000-F7FF): загрузчик квазидиска (0000-001F), далее копия образа
+# CP/M, создаваемая загрузчиком (zero page, стек, CCP C400, BDOS CC00, BIOS DA00,
+# видеопамять E000-EFFF). Сам образ CP/M лежит в банках 0 и 1 квазидиска.
+# file= — 32-байтовый загрузчик по адресу 0000 (DeviceFactory._load_ram_file); остальная
+# RAM при загрузке профиля нулевая и заполняется загрузчиком через стековые циклы банка.
+[[profiles.micro80_cpm.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xF7FF
+name = "RAM 62KB (CP/M)"
+file = "images/micro80_cpm_boot0.bin"
+
+# Монитор ПЗУ 2 КиБ (F800-FFFF) — сохранён из micro80.
+[[profiles.micro80_cpm.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+file = "roms/micro80_monitor.bin"
+
+# 8255 (PPI) для клавиатуры — сохранён из micro80.
+[[profiles.micro80_cpm.devices]]
+type = "i8255"
+name = "PPI"
+base_port = 0x04
+port_invert = true
+
+[[profiles.micro80_cpm.devices]]
+type = "keyboard8x8"
+name = "Keyboard"
+ppi_device = "PPI"
+output_port = 0    # порт A — выбор строки
+input_port = 1     # порт B — чтение столбцов
+layout_file = "layouts/micro80.json"  # внешняя матрица раскладки (JSON/TOML)
+
+# Дискретное видео — сохранено из micro80; видеопамять в составе общей RAM.
+[[profiles.micro80_cpm.devices]]
+type = "discrete_video"
+name = "Video"
+video_addr = 0xE800       # видеопамять символов (в составе RAM 0000-F7FF)
+attr_addr = 0xE000        # видеопамять атрибутов/курсора (в составе RAM)
+chars_per_line = 64
+lines_per_screen = 32
+char_width = 6
+char_height = 8
+chargen_file = "roms/micro80_font.rom"
+invert = true
+bit_reverse = true
+num_chars = 128
+
+# Квазидиск: 8 независимых банков × 64 КиБ, порт 40H.
+# Стек-циклы при выбранном банке идут в банк; обычные доступы — в основную карту.
+# file= — образ CP/M-системы, предзагружаемый в БАНКИ 0 И 1 (QuasiDisk.load_bank_file).
+# Образ собран из компонентов GitHub prokushev/micro-80-cpm @ 58eef422 (bin/ccp.bin,
+# bdos.bin, bios.bin, term.bin) + утилиты com/ (CH, DUMP, ROMDISK, PWRETOOL) в CP/M 2.2
+# диске (каталог @1800, блоки по 2048 Б @2000). Консоль — VT-52 (term.bin @F500) через
+# точки входа МОНИТОРа (InputSymbol F803, GetKeyboardStatus F812) + EK_ADR @F75A=E800.
+# Загрузчик в RAM копирует банк 0 в основную карту через стековые циклы при сбросе.
+[[profiles.micro80_cpm.devices]]
+type = "quasi_disk"
+name = "QuasiDisk"
+base_port = 0x40
+file = "images/micro80_cpm.img"
+
+# Ленточный интерфейс (магнитофон) — та же PPI-система ввода-вывода, что и клавиатура.
+# Ленточные рутины монитора: TapeReadByte=F806 (FD95), TapeWriteByte=F80C (FDE6) —
+# побитовое чтение/запись порта 01H (монитор делает IN/OUT 01H).
+[[profiles.micro80_cpm.devices]]
+type = "tape"
+name = "Tape"
+ppi_device = "PPI"   # та же PPI-система, что и клавиатуру
+base_port = 0x01
+```
+<!-- END FILE: profiles/micro80_cpm.toml -->
 
 ### `profiles/microsha.toml` (41 строк)
 
@@ -57689,7 +65127,7 @@ base_port = 0x08
 ```
 <!-- END FILE: profiles/orion128.toml -->
 
-### `profiles/radio86rk.toml` (72 строк)
+### `profiles/radio86rk.toml` (73 строк)
 
 <!-- FILE: profiles/radio86rk.toml -->
 ```toml
@@ -57735,6 +65173,7 @@ name = "Keyboard"
 ppi_device = "PPI"
 output_port = 0    # Порт A — выбор строки
 input_port = 1     # Порт B — чтение столбцов
+layout_file = "layouts/radio86rk.json"  # внешняя матрица раскладки (JSON/TOML)
 
 [[profiles.radio86rk.devices]]
 type = "i8275"
@@ -58144,11 +65583,940 @@ end = 0xFFFF
 ```
 <!-- END FILE: profiles/template/09_shadow_rom_disable.toml -->
 
+### `release-win/profiles/apogey.toml` (41 строк)
+
+<!-- FILE: release-win/profiles/apogey.toml -->
+```toml
+# Апогей БК-01 (1988)
+# Процессор: КР580ВМ80А @ 2 МГц
+# ОЗУ: 32 КБ (0000-7FFF)
+# ПЗУ: 2 КБ монитор (F800-FFFF)
+# Клавиатура: матрица через порт
+# Улучшенный Радио-86РК
+
+[profiles.apogey]
+description = "Апогей БК-01 (1988) — улучшенный Радио-86РК"
+
+[profiles.apogey.system]
+name = "Апогей БК-01"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 2
+
+# ОЗУ 32 КБ
+[[profiles.apogey.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0x7FFF
+name = "RAM 32KB"
+
+# ПЗУ монитора 2 КБ
+[[profiles.apogey.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+# file = "roms/apogey_monitor.bin"
+
+# 8255 для клавиатуры/дисплея
+[[profiles.apogey.devices]]
+type = "i8255"
+name = "PPI Keyboard/Display"
+base_port = 0x00
+
+# Таймер
+[[profiles.apogey.devices]]
+type = "i8253"
+name = "PIT Timer"
+base_port = 0x04
+```
+<!-- END FILE: release-win/profiles/apogey.toml -->
+
+### `release-win/profiles/display_test.toml` (40 строк)
+
+<!-- FILE: release-win/profiles/display_test.toml -->
+```toml
+# Тестовый профиль со всеми дисплейными устройствами
+
+[profiles.display_test]
+description = "Тест дисплеев: LCD1602, LCD2004, TFT8080, 8275, 8276"
+
+[profiles.display_test.system]
+name = "Display Test System"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 2
+
+[[profiles.display_test.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xFFFF
+name = "RAM"
+
+[[profiles.display_test.devices]]
+type = "lcd1602"
+name = "LCD1602"
+base_port = 0x10
+
+[[profiles.display_test.devices]]
+type = "lcd2004"
+name = "LCD2004"
+base_port = 0x14
+
+[[profiles.display_test.devices]]
+type = "tft8080"
+name = "TFT8080"
+base_port = 0x20
+
+[[profiles.display_test.devices]]
+type = "i8275"
+name = "I8275"
+base_port = 0x30
+
+[[profiles.display_test.devices]]
+type = "i8276"
+name = "I8276"
+base_port = 0x34
+```
+<!-- END FILE: release-win/profiles/display_test.toml -->
+
+### `release-win/profiles/empty8080.toml` (12 строк)
+
+<!-- FILE: release-win/profiles/empty8080.toml -->
+```toml
+[profiles.empty8080]
+description = "Пустая система (без устройств)"
+
+[profiles.empty8080.system]
+name = "Empty System 64k RAM, CPU 8080"
+cpu = "i8080"  # i8080 для систем на 8080 или "i8085" для систем на 8085
+clock_mhz = 2
+
+[[profiles.empty8080.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xFFFF
+```
+<!-- END FILE: release-win/profiles/empty8080.toml -->
+
+### `release-win/profiles/empty8085.toml` (12 строк)
+
+<!-- FILE: release-win/profiles/empty8085.toml -->
+```toml
+[profiles.empty8085]
+description = "Пустая система (без устройств)"
+
+[profiles.empty8085.system]
+name = "Empty System 64k RAM, CPU 8085"
+cpu = "i8085"  # i8080 для систем на 8080 или "i8085" для систем на 8085
+clock_mhz = 2
+
+[[profiles.empty8085.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xFFFF
+```
+<!-- END FILE: release-win/profiles/empty8085.toml -->
+
+### `release-win/profiles/full.toml` (102 строк)
+
+<!-- FILE: release-win/profiles/full.toml -->
+```toml
+[profiles.full_system]
+description = "Полная система с устройствами"
+
+[profiles.full_system.system]
+name = "Full System with devices"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 2
+
+[[profiles.full_system.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xFFFF
+#image_file = "images/full_ram.bin"
+
+[[profiles.full_system.devices]]
+type = "i8251"
+name = "USART"
+base_port = 0x01
+
+[[profiles.full_system.devices]]
+type = "i8253"
+name = "PIT"
+base_port = 0x04
+
+[[profiles.full_system.devices]]
+type = "i8255"
+name = "PPI"
+base_port = 0x08
+
+[[profiles.full_system.devices]]
+type = "i512vi1"
+name = "RTC"
+base_port = 0x0D
+#image_file = "images/nvram.bin"
+
+[[profiles.full_system.devices]]
+type = "i8259"
+name = "PIC"
+base_port = 0x10
+
+[[profiles.full_system.devices]]
+type = "i8279"
+name = "KBD"
+base_port = 0x16
+
+[[profiles.full_system.devices]]
+type = "keyboard8279"
+name = "Keyboard"
+i8279_device = "KBD"
+
+[[profiles.full_system.devices]]
+type = "i8272"
+name = "FDC"
+base_port = 0x20
+
+[[profiles.full_system.devices]]
+type = "i8257"
+name = "DMA"
+base_port = 0x24
+
+[[profiles.full_system.devices]]
+type = "lcd1602"
+name = "LCD16x2"
+base_port = 0x36
+cols = 16
+rows = 2
+
+[[profiles.full_system.devices]]
+type = "lcd2004"
+name = "LCD20x4"
+base_port = 0x38
+cols = 20
+rows = 4
+
+[[profiles.full_system.devices]]
+type = "i8275"
+name = "CRT8275"
+base_port = 0x40
+
+[[profiles.full_system.devices]]
+type = "i8276"
+name = "Matrix8276"
+base_port = 0x50
+
+[[profiles.full_system.devices]]
+type = "tft8080"
+name = "TFT320x240"
+base_port = 0x60
+
+[[profiles.full_system.devices]]
+type = "cf_ide"
+name = "IDE8"
+base_port = 0x70
+image_file = "images/cf_ide.bin"
+
+[[profiles.full_system.devices]]
+type = "cube3d"
+name = "Cube3D"
+ppi_device = "PPI"
+port_x = 0
+port_y = 1
+port_z = 2
+```
+<!-- END FILE: release-win/profiles/full.toml -->
+
+### `release-win/profiles/lvovpk01.toml` (32 строк)
+
+<!-- FILE: release-win/profiles/lvovpk01.toml -->
+```toml
+# Львов ПК-01 (1988)
+# Процессор: КР580ВМ80А @ 2.5 МГц
+# ОЗУ: 64 КБ
+# Графика: 256×256, 4 цвета
+# Клавиатура: матрица через порт
+
+[profiles.lvovpk01]
+description = "Львов ПК-01 (1988) — графический микрокомпьютер"
+
+[profiles.lvovpk01.system]
+name = "Львов ПК-01"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 2.5
+
+# ОЗУ 64 КБ
+[[profiles.lvovpk01.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xFFFF
+name = "RAM 64KB"
+
+# 8255 для клавиатуры
+[[profiles.lvovpk01.devices]]
+type = "i8255"
+name = "PPI Keyboard"
+base_port = 0x00
+
+# Таймер
+[[profiles.lvovpk01.devices]]
+type = "i8253"
+name = "PIT Timer"
+base_port = 0x04
+```
+<!-- END FILE: release-win/profiles/lvovpk01.toml -->
+
+### `release-win/profiles/micro80.toml` (89 строк)
+
+<!-- FILE: release-win/profiles/micro80.toml -->
+```toml
+# Микро-80 (1979) — предшественник Радио-86РК
+# Процессор: КР580ВМ80А @ 1.78 МГц
+# ОЗУ: 16 КБ (0000-3FFF)
+# ПЗУ: 2 КБ монитор (F800-FFFF)
+# Клавиатура: матрица через порт
+# В оригинале — дискретная логика, эмулируем через 8255
+
+[profiles.micro80]
+description = "Микро-80 (1979) — одноплатный микрокомпьютер, предшественник Радио-86РК"
+
+[profiles.micro80.system]
+name = "Микро-80"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 1.78
+
+# ОЗУ 16 КБ
+[[profiles.micro80.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0x3FFF
+name = "RAM 16KB"
+
+# ПЗУ монитора 2 КБ
+[[profiles.micro80.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+file = "roms/micro80_monitor.bin"
+
+# 8255 для клавиатуры
+[[profiles.micro80.devices]]
+type = "i8255"
+name = "PPI"
+base_port = 0x04
+port_invert = true    # ← Регистры перевёрнуты (Микро-80)
+
+[[profiles.micro80.devices]]
+type = "keyboard8x8"
+name = "Keyboard"
+ppi_device = "PPI"
+output_port = 0    # Порт A — выбор строки
+input_port = 1     # Порт B — чтение столбцов
+
+# Видеопамять (0xE000..0xEFFF)
+[[profiles.micro80.memory.regions]]
+type = "ram"
+start = 0xE000
+end = 0xEFFF
+name = "Video RAM"
+
+# Дискретное видео
+[[profiles.micro80.devices]]
+type = "discrete_video"
+name = "Video"
+video_addr = 0xE800       # Видеопамять символов
+attr_addr = 0xE000        # Видеопамять атрибутов/курсора
+chars_per_line = 64
+lines_per_screen = 32
+char_width = 6
+char_height = 8
+chargen_file = "roms/micro80_font.rom"	# опционально, иначе встроенный
+invert = true
+bit_reverse = true
+num_chars = 128
+
+############
+## MMIO-регион для 8255 (доступ через память)
+#[[profiles.micro80.memory.regions]]
+#type = "mmio"
+#name = "PPI_regs"
+#device = "PPI"
+#
+#[[profiles.micro80.memory.regions.mappings]]
+#addr = 0x04
+#port = 0x04
+#
+#[[profiles.micro80.memory.regions.mappings]]
+#addr = 0x05
+#port = 0x05
+#
+#[[profiles.micro80.memory.regions.mappings]]
+#addr = 0x06
+#port = 0x06
+#
+#[[profiles.micro80.memory.regions.mappings]]
+#addr = 0x07
+#port = 0x07
+############
+```
+<!-- END FILE: release-win/profiles/micro80.toml -->
+
+### `release-win/profiles/microsha.toml` (41 строк)
+
+<!-- FILE: release-win/profiles/microsha.toml -->
+```toml
+# Микроша (1988)
+# Процессор: КР580ВМ80А @ 1.78 МГц
+# ОЗУ: 16 КБ (0000-3FFF)
+# ПЗУ: 2 КБ монитор (F800-FFFF)
+# Клавиатура: матрица через порт
+# Магнитофон: для загрузки программ
+
+[profiles.microsha]
+description = "Микроша (1988) — учебный микрокомпьютер"
+
+[profiles.microsha.system]
+name = "Микроша"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 1.78
+
+# ОЗУ 16 КБ
+[[profiles.microsha.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0x3FFF
+name = "RAM 16KB"
+
+# ПЗУ монитора 2 КБ
+[[profiles.microsha.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+# file = "roms/microsha_monitor.bin"
+
+# 8255 для клавиатуры/дисплея
+[[profiles.microsha.devices]]
+type = "i8255"
+name = "PPI Keyboard/Display"
+base_port = 0x00
+
+# Таймер
+[[profiles.microsha.devices]]
+type = "i8253"
+name = "PIT Timer"
+base_port = 0x04
+```
+<!-- END FILE: release-win/profiles/microsha.toml -->
+
+### `release-win/profiles/orion128.toml` (42 строк)
+
+<!-- FILE: release-win/profiles/orion128.toml -->
+```toml
+# Орион-128 (1987)
+# Процессор: КР580ВМ80А @ 2.5 МГц
+# ОЗУ: 32 КБ (0000-7FFF) + банковая до 128 КБ
+# Графика: 384×288, 2 цвета
+# Клавиатура: матрица через порт
+
+[profiles.orion128]
+description = "Орион-128 (1987) — графический микрокомпьютер с банковой памятью"
+
+[profiles.orion128.system]
+name = "Орион-128"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 2.5
+
+# Банковая память: 32 КБ окно, 4 банка по 32 КБ (128 КБ всего)
+[[profiles.orion128.memory.regions]]
+type = "banked"
+start = 0x0000
+end = 0x7FFF
+name = "Banked RAM 128KB"
+num_banks = 4
+switch_port = 0x00
+switch_addr = 0x0000
+
+# Видеопамять (переключаемая страница)
+[[profiles.orion128.memory.regions]]
+type = "ram"
+start = 0x8000
+end = 0xFFFF
+name = "Video RAM / Additional RAM"
+
+# 8255 для клавиатуры
+[[profiles.orion128.devices]]
+type = "i8255"
+name = "PPI Keyboard"
+base_port = 0x04
+
+# Таймер
+[[profiles.orion128.devices]]
+type = "i8253"
+name = "PIT Timer"
+base_port = 0x08
+```
+<!-- END FILE: release-win/profiles/orion128.toml -->
+
+### `release-win/profiles/radio86rk.toml` (72 строк)
+
+<!-- FILE: release-win/profiles/radio86rk.toml -->
+```toml
+# Радио-86РК (1986)
+# Процессор: КР580ВМ80А @ 1.78 МГц
+# ОЗУ: 16 КБ (0000-3FFF)
+# ПЗУ: 2 КБ монитор (F800-FFFF)
+# Клавиатура: матрица через порт
+# В оригинале — дискретная логика, эмулируем через 8255
+
+[profiles.radio86rk]
+description = "Радио-86РК (1986) — одноплатный микрокомпьютер"
+
+[profiles.radio86rk.system]
+name = "Радио-86РК"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 1.78
+
+# ОЗУ 16 КБ
+[[profiles.radio86rk.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0x3FFF
+name = "RAM 16KB"
+
+# ПЗУ монитора 2 КБ
+[[profiles.radio86rk.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+file = "roms/radio86rk_monitor.bin"
+
+# 8255 для клавиатуры
+[[profiles.radio86rk.devices]]
+type = "i8255"
+name = "PPI"
+base_port = 0x00
+
+[[profiles.radio86rk.devices]]
+type = "keyboard8x8"
+name = "Keyboard"
+ppi_device = "PPI"
+output_port = 0    # Порт A — выбор строки
+input_port = 1     # Порт B — чтение столбцов
+
+[[profiles.radio86rk.devices]]
+type = "i8275"
+name = "CRT"
+base_port = 0x08
+video_addr = 0x3800
+chars_per_line = 64
+lines_per_screen = 25
+char_height = 8
+char_width = 6
+chargen_file = "roms/radio86rk_font.rom"	# опционально, иначе встроенный
+invert = true
+bit_reverse = true
+num_chars = 256
+shift_bits = 0
+
+# === MMIO: регистры ВГ75 через память ===
+[[profiles.radio86rk.memory.regions]]
+type = "mmio"
+name = "VG75_regs"
+device = "CRT"
+
+# Маппинг: адреса памяти → порты 8275
+[[profiles.radio86rk.memory.regions.mappings]]
+addr = 0xC000
+port = 0x08        # Порт 0: Status (чтение) / P1 (запись)
+
+[[profiles.radio86rk.memory.regions.mappings]]
+addr = 0xC001
+port = 0x09        # Порт 1: Command (чтение) / P2/Command (запись)
+```
+<!-- END FILE: release-win/profiles/radio86rk.toml -->
+
+### `release-win/profiles/specialist.toml` (58 строк)
+
+<!-- FILE: release-win/profiles/specialist.toml -->
+```toml
+# Специалист (1987)
+# Процессор: КР580ВМ80А @ 1.78 МГц
+# ОЗУ: 16 КБ (0000-3FFF)
+# ПЗУ: 2 КБ (F800-FFFF)
+# Графика: 256×256, монохром
+# Клавиатура: матрица через порт
+
+[profiles.specialist]
+description = "Специалист (1987) — графический одноплатник"
+
+[profiles.specialist.system]
+name = "Специалист"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 1.78
+
+# ОЗУ
+[[profiles.specialist.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xBFFF
+name = "RAM"
+
+# Видеопамять (в ОЗУ, 256×256 моно = 8 КБ)
+[[profiles.specialist.memory.regions]]
+type = "ram"
+start = 0xC000
+end = 0xDFFF
+name = "Video RAM"
+
+# Графический контроллер
+[[profiles.specialist.devices]]
+type = "bitmap_video"
+name = "Video"
+video_addr = 0xC000      # адрес видеопамяти (уточнить)
+width = 384
+height = 256
+planes = 1               # монохром
+bit0_left = true         # порядок битов (уточнить)
+
+# ПЗУ монитора 2 КБ
+[[profiles.specialist.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+#file = "roms/specialist_monitor.bin"
+
+# 8255 для клавиатуры
+[[profiles.specialist.devices]]
+type = "i8255"
+name = "PPI Keyboard"
+base_port = 0x00
+
+# Таймер
+[[profiles.specialist.devices]]
+type = "i8253"
+name = "PIT Timer"
+base_port = 0x04
+```
+<!-- END FILE: release-win/profiles/specialist.toml -->
+
+### `release-win/profiles/vector06c.toml` (40 строк)
+
+<!-- FILE: release-win/profiles/vector06c.toml -->
+```toml
+# Вектор-06Ц (1986)
+# Процессор: КР580ВМ80А @ 3 МГц
+# ОЗУ: 64 КБ (0000-FFFF) + 16 КБ видеопамяти
+# Графика: 256×256, 16 цветов
+# Звук: AY-3-8910 (YM2149)
+# Клавиатура: матрица через порт
+
+[profiles.vector06c]
+description = "Вектор-06Ц (1986) — графический микрокомпьютер"
+
+[profiles.vector06c.system]
+name = "Вектор-06Ц"
+cpu = "i8080"  # или "i8085" для систем на 8085
+clock_mhz = 3
+
+# ОЗУ 64 КБ
+[[profiles.vector06c.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xFFFF
+name = "RAM 64KB"
+
+# 8255 для системного порта и клавиатуры
+[[profiles.vector06c.devices]]
+type = "i8255"
+name = "PPI System/Keyboard"
+base_port = 0x00
+
+# Таймер
+[[profiles.vector06c.devices]]
+type = "i8253"
+name = "PIT Timer"
+base_port = 0x04
+
+# Звук: AY-3-8910 (YM2149) — нет в списке устройств
+# Оставляем комментарий для будущей реализации
+# [[profiles.vector06c.devices]]
+# type = "ay38910"
+# name = "Sound AY-3-8910"
+# base_port = 0x08
+```
+<!-- END FILE: release-win/profiles/vector06c.toml -->
+
+### `release-win/profiles/template/01_basic_ram_rom.toml` (20 строк)
+
+<!-- FILE: release-win/profiles/template/01_basic_ram_rom.toml -->
+```toml
+# 01_basic_ram_rom.toml
+# Простая система: RAM + ROM в фиксированных диапазонах
+
+[system]
+name = "Basic i8080 System"
+cpu = "i8080A"
+clock = 2000000  # 2 МГц
+
+[[memory.regions]]
+type = "ram"
+name = "Main RAM"
+start = 0x0000
+end = 0xF7FF
+
+[[memory.regions]]
+type = "rom"
+name = "Monitor ROM"
+start = 0xF800
+end = 0xFFFF
+file = "monitor.bin"
+```
+<!-- END FILE: release-win/profiles/template/01_basic_ram_rom.toml -->
+
+### `release-win/profiles/template/02_radio86rk.toml` (25 строк)
+
+<!-- FILE: release-win/profiles/template/02_radio86rk.toml -->
+```toml
+# 02_radio86rk.toml
+# Радио-86РК: теневое ПЗУ с переключением по 2-му такту M1
+# После сброса ROM виден по 0x0000, после чтения 3 байт (JMP)
+# переезжает на 0xF800, освобождая нижние 2КБ для RAM
+
+[system]
+name = "Радио-86РК"
+cpu = "i8080A"
+clock = 1780000  # 1.78 МГц
+
+[[memory.regions]]
+type = "shadow_rom"
+name = "Monitor ROM"
+low_addr = 0x0000
+high_addr = 0xF800
+file = "radio86rk_monitor.bin"
+mode = "m1"           # Переключение по N чтениям
+m1_count = 3          # 3 байта = размер JMP
+action = "move"       # Переместить на high_addr
+
+[[memory.regions]]
+type = "ram"
+name = "Main RAM"
+start = 0x0000
+end = 0x7FFF          # 32 КБ RAM
+```
+<!-- END FILE: release-win/profiles/template/02_radio86rk.toml -->
+
+### `release-win/profiles/template/03_mikro80.toml` (23 строк)
+
+<!-- FILE: release-win/profiles/template/03_mikro80.toml -->
+```toml
+# 03_mikro80.toml
+# Микро-80: аналог Радио-86РК, теневое ПЗУ с переключением по M1
+
+[system]
+name = "Микро-80"
+cpu = "i8080A"
+clock = 1000000  # 1 МГц
+
+[[memory.regions]]
+type = "shadow_rom"
+name = "Monitor ROM"
+low_addr = 0x0000
+high_addr = 0xF800
+file = "mikro80_monitor.bin"
+mode = "m1"
+m1_count = 3
+action = "move"
+
+[[memory.regions]]
+type = "ram"
+name = "Main RAM"
+start = 0x0000
+end = 0x3FFF          # 16 КБ RAM
+```
+<!-- END FILE: release-win/profiles/template/03_mikro80.toml -->
+
+### `release-win/profiles/template/04_banked_ram_io.toml` (16 строк)
+
+<!-- FILE: release-win/profiles/template/04_banked_ram_io.toml -->
+```toml
+# 04_banked_ram_io.toml
+# Банковая RAM: 4 банка по 64 КБ, переключение через порт 0x00
+# Пример: Орион-128 стиль
+
+[system]
+name = "Banked RAM System"
+cpu = "i8080A"
+clock = 2000000
+
+[[memory.regions]]
+type = "banked_ram"
+name = "Banked RAM"
+start = 0x0000
+end = 0xFFFF          # Окно на всё адресное пространство
+num_banks = 4         # 4 банка по 64 КБ = 256 КБ физической памяти
+switch_port = 0x00    # OUT 0x00, N — выбрать банк N
+```
+<!-- END FILE: release-win/profiles/template/04_banked_ram_io.toml -->
+
+### `release-win/profiles/template/05_banked_ram_addr.toml` (16 строк)
+
+<!-- FILE: release-win/profiles/template/05_banked_ram_addr.toml -->
+```toml
+# 05_banked_ram_addr.toml
+# Банковая RAM: переключение банка записью по адресу 0xFFFE
+# Пример: некоторые советские системы
+
+[system]
+name = "Banked RAM (addr switch)"
+cpu = "i8080A"
+clock = 2000000
+
+[[memory.regions]]
+type = "banked_ram"
+name = "Banked RAM"
+start = 0x0000
+end = 0xFFFF
+num_banks = 8         # 8 банков по 64 КБ = 512 КБ
+switch_addr = 0xFFFE  # Запись по этому адресу выбирает банк
+```
+<!-- END FILE: release-win/profiles/template/05_banked_ram_addr.toml -->
+
+### `release-win/profiles/template/06_banked_rom.toml` (27 строк)
+
+<!-- FILE: release-win/profiles/template/06_banked_rom.toml -->
+```toml
+# 06_banked_rom.toml
+# Банковое ПЗУ: 4 банка ROM по 16 КБ, переключение через порт 0x80
+# Пример: Вектор-06Ц стиль
+
+[system]
+name = "Вектор-06Ц"
+cpu = "i8080A"
+clock = 3000000  # 3 МГц
+
+[[memory.regions]]
+type = "ram"
+name = "Main RAM"
+start = 0x0000
+end = 0xBFFF          # 48 КБ RAM
+
+[[memory.regions]]
+type = "banked_rom"
+name = "Banked ROM"
+start = 0xC000
+end = 0xFFFF          # Окно 16 КБ
+banks = [
+    "vector06c_rom0.bin",
+    "vector06c_rom1.bin",
+    "vector06c_rom2.bin",
+    "vector06c_rom3.bin"
+]
+switch_port = 0x80    # OUT 0x80, N — выбрать банк N
+```
+<!-- END FILE: release-win/profiles/template/06_banked_rom.toml -->
+
+### `release-win/profiles/template/07_shadow_rom_io.toml` (26 строк)
+
+<!-- FILE: release-win/profiles/template/07_shadow_rom_io.toml -->
+```toml
+# 07_shadow_rom_io.toml
+# Теневое ПЗУ: переключение записью в IO-порт
+# OUT 0x80, 0x01 — переместить ROM на high_addr
+# OUT 0x80, 0xFF — полностью отключить ROM
+# OUT 0x80, 0x00 — вернуть ROM на low_addr
+
+[system]
+name = "Shadow ROM (IO switch)"
+cpu = "i8080A"
+clock = 2000000
+
+[[memory.regions]]
+type = "shadow_rom"
+name = "Boot ROM"
+low_addr = 0x0000
+high_addr = 0xE000
+file = "boot.bin"
+mode = "io_write"     # Переключение по записи в IO-порт
+trigger_port = 0x80   # Порт переключения
+action = "move"       # Переместить на high_addr
+
+[[memory.regions]]
+type = "ram"
+name = "Main RAM"
+start = 0x0000
+end = 0xFFFF
+```
+<!-- END FILE: release-win/profiles/template/07_shadow_rom_io.toml -->
+
+### `release-win/profiles/template/08_shadow_rom_mem.toml` (24 строк)
+
+<!-- FILE: release-win/profiles/template/08_shadow_rom_mem.toml -->
+```toml
+# 08_shadow_rom_mem.toml
+# Теневое ПЗУ: переключение записью по адресу памяти
+# Запись по 0xE000 — переместить ROM на high_addr
+
+[system]
+name = "Shadow ROM (mem switch)"
+cpu = "i8080A"
+clock = 2000000
+
+[[memory.regions]]
+type = "shadow_rom"
+name = "Boot ROM"
+low_addr = 0x0000
+high_addr = 0xE000
+file = "boot.bin"
+mode = "mem_write"    # Переключение по записи в память
+trigger_addr = 0xE000 # Адрес переключения
+action = "move"
+
+[[memory.regions]]
+type = "ram"
+name = "Main RAM"
+start = 0x0000
+end = 0xFFFF
+```
+<!-- END FILE: release-win/profiles/template/08_shadow_rom_mem.toml -->
+
+### `release-win/profiles/template/09_shadow_rom_disable.toml` (24 строк)
+
+<!-- FILE: release-win/profiles/template/09_shadow_rom_disable.toml -->
+```toml
+# 09_shadow_rom_disable.toml
+# Теневое ПЗУ: после переключения полностью отключается
+# Пример: boot-загрузчик, который после запуска исчезает
+
+[system]
+name = "Boot ROM (disable)"
+cpu = "i8080A"
+clock = 2000000
+
+[[memory.regions]]
+type = "shadow_rom"
+name = "Boot ROM"
+low_addr = 0x0000
+high_addr = 0x0000    # Не используется при action = "disable"
+file = "bootloader.bin"
+mode = "io_write"
+trigger_port = 0x40
+action = "disable"    # Полностью отключить ROM после переключения
+
+[[memory.regions]]
+type = "ram"
+name = "Main RAM"
+start = 0x0000
+end = 0xFFFF
+```
+<!-- END FILE: release-win/profiles/template/09_shadow_rom_disable.toml -->
+
 ---
 
 ■ РАЗДЕЛ 7: ГЛАВНОЕ ОКНО И ВКЛАДКИ
 
-Файл: `i8080_ci/main_window.py` (4203 строк)
+Файл: `i8080_ci/main_window.py` (4211 строк)
 
 **Вкладки (11):**
 | 0 | `create_tab_assembler()` |
@@ -59019,6 +67387,17 @@ The core encoding logic is 100% correct against OPCODE_REFERENCE.md.
 
 ### A. Таблицы констант из кода
 
+**SYSCALLS** (из `_inspect_build.py`):
+```python
+SYSCALLS = {0xF800: "ColdBoot", 0xF803: "InputSymbol", 0xF806: "TapeReadByte",
+    0xF809: "PrintCharFromC", 0xF80C: "TapeWriteByte", 0xF80F: "ListCharFromC",
+    0xF812: "GetKeyboardStatus", 0xF815: "PrintHexByte", 0xF818: "PrintString",
+    0xF81B: "ReadKeyCode", 0xF81E: "GetCursorPos", 0xF821: "ReadVideoRAM",
+    0xF824: "TapeReadBlock", 0xF827: "TapeWriteBlock", 0xF82A: "CalcChecksum",
+    0xF82D: "InitVideo", 0xF830: "GetFreeMemAddr", 0xF833: "SetFreeMemAddr",
+    0xF83C: "SetCursorPos", 0xF83F: "Beep",}
+```
+
 **EXCLUDE_DIRS** (из `_make_source_tarball.py`):
 ```python
 EXCLUDE_DIRS = {".git", "build", "dist", "Release", "__pycache__",
@@ -59556,6 +67935,8 @@ PORT_COUNTS = {"i8251": 2,             # USART: Data + Control
         "i16550": 8,            # UART: 8 регистров
         "ch376s": 2,            # USB: Data + Command
         "cf_ide": 8,            # CF IDE: 8 портов
+        "quasi_disk": 1,         # Квазидиск Микро-80: 1 порт маски (40H)
+        "tape": 1,              # Ленточный интерфейс Микро-80: 1 порт ленты (01H)
         "lcd1602": 2,           # LCD: Data + Control
         "lcd2004": 2,           # LCD: Data + Control
         "tft8080": 2,           # TFT: 2 порта
@@ -59593,6 +67974,13 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
         1474560: (80, 2, 18, 512),  # 3.5" 1.44 МБ}
 ```
 
+**DOCUMENTED_MASKS** (из `modules/io/quasi_disk.py`):
+```python
+DOCUMENTED_MASKS = {0xFE: 0, 0xFD: 1, 0xFB: 2, 0xF7: 3,
+        0xEF: 4, 0xDF: 5, 0xBF: 6, 0x7F: 7,
+        0xFF: None,  # перенаправление выключено}
+```
+
 ### B. Сводка профилей
 
 | Профиль | Строк |
@@ -59626,10 +68014,11 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
 | `profiles/empty8085.toml` | 12 |
 | `profiles/full.toml` | 102 |
 | `profiles/lvovpk01.toml` | 32 |
-| `profiles/micro80.toml` | 89 |
+| `profiles/micro80.toml` | 99 |
+| `profiles/micro80_cpm.toml` | 142 |
 | `profiles/microsha.toml` | 41 |
 | `profiles/orion128.toml` | 42 |
-| `profiles/radio86rk.toml` | 72 |
+| `profiles/radio86rk.toml` | 73 |
 | `profiles/specialist.toml` | 58 |
 | `profiles/vector06c.toml` | 40 |
 | `profiles/template/01_basic_ram_rom.toml` | 20 |
@@ -59641,17 +68030,175 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
 | `profiles/template/07_shadow_rom_io.toml` | 26 |
 | `profiles/template/08_shadow_rom_mem.toml` | 24 |
 | `profiles/template/09_shadow_rom_disable.toml` | 24 |
+| `release-win/profiles/apogey.toml` | 41 |
+| `release-win/profiles/display_test.toml` | 40 |
+| `release-win/profiles/empty8080.toml` | 12 |
+| `release-win/profiles/empty8085.toml` | 12 |
+| `release-win/profiles/full.toml` | 102 |
+| `release-win/profiles/lvovpk01.toml` | 32 |
+| `release-win/profiles/micro80.toml` | 89 |
+| `release-win/profiles/microsha.toml` | 41 |
+| `release-win/profiles/orion128.toml` | 42 |
+| `release-win/profiles/radio86rk.toml` | 72 |
+| `release-win/profiles/specialist.toml` | 58 |
+| `release-win/profiles/vector06c.toml` | 40 |
+| `release-win/profiles/template/01_basic_ram_rom.toml` | 20 |
+| `release-win/profiles/template/02_radio86rk.toml` | 25 |
+| `release-win/profiles/template/03_mikro80.toml` | 23 |
+| `release-win/profiles/template/04_banked_ram_io.toml` | 16 |
+| `release-win/profiles/template/05_banked_ram_addr.toml` | 16 |
+| `release-win/profiles/template/06_banked_rom.toml` | 27 |
+| `release-win/profiles/template/07_shadow_rom_io.toml` | 26 |
+| `release-win/profiles/template/08_shadow_rom_mem.toml` | 24 |
+| `release-win/profiles/template/09_shadow_rom_disable.toml` | 24 |
 
 ### C. Конфигурационные файлы
 
 - `.mcp.json` (13 строк)
 - `Addendum.txt` (81 строк)
 - `FINAL_OUTPUT.json` (3 строк)
+- `_baseline_after.json` (118 строк)
+- `_baseline_after2.json` (104 строк)
+- `_baseline_before.json` (115 строк)
+- `_bt_out.txt` (11 строк)
+- `_ch_disasm.txt` (546 строк)
+- `_ch_out.txt` (0 строк)
+- `_kbd_perf_out.txt` (0 строк)
+- `_mon_tail.txt` (741 строк)
 - `claude_desktop_config.json` (7 строк)
 - `config.json` (10 строк)
 - `micro-80_bp_preset.json` (77 строк)
 - `requirements.txt` (22 строк)
-- `.github/workflows/build-linux.yml` (51 строк)
+- `.github/workflows/build.yml` (107 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/created_at.json` (3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/es_mapping.json` (66 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/schema.json` (333 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/settings.json` (5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/snapshot.json` (1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_alert_fires/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_alert_fires/created_at.json` (3 строк)
+- `.xerj-data/.xerj_alert_fires/schema.json` (88 строк)
+- `.xerj-data/.xerj_alert_fires/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_alert_rules/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_alert_rules/created_at.json` (3 строк)
+- `.xerj-data/.xerj_alert_rules/schema.json` (88 строк)
+- `.xerj-data/.xerj_alert_rules/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_api_tokens/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_api_tokens/created_at.json` (3 строк)
+- `.xerj-data/.xerj_api_tokens/schema.json` (90 строк)
+- `.xerj-data/.xerj_api_tokens/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_audit/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_audit/created_at.json` (3 строк)
+- `.xerj-data/.xerj_audit/schema.json` (88 строк)
+- `.xerj-data/.xerj_audit/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_cluster_state/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_cluster_state/created_at.json` (3 строк)
+- `.xerj-data/.xerj_cluster_state/schema.json` (75 строк)
+- `.xerj-data/.xerj_cluster_state/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_connections/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_connections/created_at.json` (3 строк)
+- `.xerj-data/.xerj_connections/schema.json` (101 строк)
+- `.xerj-data/.xerj_connections/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_dashboards/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_dashboards/created_at.json` (3 строк)
+- `.xerj-data/.xerj_dashboards/schema.json` (579 строк)
+- `.xerj-data/.xerj_dashboards/snapshot.json` (1 строк)
+- `.xerj-data/.xerj_dashboards/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_idp_config/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_idp_config/created_at.json` (3 строк)
+- `.xerj-data/.xerj_idp_config/schema.json` (36 строк)
+- `.xerj-data/.xerj_idp_config/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_magic_links/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_magic_links/created_at.json` (3 строк)
+- `.xerj-data/.xerj_magic_links/schema.json` (145 строк)
+- `.xerj-data/.xerj_magic_links/snapshot.json` (1 строк)
+- `.xerj-data/.xerj_magic_links/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_passkeys/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_passkeys/created_at.json` (3 строк)
+- `.xerj-data/.xerj_passkeys/schema.json` (76 строк)
+- `.xerj-data/.xerj_passkeys/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_prefs/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_prefs/created_at.json` (3 строк)
+- `.xerj-data/.xerj_prefs/schema.json` (23 строк)
+- `.xerj-data/.xerj_prefs/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_sessions/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_sessions/created_at.json` (3 строк)
+- `.xerj-data/.xerj_sessions/schema.json` (117 строк)
+- `.xerj-data/.xerj_sessions/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_users/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_users/created_at.json` (3 строк)
+- `.xerj-data/.xerj_users/schema.json` (89 строк)
+- `.xerj-data/.xerj_users/xerj_meta.json` (1 строк)
+- `.xerj-data/.xerj_views/analysis-binding.json` (1 строк)
+- `.xerj-data/.xerj_views/created_at.json` (3 строк)
+- `.xerj-data/.xerj_views/schema.json` (75 строк)
+- `.xerj-data/.xerj_views/xerj_meta.json` (1 строк)
+- `.xerj-data/autoindex-catalog/analysis-binding.json` (1 строк)
+- `.xerj-data/autoindex-catalog/created_at.json` (3 строк)
+- `.xerj-data/autoindex-catalog/es_mapping.json` (137 строк)
+- `.xerj-data/autoindex-catalog/schema.json` (2144 строк)
+- `.xerj-data/autoindex-catalog/settings.json` (5 строк)
+- `.xerj-data/autoindex-catalog/snapshot.json` (1 строк)
+- `.xerj-data/autoindex-catalog/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-asm-for-test/es_mapping.json` (31 строк)
+- `.xerj-data/i8080ci-asm-for-test/schema.json` (184 строк)
+- `.xerj-data/i8080ci-asm-for-test/settings.json` (6 строк)
+- `.xerj-data/i8080ci-asm-for-test/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/es_mapping.json` (40 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/schema.json` (223 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/settings.json` (13 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/es_mapping.json` (34 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/schema.json` (197 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/settings.json` (13 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/es_mapping.json` (28 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/schema.json` (171 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/settings.json` (6 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-docs/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-docs/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-docs/embedding_execution.json` (5 строк)
+- `.xerj-data/i8080ci-docs/es_mapping.json` (71 строк)
+- `.xerj-data/i8080ci-docs/schema.json` (427 строк)
+- `.xerj-data/i8080ci-docs/settings.json` (13 строк)
+- `.xerj-data/i8080ci-docs/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-docs/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-html/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-html/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-html/es_mapping.json` (31 строк)
+- `.xerj-data/i8080ci-html/schema.json` (184 строк)
+- `.xerj-data/i8080ci-html/settings.json` (13 строк)
+- `.xerj-data/i8080ci-html/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-html/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/es_mapping.json` (34 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/schema.json` (197 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/settings.json` (13 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/xerj_meta.json` (1 строк)
+- `.xerj-data/i8080ci-xml/analysis-binding.json` (1 строк)
+- `.xerj-data/i8080ci-xml/created_at.json` (3 строк)
+- `.xerj-data/i8080ci-xml/es_mapping.json` (55 строк)
+- `.xerj-data/i8080ci-xml/schema.json` (288 строк)
+- `.xerj-data/i8080ci-xml/settings.json` (6 строк)
+- `.xerj-data/i8080ci-xml/snapshot.json` (1 строк)
+- `.xerj-data/i8080ci-xml/xerj_meta.json` (1 строк)
 - `Plugins/i8080_ci-vscode/language-configuration.json` (31 строк)
 - `Plugins/i8080_ci-vscode/package-lock.json` (59 строк)
 - `Plugins/i8080_ci-vscode/package.json` (279 строк)
@@ -59664,6 +68211,12 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
 - `Plugins/i8080_ci-vscode/syntaxes/i8080-asm.tmLanguage.json` (115 строк)
 - `Release/SHA256SUMS.txt` (43 строк)
 - `Release/requirements.txt` (22 строк)
+- `_ref_micro80/Mikro-80.cfg` (93 строк)
+- `_ref_micro80/manifest.json` (25 строк)
+- `_ref_micro80/github/manifest.json` (77 строк)
+- `_ref_micro80/github/src/vt52term/info.txt` (65 строк)
+- `layouts/micro80.json` (262 строк)
+- `layouts/radio86rk.json` (262 строк)
 
 ### D. HTML-документы
 
@@ -59703,11 +68256,22 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
 - `Release/roms/micro80_monitor.bin`
 - `Release/roms/radio86rk_font.rom`
 - `Release/roms/radio86rk_monitor.bin`
+- `_ref_micro80/github/bin/bdos.bin`
+- `_ref_micro80/github/bin/bios.bin`
+- `_ref_micro80/github/bin/ccp.bin`
+- `_ref_micro80/github/bin/loader.bin`
+- `_ref_micro80/github/bin/term.bin`
 - `assembler_example/01_hello/hello.bin`
 - `assembler_example/02_directives/directives.bin`
 - `assembler_example/03_macros/macros.bin`
 - `assembler_example/04_multifile/app.bin`
 - `images/cf_ide.bin`
+- `images/micro80_cpm_boot0.bin`
+- `release-win/logo.png`
+- `release-win/roms/micro80_font.rom`
+- `release-win/roms/micro80_monitor.bin`
+- `release-win/roms/radio86rk_font.rom`
+- `release-win/roms/radio86rk_monitor.bin`
 - `roms/micro80_font.rom`
 - `roms/micro80_monitor.bin`
 - `roms/radio86rk_font.rom`
@@ -59716,11 +68280,1373 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
 ### F. Прочие файлы
 
 - `.gitignore` (, 18 строк)
+- `.xerj_index.log` (.log, 77 строк)
+- `.xerj_index2.log` (.log, 141 строк)
+- `.xerj_node.log` (.log, 318 строк)
 - `Doxyfile` (, 2970 строк)
 - `LICENSE` (, 21 строк)
+- `_ccp_src.asm` (.asm, 1328 строк)
 - `build_linux.sh` (.sh, 42 строк)
-- `i8080_CI.spec` (.spec, 39 строк)
+- `i8080_CI.spec` (.spec, 38 строк)
 - `make.cmd` (.cmd, 1 строк)
+- `.xerj-data/.xerj_master_key` (, 1 строк)
+- `.xerj-data/audit.jsonl` (.jsonl, 1204 строк)
+- `.xerj-data/node.lock` (.lock, 0 строк)
+- `.xerj-data/node.lock.pid` (.pid, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.fst` (.fst, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.brain.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.confidence.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.created_at.post` (.post, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.detector.post` (.post, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.fst` (.fst, 32 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.meta` (.meta, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst.post` (.post, 7 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.meta` (.meta, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dst_format.post` (.post, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.dv` (.dv, 269 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.fst` (.fst, 34 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.edge_id.post` (.post, 9 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.fst` (.fst, 37 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.meta` (.meta, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.evidence.post` (.post, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.expired_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.ids` (.ids, 73 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.invalid_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.meta_version.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.fst` (.fst, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.nodes_index.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.schema_version.post` (.post, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.seg` (.seg, 441 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.sidx` (.sidx, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.fst` (.fst, 19 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.meta` (.meta, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src.post` (.post, 9 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.fst` (.fst, 8 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.meta` (.meta, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_file.post` (.post, 10 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.fst` (.fst, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.src_format.post` (.post, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.type.post` (.post, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.fst` (.fst, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.meta` (.meta, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.valid_at.post` (.post, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/039dff9b-df4a-4c50-bb8e-ca90404ce4ca.weight.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.brain.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.brain.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.brain.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.brain.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.complete` (.complete, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.confidence.post` (.post, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.created_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.detector.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.detector.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.detector.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.detector.post` (.post, 7 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst.fst` (.fst, 33 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst.meta` (.meta, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst.post` (.post, 10 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.fst` (.fst, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dst_format.post` (.post, 8 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.dv` (.dv, 462 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.fst` (.fst, 41 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.edge_id.post` (.post, 15 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.fst` (.fst, 60 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.evidence.post` (.post, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.expired_at.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.ids` (.ids, 145 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.invalid_at.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.meta_version.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.nodes_index.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.schema_version.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.seg` (.seg, 578 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.sidx` (.sidx, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src.fst` (.fst, 38 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src.meta` (.meta, 6 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src.post` (.post, 10 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.fst` (.fst, 19 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.meta` (.meta, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_file.post` (.post, 7 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.fst` (.fst, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.src_format.post` (.post, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.type.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.type.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.type.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.type.post` (.post, 7 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.fst` (.fst, 25 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.meta` (.meta, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.valid_at.post` (.post, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.weight.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.weight.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.weight.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/986d192f-f16f-4a7c-84f7-125d08dc8139.weight.post` (.post, 7 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.brain.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.complete` (.complete, 6 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.confidence.post` (.post, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.created_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.detector.post` (.post, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.fst` (.fst, 39 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst.post` (.post, 11 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.fst` (.fst, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dst_format.post` (.post, 10 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.dv` (.dv, 435 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.fst` (.fst, 38 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.edge_id.post` (.post, 11 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.fst` (.fst, 77 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.meta` (.meta, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.evidence.post` (.post, 14 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.expired_at.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.ids` (.ids, 184 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.invalid_at.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.meta_version.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.nodes_index.post` (.post, 0 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.meta` (.meta, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.schema_version.post` (.post, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.seg` (.seg, 571 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.sidx` (.sidx, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.fst` (.fst, 32 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.meta` (.meta, 3 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src.post` (.post, 9 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.fst` (.fst, 18 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_file.post` (.post, 5 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.src_format.post` (.post, 7 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.type.post` (.post, 2 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.fst` (.fst, 16 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.valid_at.post` (.post, 6 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/segments/ee8032b5-2779-490a-bfee-8a3a0d2ed21f.weight.post` (.post, 4 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/wal/0000000000000007.wal` (.wal, 1679 строк)
+- `.xerj-data/.xerj-memory-i8080-5-ci-ai-analysis-edges/wal/0000000000000008.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_alert_fires/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_alert_fires/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_alert_rules/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_alert_rules/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_api_tokens/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_api_tokens/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_audit/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_audit/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_cluster_state/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_cluster_state/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_connections/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_connections/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.cloned_from.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.complete` (.complete, 12 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.created_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.deleted_at.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.dv` (.dv, 15 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.etag.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.filters_default.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.group.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.group.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.group.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.group.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.id.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.id.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.id.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.ids` (.ids, 2 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.kind.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.managed.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.name.fst` (.fst, 3 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.name.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.name.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.name.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.org_id.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.owner.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.fst` (.fst, 6 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.norms` (.norms, 2 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.panels.post` (.post, 3 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.section.fst` (.fst, 2 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.section.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.section.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.section.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.seed_revision.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.seg` (.seg, 76 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.sidx` (.sidx, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.time_default.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.updated_at.post` (.post, 3 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.version.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.version.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b083a4f4-8177-4cb0-9c93-e182f51d5519.visibility.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.cloned_from.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.complete` (.complete, 5 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.created_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.deleted_at.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.dv` (.dv, 5 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.etag.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.filters_default.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.group.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.id.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.ids` (.ids, 3 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.kind.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.managed.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.name.post` (.post, 3 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.org_id.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.owner.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.fst` (.fst, 5 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.panels.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.section.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seed_revision.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.seg` (.seg, 45 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.sidx` (.sidx, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.time_default.post` (.post, 0 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.updated_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.version.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_dashboards/segments/b8f71fb2-acbc-4bd7-acc1-dc5844608c76.visibility.post` (.post, 1 строк)
+- `.xerj-data/.xerj_dashboards/wal/s0/0000000000000001.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_dashboards/wal/s1/0000000000000001.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_idp_config/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_idp_config/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.complete` (.complete, 3 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.created_by.post` (.post, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.dv` (.dv, 4 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.email.post` (.post, 0 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.expires_at.post` (.post, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.ids` (.ids, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.purpose.post` (.post, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.role.post` (.post, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.seg` (.seg, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.sidx` (.sidx, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_at.post` (.post, 0 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.used_from_ip.post` (.post, 0 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.fst` (.fst, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.meta` (.meta, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.norms` (.norms, 1 строк)
+- `.xerj-data/.xerj_magic_links/segments/9c2af4d9-bf0a-4870-aefa-3a3ad2212c99.user_id.post` (.post, 0 строк)
+- `.xerj-data/.xerj_magic_links/wal/s0/0000000000000001.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_magic_links/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_passkeys/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_passkeys/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_prefs/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_prefs/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_sessions/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_sessions/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_users/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_users/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_views/wal/s0/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/.xerj_views/wal/s1/0000000000000000.wal` (.wal, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_dataset.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_field.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.a_index.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.activity_correlated.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_dataset.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_field.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.b_index.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_concurrency_final.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_congestion_events.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bulk_mb.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.fst` (.fst, 14 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.meta` (.meta, 7 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.bytes.post` (.post, 7 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_indexed.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.code_files_junked.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.containment.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.cores_available.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corpus_scope.post` (.post, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.corr_kind.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.doc_kind.post` (.post, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.docs_per_sec.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_files.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.fst` (.fst, 5 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.meta` (.meta, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.duplicate_of.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.dv` (.dv, 326 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.family_junk_warnings.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.fst` (.fst, 25 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.meta` (.meta, 10 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.fields_json.post` (.post, 21 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_count.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.fst` (.fst, 31 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.meta` (.meta, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.file_key.post` (.post, 9 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_indexed.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_junk.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_submitted_this_run.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.files_total.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.format.post` (.post, 7 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.formats.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.grade.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.graph.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.ids` (.ids, 68 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.index_name.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.invocation_telemetry_scope.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk.post` (.post, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_this_run.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.junk_records_total.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.memory_safe_zone_mb.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.notes.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.object_source.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.overlap.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.fst` (.fst, 46 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.path.post` (.post, 8 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_extraction_reuse.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pdf_workers.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.pearson_r.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.prefix.post` (.post, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.range_overlap.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.fst` (.fst, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.meta` (.meta, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.norms` (.norms, 13 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.reason.post` (.post, 5 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.record_count.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.fst` (.fst, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records.post` (.post, 9 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_submitted_this_run.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.records_total.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.resource_notes.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.meta` (.meta, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.root.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.run_id.post` (.post, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.meta` (.meta, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sample_queries_json.post` (.post, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.scan_workers.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.seg` (.seg, 338 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.semantic_field.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.sidx` (.sidx, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.norms` (.norms, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_action.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.norms` (.norms, 3 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.skipped_appeared_files.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.slug.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.fst` (.fst, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.started.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.meta` (.meta, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.status.post` (.post, 2 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.summary_generated_at.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_field.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_max.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.time_min.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unextracted_archives.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.unique_content_files.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.url.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.wall_seconds.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.workers.post` (.post, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.fst` (.fst, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.meta` (.meta, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.norms` (.norms, 1 строк)
+- `.xerj-data/autoindex-catalog/segments/e10be1d9-0f1c-42e6-a75e-e8072e4de6b0.xerj_url_note.post` (.post, 0 строк)
+- `.xerj-data/autoindex-catalog/wal/0000000000000002.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_dataset.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_file.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_format.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.fst` (.fst, 4 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.meta` (.meta, 6 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_locator.post` (.post, 39 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_path.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_paths.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ax_run.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.fst` (.fst, 102 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.meta` (.meta, 6 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_1.post` (.post, 40 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.fst` (.fst, 167 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.meta` (.meta, 5 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.col_2.post` (.post, 35 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.dv` (.dv, 457 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.ids` (.ids, 89 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.path.post` (.post, 5 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.seg` (.seg, 1141 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/segments/b3d82e2e-ba66-4281-8ba4-1786b0b52f76.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test/wal/0000000000000001.wal` (.wal, 160 строк)
+- `.xerj-data/i8080ci-asm-for-test/wal/0000000000000002.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_dataset.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_file.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_format.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.fst` (.fst, 6 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.meta` (.meta, 7 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_locator.post` (.post, 17 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_path.post` (.post, 4 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_paths.post` (.post, 4 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ax_run.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.fst` (.fst, 27 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_1.post` (.post, 11 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.fst` (.fst, 30 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.norms` (.norms, 13 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_2.post` (.post, 35 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_3.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_4.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.col_5.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.dv` (.dv, 99 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.ids` (.ids, 139 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.path.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.seg` (.seg, 266 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.title.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/segments/1365860f-5b7e-4e90-88db-2d575fce86c9.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/wal/0000000000000001.wal` (.wal, 47 строк)
+- `.xerj-data/i8080ci-asm-for-test-2/wal/0000000000000002.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_dataset.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_file.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_file.post` (.post, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_format.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_format.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_locator.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_locator.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_locator.post` (.post, 5 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_path.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_path.post` (.post, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_paths.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_paths.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_paths.post` (.post, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_run.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ax_run.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_1.fst` (.fst, 17 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_1.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_1.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_1.post` (.post, 6 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_2.fst` (.fst, 34 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_2.meta` (.meta, 12 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_2.norms` (.norms, 12 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_2.post` (.post, 24 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_3.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_3.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_3.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.col_3.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.dv` (.dv, 46 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.ids` (.ids, 50 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.seg` (.seg, 126 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.title.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/segments/95696162-f91a-492c-b18d-6f95229d7144.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/wal/0000000000000001.wal` (.wal, 21 строк)
+- `.xerj-data/i8080ci-asm-for-test-3/wal/0000000000000002.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_dataset.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_file.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_format.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_locator.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_paths.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ax_run.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.col_1.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.complete` (.complete, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.dv` (.dv, 4 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.ids` (.ids, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.path.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.path.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.seg` (.seg, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.title.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/70f3aca8-27e4-4942-a479-6df7011b5e0b.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_dataset.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_file.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_format.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_locator.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_paths.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ax_run.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.col_1.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.complete` (.complete, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.dv` (.dv, 4 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.ids` (.ids, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.path.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.path.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.seg` (.seg, 2 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.title.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/segments/a77ad287-9674-4112-b8fe-b7d39fb74496.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-asm-for-test-adrio/wal/0000000000000002.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_dataset.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.fst` (.fst, 34 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_file.post` (.post, 22 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_format.post` (.post, 9 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.fst` (.fst, 383 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.meta` (.meta, 5 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_locator.post` (.post, 85 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.fst` (.fst, 37 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.meta` (.meta, 7 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_path.post` (.post, 22 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.fst` (.fst, 56 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.norms` (.norms, 5 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_paths.post` (.post, 16 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ax_run.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.fst` (.fst, 956 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.meta` (.meta, 293 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.norms` (.norms, 30 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.body.post` (.post, 4584 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.fst` (.fst, 186 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.meta` (.meta, 28 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.norms` (.norms, 52 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.code.post` (.post, 169 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.fst` (.fst, 130 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.meta` (.meta, 10 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.norms` (.norms, 22 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.defs.post` (.post, 71 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.dv` (.dv, 1109 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.fst` (.fst, 76 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.meta` (.meta, 22 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.end_line.post` (.post, 104 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.ids` (.ids, 172 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.fst` (.fst, 519 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.meta` (.meta, 124 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.norms` (.norms, 47 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.impl.post` (.post, 1761 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.kind.post` (.post, 12 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.language.post` (.post, 5 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.fst` (.fst, 20 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.meta` (.meta, 10 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.line.post` (.post, 31 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.fst` (.fst, 136 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.meta` (.meta, 8 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.name.post` (.post, 45 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.fst` (.fst, 37 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.meta` (.meta, 7 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.path.post` (.post, 22 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.fst` (.fst, 3 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.section.post` (.post, 5 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.seg` (.seg, 19434 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.fst` (.fst, 79 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.meta` (.meta, 16 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.start_line.post` (.post, 92 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbol_count.post` (.post, 8 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.fst` (.fst, 139 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.norms` (.norms, 21 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.symbols.post` (.post, 29 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.fst` (.fst, 911 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.meta` (.meta, 313 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.text.post` (.post, 6159 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.fst` (.fst, 161 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.meta` (.meta, 12 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.norms` (.norms, 13 строк)
+- `.xerj-data/i8080ci-docs/segments/44fb36bd-1b58-4069-88a2-a1aa08833a7e.title.post` (.post, 66 строк)
+- `.xerj-data/i8080ci-docs/wal/0000000000000003.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_c803710302d5769d8fcd51958c516ff27f2a3c5ad9373c348d1d180c04a74624.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.fst` (.fst, 3 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.__xerj_fts_field_sha256_d4e8830a71c73edffe0115b8abad16b0b5cb2e121047c64cd01995203cfad062.post` (.post, 5 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_dataset.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_file.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_format.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_locator.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_paths.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ax_run.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.dv` (.dv, 13 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.fts-layout-v3` (.fts-layout-v3, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.ids` (.ids, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.seg` (.seg, 20 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.title.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-html/segments/3fb9d19d-2753-49d8-bffa-788a17add379.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-html/wal/0000000000000001.wal` (.wal, 5 строк)
+- `.xerj-data/i8080ci-html/wal/0000000000000002.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.fst` (.fst, 9 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.meta` (.meta, 5 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.norms` (.norms, 11 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.__xerj_fts_field_sha256_ba77adaa7ebdd4de1fa1b5947bdbc6ca4b4afba55ab2e959cc6a9c45ec0f9f5f.post` (.post, 3 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_dataset.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_file.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_format.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.fst` (.fst, 3 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_locator.post` (.post, 5 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_paths.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.meta` (.meta, 2 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ax_run.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.fst` (.fst, 7 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.col_3.post` (.post, 4 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.dv` (.dv, 25 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.fst` (.fst, 6 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.meta` (.meta, 3 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.field.post` (.post, 5 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.fts-layout-v3` (.fts-layout-v3, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.ids` (.ids, 41 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.path.post` (.post, 4 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.seg` (.seg, 82 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/segments/7a2fdcb1-8d6b-4f6a-97c1-5ca24401bf37.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/wal/0000000000000001.wal` (.wal, 11 строк)
+- `.xerj-data/i8080ci-ref-micro80-github/wal/0000000000000002.wal` (.wal, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_dataset.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_file.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_format.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_locator.post` (.post, 2 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_paths.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ax_run.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.dv` (.dv, 11 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.fill.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ftsan` (.ftsan, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.height.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.height.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.height.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.height.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ids` (.ids, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.opacity.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.path.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.path.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.path.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.path.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.rx.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.ry.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.seg` (.seg, 20 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.sidx` (.sidx, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.stroke_width.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.title.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.title.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.title.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.title.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.width.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.width.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.width.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.width.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.x.fst` (.fst, 2 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.x.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.x.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.x.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.y.fst` (.fst, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.y.meta` (.meta, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.y.norms` (.norms, 1 строк)
+- `.xerj-data/i8080ci-xml/segments/a89f2331-c0af-475d-b7b6-ca298a7446ca.y.post` (.post, 1 строк)
+- `.xerj-data/i8080ci-xml/wal/0000000000000001.wal` (.wal, 4 строк)
+- `.xerj-data/i8080ci-xml/wal/0000000000000002.wal` (.wal, 1 строк)
 - `ASM_FOR_TEST/4KBAS.ASM` (.asm, 2300 строк)
 - `ASM_FOR_TEST/8080EX1.MAC` (.mac, 1367 строк)
 - `ASM_FOR_TEST/8080EXER.MAC` (.mac, 1283 строк)
@@ -59874,6 +69800,21 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
 - `Release/i8080-5_CI_v2.1.15_source.tar.gz` (.gz, 18515 строк)
 - `Release/i8080-5_CI_v2.1.15_win64.zip` (.zip, 600765 строк)
 - `Release/i8080_CI.exe` (.exe, 594664 строк)
+- `_ref_micro80/inc__cfg.inc` (.inc, 32 строк)
+- `_ref_micro80/src__bios__bios.asm` (.asm, 497 строк)
+- `_ref_micro80/github/com/BASIC.COM` (.com, 540 строк)
+- `_ref_micro80/github/com/ch.com` (.com, 14 строк)
+- `_ref_micro80/github/com/dump.com` (.com, 7 строк)
+- `_ref_micro80/github/com/power.com` (.com, 212 строк)
+- `_ref_micro80/github/com/pwretool.com` (.com, 36 строк)
+- `_ref_micro80/github/com/romdisk.com` (.com, 3 строк)
+- `_ref_micro80/github/com/stat.com` (.com, 60 строк)
+- `_ref_micro80/github/inc/cfg.inc` (.inc, 32 строк)
+- `_ref_micro80/github/inc/dskdef.mac` (.mac, 366 строк)
+- `_ref_micro80/github/inc/syscalls.inc` (.inc, 34 строк)
+- `_ref_micro80/github/src/bios/bios.asm` (.asm, 497 строк)
+- `_ref_micro80/github/src/monterm/monterm.asm` (.asm, 17 строк)
+- `_ref_micro80/github/src/vt52term/vt52term.asm` (.asm, 297 строк)
 - `assembler_example/01_hello/hello.asm` (.asm, 24 строк)
 - `assembler_example/01_hello/hello.map` (.map, 13 строк)
 - `assembler_example/02_directives/defs.inc` (.inc, 7 строк)
@@ -59890,8 +69831,12 @@ FORMATS = {368640:  (40, 2, 9, 512),   # 5.25" 360 КБ
 - `assembler_example/04_multifile/main.asm` (.asm, 15 строк)
 - `assembler_example/04_multifile/main.map` (.map, 10 строк)
 - `assembler_example/04_multifile/main.obj` (.obj, 27 строк)
+- `images/micro80_cpm.img` (.img, 93 строк)
+- `images/micro80_cpm_boot.img` (.img, 74 строк)
+- `release-win/LICENSE` (, 21 строк)
+- `release-win/i8080_CI.exe` (.exe, 594697 строк)
 - `tests/test_all.cmd` (.cmd, 33 строк)
 
 ---
 
-*Конец среза. Сгенерировано 2026-11-11 16:33:22.*
+*Конец среза. Сгенерировано 2026-12-10 16:52:04.*

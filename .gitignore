@@ -16,3 +16,11 @@ _ref_page.html
 
 # Release package (regeneratable, attached to GitHub release)
 Release/
+
+# Tool artifacts and local analysis temp (regeneratable)
+.xerj-data/
+.xerj*.log
+.mcp.json
+release-win/
+_baseline_*.json
+_ccp_src.asm

@@ -1,0 +1,142 @@
+# Микро-80 CP/M — расширенный профиль рабочего micro80 для запуска CP/M 2.2.
+#
+# Аппаратная основа (эталон prokushev/micro-80-cpm, rev 58eef42):
+#   Mikro-80.cfg:  mem1 size=F800 (основная RAM 0000-F7FF), bios ROM F800-FFFF,
+#                  mem3 = 512 КиБ (8 банков × 64 КиБ) квазидиска, port[40]=pagemask.
+#   inc/cfg.inc:   CCP=C400h, BDOS=CC00h, BIOS=DA00h, TERM=F500h.
+#
+# СОХРАНЕНО из рабочего профиля micro80 (не изменяется):
+#   монитор (ROM F800-FFFF), клавиатура (8255 + keyboard8x8), дискретное видео.
+#
+# РАСШИРЕНИЕ основной RAM под CP/M:
+#   штатных 16 КиБ (0000-3FFF) недостаточно — CCP/BDOS/BIOS/терминал располагаются
+#   в диапазоне C400-F7FF. Основная RAM расширена до 62 КиБ (0000-F7FF), что точно
+#   соответствует upstream mem1 (size=F800).
+#
+# ЯВНОЕ РАЗРЕШЕНИЕ КОНФЛИКТА RAM vs ВИДЕОПАМЯТЬ:
+#   видеопамять символов (E800+) и атрибутов/курсора (E000+) ЯВЛЯЕТСЯ частью общей
+#   RAM 0000-F7FF (как upstream vid: mem=mem1[E800], mem2=mem1[E000]). Устройство
+#   discrete_video читает её через шину по video_addr/attr_addr. Каждый адрес покрыт
+#   РОВНО ОДНИМ регионом памяти — переопределений нет, порядок перекрывающихся
+#   регионов не используется. Отдельный регион "Video RAM" не заводится намеренно.
+#
+# СПОСОБ ЗАГРУЗКИ CP/M (реализованный путь — образ CP/M НА КВАЗИДИСКЕ, загрузчик в RAM):
+#   Образ CP/M-системы размещён в БАНКАХ 0 И 1 квазидиска (quasi_disk file= ниже,
+#   предзагрузка через QuasiDisk.load_bank_file). В RAM 0000-F7FF загружается только
+#   небольшой загрузчик images/micro80_cpm_boot0.bin (32 байта по адресу 0000 — вектор
+#   сброса эмулятора PC=0000). Загрузчик (Intel 8080, опкоды по OPCODE_REFERENCE.md):
+#     1. OUT 40h,0FEh — выбрать банк 0 (стековые циклы направляются в банк);
+#     2. цикл POP D / MOV M,E / MOV M,D — скопировать банк 0020-F7FF в основную RAM
+#        (POP читает банк через стековый цикл, MOV пишет основную карту — обычный доступ);
+#     3. OUT 40h,0FFh — выключить перенаправление;
+#     4. JMP 0DA00h — передать управление BIOS образа (BOOT → SETUP → CCP "A>").
+#   Тем самым образ CP/M ФАКТИЧЕСКИ лежит на квазидиске и не подгружается целиком в
+#   RAM из дампа: в RAM попадает лишь 32-байтовый загрузчик + копия образа, созданная
+#   загрузчиком через стековые циклы квазидиска. Загрузчик НЕ подменяет CCP/BDOS:
+#   в образе настоящие CCP/BDOS/BIOS/TERM из bin/ prokushev/micro-80-cpm rev 58eef422
+#   + утилиты com/ (CH, DUMP, ROMDISK, PWRETOOL). Консоль — VT-52 (term.bin @F500):
+#   вывод в видеопамять E800+ через системную переменную EK_ADR @F75A, ввод через
+#   точки входа монитора ПЗУ (InputSymbol F803, GetKeyboardStatus F812). Монитор,
+#   клавиатура и видео сохранены И ИСПОЛЬЗУЮТСЯ в сборке CP/M при работе.
+#   Ответ на вопрос «нужен ли загрузчик»: ДА — штатные средства монитора (консольный
+#   ввод/вывод, командный цикл) не знают о порт 40H квазидиска и не могут считать с него
+#   образ; поэтому нужен минимальный загрузчик в RAM (32 байта), использующий штатную
+#   маршрутизацию стековых циклов квазидиска (POP → банк).
+#
+# АЛЬТЕРНАТИВНЫЙ (родной) путь загрузки, не реализованный в профиле:
+#   монитор (ROM F800, JMP F81B) грузит CP/M с ленты (tape-recorder, как upstream cas)
+#   либо с ROM-диска (romdisk.rom); WBOOT догружает CCP+BDOS с дорожек квазидиска.
+#   Носители (лента/romdisk.rom) в проекте отсутствуют — это не блокер запуска CP/M,
+#   так как образ системы размещён в банках 0 и 1 квазидиска (см. выше и NOTES.md).
+#
+# ПРОИСХОЖДЕНИЕ ОБРАЗА И ЛИЦЕНЗИЯ:
+#   images/micro80_cpm.img (65536 байт) собран ИЗ КОМПОНЕНТОВ репозитория
+#   prokushev/micro-80-cpm rev 58eef422: bin/ccp.bin + bin/bdos.bin + bin/bios.bin +
+#   bin/term.bin + утилиты com/ (CH, DUMP, ROMDISK, PWRETOOL) по стандартной раскладке
+#   CP/M 2.2: вектор @0000 (JP DA00), CCP @C400, BDOS @CC00, BIOS @DA00, TERM @F500,
+#   EK_ADR @F75A=E800, каталог @1800 (дорожка 6), данные файлов @2000 (блоки по
+#   2048 Б, дорожка 8+). SHA-256: f6df04cd5b3cc945a2b0f661c3bb7887cc0624c0f1a58b88b286689902fb02e6.
+#   В корне указанной ревизии upstream НЕТ файла LICENSE — лицензия не проверена,
+#   образ используется только локально для проверки и не коммитится в репозиторий
+#   до проверки лицензии (см. LICENSE-SUPPLEMENT.md и NOTES.md).
+
+[profiles.micro80_cpm]
+description = "Микро-80 CP/M 2.2 — расширенная RAM (62 КиБ), квазидиск 8×64 КиБ, монитор/клавиатура/видео как в micro80"
+
+[profiles.micro80_cpm.system]
+name = "Микро-80 CP/M"
+cpu = "i8080"  # только Intel 8080 (проверено по OPCODE_REFERENCE.md)
+clock_mhz = 1.78
+
+# Основная RAM 62 КиБ (0000-F7FF): загрузчик квазидиска (0000-001F), далее копия образа
+# CP/M, создаваемая загрузчиком (zero page, стек, CCP C400, BDOS CC00, BIOS DA00,
+# видеопамять E000-EFFF). Сам образ CP/M лежит в банках 0 и 1 квазидиска.
+# file= — 32-байтовый загрузчик по адресу 0000 (DeviceFactory._load_ram_file); остальная
+# RAM при загрузке профиля нулевая и заполняется загрузчиком через стековые циклы банка.
+[[profiles.micro80_cpm.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xF7FF
+name = "RAM 62KB (CP/M)"
+file = "images/micro80_cpm_boot0.bin"
+
+# Монитор ПЗУ 2 КиБ (F800-FFFF) — сохранён из micro80.
+[[profiles.micro80_cpm.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+file = "roms/micro80_monitor.bin"
+
+# 8255 (PPI) для клавиатуры — сохранён из micro80.
+[[profiles.micro80_cpm.devices]]
+type = "i8255"
+name = "PPI"
+base_port = 0x04
+port_invert = true
+
+[[profiles.micro80_cpm.devices]]
+type = "keyboard8x8"
+name = "Keyboard"
+ppi_device = "PPI"
+output_port = 0    # порт A — выбор строки
+input_port = 1     # порт B — чтение столбцов
+layout_file = "layouts/micro80.json"  # внешняя матрица раскладки (JSON/TOML)
+
+# Дискретное видео — сохранено из micro80; видеопамять в составе общей RAM.
+[[profiles.micro80_cpm.devices]]
+type = "discrete_video"
+name = "Video"
+video_addr = 0xE800       # видеопамять символов (в составе RAM 0000-F7FF)
+attr_addr = 0xE000        # видеопамять атрибутов/курсора (в составе RAM)
+chars_per_line = 64
+lines_per_screen = 32
+char_width = 6
+char_height = 8
+chargen_file = "roms/micro80_font.rom"
+invert = true
+bit_reverse = true
+num_chars = 128
+
+# Квазидиск: 8 независимых банков × 64 КиБ, порт 40H.
+# Стек-циклы при выбранном банке идут в банк; обычные доступы — в основную карту.
+# file= — образ CP/M-системы, предзагружаемый в БАНКИ 0 И 1 (QuasiDisk.load_bank_file).
+# Образ собран из компонентов GitHub prokushev/micro-80-cpm @ 58eef422 (bin/ccp.bin,
+# bdos.bin, bios.bin, term.bin) + утилиты com/ (CH, DUMP, ROMDISK, PWRETOOL) в CP/M 2.2
+# диске (каталог @1800, блоки по 2048 Б @2000). Консоль — VT-52 (term.bin @F500) через
+# точки входа МОНИТОРа (InputSymbol F803, GetKeyboardStatus F812) + EK_ADR @F75A=E800.
+# Загрузчик в RAM копирует банк 0 в основную карту через стековые циклы при сбросе.
+[[profiles.micro80_cpm.devices]]
+type = "quasi_disk"
+name = "QuasiDisk"
+base_port = 0x40
+file = "images/micro80_cpm.img"
+
+# Ленточный интерфейс (магнитофон) — та же PPI-система ввода-вывода, что и клавиатура.
+# Ленточные рутины монитора: TapeReadByte=F806 (FD95), TapeWriteByte=F80C (FDE6) —
+# побитовое чтение/запись порта 01H (монитор делает IN/OUT 01H).
+[[profiles.micro80_cpm.devices]]
+type = "tape"
+name = "Tape"
+ppi_device = "PPI"   # та же PPI-система, что и клавиатуру
+base_port = 0x01

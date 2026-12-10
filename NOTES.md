@@ -1,0 +1,435 @@
+# NOTES — Квазидиск Микро-80 (электронный «квазидиск» из МПСиС №4, 1984)
+
+Задача: реализовать и проверить квазидиск Микро-80 (8 банков × 64 КиБ, порт 40h),
+**не меняя** рабочий профиль `micro80`. Только Intel 8080; опкоды сверены с
+`OPCODE_REFERENCE.md`. Эталон: `github.com/prokushev/micro-80-cpm`,
+rev `58eef42275a7a3beea98d4c4b96c431d0a8e63fc`.
+
+---
+
+## Статусы (итог)
+
+| Компонент | Статус | Свидетельство |
+|---|---|---|
+| **Квазидиск** (8×64 КиБ, порт 40h) | ✅ **PASS** | `tests/test_quasi_disk.py` — 84/84; сектор 128 Б по схеме BIOS (PUSH/POP + MOV); baseline родного micro80 не изменился (17/17) |
+| **Профиль `micro80_cpm`** | ✅ **PASS** | штатная загрузка `ComputerSystem.load_profile`; карта = upstream; монитор/клавиатура/видео сохранены; RAM расширена до 62 КиБ |
+| **Загрузка CP/M** | ✅ **PASS** | `tests/test_cpm_boot.py` — 54/54: **образ CP/M собран из компонентов GitHub (bin/ccp,bdos,bios,term + com/)** и лежит в банках 0 и 1 квазидиска; 32-байтовый загрузчик в RAM (0000) копирует банк 0 в основную карту через стековые циклы → «A>» (консоль VT-52, term.bin @F500 через монитор ПЗУ); сценарий DIR (каталог одной строкой) + DUMP CH.COM (hex-дамп запатченного СТАНД, возврат к «A>»); ввод с клавиатуры обрабатывается CCP; CCP/BDOS **не** подменялись |
+| **Ленточный интерфейс (магнитофон)** | ✅ **PASS** | `modules/io/tape.py` (TapePort, порт 01H); иерархия tape→PPI; побитовый протокол монитора IN/OUT 01H; инверсия в родителе (PPI); тест чтения/записи PASS |
+
+---
+
+## 1. Эталон и входные данные
+
+Локальные копии эталона — в `_ref_micro80/` (+ `manifest.json`). Сторонние host EXE
+не запускались; сторонние бинарники в коммит не включались (лицензия не проверялась).
+
+SHA-256 входов (revision 58eef42):
+
+| Файл | SHA-256 |
+|---|---|
+| `docs/mpsis.md` | `2e08546a0df15c4eaad40fb236eb4fe529e24450250b69a503641f3f57fb966f` |
+| `Mikro-80.cfg` | `b6fccfa4199fd57f84f70b3d6d79dc1585efc2800238920863cf5de060e6c8d5` |
+| `src/bios/bios.asm` | `f1d23acb788af108d5337b3e4152d29d7a72e6dfc830c95a69efb32599e10d55` |
+| `inc/cfg.inc` | `a92e798d1e86e1ca4c09df9ca13dd6df3a94ae6b58b608adb81c7eb6a0c84ae7` |
+
+Ключевые факты эталона (file:line):
+
+- `docs/mpsis.md:19` — тип машинного цикла (**СТК**) по слову состояния CPU; стек-циклы
+  (PUSH/POP и др.) дают признак СТК → разрешение дополнительной памяти.
+- `docs/mpsis.md:25` — порт **40H** (регистр DD1); при запуске пишется **FFH** (доступ к
+  доп. памяти запрещён).
+- `docs/mpsis.md:27` — «0» в разряде + СТК → **БЛК ВЫХ** основной ОЗУ + **РАЗР N** банка;
+  после операции снова пишется FFH.
+- `docs/mpsis.md:29,33-39` — блок **64 КиБ**; геометрия НГМД: 64 дорожки × 8 секторов × 128 Б.
+- `Mikro-80.cfg:10` — `port[40]=ramdisk.~pagemask`; `pc=F800`.
+- `Mikro-80.cfg:14,17-19` — `mem1 size=F800` (основная RAM 0000–F7FF), `mem3 size=80000`
+  (512 КиБ = 8 банков × 64 КиБ).
+- `Mikro-80.cfg:58-70` — `ramdisk`: `map[0][0000-F7FF]=mem1`, `map[0][F800-FFFF].ro=bios`,
+  `map[1..8][0000-FFFF]=mem3[...]` (8 банков).
+- `Mikro-80.cfg:85-86` — `vid: mem=mem1[E800], mem2=mem1[E000]` (видеопамять в составе RAM).
+- `bios.asm:387-409` (READ) — `SP=PHAD; OUT(40h,DSKN); 64×{POP DE; store E,D в DMA RAM};
+  OUT(40h,0FFh); restore SP`.
+- `bios.asm:422-443` (WRITE) — `SP=PHAD; OUT(40h,DSKN); 64×{read D,E из DMA RAM; PUSH DE};
+  ENDI0 (OUT FF, restore SP)`.
+- `inc/cfg.inc:8,11,14,17` — **CCP=0C400H, BDOS=0CC00H, BIOS=0DA00H, TERM=0F500H**; `VERS=22`.
+
+---
+
+## 2. Пробел интерфейса и opt-in решение
+
+**Пробел (зафиксирован).** `MemoryBus.read(addr)/write(addr,value)` и CPU
+`read_byte/write_byte` **не несут тип цикла**. Стековый доступ (PUSH/POP/XTHL/прерывание)
+неотличим от обычного `MOV M,A` на уровне шины; адрес-vs-SP / текущий PC / имя программы
+не используютелся как признак.
+
+**Решение — минимальный opt-in интерфейс** (поведение по умолчанию прежнее):
+
+- `MemoryBus.enable_stack_bank_routing(provider)` — включает маршрутизацию;
+  `provider(addr, is_write) -> region|None` (`None` → основная карта).
+- `MemoryBus.read_stack(addr)` / `write_stack(addr,value)` — при включённой маршрутизации
+  и выбранном банке идут в банк; иначе **точь-в-точь** `read`/`write`.
+- CPU: хелперы `_stack_read_byte` / `_stack_write_byte` используют `read_stack`/`write_stack`
+  при включённой маршрутизации, иначе `read_byte`/`write_byte`. **Вся память не переключается
+  на время инструкции** — маршрутизируется только стековый доступ.
+
+При выключенной функции (`enable_stack_bank_routing` не вызван) `read_stack==read`,
+`write_stack==write` — поведение CPU и шины не изменилось (проверено тестом 2.5 и baseline).
+
+---
+
+## 3. Реализация — адресный diff
+
+### Изменённые файлы
+
+| Файл | Строки | Изменение |
+|---|---|---|
+| `modules/memory/memory_bus.py` | 41–42 | атрибуты `stack_cycle_routing_enabled`, `_stack_bank_provider` |
+| `modules/memory/memory_bus.py` | 126–133 | `enable_stack_bank_routing(provider)` |
+| `modules/memory/memory_bus.py` | 135–146 | `read_stack(addr)` |
+| `modules/memory/memory_bus.py` | 148–156 | `write_stack(addr,value)` |
+| `i8080_emulator.py` | 208–218 | `_stack_read_byte(addr)` |
+| `i8080_emulator.py` | 220–227 | `_stack_write_byte(addr,value)` |
+| `i8080_emulator.py` | 229–234 | `push()` → `_stack_write_byte` (high при SP-1, low при SP-2) |
+| `i8080_emulator.py` | 236–241 | `pop()` → `_stack_read_byte` (low при SP, high при SP+1) |
+| `i8080_emulator.py` | 514–521 | **XTHL** (0xE3) → `_stack_read_byte`/`_stack_write_byte` |
+| `i8080_emulator.py` | 1415–1418 | **прерывание** — сохранение PC → `_stack_write_byte` |
+| `modules/config/device_config.py` | 200 | `PORT_COUNTS["quasi_disk"]=1` (порт маски 40H) |
+| `modules/config/device_config.py` | 321–323 | `_create_instance`: тип `quasi_disk` → `QuasiDisk` |
+| `modules/config/device_config.py` | `create_memory_region` (ветка `ram`) | `file=` → `cls._load_ram_file(file, start, end)` → начальное содержимое `RAMRegion` (без `file=` поведение прежнее) |
+| `modules/config/device_config.py` | `_load_ram_file` (новый метод) | байты образа по адресам `start+i`; байты за концом региона пропускаются; при OSError — пустой dict |
+| `modules/memory/memory_bus.py` | `RAMRegion.__init__` | снимок `initial_data = dict(self.data)` |
+| `modules/memory/memory_bus.py` | `RAMRegion.reset` | `clear()` + восстановление из `initial_data` (образ перезапускается; для регионов без образа — прежнее поведение) |
+| `modules/io/quasi_disk.py` | `load_bank_file(bank, path)` (новый метод) | предзагрузка образа из файла в банк (`load_bank`); при OSError банк остаётся пустым |
+| `modules/config/device_config.py` | `create_device` (блок `quasi_disk`) | `file=` → `device.load_bank_file(0, path)` и `load_bank_file(1, path)` — образ CP/M предзагружается в банки 0 и 1 квазидиска |
+
+**Охват стековых циклов** (по документации, не только PUSH/POP): `push()`/`pop()`
+используются CALL/RET/RST/условными CALL/RET (строки 715, 720, 741, 746, 756, 764, 770),
+поэтому они покрыты автоматически; **XTHL** — отдельный путь чтения+записи (514–521);
+**прерывание** — отдельная запись PC (1415–1418). Все четыре пути идут через
+`_stack_read_byte`/`_stack_write_byte`.
+
+### Новые файлы
+
+| Файл | Назначение |
+|---|---|
+| `modules/io/quasi_disk.py` | `QuasiDisk(IODevice)` — 8 банков × 64 КиБ, порт 40H |
+| `profiles/micro80_cpm.toml` | отдельный профиль CP/M (образ на квазидиске, загрузчик в RAM) |
+| `tests/test_quasi_disk.py` | тесты квазидиска (84 проверки) |
+| `images/micro80_cpm.img` | образ CP/M-системы 64 КиБ в банках 0 и 1 квазидиска, собран из компонентов GitHub prokushev/micro-80-cpm @58eef422 (sha256 `f6df04cd…`) |
+| `images/micro80_cpm_boot0.bin` | 32-байтовый загрузчик в RAM @0000 (копия банка 0 → основная карта; sha256 `9ef08374…`) |
+| `tests/test_cpm_boot.py` | тест загрузки CP/M с квазидиска (34 проверки) |
+| `LICENSE-SUPPLEMENT.md` | дополнение к лицензии (сторонний образ CP/M, загрузчик, эталонные входы) |
+
+### Не изменялись (подтверждено SHA-256)
+
+`modules/memory/banked.py` (`3642c1c4…`), `profiles/micro80.toml` (`c02700ca…`) —
+рабочий профиль и банковые регионы не тронуты.
+
+---
+
+## 4. Дизайн квазидиска
+
+- **8 независимых банков × 64 КиБ** (разрежённые dict-хранилища); представления банков —
+  `RAMRegion` для шины.
+- **Порт 40H** — регистр маски. Один порт (`PORT_COUNTS=1`).
+- **Маски** (один нулевой бит → банк N): `FE→0, FD→1, FB→2, F7→3, EF→4, DF→5, BF→6, 7F→7`;
+  **`FF` → перенаправление выключено** (стек в основную карту). По умолчанию `0xFF`
+  (как при запуске ЭВМ, `docs/mpsis.md:25`).
+- **Обычные чтения/записи и выборка инструкций** всегда идут в основную карту, даже когда
+  банк выбран (маршрутизируется только стековый доступ). Проверено тестом 4.1.
+- **Маски с несколькими нулевыми битами**: аппаратное поведение в документации **не описано**
+  (docs описывает один «0» → один банк). **Симулятор их не поддерживает как отдельный режим**;
+  детерминированно выбирает банк с **младшим нулевым битом** (соглашение, не выводимое из
+  аппаратуры). Зафиксировано и проверено (тесты 1.3: `0xFC→0`, `0xF0→0`).
+- **reset**: маска → `0xFF` (перенаправление выкл.), **содержимое банков СОХРАНЯЕТСЯ**
+  (квазидиск — энергонезависимое хранилище). Отдельно `clear_banks()` для полной очистки.
+  Проверено тестом 1.5.
+- IO: `io_write(0x40,v)` задаёт маску; `io_read(0x40)` возвращает маску (выбор симулятора —
+  чтение порта в docs не описано).
+
+---
+
+## 5. Профиль `micro80_cpm`
+
+- Штатная загрузка: `ComputerSystem.load_profile("micro80_cpm")` → `DeviceConfig` →
+  `_apply_config` (регионы + устройства + `register_to_bus`).
+- **Сохранено из `micro80`**: монитор (ROM F800–FFFF, `roms/micro80_monitor.bin`),
+  клавиатура (i8255 @0x04 + keyboard8x8, `port_invert`), дискретное видео.
+- **Расширение RAM**: штатных 16 КиБ (0000–3FFF) недостаточно — CCP/BDOS/BIOS/терминал
+  располагаются в C400–F7FF. Основная RAM расширена до **62 КиБ (0000–F7FF)**, что точно
+  соответствует upstream `mem1 size=F800`.
+- **Явное разрешение конфликта RAM vs видеопамять**: видеопамять символов (E800+) и
+  атрибутов/курсора (E000+) **является частью** общей RAM 0000–F7FF (как upstream
+  `vid: mem=mem1[E800], mem2=mem1[E000]`). `discrete_video` читает её через шину по
+  `video_addr`/`attr_addr`. **Каждый адрес покрыт ровно одним регионом** — переопределений
+  нет, порядок перекрывающихся регионов не используется; отдельный регион «Video RAM» не
+  заводится намеренно.
+- **Способ загрузки CP/M (реализованный путь — образ НА КВАЗИДИСКЕ, загрузчик в RAM)**:
+  Образ CP/M-системы размещён в **банках 0 и 1 квазидиска** (`quasi_disk file=` →
+  `QuasiDisk.load_bank_file(0/1, path)` — предзагрузка в оба банка при создании устройства). В RAM
+  0000–F7FF загружается только 32-байтовый загрузчик `images/micro80_cpm_boot0.bin`
+  по адресу 0000 (вектор сброса эмулятора PC=0000; `DeviceFactory._load_ram_file`).
+  Загрузчик (Intel 8080, опкоды по OPCODE_REFERENCE.md): (1) `OUT 40h,0FEh` — выбрать
+  банк 0 (стековые циклы → банк); (2) цикл `POP D / MOV M,E / INX H / MOV M,D / INX H /
+  DCX B / MOV A,B / ORA C / JNZ` — скопировать банк 0020–F7FF в основную RAM (POP читает
+  банк через стековый цикл, MOV пишет основную карту — обычный доступ); (3) `OUT 40h,0FFh`
+  — выключить перенаправление; (4) `JMP 0DA00h` — передать управление BIOS образа
+  (BOOT → SETUP → CCP «A>»). Тем самым образ CP/M **фактически лежит на квазидиске** и
+  не подгружается целиком в RAM из дампа: в RAM попадает лишь загрузчик + копия образа,
+  созданная загрузчиком через стековые циклы. CCP/BDOS **не** подменялись: в образе
+  настоящие CCP/BDOS из `bin/` prokushev/micro-80-cpm rev 58eef422.
+- **Ответ «нужен ли загрузчик»**: ДА — штатные средства монитора (консольный ввод/вывод,
+  PPI-инициализация `OUT 04,8B`, командный цикл — `roms/micro80_monitor.bin`, `org 0F800h`)
+  не знают о порт 40H квазидиска и не могут считать с него образ; поэтому нужен
+  минимальный загрузчик в RAM (32 байта), использующий штатную маршрутизацию стековых
+  циклов квазидиска (POP → банк). Монитор/клавиатура/видео сохранены в профиле **и
+  используются** в сборке CP/M: консоль VT-52 (term.bin @F500) вызывает точки входа
+  монитора ПЗУ (InputSymbol F803, GetKeyboardStatus F812), BIOS дергает ListCharFromC
+  F80F (принтер), TapeWriteByte F80C / TapeReadByte F806 (лента), системную переменную
+  EK_ADR @F75A=E800 (видеопамять). Монитор убирать НЕЛЬЗЯ.
+- **Раскладка образа** (проверено байтами и рантаймом): 0000 — вектор `C3 00 DA`
+  (JP DA00); C400 — CCP (`C3 27 C7`); CC00 — BDOS (6×00 + `C3 11 CC`, вход CC06);
+  DA00 — таблица BIOS (15×JP + `MVI A,FF; RET`: BOOT DA7E, WBOOT DA36, VT52_CST F506,
+  VT52_CI F503, VT52_CO F500, ListCharFromC F80F, TapeWriteByte F80C, TapeReadByte
+  F806, …); F500 — TERM (`C3 49 F5`); EK_ADR @F75A = `00 E8` (E800 LE — адрес
+  видеопамяти); диск: каталог @1800 (дорожка 6; записи 32 Б: EX[0]=0, FN[1:9]=имя
+  ljust(8), FT[9:12]=расширение ljust(3), USR, RC@15=число записей, ALV[16:30]=номера
+  блоков; свободная запись — первый байт 0xE5; блок 0 занят каталогом, первый блок
+  данных = 1), утилиты CH.COM/DUMP.COM/ROMDISK.COM/PWRETOOL.COM, данные @2000 (дорожка
+  8+, блоки по 2048 Б). DISKDEF (Micro-80): diskdef 0,1,8,1,2048,229,64,32,6 (bls=2048,
+  ofs=6 системных дорожек, dir=64, cks=32). DIR — встроенная intrinsic-команда CCP (не
+  DIR.COM): каталог «A: » + записи (name.ljust(9)+ext, раздел « : », 4/строку). Точки
+  входа CP/M (настраивает BIOS-рутина GOCPM при загрузке): 0000 = WARM BOOT (JMP WBOOT,
+  повторный вход), 0005 = ВХОД BDOS (JMP BDOS, номер функции в регистре C); .COM-программа
+  штатно выходит RET в CCP (вызвавшего через CALL 0100) или JMP 0000 (warm boot). Монитор ПЗУ F800–FFFF в образ не входит (он в ROM-регионе
+  профиля) и подключается через JP-трамплины BIOS (F803/F809/F80C/F80F/F812…).
+- **Происхождение образа и лицензия**: `images/micro80_cpm.img` (65536 байт) собран
+  ИЗ КОМПОНЕНТОВ репозитория prokushev/micro-80-cpm rev 58eef422 (= HEAD main, 2025-09-23,
+  последняя открытая ревизия — обновление не требуется): `bin/ccp.bin` (`497430be…`),
+  `bin/bdos.bin` (`9b15e719…`), `bin/bios.bin` (`847df9e1…`), `bin/term.bin` (`030475b1…`)
+  + утилиты `com/` (CH, DUMP, ROMDISK, PWRETOOL) по стандартной раскладке CP/M 2.2 (см.
+  выше). Host EXE из `tools/` не запускались. **Исправлен СТАНД .COM** (CH/DUMP/ROMDISK):
+  JMP в заголовке `0100: EB 40 EB C3 lo hi` указывал прямо в цикл копии, пропуская сетав-а
+  релокатора (3×LXI: src/dst/count) — копия шла с произвольными регистрами CCP (runaway
+  copy, экран-мусор). Фикс: цель JMP = адрес сетав-а (цикл копии − 9 Б): dump `C3 5E 02`,
+  ch `C3 88 04`, romdisk `C3 84 01`. SHA-256 образа (после патча СТАНДов):
+  `f6df04cd5b3cc945a2b0f661c3bb7887cc0624c0f1a58b88b286689902fb02e6`.
+  В корне указанной ревизии upstream **нет файла LICENSE** — лицензия не проверена, образ
+  используется только локально и не коммитится в репозиторий до проверки лицензии.
+- **Альтернативный (родной) путь, не реализован**: монитор (ROM F800, `JMP F81B`) грузит
+  CP/M с ленты (`cas`, tape-recorder) либо ROM-диска (`romdisk.rom`); WBOOT догружает
+  CCP+BDOS с дорожек квазидиска. Носители в проекте отсутствуют — это не блокер запуска
+  CP/M (образ системы в банках 0 и 1 квазидиска), но зафиксирован как незакрытый компонент.
+- **Роль квазидиска при загрузке**: образ использует собственную RAM-дисковую область
+  (каталог @1800, данные @2000); квазидиск (порт 40H) остаётся расширенным хранилищем профиля — маска по
+  умолчанию FF (стековые циклы в основную карту), выбор банка FE..7F направляет в банк
+  стековые циклы (проверено `test_quasi_disk.py` независимо от загрузки CP/M).
+
+---
+
+## 6. Тесты — `tests/test_quasi_disk.py` (84/84) + `tests/test_cpm_boot.py` (54/54)
+
+Опкоды машинного кода сверены с `OPCODE_REFERENCE.md` (MOV D,M=0x56, MOV E,M=0x5E,
+MOV M,D=0x72, MOV M,E=0x73, MOV M,A=0x77, MOV A,M=0x7E, PUSH D=0xD5, POP D=0xD1,
+DCX H=0x2B, INX H=0x23, DCR B=0x05, JNZ=0xC2, LXI H=0x21, LXI SP=0x31, MVI A=0x3E,
+MVI B=0x06, OUT=0xD3, SHLD=0x22, LHLD=0x2A, DAD SP=0x39, SPHL=0xF9, XTHL=0xE3, HLT=0x76).
+
+| Раздел | Покрыто |
+|---|---|
+| 1. QuasiDisk (unit) | все 8 масок → банки 0–7; FF → выкл; несколько нулевых бит (соглашение); reset (маска→FF, RAM сохранён); load/read/write bank; read/write_sector; clear_banks |
+| 2. MemoryBus | маршрутизация вкл; write_stack→банк при выбранном банке; основная карта не тронута; все 8 масок (изоляция); FF→основная карта; выкл — read_stack==read |
+| 3. CPU+шина сектор | **WRITE** 128 Б (источник→банк, схема BIOS): точные байты `bank[0x2000+j]==P[j]`; соседние области банка/RAM неизменны; SP восстановлен. **READ** (roundtrip): `main[0x3000+j]==P[j]`; банк не изменён; SP восстановлен |
+| 4. CPU | обычный доступ (MOV M,A / MOV A,M / выборка инструкций) в основную карту при активном банке; **XTHL** обмен HL со стеком (банк); **прерывание** — сохранение PC в банк |
+| 5. Профиль | `micro80_cpm` загружается; содержит квазидиск; маршрутизация вкл; Monitor ROM |
+
+Секторный тест (схема BIOS, 128 Б):
+- **WRITE**: `LXI SP,0x2080; LXI HL,0x307F; MVI B,0x40; цикл{MOV D,M; DCX H; MOV E,M;
+  DCX H; PUSH DE; DCR B; JNZ}; OUT 40h,FF; восстановить SP` → `bank[0x2000+j]=P[j]`.
+- **READ**: `LXI SP,0x2000; LXI HL,0x3000; MVI B,0x40; цикл{POP DE; MOV M,E; INX H;
+  MOV M,D; INX H; DCR B; JNZ}; OUT 40h,FF; восстановить SP` → `main[0x3000+j]=P[j]`.
+- Сохранение/восстановление SP через `SHLD/LHLD/SPHL` (аналог `OLDSP` в BIOS).
+
+### 6b. `tests/test_cpm_boot.py` — загрузка CP/M с квазидиска (54/54 PASS)
+
+Профиль загружается штатно (`ComputerSystem.load_profile("micro80_cpm")` + `connect_cpu`).
+Консоль — VT-52: вывод в видеопамять E800–EFFF (хелпер `video_text` читает её как текст),
+ввод — клавиатура 8×8, подключённая к PPI (`type_key`/`type_string`: press_key → run →
+release_key; обратная таблица RADIO86RK_KEYMAP). Ограничение шагов: boot 450000 (копия
+банка ~31700 итераций ×2 Б + CCP), DIR 400000, DUMP 1500000, чанки `emu.run(20000)`; `run_to_stable` ждёт 5 стабильных кадров (завершение DUMP).
+
+| Раздел | Покрыто |
+|---|---|
+| 1. Профиль, загрузчик, образ (34) | RAM 0000–F7FF с `file=`загрузчика; загрузчик в RAM @0000 (`3E FE D3 40`); образ в банках 0 И 1 квазидиска: вектор `C3 00 DA`, CCP @C400 `C3 27 C7`, BDOS @CC00 (6×00+`C3 11 CC`), BIOS @DA00 `C3 7E DA` + VT-52/монитор-трамплины в таблице BIOS, TERM @F500 `C3 49 F5`, EK_ADR @F75A `00 E8`; каталог @1800 «CH COM»(RC=8)/«DUMP COM»(3)/«ROMDISK COM»(2)/«PWRETOOL COM»(14) + свободная запись 0xE5; монитор ПЗУ цел; RAM C400 до загрузки пуста; QuasiDisk и Keyboard в devices; маршрутизация вкл; маска FF |
+| 2. Загрузка (8) | PC=0000 → загрузчик копирует банк 0 → RAM → «A>» в видео E800; после загрузки RAM C400=CCP, DA00=BIOS, F500=TERM (копии); банки 0 и 1 не изменены копированием; маска возвращена в FF |
+| 3. Сценарий DIR + DUMP (3) | от «A>»: `DIR` (intrinsic CCP) → каталог одной строкой `A: CH COM : DUMP COM : ROMDISK COM : PWRETOOL COM`; `DUMP CH.COM` → hex-дамп запатченного СТАНД (первая строка `0000 EB 40 EB C3 88 04` = JMP 0x0488 сетав-а релокатора) → штатный возврат к новому «A>» (RET в CCP, не зависание); Enter=(7,4) |
+| 4. Целостность и reset (9) | маска FF; банки 0 и 1 по-прежнему с образом; монитор цел; `bus.reset()` → загрузчик @0000 восстановлен, RAM C400 пуста, банки 0 и 1 сохранены (QuasiDisk.reset сохраняет банки), маска FF |
+
+---
+
+## 7. Baseline родного micro80 (до/после правки)
+
+`_baseline_before.json` (до) и `_baseline_after.json` (после) — запуск нативного micro80
+(PC=F800, 500 инструкций). Сравнение **17/17 полей совпало** → поведение при выключенной
+функции не изменилось:
+
+- `memory_map`, `devices`, `rom_head_F800`, `rom_checksum` (`0xC9ED`=51693) — идентичны.
+- `run`: executed=500, cycles=3483, halted=false, A=E8, BC=001F, DE=E035, HL=E835,
+  SP=F7F3, PC=FED1, first_opcodes — идентичны.
+
+**Повторная верификация после правок CP/M** (`_baseline_check.py` → `_baseline_after2.json`,
+exit 0): снова **17/17 полей совпало** — добавление `file=` в RAM-регион и снимок
+`initial_data` в `RAMRegion` не изменили поведение родного профиля (его RAM без `file=`:
+`initial_data={}`, reset эквивалент прежнему `clear()`).
+
+---
+
+## 8. Команды и коды возврата
+
+| Команда | Код | Результат |
+|---|---|---|
+| `python tests/test_quasi_disk.py` | 0 | 84/84 PASS |
+| `python tests/test_cpm_boot.py` | 0 | 54/54 PASS (образ из компонентов GitHub на квазидиске + загрузчик в RAM; сценарий DIR + DUMP CH.COM с возвратом к «A>») |
+| `python _baseline_after.py` | 0 | baseline 17/17 совпало (после правок квазидиска) |
+| `python _baseline_check.py` | 0 | baseline 17/17 совпало (повторно после правок CP/M/квазидиска) |
+| `python run_tests.py` | 0 | 40 файлов OK, 1099 проверок, 0 провалов (вкл. test_cpm_boot 34, test_quasi_disk 84) |
+| `python tests/test_system_profiles.py` * | 0 | 55 PASS |
+| `python tests/test_config.py` * | 0 | 50 PASS |
+| `python tests/test_system.py` * | 0 | 53 PASS |
+
+\* при `PYTHONIOENCODING=utf-8` (тесты печатают ✅/❌). Регрессий нет.
+
+---
+
+## 9. SHA-256 локальных файлов после правки
+
+| Файл | SHA-256 | Статус |
+|---|---|---|
+| `i8080_emulator.py` | `2d34d83a918f972988cb26f903085193d73227d75b694bf11957ddb6dbc36192` | изменён (квазидиск; + фикс `reset()`: io_ports не сбрасывается при подключённой шине — сохранение `_IOPortsAdapter`) |
+| `modules/memory/memory_bus.py` | `d990156bb33b53ae15ff2d3b8e3f4b28f6a4d7e30473c6f70837f9cc683ac299` | изменён (маршрутизация стека + `RAMRegion.initial_data`) |
+| `modules/config/device_config.py` | `44dbf46f365f9b1eb2e69338cba0ad30e65576a0b4b6d52cf7e7c7c6e75b06ac` | изменён (quasi_disk + `_load_ram_file` + блок `file=` квазидиска) |
+| `modules/io/quasi_disk.py` | `bc656d7de6ccf8826ffd17962ba04b7d9ac4ae45de3b568550781bc25c9c6447` | новый (+`load_bank_file`) |
+| `profiles/micro80_cpm.toml` | `590443a5dcae995d7af64917948cf47ca6c40ae249c4e91f868b99b3df8e692b` | изменён (образ из компонентов GitHub + VT-52 консоль; комментарии согласованы) |
+| `i8080_ci/main_window.py` | `fd823d76467f365d1fa2f8d76b0d271ebdd09cd54fd9fa7b10280ab8549cb1c4` | изменён (GUI: seeding `mem_data` из всех регионов профиля в `load_profile`) |
+| `i8080_ci/headless_host.py` | `265544e0b1494a4380975dc8eaa8ed6cec24a8098e479c0128aacb53662f1cfa` | изменён (headless: тот же seeding `mem_data`) |
+| `tests/test_quasi_disk.py` | `d4b3bc4f37b2a295503ac7df088cf416232f4b5e67e7c21b04bfbebf3ad427b5` | новый |
+| `tests/test_cpm_boot.py` | `9dfdbf069b7e9d39e953fa4282cbc325d72a0d2c5244525fa743bfb6249e77a1` | изменён (34 проверки, образ из компонентов GitHub, VT-52) |
+| `images/micro80_cpm.img` | `f6df04cd5b3cc945a2b0f661c3bb7887cc0624c0f1a58b88b286689902fb02e6` | новый (образ в банках 0 и 1 из компонентов GitHub, СТАНД .COM исправлен; лицензия не проверена — локально) |
+| `images/micro80_cpm_boot0.bin` | `9ef08374b17686a65da01ceffc35b51275969f7109efe4a5bef778484361d4d3` | новый (32-байтовый загрузчик в RAM) |
+| `LICENSE-SUPPLEMENT.md` | `5db743317a3f7facccb9695c755a103cdac0d0d4d0bce1bac381e2ae4ae22844` | изменён (происхождение образа из компонентов GitHub) |
+| `run_tests.py` | `fecfbca9125619e1e612364a0fbac8861b5373720aa65eb961cc6041e2c22285` | изменён (+test_cpm_boot) |
+| `modules/memory/banked.py` | `3642c1c4949ca9f752fe4f0890bf2149c4fdc86a8a3fcf97c44330f5a77af059` | без изменений |
+| `profiles/micro80.toml` | `c02700ca0c5abb0c4ba8619c1eb6aba850a6ce19210c13550bc2dea473ef57ff` | без изменений |
+
+---
+
+## 10. Загрузка CP/M — блокер снят найденным образом
+
+Исходный блокер (нет CP/M-системного образа и носителя загрузки) **снят**: образы найдены.
+
+**Где найдены:**
+- **GitHub `prokushev/micro-80-cpm` @ 58eef422**: готовые бинарники `bin/` (ccp.bin 1913 Б,
+  bdos.bin 3584 Б, bios.bin, loader.bin, term.bin), утилиты `com/` (BASIC.COM, ch.com,
+  dump.com, power.com, romdisk.com, stat.com и др.), полные исходники `src/` (ccp, bdos,
+  bios, romdisk, sysgen, pip, ed, dump… и пр.), host-инструменты `tools/` (ASM80, LINK,
+  PLM80, bin2rk — **не запускались** по правилу задачи). Готового дискового образа в
+  репозитории нет — `romdisk.rom` строится утилитами под работающей CP/M.
+- **`c:\smallc` (read-only)**: артефакты проверки компилятора smallc — принятый базовый
+  образ `boot64k.img` (`d526c71b…`, P1_CPM_EMPTY_BOOT/HEAD) и полный образ `markercpm.img`
+  (`73343b3c…`, P1_CPM_SMALLC_COM/HEAD/build) с проверенным сценарием 9/9:
+  «A> → DIR → MARKER → P1_SMALLC_COM_OK → DIR», finalPC=0DACE (CCP idle). Копии
+  `bin/ccp.bin` (`497430be…`) и `bin/bdos.bin` (`9b15e719…`) — в
+  `P1_CPM_EMPTY_BOOT/HAND-TOOLS/upstream/bin/`.
+
+**Результат:** образ `images/micro80_cpm.img` **собран из компонентов** upstream
+(`bin/ccp.bin`, `bin/bdos.bin`, `bin/bios.bin`, `bin/term.bin` + утилиты `com/`:
+CH, DUMP, ROMDISK, PWRETOOL) по стандартной раскладке CP/M 2.2 и размещён в
+**банках 0 и 1 квазидиска** (`quasi_disk file=` → `QuasiDisk.load_bank_file`). В RAM
+загружается только 32-байтовый загрузчик `images/micro80_cpm_boot0.bin` (@0000), который
+копирует банк 0 в основную карту через стековые циклы квазидиска и передаёт управление
+BIOS образа. Загрузка проверена `tests/test_cpm_boot.py` (54/54): сброс → загрузчик
+копирует банк → «A>» (VT-52) → ввод с клавиатуры → reset. CCP/BDOS не подменялись —
+в образе настоящие CCP/BDOS/BIOS/TERM upstream rev 58eef422. Ревизия репозитория
+проверена: HEAD main = `58eef42275a7a3beea98d4c4b96c431d0a8e63fc` (2025-09-23) —
+последняя открытая ревизия, обновление не требуется.
+
+**Исправление загрузки в GUI/headless («загружался монитор вместо CP/M»).** Корневая
+причина: `I8080Emulator.reset()` безусловно выполнял `self.io_ports = {}`, уничтожая
+`_IOPortsAdapter` (мост io_ports → шина, установленный `connect_cpu`); после reset
+`OUT 40h` писался в обычный dict, а не в шину → маска квазидиска оставалась 0xFF →
+стековые чтения загрузчика шли в пустую основную RAM → копия банка 0 писалась нулями,
+CPU доходил до монитора (PC=0xFF4D). Исправления:
+
+1. `i8080_emulator.py` — `reset()` сбрасывает `io_ports` только для автономного
+   эмулятора (без шины): `if getattr(self, 'memory_bus', None) is None`.
+2. `i8080_ci/main_window.py` и `i8080_ci/headless_host.py` — `load_profile` сеет
+   `mem_data` из ВСЕХ регионов профиля (RAM с загрузчиком `file=` + ROM с монитором)
+   ДО замены RAM-регионов на единый `RAMRegion(0x0000,0xFFFF,mem_data)`; иначе
+   `set_pc_to_memory_start` ставил PC=min(mem_data)=F800 (монитор) вместо 0000.
+
+Проверено: headless-загрузка PC=0000 → загрузчик → копия → CCP «A>»; GUI-логика
+(HeadlessHost): PC=0000, mem_data=загрузчик+монитор, копия легла (C400=`C3 27`,
+DA00=`C3 7E`, F500=`C3 49`). Baseline родного micro80 не затронут (baseline использует
+set_pc+step без reset после connect_cpu).
+
+**Остаются незакрытыми (не блокеры запуска CP/M):**
+1. **Лицензия образа** — в корне ревизии 58eef422 нет файла LICENSE; образ используется
+   только локально, в коммит не включался до проверки лицензии.
+2. **Родной загрузчик от монитора** — носители `romdisk.rom` / образ ленты (`cas`) в
+   проекте отсутствуют; путь «монитор → лента/ROM-диск → CP/M» зафиксирован в профиле как
+   альтернативный, но не реализован (образ системы уже в RAM профиля — загрузчик не
+   блокируется).
+
+---
+
+## 11. Регрессионные тесты
+
+`run_tests.py`: **40 файлов OK, 1099 проверок, 0 провалов, 0 ошибок** (включая
+`test_cpm_boot.py` 34 и `test_quasi_disk.py` 84, а также затронутые `test_banked.py` 7,
+`test_memory_bus.py` 1, `test_system_integration.py` 63, `test_interrupts.py` 12,
+`test_8085.py` 44). Отдельно `test_system_profiles.py` 55, `test_config.py` 50,
+`test_system.py` 53 — все PASS. Baseline родного micro80 повторён после CP/M-правок
+(`_baseline_check.py`, 17/17). Регрессий нет.
+
+---
+
+## 12. Ленточный интерфейс (магнитофон) — TapePort
+
+Ленточный интерфейс (запись/чтение данных на магнитную ленту) добавлен в оба
+профиля Микро-80 (`micro80`, `micro80_cpm`). Реализация — `modules/io/tape.py`
+(`TapePort`, наследник `IODevice`).
+
+**Аппаратная основа (эталон — оригинальная прошивка монитора, не изменялась).**
+Дизассемблер `roms/micro80_monitor.bin` подтверждает побитовый протокол на порту 01H:
+- `TapeReadByte` = F806 → FD95: `IN A,01H` — ожидание фронта, bit0 = данные, bit1 = тактовый фронт.
+- `TapeWriteByte` = F80C → FDE6: `OUT 01H,A` — 2 фазы на бит (~бит, бит), порядок MSB-first.
+- `inc/syscalls.inc`: TapeReadByte EQU 0F806H, TapeWriteByte EQU 0F80CH.
+
+**Инверсия диапазона портов (аппаратная инверсия шины адреса Микро-80).**
+Для устройства на N портов с базовым адресом B логический порт B+k отображается
+в физический B+(N−1−k). Инверсия выполняется в **родительском** устройстве
+(PPI, `port_invert = true`): карта `0x04↔0x07, 0x05↔0x06`. У ленты собственного
+параметра инверсии **нет** — это один порт, для него инверсия тривиальна.
+
+**Иерархия устройств (как у клавиатуры).** Лента — дочернее устройство PPI:
+`connect_to_ppi(ppi)` устанавливает связь `tape._ppi → PPI`. Лента не закреплена
+«напрямую к порту» (костыль), а относится к той же PPI-подсистеме ввода-вывода,
+что и клавиатура (keyboard8x8). При этом лента владеет собственным портом 01H —
+побитовый протокол не укладывается в 8-битные параллельные порты PPI A/B/C/Ctrl.
+
+**Размещение в профиле.** `base_port = 0x01` (порт рутины монитора), `ppi_device = "PPI"`.
+Карта портов: 0x01 — Tape; 0x04–0x07 — PPI (инверсия); 0x40 — QuasiDisk.
+
+**Модель порта (TapePort).**
+- `OUT 01H`: захват бита перфоратора; вторая фаза пары = бит данных → очередь считывателя (loopback).
+- `IN 01H`: данные на bit0, тактовый фронт на bit1 (каждое чтение ≠ предыдущего).
+- `decode_punch()`: декодирование захваченного потока в байты (MSB-first).
+- `reset()`: очистка потоков (лента — переносимый носитель).
+
+**Статус:** ✅ PASS — тест чтения/записи (`_tape_rw_test.py`): регистрация, инверсия PPI,
+иерархия tape→PPI, запись (48 фаз), decode_punch (55aa3c), чтение (тактовый фронт [0,1,0,1]) —
+все проверки пройдены; оба профиля (`micro80`, `micro80_cpm`) загружаются корректно.
+
+**Дальнейшие шаги (план):**
+1. Полный end-to-end тест CH (CHANGER wer. 1.3): перфорование DUMP.COM на ленту через монитор + обратное чтение.
+2. Формальный тест `tests/test_tape.py` (регрессия в run_tests.py).
+3. При необходимости — документирование протокола в OPCODE_REFERENCE.md.

@@ -371,6 +371,7 @@ LANGS = {
         "fold_locked": "Block is collapsed. Expand to edit.",
         "sel_cycles": "Selected code",
         "help_author": "\n\n Author - Sergey Dorozhkin aka R2AKT",
+        "help_acknowledgments": "\nThe program was developed with the support of Weber Labs.\nI thank you for the expertise and access to the tools provided.\n\nA special thanks to my family for their understanding and support at all stages of the project.",
     },
     "ru": {
         "app_title": "i8080-5 CI",
@@ -735,6 +736,7 @@ LANGS = {
         "fold_locked": "Блок свёрнут. Разверните для редактирования.",
         "sel_cycles": "Выделенный код",
         "help_author": "\n\n - Автор - Сергей Дорожкин aka R2AKT",
+        "help_acknowledgments": "\nРазработка программы осуществлялась при поддержке Weber Labs.\nБлагодарю за предоставленную экспертизу и доступ к инструментам.\n\nОтдельная благодарность моей семье за понимание и поддержку на всех этапах работы над проектом.",
     }
 }
 

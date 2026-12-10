@@ -374,6 +374,21 @@ python i8080_emulator.py
 
 ---
 
+## Acknowledgments / Благодарности
+
+**EN:** I would like to express my gratitude to the Weber Labs team for their technical support and the 
+access they provided to the tools during the development and debugging stages. This significantly accelerated the
+resolution of complex tasks and the testing of hypotheses.
+
+A special and heartfelt thank you to my family — for being there and helping me stay strong when things didn’t go according to plan.
+
+**RU:** Выражаею благодарность команде Weber Labs за техническую поддержку и предоставленный доступ к
+инструментам на этапе разработки и отладки. Это существенно ускорило решение сложных задач и проверку гипотез.
+
+Отдельное и самое большое спасибо моей семье — за то, что были рядом и помогали держаться, когда всё шло не по плану.
+
+---
+
 ## Hardware Module / Аппаратный модуль
 
 **EN:** **8080-5-CI Module** — debug and download board for the i8080-5 platform.

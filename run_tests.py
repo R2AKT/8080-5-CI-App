@@ -25,6 +25,7 @@ unit_tests = [
     'tests/test_i8279.py', 'tests/test_integration_full.py', 'tests/test_interrupts.py',
     'tests/test_librarian_and_linker_resolving.py',
     'tests/test_memory_bus.py', 'tests/test_memory_models.py',
+    'tests/test_cpm_boot.py', 'tests/test_quasi_disk.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
     'tests/test_wait_signals.py', 'tests/test_8085.py',
@@ -47,7 +48,7 @@ for test_file in unit_tests:
         result = subprocess.run(
             [sys.executable, test_file],
             capture_output=True, text=True, encoding='utf-8', errors='replace',
-            timeout=60, env=env
+            timeout=120, env=env  # 120s: integration tests (CP/M boot+DIR+DUMP ~70s) fit with margin
         )
         output = result.stdout + result.stderr
         

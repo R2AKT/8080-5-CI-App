@@ -35,6 +35,11 @@ class MemoryBus:
         # === Memory-Mapped IO ===
         self._mmio_regions = []   # Список MMIO-регионов
         self._mmio_index = {}     # Плоский индекс {адрес: (устройство, порт)}
+        # === Квазидиск: маршрутизация стековых циклов (opt-in) ===
+        # По умолчанию выключено: read_stack/write_stack эквивалентны read/write,
+        # поведение CPU и шины прежнее (включается enable_stack_bank_routing).
+        self.stack_cycle_routing_enabled = False
+        self._stack_bank_provider = None  # callable(addr, is_write) -> region|None
 
     # =============================================
     # РЕГИСТРАЦИЯ МОДУЛЕЙ
@@ -114,6 +119,41 @@ class MemoryBus:
         addr &= 0xFFFF
         self.write(addr, value & 0xFF)
         self.write((addr + 1) & 0xFFFF, (value >> 8) & 0xFF)
+
+    # СТЕКОВЫЕ ЦИКЛЫ (СТК) — opt-in маршрутизация квазидиска.
+    # По умолчанию (enable_stack_bank_routing не вызван) read_stack/write_stack
+    # точь-в-точь эквивалентны read/write — поведение CPU и шины прежнее.
+    def enable_stack_bank_routing(self, provider) -> None:
+        """Включить маршрутизацию стековых циклов через провайдер банка.
+
+        provider(addr, is_write) -> MemoryRegion|None: вернуть регион банка
+        для адреса addr либо None (тогда доступ уходит в основную карту).
+        """
+        self._stack_bank_provider = provider
+        self.stack_cycle_routing_enabled = True
+
+    def read_stack(self, addr: int) -> int:
+        """Чтение байта в стековом цикле (PUSH/POP/XTHL/CALL/RET/RST/прерывание).
+
+        При включённой маршрутизации и выбранном банке читает из банка
+        квазидиска; иначе (выключено или маска FF) — как обычное чтение.
+        """
+        addr &= 0xFFFF
+        if self.stack_cycle_routing_enabled and self._stack_bank_provider is not None:
+            region = self._stack_bank_provider(addr, is_write=False)
+            if region is not None:
+                return region.read(addr)
+        return self.read(addr)
+
+    def write_stack(self, addr: int, value: int) -> None:
+        """Запись байта в стековом цикле. Зеркально read_stack."""
+        addr &= 0xFFFF
+        if self.stack_cycle_routing_enabled and self._stack_bank_provider is not None:
+            region = self._stack_bank_provider(addr, is_write=True)
+            if region is not None:
+                region.write(addr, value & 0xFF)
+                return
+        self.write(addr, value)
 
     # =============================================
     # ЧТЕНИЕ / ЗАПИСЬ IO
@@ -235,6 +275,9 @@ class RAMRegion(MemoryRegion):
     def __init__(self, start: int, end: int, data: dict | None = None, name: str = "RAM") -> None:
         super().__init__(start, end, name)
         self.data = data if data is not None else {}
+        # Снимок начального содержимого: reset() восстанавливает образ профиля,
+        # а не обнуляет RAM. Для регионов без образа поведение прежнее (пустой dict).
+        self.initial_data = dict(self.data)
 
     def read(self, addr: int) -> int:
         return self.data.get(addr, 0x00)
@@ -243,8 +286,10 @@ class RAMRegion(MemoryRegion):
         self.data[addr] = value & 0xFF
 
     def reset(self) -> None:
-        """Очистить RAM"""
+        """Сбросить RAM к начальному содержимому (образ профиля, если задан)"""
         self.data.clear()
+        if self.initial_data:
+            self.data.update(self.initial_data)
 
 class ROMRegion(MemoryRegion):
     """ROM: только чтение. Запись игнорируется."""

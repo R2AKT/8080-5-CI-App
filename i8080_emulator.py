@@ -101,7 +101,12 @@ class I8080Emulator(QObject):
         self.halted = False
         self.interrupts_enabled = False
         self.cycles = 0
-        self.io_ports = {}  # ← Добавлено: сброс IO-портов
+        # Сброс IO-портов: только для автономного эмулятора (без шины системы).
+        # При подключении к системе io_ports — это _IOPortsAdapter (мост к шине);
+        # его затирание пустым dict разорывает связь OUT/IN с устройствами
+        # (например, маска банков квазидиска на порту 40H перестанет обновляться).
+        if getattr(self, 'memory_bus', None) is None:
+            self.io_ports = {}
         self.state_changed.emit()
         # === WAIT-сигнал (итерация 10.3) ===
         self.wait_signal = False
@@ -205,18 +210,39 @@ class I8080Emulator(QObject):
             self.memory[addr] = value & 0xFF
             self.memory[addr+1] = (value >> 8) & 0xFF
             
+    def _stack_read_byte(self, addr: int) -> int:
+        """Чтение байта в стековом цикле (СТК).
+
+        Если на шине включена стековая маршрутизация (квазидиск), доступ уходит
+        в банк; иначе ведёт себя точь-в-точь как read_byte (поведение по умолч.).
+        """
+        bus = self.memory_bus
+        if (bus is not None and getattr(bus, "stack_cycle_routing_enabled", False)
+                and hasattr(bus, "read_stack")):
+            return bus.read_stack(addr)
+        return self.read_byte(addr)
+
+    def _stack_write_byte(self, addr: int, value: int) -> None:
+        """Запись байта в стековом цикле (СТК). Зеркально _stack_read_byte."""
+        bus = self.memory_bus
+        if (bus is not None and getattr(bus, "stack_cycle_routing_enabled", False)
+                and hasattr(bus, "write_stack")):
+            bus.write_stack(addr, value)
+        else:
+            self.write_byte(addr, value)
+
     def push(self, value: int) -> None:
         """Поместить слово в стек"""
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, (value >> 8) & 0xFF)
+        self._stack_write_byte(self.sp, (value >> 8) & 0xFF)
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, value & 0xFF)
+        self._stack_write_byte(self.sp, value & 0xFF)
         
     def pop(self) -> int:
         """Извлечь слово из стека"""
-        low = self.read_byte(self.sp)
+        low = self._stack_read_byte(self.sp)
         self.sp = (self.sp + 1) & 0xFFFF
-        high = self.read_byte(self.sp)
+        high = self._stack_read_byte(self.sp)
         self.sp = (self.sp + 1) & 0xFFFF
         return (high << 8) | low
         
@@ -492,10 +518,10 @@ class I8080Emulator(QObject):
             
         # XTHL
         elif opcode == 0xE3:
-            low = self.read_byte(self.sp)
-            high = self.read_byte(self.sp + 1)
-            self.write_byte(self.sp, self.l)
-            self.write_byte(self.sp + 1, self.h)
+            low = self._stack_read_byte(self.sp)
+            high = self._stack_read_byte(self.sp + 1)
+            self._stack_write_byte(self.sp, self.l)
+            self._stack_write_byte(self.sp + 1, self.h)
             self.l = low
             self.h = high
             
@@ -1044,13 +1070,17 @@ class I8080Emulator(QObject):
         return False
         
     def run(self, max_instructions: int = 10000) -> None:
+        # Пакетное выполнение: silent=True (без emit на каждую инструкцию —
+        # иначе GUI-подписчик state_changed вызывает UI-обновление на инструкцию),
+        # один state_changed в конце (аналог run_to).
         self.running = True
         instructions_executed = 0
         while self.running and instructions_executed < max_instructions:
-            if not self.execute_instruction():
+            if not self.execute_instruction(silent=True):
                 break
             instructions_executed += 1
         self.running = False
+        self.state_changed.emit()
         return instructions_executed
         
     def stop(self) -> None:
@@ -1392,9 +1422,9 @@ class I8080Emulator(QObject):
 
         # Сохраняем текущий PC в стек (как при CALL)
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, (self.pc >> 8) & 0xFF)
+        self._stack_write_byte(self.sp, (self.pc >> 8) & 0xFF)
         self.sp = (self.sp - 1) & 0xFFFF
-        self.write_byte(self.sp, self.pc & 0xFF)
+        self._stack_write_byte(self.sp, self.pc & 0xFF)
 
         # Определяем адрес перехода по вектору
         if 0xC7 <= vector <= 0xFF and (vector & 0x07) == 0x07:

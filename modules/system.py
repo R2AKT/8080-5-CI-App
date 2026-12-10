@@ -195,6 +195,14 @@ class ComputerSystem:
                     input_port = dev_config.get("input_port", 1)
                     kbd.connect_to_ppi(ppi, output_port, input_port)
 
+            # === Ленточный интерфейс (та же PPI-система ввода-вывода, что и клавиатуру) ===
+            if dev_type == "tape":
+                ppi_name = dev_config.get("ppi_device", "PPI")
+                ppi = self.devices.get(ppi_name)
+                tape = self.devices.get(dev_name)
+                if ppi and tape:
+                    tape.connect_to_ppi(ppi)
+
             # === Контроллер клавиатуры ===
             if dev_type == "keyboard8279":
                 i8279_name = dev_config.get("i8279_device", "KBD")
@@ -280,6 +288,10 @@ class ComputerSystem:
         # Шрифт знакогенератора (для CRT)
         if "font_file" in config and hasattr(device, 'load_font_from_file'):
             device.load_font_from_file(config["font_file"])
+
+        # Файл раскладки клавиатуры 8×8 (keyboard8x8): внешняя матрица раскладки
+        if "layout_file" in config and hasattr(device, 'load_layout'):
+            device.load_layout(config["layout_file"])
 
     # =============================================
     # СБРОС
