@@ -71,11 +71,13 @@
 - **Real Device Control** — read/write memory and IO ports via COM port (SLIP protocol)
 - **IO Sequencer** — execute sequences of input/output operations
 - **25+ IO Devices** — I8255, I8253, I8251, I8259, I8257, I8237, I8272, I8275, I8276, I8279, I16550, I512VI1, CF/IDE, CH376S (SD), AM9511, LCD1602, LCD2004, TFT8080, Keyboard 8x8, 3D Cube, Discrete Video, Bitmap Video, and more
+- **Cassette Tape Widget** — exchange files with an emulated tape recorder (Микро-80 / Радио-86РК formats)
 
 **RU:**
 - **Управление реальным устройством** — чтение/запись памяти и IO-портов по COM-порту (протокол SLIP)
 - **IO Секвенсор** — выполнение последовательностей операций ввода-вывода
 - **25+ IO-устройств** — I8255, I8253, I8251, I8259, I8257, I8237, I8272, I8275, I8276, I8279, I16550, I512VI1, CF/IDE, CH376S (SD), AM9511, LCD1602, LCD2004, TFT8080, Клавиатура 8x8, 3D-куб, Дискретное видео, Bitmap-видео и другие
+- **Виджет «магнитофон»** — обмен файлами с эмулятором ленточного запоминающего устройства (форматы Микро-80 / Радио-86РК)
 
 ### System Profiles / Системные профили
 

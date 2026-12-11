@@ -16,6 +16,7 @@ from PySide6.QtGui import QFont
 from .device_window import DeviceWindow
 from .keyboard_widget import KeyboardWidget
 from .cube3d_widget import Cube3DWidget
+from .tape_widget import TapeWidget
 
 class DeviceManagerDialog(QDialog):
     """Диспетчер устройств: список + открытие индивидуальных окон"""
@@ -155,6 +156,12 @@ class DeviceManagerDialog(QDialog):
                 # Для клавиатуры — чистое окно с виджетом, без полей
                 win = KeyboardWidget(device, parent=self._main_window)
                 win.setWindowTitle(self.tr("dm_keyboard_title", name=device_name))
+                if self._always_on_top:
+                    win.setWindowFlags(win.windowFlags() | Qt.WindowStaysOnTopHint)
+            elif type(device).__name__ == 'TapePort':
+                # Для ленты — виджет «магнитофон» (обмен папка ⇄ лента)
+                win = TapeWidget(device, parent=self._main_window)
+                win.setWindowTitle(f"Магнитофон — {device_name}")
                 if self._always_on_top:
                     win.setWindowFlags(win.windowFlags() | Qt.WindowStaysOnTopHint)
             else:

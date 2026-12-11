@@ -66,6 +66,7 @@
 - **Comparison** — compare current memory image with a file
 - **Scripts** — automation via Python scripts
 - **MCP Server** — integration with AI assistants
+- **Device Windows** — per-device panels; the tape device opens the «Cassette Recorder» widget (folder ⇄ tape, Микро-80 / Радио-86РК formats)
 
 The program supports **Russian and English** interface languages and **Light/Dark** themes.
 
@@ -83,6 +84,7 @@ The program supports **Russian and English** interface languages and **Light/Dar
 - **Сравнение** — сравнение текущего образа памяти с файлом
 - **Скрипты** — автоматизация через Python-скрипты
 - **MCP-сервер** — интеграция с AI-ассистентами
+- **Окна устройств** — панели устройств; лента открывает виджет «магнитофон» (обмен между папкой и лентой, форматы Микро-80 / Радио-86РК)
 
 Программа поддерживает **русский и английский** языки интерфейса и **светлую/тёмную** темы.
 

@@ -20,6 +20,7 @@ Release/
 # Tool artifacts and local analysis temp (regeneratable)
 .xerj-data/
 .xerj*.log
+_xerj_node.log
 .mcp.json
 release-win/
 _baseline_*.json

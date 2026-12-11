@@ -55,8 +55,16 @@ class TapePort(IODevice):
             self.reader_bits.append(b)
 
     def io_read(self, port):
-        """IN 01h — bit0 = данные, bit1 = тактовый фронт (каждое чтение != пред.)"""
-        idx = self._r // 2
+        """IN 01h — bit0 = данные, bit1 = тактовый фронт (каждое чтение != пред.).
+
+        Протокол монитора (TapeReadByte, FD95): на каждый байт — 17 чтений
+        (1 sync-чтение + 8 итераций × (edge-wait чтение + post-delay чтение)).
+        Ровно 8 бит данных на байт: sync-чтение показывает текущую ячейку, но
+        не потребляет бит; данные стабильны в течение двух чтений, поэтому
+        индекс ячейки = 8*(номер байта) + (чтение внутри байта)//2.
+        Без этой привязки окно приёма дрейфует на полбита на каждый байт.
+        """
+        idx = 8 * (self._r // 17) + (self._r % 17) // 2
         d = self.reader_bits[idx] if idx < len(self.reader_bits) else 1
         v = (d & 1) | ((self._r % 2) << 1)
         self._r += 1
@@ -86,6 +94,37 @@ class TapePort(IODevice):
             for j in range(8):
                 byte = (byte << 1) | bits[i + j]
             out.append(byte)
+        return bytes(out)
+
+    def feed_bytes(self, data, msb_first=True):
+        """Подать байты в поток чтения (отправка файла на ленту).
+
+        Каждый байт кодируется 8 битами (старший бит вперёд) и добавляется в
+        очередь считывателя (reader_bits), откуда их читает монитор через IN 01h.
+        Используется виджетом «магнитофон» для выгрузки файла из папки на ленту.
+        """
+        for byte in data:
+            if msb_first:
+                for i in range(7, -1, -1):
+                    self.reader_bits.append((byte >> i) & 1)
+            else:
+                for i in range(8):
+                    self.reader_bits.append((byte >> i) & 1)
+
+    def capture_reader(self):
+        """Вернуть текущий поток считывателя как байты (MSB-first)."""
+        out = bytearray()
+        acc = 0
+        count = 0
+        for b in self.reader_bits:
+            acc = (acc << 1) | (b & 1)
+            count += 1
+            if count == 8:
+                out.append(acc)
+                acc = 0
+                count = 0
+        if count:
+            out.append(acc << (8 - count))
         return bytes(out)
 
     def reset(self):

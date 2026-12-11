@@ -32,6 +32,7 @@ unit_tests = [
     'tests/test_watch_auto.py',
     'tests/test_hex_tail.py',
     'tests/test_watch_ds.py',
+    'tests/test_tape_widget.py',
 ]
 
 # Filter to existing files
