@@ -27,6 +27,7 @@ unit_tests = [
     'tests/test_memory_bus.py', 'tests/test_memory_models.py',
     'tests/test_cpm_boot.py', 'tests/test_quasi_disk.py',
     'tests/test_cpm_full_image.py',
+    'tests/test_cpm_interactive.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
@@ -51,7 +52,7 @@ for test_file in unit_tests:
         result = subprocess.run(
             [sys.executable, test_file],
             capture_output=True, text=True, encoding='utf-8', errors='replace',
-            timeout=120, env=env  # 120s: integration tests (CP/M boot+DIR+DUMP ~70s) fit with margin
+            timeout=180, env=env  # 180s: integration tests (CP/M boot+DIR+DUMP+interactive ~90s) fit with margin
         )
         output = result.stdout + result.stderr
         
