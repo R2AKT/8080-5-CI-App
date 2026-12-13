@@ -26,6 +26,8 @@ unit_tests = [
     'tests/test_librarian_and_linker_resolving.py',
     'tests/test_memory_bus.py', 'tests/test_memory_models.py',
     'tests/test_cpm_boot.py', 'tests/test_quasi_disk.py',
+    'tests/test_cpm_full_image.py',
+    'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
     'tests/test_wait_signals.py', 'tests/test_8085.py',
@@ -59,6 +61,8 @@ for test_file in unit_tests:
         
         # Check for exceptions
         has_error = 'Traceback' in output or 'Error' in output
+        if result.returncode != 0:
+            has_error = True  # test exited with non-zero code
         
         status = 'ERROR' if has_error else ('FAIL' if failed > 0 else 'OK')
         results.append((test_file, passed, failed, status))
@@ -100,3 +104,6 @@ print("\nAll results:")
 for f, p, fl, s in results:
     icon = '✅' if s == 'OK' else '❌'
     print(f"  {icon} {f}: {p} passed, {fl} failed [{s}]")
+
+# Exit code: 1 if any check failed or any file errored (was: always 0)
+sys.exit(1 if (total_failed or total_errors) else 0)

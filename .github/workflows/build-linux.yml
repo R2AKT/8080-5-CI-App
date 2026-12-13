@@ -3,7 +3,7 @@ name: build-linux
 # Сборка портативного Linux-бинарника (PyInstaller one-file)
 # Запуск: автоматически при теге v* или вручную (Actions → Run workflow).
 # Результат: артефакт i8080-5_CI_linux_x86_64 (tar.gz с бинарником,
-# внешними каталогами profiles/ и roms/ и документацией).
+# внешними каталогами profiles/, roms/, images/ и layouts/ и документацией).
 
 on:
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
           mkdir -p release-linux
           cp dist/i8080_CI release-linux/i8080_CI
           chmod +x release-linux/i8080_CI
-          cp -r profiles roms release-linux/
+          cp -r profiles roms images layouts release-linux/
           for f in README.md LICENSE CHANGES.md INSTALL.md USER_GUIDE.md \
                    ASSEMBLER_GUIDE.md OPCODE_REFERENCE.md MCP_GUIDE.md \
                    SCRIPTS_GUIDE.md logo.png; do
