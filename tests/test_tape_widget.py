@@ -116,6 +116,7 @@ def test_widget():
     app = QApplication.instance() or QApplication([])
     from ui.tape_widget import TapeWidget
     from modules.io.tape import TapePort
+    from modules.io.tape_format import get_format
 
     dev = TapePort()
     w = TapeWidget(dev)
@@ -141,13 +142,13 @@ def test_widget():
     w.list_files.setCurrentRow(0)
     w._on_send()
     check("после отправки _last_sent непустой", len(w._last_sent) > 0)
-    check("устройство получило биты", len(dev.reader_bits) > 0)
-    check("capture_reader == отправленный образ",
-          dev.capture_reader() == bytes(w._last_sent))
+    check("устройство получило биты", len(dev.capture_reader()) > 0)
+    sent_image = bytes(get_format("micro80").encode("demo.bin", test_data))
+    check("capture_reader == отправленный образ", dev.capture_reader() == sent_image)
 
     w.ed_recv_name.setText("received.bin")
     w._on_receive()
-    recv = os.path.join(tmp, "received.bin")
+    recv = os.path.join(tmp, get_format("micro80").decode(bytes(get_format("micro80").encode("demo.bin", test_data))).filename or "received.bin")
     check("принятый файл сохранён", os.path.isfile(recv))
     if os.path.isfile(recv):
         with open(recv, "rb") as f:
@@ -168,6 +169,63 @@ def test_widget():
         with open(recv86, "rb") as f:
             check("radio86rk: содержимое == исходное", f.read() == test_data)
     check("статус без ошибки", "Сохранено" in w.lbl_status.text())
+
+    # Безопасная замена, имя из потока, КС и отмена — на реальных файлах.
+    import shutil
+    from ui.tape_widget import TapeWidget
+    from modules.io.tape import TapePort
+    from modules.io.tape_format import get_format
+    app = QApplication.instance() or QApplication([])
+    folder = tempfile.mkdtemp(prefix="i8080-tape-safety-")
+    try:
+        def receive(machine, payload, filename, folder_name="", replace=True):
+            device = TapePort()
+            device.feed_bytes(get_format(machine).encode(filename, payload,
+                                                        include_filename=True))
+            widget = TapeWidget(device)
+            idx = widget.cmb_machine.findData(machine)
+            if idx >= 0:
+                widget.cmb_machine.setCurrentIndex(idx)
+            widget.ed_folder.setText(folder_name or folder)
+            widget._replace_choice = replace
+            widget._on_receive()
+            return widget
+
+        clean = receive("micro80", b"clean data", "received.bin")
+        with open(os.path.join(folder, "received.bin"), "rb") as f:
+            check("чистый приём с устройства", f.read() == b"clean data")
+        check("чистый приём отражён в статусе", "Сохранено" in clean.lbl_status.text())
+        empty = TapeWidget(TapePort())
+        empty.ed_folder.setText(folder)
+        empty._on_receive()
+        check("пустая лента после отправки не создаёт файл", "нет данных" in empty.lbl_status.text())
+        check("пустая лента не подменяется прошлой отправкой", empty._last_sent == bytearray())
+        device = TapePort()
+        bad = get_format("micro80").encode("bad.bin", b"payload")[:-1] + bytes([get_format("micro80").encode("bad.bin", b"payload")[-1] ^ 1])
+        device.feed_bytes(bad)
+        bad_widget = TapeWidget(device)
+        bad_widget.ed_folder.setText(folder)
+        bad_widget._on_receive()
+        check("повреждённая КС не сохраняет файл", not os.path.exists(os.path.join(folder, "bad.bin")))
+        check("повреждённая КС показана оператору", "контрольная сумма" in bad_widget.lbl_status.text().lower())
+        name_widget = receive("radio86rk", b"stream name", "stream-name.bin")
+        with open(os.path.join(folder, "stream-name.bin"), "rb") as f:
+            check("имя из потока сохраняется", f.read() == b"stream name")
+        invalid = receive("micro80", b"safe name", "../outside.bin")
+        check("путь из потока сводится к имени в папке", os.path.isfile(os.path.join(folder, "outside.bin")))
+        check("путь вне папки не создал каталог", not os.path.exists(os.path.join(folder, "outside")))
+        old = os.path.join(folder, "replace.bin")
+        with open(old, "wb") as f:
+            f.write(b"original")
+        canceled = receive("micro80", b"new contents", "replace.bin", replace=False)
+        with open(old, "rb") as f:
+            check("отмена замены сохраняет исходный файл", f.read() == b"original")
+        check("отмена не выдаётся за успешную запись", "отменён" in canceled.lbl_status.text())
+        receive("micro80", b"replacement contents", "replace.bin")
+        with open(old, "rb") as f:
+            check("подтверждённая замена записывает новые данные", f.read() == b"replacement contents")
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
 
 
 def main():

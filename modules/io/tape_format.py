@@ -190,8 +190,8 @@ class Micro80Format(TapeFormat):
         pos += 2
         # Имя файла (если есть)
         filename = None
-        if pos < len(image):
-            # Если следующий байт похож на длину имени + печатаемый ASCII — пробуем
+        if pos + length < len(image):
+            # Имя присутствует, если после него ещё есть данные для КС на длину имени + печатаемый ASCII — пробуем
             maybe_name, new_pos = self._unpack_filename(image, pos)
             if maybe_name is not None and new_pos + length <= len(image):
                 filename = maybe_name
@@ -244,7 +244,7 @@ class Radio86Format(TapeFormat):
         length = image[0] | (image[1] << 8)
         pos = 2
         filename = None
-        if pos < len(image):
+        if pos + length + 1 < len(image):
             maybe_name, new_pos = self._unpack_filename(image, pos)
             if maybe_name is not None and new_pos + length + 1 <= len(image):
                 filename = maybe_name

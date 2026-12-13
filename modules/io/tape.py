@@ -38,101 +38,103 @@ class TapePort(IODevice):
     """
 
     def __init__(self, base_port=0x01, name="Tape", loopback=True):
-        super().__init__(base_port, 1, name)  # один порт ленты (0x01)
-        self.loopback = loopback   # подавать записанные биты данных на чтение
-        self._ppi = None            # ссылка на PPI (иерархия устройств, как у клавиатуры)
-        self.raw_bits = []         # все bit0 из OUT 01h (фазы перфоратора)
-        self.reader_bits = []      # FIFO для IN 01h (биты данных перфоратора)
-        self._w = 0                # счётчик записей
-        self._r = 0                # счётчик чтений
+        super().__init__(base_port, 1, name)
+        self.loopback = loopback
+        self._ppi = None
+        self.raw_bits = []
+        self.reader_bits = []
+        self.reader = None
+        self._w = 0
+        self._r = 0
+        self._write_buffer = bytearray()
+        self._read_buffer = bytearray()
+        self._read_index = 0
+        self._marker_sync = False
+        self._marker_matches = 0
+
+    def _capture_bit(self, value):
+        """Половина бита: перфопульс, затем данные (MSB-first для feed_bytes)."""
+        self.raw_bits.append(value & 1)
+        self._w += 1
+        if self.loopback and self._w % 2 == 0:
+            # вторая фаза пары = бит данных; байты собираются MSB-first
+            self._write_buffer.append(value & 1)
+            if len(self._write_buffer) == 8:
+                byte = 0
+                for b in self._write_buffer:
+                    byte = (byte << 1) | b
+                self._write_buffer = []
+                self._read_buffer.append(byte)
 
     def io_write(self, port, value):
-        """OUT 01h — фаза перфоратора. Вторая фаза пары несёт бит данных."""
-        b = value & 1
-        self.raw_bits.append(b)
-        self._w += 1
-        if self.loopback and self._w % 2 == 0:   # чётная фаза пары = бит данных
-            self.reader_bits.append(b)
+        self._capture_bit(value)
 
     def io_read(self, port):
-        """IN 01h — bit0 = данные, bit1 = тактовый фронт (каждое чтение != пред.).
-
-        Протокол монитора (TapeReadByte, FD95): на каждый байт — 17 чтений
-        (1 sync-чтение + 8 итераций × (edge-wait чтение + post-delay чтение)).
-        Ровно 8 бит данных на байт: sync-чтение показывает текущую ячейку, но
-        не потребляет бит; данные стабильны в течение двух чтений, поэтому
-        индекс ячейки = 8*(номер байта) + (чтение внутри байта)//2.
-        Без этой привязки окно приёма дрейфует на полбита на каждый байт.
-        """
-        idx = 8 * (self._r // 17) + (self._r % 17) // 2
-        d = self.reader_bits[idx] if idx < len(self.reader_bits) else 1
-        v = (d & 1) | ((self._r % 2) << 1)
+        """1 sync + 8 пар (ожидание фронта, задержка) на байт; 0x80 — маркер E6/19."""
+        source = self.reader if self.reader is not None else self._read_buffer
+        if self._read_index >= len(source):
+            bit = 1
+        else:
+            bit = source[self._read_index] & 1
+        phase = self._r % 17
         self._r += 1
-        return v
+        if self._marker_sync:
+            # Маркер E6=0x00 или 19=0x01, затем MVI D,09 и ещё восемь бит данных.
+            if phase == 0:
+                if bit == (1 if self._marker_matches == 0 else 0):
+                    self._marker_matches += 1
+                return bit | (0x80 if self._marker_matches else 0)
+            if phase == 1:
+                return 0x80 if self._marker_matches >= 2 else bit
+            if self._marker_matches >= 2 and phase in (2, 3):
+                self._read_index += 1
+                return bit | 0x80
+            return bit
+        if phase == 0:
+            return 0x80 if bit else 0
+        if phase in (2, 3):
+            self._read_index += 1
+            return bit | 0x80
+        return bit
 
     def connect_to_ppi(self, ppi):
-        """Подключить ленточный интерфейс к PPI (8255) — иерархия устройств.
-
-        Лента относится к той же PPI-системе ввода-вывода Микро-80, что и
-        клавиатура (keyboard8x8). Данные ленты идут по выделенному побитовому
-        порту 0x01 (вне диапазона четырёх портов PPI A/B/C/Ctrl @ 0x04-0x07),
-        поэтому TapePort владеет собственным портом ленты, а связь с PPI
-        устанавливает иерархию: лента — периферия PPI-подсистемы ввода-вывода.
-        """
         self._ppi = ppi
 
     def decode_punch(self):
-        """Декодировать захваченный поток перфоратора в байты (MSB-first).
-
-        Биты данных — нечётные позиции raw_bits (вторая фаза каждой пары).
-        Возвращает bytes; длина кратна 8 битам на байт.
-        """
-        bits = self.raw_bits[1::2]      # биты данных (2-я фаза каждой пары)
+        """Байты перфорации OUT, MSB-first; неполный последний байт отброшен."""
+        bits = self.raw_bits[1::2]
         out = bytearray()
         for i in range(0, len(bits) - 7, 8):
             byte = 0
-            for j in range(8):
-                byte = (byte << 1) | bits[i + j]
+            for bit in bits[i:i + 8]:
+                byte = (byte << 1) | (bit & 1)
             out.append(byte)
         return bytes(out)
 
     def feed_bytes(self, data, msb_first=True):
-        """Подать байты в поток чтения (отправка файла на ленту).
-
-        Каждый байт кодируется 8 битами (старший бит вперёд) и добавляется в
-        очередь считывателя (reader_bits), откуда их читает монитор через IN 01h.
-        Используется виджетом «магнитофон» для выгрузки файла из папки на ленту.
-        """
+        """Записать готовый поток в обе очереди; feed_bytes не заменяет приём с OUT."""
+        data = bytes(data)
+        self.reader = bytearray(data)
         for byte in data:
-            if msb_first:
-                for i in range(7, -1, -1):
-                    self.reader_bits.append((byte >> i) & 1)
-            else:
-                for i in range(8):
-                    self.reader_bits.append((byte >> i) & 1)
+            for i in range(7, -1, -1) if msb_first else range(8):
+                bit = (byte >> i) & 1
+                self._capture_bit(~bit & 1)  # фаза 1: инвертированный бит
+                self._capture_bit(bit)        # фаза 2: бит данных
 
     def capture_reader(self):
-        """Вернуть текущий поток считывателя как байты (MSB-first)."""
-        out = bytearray()
-        acc = 0
-        count = 0
-        for b in self.reader_bits:
-            acc = (acc << 1) | (b & 1)
-            count += 1
-            if count == 8:
-                out.append(acc)
-                acc = 0
-                count = 0
-        if count:
-            out.append(acc << (8 - count))
-        return bytes(out)
+        return bytes(self._read_buffer)
 
     def reset(self):
-        """Сброс: очистить захваченный/читаемый потоки (лента — переносимый носитель)."""
         self.raw_bits = []
         self.reader_bits = []
+        self.reader = None
         self._w = 0
         self._r = 0
+        self._write_buffer = bytearray()
+        self._read_buffer = bytearray()
+        self._read_index = 0
+        self._marker_sync = False
+        self._marker_matches = 0
 
     def get_state(self):
         return {
@@ -140,5 +142,5 @@ class TapePort(IODevice):
             "base_port": self.base_port,
             "ppi": self._ppi.name if self._ppi else None,
             "punch_bits": len(self.raw_bits),
-            "reader_queue": len(self.reader_bits),
+            "reader_queue": len(self._read_buffer),
         }
