@@ -6,6 +6,18 @@
 
 ## Unreleased (2026-12-10) — Микро-80 CP/M 2.2: квазидиск, лента, загрузка
 
+### Полный образ CP/M 2.2 (10 программ) — профиль micro80_cpm_full
+- `images/micro80_cpm_full.img` (65536 Б, SHA-256 4d5a51ec963b…) — полный образ квазидиска
+  поставки CP/M 2.2: ядро (CCP/BDOS/BIOS/TERM из prokushev/micro-80-cpm rev 58eef422) +
+  каталог из 10 программ (CH, DUMP, ROMDISK, PWRETOOL, STAT, PIP, ED, SUBMIT, LOAD,
+  SYSGEN); данные файлов @2000 (блоки по 2048 Б); rc записей = 0 (CAT DIR печатает имена), карта блоков
+  @e[15:], блоки без дублей; ASM/DDT/BASIC/POWER не вошли по месту или отсутствию исходника.
+- `profiles/micro80_cpm_full.toml` — профиль полного образа; схема загрузки та же, что и
+  micro80_cpm (загрузчик `micro80_cpm_boot0.bin` копирует банк 0 квазидиска в основную RAM).
+- `tests/test_cpm_full_image.py` — загрузка до «A>», каталог из 10 программ, сценарий DIR.
+- Компоненты (pip/ed/submit/load/asm/sysgen/DDT + адресные варианты DB00/CD00/C500/F600)
+  добавлены в `_ref_micro80/github/`; происхождение и лицензии — `docs/CPM_*`, `LICENSE-SUPPLEMENT.md` §2.
+
 ### Квазидиск Микро-80 (8 банков × 64 КиБ, порт 40H)
 - `modules/io/quasi_disk.py` (QuasiDisk): 8 независимых банков × 64 КиБ, порт 40H (маска банка).
 - Стек-циклы при выбранном банке идут в банк; обычные доступы — в основную карту.

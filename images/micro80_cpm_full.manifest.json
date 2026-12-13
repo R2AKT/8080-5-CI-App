@@ -1,0 +1,117 @@
+{
+  "image": "images/micro80_cpm_full.img",
+  "image_sha256": "4d5a51ec963bbc0c18c55764fd8f6d45b4c5b49f9d2978d04901fb1653e37d9d",
+  "size": 65536,
+  "source": "c:/AI/CP_M @1a34f14 cpm_packed.img + DIR-фикс (rc=0 в каталоге, блоки сохранены)",
+  "layout": {
+    "reset_vector": 0,
+    "catalog": 6144,
+    "data0": 8192,
+    "block_size": 2048,
+    "system": {
+      "ccp": 50176,
+      "bdos": 52224,
+      "bios": 55808,
+      "term": 62720
+    }
+  },
+  "programs": [
+    {
+      "name": "CH.COM",
+      "size_bytes": 829,
+      "blocks": [
+        0
+      ]
+    },
+    {
+      "name": "DUMP.COM",
+      "size_bytes": 275,
+      "blocks": [
+        1
+      ]
+    },
+    {
+      "name": "ROMDISK.COM",
+      "size_bytes": 57,
+      "blocks": [
+        2
+      ]
+    },
+    {
+      "name": "PWRETOOL.COM",
+      "size_bytes": 1792,
+      "blocks": [
+        3
+      ]
+    },
+    {
+      "name": "STAT.COM",
+      "size_bytes": 5120,
+      "blocks": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "PIP.COM",
+      "size_bytes": 7424,
+      "blocks": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "ED.COM",
+      "size_bytes": 6656,
+      "blocks": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "name": "SUBMIT.COM",
+      "size_bytes": 1408,
+      "blocks": [
+        15
+      ]
+    },
+    {
+      "name": "LOAD.COM",
+      "size_bytes": 1792,
+      "blocks": [
+        16
+      ]
+    },
+    {
+      "name": "SYSGEN.COM",
+      "size_bytes": 944,
+      "blocks": [
+        17
+      ]
+    }
+  ],
+  "not_included": [
+    {
+      "name": "ASM.COM",
+      "reason": "нужно 4 блока, в Region 2000-C3FF влезло 3"
+    },
+    {
+      "name": "DDT.COM",
+      "reason": "исходник ddt.com отсутствует в наборе GitHub"
+    },
+    {
+      "name": "BASIC.COM",
+      "reason": "нужно 12 блоков, влезло 2"
+    },
+    {
+      "name": "POWER.COM",
+      "reason": "не включён сборщиком пересборки (1a34f14)"
+    }
+  ],
+  "catalog_note": "rc (байт 14 записи каталога) = 0: CCP DIR печатает имена файлов; карта блоков в e[15:]; размер в size_bytes"
+}

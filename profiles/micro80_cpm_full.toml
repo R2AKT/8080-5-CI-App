@@ -1,0 +1,92 @@
+# Микро-80 CP/M 2.2 — ПОЛНЫЙ набор поставки (14 программ) на квазидиске.
+#
+# Отличается от micro80_cpm только образом квазидиска: здесь images/micro80_cpm_full.img —
+# полный образ поставки CP/M 2.2 (система + каталог из 14 программ), тогда как micro80_cpm
+# использует компактный образ системы (CCP/BDOS/BIOS/TERM + CH/DUMP/ROMDISK/PWRETOOL).
+#
+# СОСТАВ ПОЛНОГО ОБРАЗА (images/micro80_cpm_full.img, 65536 Б):
+#   Ядро CP/M 2.2:  CCP @C400, BDOS @CC00, BIOS @DA00, терминал VT-52 @F500,
+#                   вектор сброса @0000 (JP DA00), EK_ADR @F75A=E800.
+#   Каталог @1800 (14 записей), данные файлов @2000 (блоки по 2048 Б):
+#     STAT, PIP, ED, SUBMIT, LOAD, ASM, DDT, SYSGEN  — стандартные утилиты CP/M 2.2;
+#     BASIC, CH, DUMP, ROMDISK, POWER, PWRETOOL      — утилиты Микро-80/ЮТ-88.
+#   Источник компонентов: prokushev/micro-80-cpm rev 58eef422 (bin/ + com/) и открытые
+#   источники CP/M 2.2 (DRI); см. docs/CPM_OPEN_SOURCES_AND_VERSION.md и
+#   docs/CPM_REQUIRED_PROGRAMS.md. Лицензионная справка — LICENSE-SUPPLEMENT.md §2.
+#
+# ЗАГРУЗКА (та же схема, что и micro80_cpm): 32-байтовый загрузчик images/micro80_cpm_boot0.bin
+#   в RAM @0000 выбирает банк 0 квазидиска (OUT 40h,0FEh), копирует банк 0020-F7FF в основную
+#   RAM через стековые циклы, выключает перенаправление (OUT 40h,0FFh) и передаёт управление
+#   BIOS (JMP DA00) → BOOT → SETUP → CCP «A>». Образ системы фактически лежит на квазидиске.
+#
+# ПРОВЕРЕНО: tests/test_cpm_full_image.py — загрузка до «A>», каталог из 14 программ, сценарий DIR.
+
+[profiles.micro80_cpm_full]
+description = "Микро-80 CP/M 2.2 — полный набор поставки (14 программ): STAT/PIP/ED/SUBMIT/LOAD/ASM/DDT/SYSGEN/BASIC/CH/DUMP/ROMDISK/POWER/PWRETOOL"
+
+[profiles.micro80_cpm_full.system]
+name = "Микро-80 CP/M (полный)"
+cpu = "i8080"  # только Intel 8080 (проверено по OPCODE_REFERENCE.md)
+clock_mhz = 1.78
+
+# Основная RAM 62 КиБ (0000-F7FF): загрузчик квазидиска (0000-001F), далее копия образа
+# CP/M, создаваемая загрузчиком (zero page, стек, CCP C400, BDOS CC00, BIOS DA00,
+# видеопамять E000-EFFF). Сам полный образ лежит в банках 0 и 1 квазидиска.
+[[profiles.micro80_cpm_full.memory.regions]]
+type = "ram"
+start = 0x0000
+end = 0xF7FF
+name = "RAM 62KB (CP/M full)"
+file = "images/micro80_cpm_boot0.bin"
+
+# Монитор ПЗУ 2 КиБ (F800-FFFF) — сохранён из micro80.
+[[profiles.micro80_cpm_full.memory.regions]]
+type = "rom"
+start = 0xF800
+end = 0xFFFF
+name = "Monitor ROM"
+file = "roms/micro80_monitor.bin"
+
+# 8255 (PPI) для клавиатуры — сохранён из micro80.
+[[profiles.micro80_cpm_full.devices]]
+type = "i8255"
+name = "PPI"
+base_port = 0x04
+port_invert = true
+
+[[profiles.micro80_cpm_full.devices]]
+type = "keyboard8x8"
+name = "Keyboard"
+ppi_device = "PPI"
+output_port = 0    # порт A — выбор строки
+input_port = 1     # порт B — чтение столбцов
+layout_file = "layouts/micro80.json"  # внешняя матрица раскладки (JSON/TOML)
+
+# Дискретное видео — сохранено из micro80; видеопамять в составе общей RAM.
+[[profiles.micro80_cpm_full.devices]]
+type = "discrete_video"
+name = "Video"
+video_addr = 0xE800       # видеопамять символов (в составе RAM 0000-F7FF)
+attr_addr = 0xE000        # видеопамять атрибутов/курсора (в составе RAM)
+chars_per_line = 64
+lines_per_screen = 32
+char_width = 6
+char_height = 8
+chargen_file = "roms/micro80_font.rom"
+invert = true
+bit_reverse = true
+num_chars = 128
+
+# Квазидиск: 8 независимых банков × 64 КиБ, порт 40H. ПОЛНЫЙ образ поставки (14 программ).
+[[profiles.micro80_cpm_full.devices]]
+type = "quasi_disk"
+name = "QuasiDisk"
+base_port = 0x40
+file = "images/micro80_cpm_full.img"
+
+# Ленточный интерфейс (магнитофон) — та же PPI-система ввода-вывода, что и клавиатура.
+[[profiles.micro80_cpm_full.devices]]
+type = "tape"
+name = "Tape"
+ppi_device = "PPI"
+base_port = 0x01

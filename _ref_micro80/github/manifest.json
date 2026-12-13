@@ -1,25 +1,66 @@
 {
   "revision": "58eef42275a7a3beea98d4c4b96c431d0a8e63fc",
+  "source": "prokushev/micro-80-cpm",
   "files": {
-    "bin/ccp.bin": {
-      "size": 1913,
-      "sha256": "497430bede4c62a60944100110a341997781dfbd1900c753a94398467363ac9d"
-    },
     "bin/bdos.bin": {
       "size": 3584,
       "sha256": "9b15e719cb3a8cac9f5a4efffae03b69e8272807796c636756d21d95c16f9802"
+    },
+    "bin/bdosCD00.bin": {
+      "size": 3584,
+      "sha256": "5153050ad1502accd5ceba391a6db4d9fe49e744aabfb9497b406d0b447d3374"
     },
     "bin/bios.bin": {
       "size": 554,
       "sha256": "847df9e1c187c9184ca5db0bb78365c880bd0721c06988f22d4b4f4248bace35"
     },
-    "bin/term.bin": {
-      "size": 346,
-      "sha256": "030475b134b2460896c63b2bf876c7da18d85119e1b2b883115a486e0df13be9"
+    "bin/biosDB00.bin": {
+      "size": 623,
+      "sha256": "6af307de0102ccf8cab4fd49b19a935a15d499a811479adc1c9ee1628b9e1e82"
+    },
+    "bin/ccp.bin": {
+      "size": 1913,
+      "sha256": "497430bede4c62a60944100110a341997781dfbd1900c753a94398467363ac9d"
+    },
+    "bin/ccpC500.bin": {
+      "size": 1913,
+      "sha256": "feda1653dcebb81e0323163eafd014e7eb3693e0c356fff456d1af830af95bc5"
+    },
+    "bin/DDT0MOV.bin": {
+      "size": 139,
+      "sha256": "ffab6ef845db673f68ed55b901674c2a245d1a0f52e051d217740190411f320a"
+    },
+    "bin/DDT1ASM.bin": {
+      "size": 1658,
+      "sha256": "a61803d5b42fddcfa057593da49ad824da7d3b3e531f37ce25d35b6e2124a22c"
+    },
+    "bin/DDT2MON.bin": {
+      "size": 2364,
+      "sha256": "5df09e48048a39835d9700318328489b64936a9f4648d13819c54c1b8137b556"
     },
     "bin/loader.bin": {
       "size": 11998,
       "sha256": "70c3662e981a83cdd5b270507c90eb22fdd3e77f0e9e111addeca906d24b3484"
+    },
+    "bin/monterm.bin": {
+      "size": 12,
+      "sha256": "b390d5e3476a4f3eef4278de490b17eca43004c1f595530fcfeeb1b6b760e3ad"
+    },
+    "bin/term.bin": {
+      "size": 346,
+      "sha256": "030475b134b2460896c63b2bf876c7da18d85119e1b2b883115a486e0df13be9"
+    },
+    "bin/vt52term.bin": {
+      "size": 355,
+      "sha256": "d542aa0ac02552656c7b44d22cc3ad145fa163fbb13eefbea0b27f9d3997a5c7"
+    },
+    "bin/vt52termf600.bin": {
+      "size": 355,
+      "sha256": "3dcee3da95144c511368a4c9ecd930d95e9916010e15d92a61f238d1b84cba63"
+    },
+    "com/asm.com": {
+      "size": 8171,
+      "sha256": "6d617428591356895c422ffb149503e9606c24441e2ea627293164287422240e"
     },
     "com/BASIC.COM": {
       "size": 24320,
@@ -27,11 +68,23 @@
     },
     "com/ch.com": {
       "size": 926,
-      "sha256": "9787acd888622640e6e0f070f2bcb7e9a02a50e69d8221e8746f096b83b1f20c"
+      "sha256": "d0d496e8390bf09338416bed945c8087635992a567ce26761bfb9699d6774d48"
     },
     "com/dump.com": {
       "size": 372,
-      "sha256": "f4f748c9c9a16eaa7fd096b13d9feb2dd710fe2686364980125c66a6249d6bc1"
+      "sha256": "c6144d0e84b1f9ea1a2035286c560dce91a09e120f9534488259c94752610fbd"
+    },
+    "com/ed.com": {
+      "size": 6656,
+      "sha256": "24c0ca898303cc69dbb22584b031f79f8dc7742c734e21bb7d8c7d9a25ee74ae"
+    },
+    "com/load.com": {
+      "size": 1792,
+      "sha256": "1f78ebc3c33ad6abacc85fdd5aeceae3994cf81687e92009a11faa0acef7c91d"
+    },
+    "com/pip.com": {
+      "size": 7424,
+      "sha256": "3edca419e4fe5643d21ef62f064ed4c432344b568742f11aca5c887297f3a4ae"
     },
     "com/power.com": {
       "size": 14848,
@@ -43,35 +96,59 @@
     },
     "com/romdisk.com": {
       "size": 154,
-      "sha256": "81bab071b5011127c1e3302b42df0e4ac30d4986beceeef1bfdb542a106950b4"
+      "sha256": "f82d20b89cc21c7034965c8092496ca8dbbbe871c4ede7a317953e98bf4ec345"
     },
     "com/stat.com": {
       "size": 5120,
       "sha256": "4904ef1b914c784fd05c4bbfb143f3df23bec5b9a014119441ea33e4db1ac7a3"
     },
-    "src/vt52term/vt52term.asm": {
-      "size": 7180,
-      "sha256": "d0b02b141fd071176d47be851cb61dc51676458464996c34375c917722e9d75e"
+    "com/submit.com": {
+      "size": 1408,
+      "sha256": "74f50bc6cc7e632f71e0150653a422b59ee2120c8b01885d728bb406bf7b6537"
     },
-    "src/monterm/monterm.asm": {
-      "size": 860,
-      "sha256": "bd8253f5d61b3056805de5be81b660c7367a24a8742e179c15dd18bd632bc4f0"
-    },
-    "docs/diskformat.md": {
-      "size": 4299,
-      "sha256": "10d473367b8ae5b399b3ad799e8ed16046d66451baa5c0097e6fdc6c524c8d76"
+    "com/sysgen.com": {
+      "size": 944,
+      "sha256": "f486b9244a1274fcce2b6cacc0cc0b9cec6d008ea35ec3965624b3ae289beb38"
     },
     "docs/diskdef.md": {
-      "size": 8673,
-      "sha256": "ae14ccc8c533b6c8968e5352cfde1e9e3c0aeb6acc970ca54e7abe5a48353f96"
+      "size": 14509,
+      "sha256": "e81504560cd2fe93674c98b99774f0e5488eb67f6f54f9a7df13c8274a5c5020"
+    },
+    "docs/diskformat.md": {
+      "size": 7516,
+      "sha256": "0309fdf015cde9d243fe65a01cb3c47fc6fe5483a0a0fc781b2b5db75edea9f3"
     },
     "inc/cfg.inc": {
       "size": 1830,
       "sha256": "a92e798d1e86e1ca4c09df9ca13dd6df3a94ae6b58b608adb81c7eb6a0c84ae7"
     },
+    "inc/dskdef.mac": {
+      "size": 9040,
+      "sha256": "7d909d33efa06063af5a1d2e77ee5e28a23477ee2c10d0eb6ffbe789cf7f600f"
+    },
+    "inc/syscalls.inc": {
+      "size": 1287,
+      "sha256": "323988aef19e5330bed3ca5879fd2f95738b85c99ac61735577b5133e27b0d23"
+    },
+    "src/bios/bios.asm": {
+      "size": 14376,
+      "sha256": "f1d23acb788af108d5337b3e4152d29d7a72e6dfc830c95a69efb32599e10d55"
+    },
+    "src/comheader/comheader.asm": {
+      "size": 699,
+      "sha256": "c55f0490cd88fd18e6d0f7dd37b654c12d6d7743518c6bebddfa03be47fc9fd3"
+    },
+    "src/monterm/monterm.asm": {
+      "size": 860,
+      "sha256": "bd8253f5d61b3056805de5be81b660c7367a24a8742e179c15dd18bd632bc4f0"
+    },
     "src/vt52term/info.txt": {
       "size": 3432,
       "sha256": "d9e3106b676ac15d6b6eaa0b96c952765b1e5480adda579dd15c0609cf6edf94"
+    },
+    "src/vt52term/vt52term.asm": {
+      "size": 7180,
+      "sha256": "d0b02b141fd071176d47be851cb61dc51676458464996c34375c917722e9d75e"
     }
   }
 }
