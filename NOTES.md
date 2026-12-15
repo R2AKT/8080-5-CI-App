@@ -115,7 +115,7 @@ SHA-256 входов (revision 58eef42):
 | `modules/io/quasi_disk.py` | `QuasiDisk(IODevice)` — 8 банков × 64 КиБ, порт 40H |
 | `profiles/micro80_cpm.toml` | отдельный профиль CP/M (образ на квазидиске, загрузчик в RAM) |
 | `tests/test_quasi_disk.py` | тесты квазидиска (84 проверки) |
-| `images/micro80_cpm.img` | образ CP/M-системы 64 КиБ в банках 0 и 1 квазидиска, собран из компонентов GitHub prokushev/micro-80-cpm @58eef422 (sha256 `f6df04cd…`) |
+| `images/micro80_cpm.img` | образ CP/M-системы 64 КиБ в банках 0 и 1 квазидиска, собран из компонентов GitHub prokushev/micro-80-cpm @58eef422 (sha256 `e967f4b9…`) |
 | `images/micro80_cpm_boot0.bin` | 32-байтовый загрузчик в RAM @0000 (копия банка 0 → основная карта; sha256 `9ef08374…`) |
 | `tests/test_cpm_boot.py` | тест загрузки CP/M с квазидиска (34 проверки) |
 | `LICENSE-SUPPLEMENT.md` | дополнение к лицензии (сторонний образ CP/M, загрузчик, эталонные входы) |
@@ -213,7 +213,7 @@ SHA-256 входов (revision 58eef42):
   релокатора (3×LXI: src/dst/count) — копия шла с произвольными регистрами CCP (runaway
   copy, экран-мусор). Фикс: цель JMP = адрес сетав-а (цикл копии − 9 Б): dump `C3 5E 02`,
   ch `C3 88 04`, romdisk `C3 84 01`. SHA-256 образа (после патча СТАНДов):
-  `f6df04cd5b3cc945a2b0f661c3bb7887cc0624c0f1a58b88b286689902fb02e6`.
+  `e967f4b98ce92761a2d37b52997679685662ce06714b845cf2cf4febe3d40c34`.
   В корне указанной ревизии upstream **нет файла LICENSE** — лицензия не проверена, образ
   используется только локально и не коммитится в репозиторий до проверки лицензии.
 - **Альтернативный (родной) путь, не реализован**: монитор (ROM F800, `JMP F81B`) грузит
@@ -313,7 +313,7 @@ exit 0): снова **17/17 полей совпало** — добавление
 | `i8080_ci/headless_host.py` | `265544e0b1494a4380975dc8eaa8ed6cec24a8098e479c0128aacb53662f1cfa` | изменён (headless: тот же seeding `mem_data`) |
 | `tests/test_quasi_disk.py` | `d4b3bc4f37b2a295503ac7df088cf416232f4b5e67e7c21b04bfbebf3ad427b5` | новый |
 | `tests/test_cpm_boot.py` | `9dfdbf069b7e9d39e953fa4282cbc325d72a0d2c5244525fa743bfb6249e77a1` | изменён (34 проверки, образ из компонентов GitHub, VT-52) |
-| `images/micro80_cpm.img` | `f6df04cd5b3cc945a2b0f661c3bb7887cc0624c0f1a58b88b286689902fb02e6` | новый (образ в банках 0 и 1 из компонентов GitHub, СТАНД .COM исправлен; лицензия не проверена — локально) |
+| `images/micro80_cpm.img` | `e967f4b98ce92761a2d37b52997679685662ce06714b845cf2cf4febe3d40c34` | новый (образ в банках 0 и 1 из компонентов GitHub, СТАНД .COM исправлен; лицензия не проверена — локально) |
 | `images/micro80_cpm_boot0.bin` | `9ef08374b17686a65da01ceffc35b51275969f7109efe4a5bef778484361d4d3` | новый (32-байтовый загрузчик в RAM) |
 | `LICENSE-SUPPLEMENT.md` | `5db743317a3f7facccb9695c755a103cdac0d0d4d0bce1bac381e2ae4ae22844` | изменён (происхождение образа из компонентов GitHub) |
 | `run_tests.py` | `fecfbca9125619e1e612364a0fbac8861b5373720aa65eb961cc6041e2c22285` | изменён (+test_cpm_boot) |
