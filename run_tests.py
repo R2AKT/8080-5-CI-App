@@ -28,7 +28,7 @@ unit_tests = [
     'tests/test_cpm_boot.py', 'tests/test_quasi_disk.py',
     'tests/test_cpm_full_image.py',
     'tests/test_cpm_interactive.py',
-    'tests/test_cpm_unknown_cmd.py',
+    'tests/test_cpm_unknown_cmd.py', 'tests/test_cpm_dump_ch.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
