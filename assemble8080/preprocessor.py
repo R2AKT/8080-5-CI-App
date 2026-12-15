@@ -31,6 +31,7 @@ class Preprocessor:
         self.included_files = set()
         self._line_num = 0
         self.target = "bin"  # #target: rom or bin
+        self._equ_vals = {}     # EQU/DEF-литералы предскана (для условий IF)
 
     # =============================================
     # ГЛАВНЫЙ ВХОД
@@ -48,6 +49,8 @@ class Preprocessor:
         lines = source.split('\n')
         # Расширить REPT/ENDM блоки
         lines = self._expand_rept(lines, filename)
+        # Предскан EQU/DEF: символы доступны в условиях IF/IFDEF до своего объявления
+        self._prescan_equ(lines)
         result = []
         self._process_lines(lines, filename, result, depth=0)
         return result
@@ -69,6 +72,26 @@ class Preprocessor:
                 if stripped.startswith('#!'):
                     line = ';' + line.lstrip()
                 result.append((line, self._line_num, filename))
+                i += 1
+                continue
+            # === Обработка #ifdef / #ifndef / IFDEF / IFNDEF (обе записи) ===
+            m_ifdef = re.match(
+                r'^#?(ifdef|ifndef)\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:;.*)?$',
+                stripped, re.IGNORECASE)
+            if m_ifdef:
+                kind = m_ifdef.group(1).lower()
+                name = m_ifdef.group(2).upper()
+                defined = (name in self.defines) or (name in self._equ_vals)
+                value = defined if kind == 'ifdef' else not defined
+                if skip_depth > 0:
+                    skip_depth += 1
+                    if_stack.append(False)
+                    elif_accepted.append(True)
+                else:
+                    if_stack.append(value)
+                    elif_accepted.append(value)
+                    if not value:
+                        skip_depth = 1
                 i += 1
                 continue
             # === Обработка #if / #else / #endif ===
@@ -140,8 +163,10 @@ class Preprocessor:
                 continue
             # === IF / ENDIF / ELSE без # (условная сборка) ===
             # ВАЖНО: до проверки skip_depth, чтобы вложенные IF/ENDIF работали
-            if re.match(r'^IF\b', stripped, re.IGNORECASE):
-                condition = stripped[2:].strip()
+            if re.match(r'^\.?IF\b', stripped, re.IGNORECASE):
+                condition = re.sub(r'^\.?IF\b\.?\s*', '', stripped, flags=re.IGNORECASE).strip()
+                if ';' in condition:
+                    condition = condition.split(';')[0].strip()
                 if skip_depth > 0:
                     skip_depth += 1
                     if_stack.append(False)
@@ -152,7 +177,7 @@ class Preprocessor:
                         skip_depth = 1
                 i += 1
                 continue
-            if re.match(r'^ENDIF\b', stripped, re.IGNORECASE):
+            if re.match(r'^\.?ENDIF\b', stripped, re.IGNORECASE):
                 if not if_stack:
                     raise PreprocessorError("ENDIF без IF", self._line_num)
                 if skip_depth > 0:
@@ -160,7 +185,7 @@ class Preprocessor:
                 if_stack.pop()
                 i += 1
                 continue
-            if re.match(r'^ELSE\b', stripped, re.IGNORECASE):
+            if re.match(r'^\.?ELSE\b', stripped, re.IGNORECASE):
                 if not if_stack:
                     raise PreprocessorError("ELSE без IF", self._line_num)
                 if skip_depth == 0:
@@ -176,8 +201,33 @@ class Preprocessor:
             if skip_depth > 0:
                 i += 1
                 continue
+            # === SET NAME=expr — присваивание символа (M80), строка не попадает в вывод ===
+            m_set = re.match(r'^SET\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$', stripped, re.IGNORECASE)
+            if m_set:
+                _v = m_set.group(2).strip().rstrip(';').strip()
+                _n = self._parse_literal(_v)
+                self.defines[m_set.group(1).upper()] = str(_n) if _n is not None else _v
+                i += 1
+                continue
+            # === BINCLUDE file — двоичное включение (алиас INCBIN) ===
+            m_bin = re.match(r'^#?binclude\s+["\']([^"\']+)["\']', stripped, re.IGNORECASE)
+            if not m_bin:
+                m_bin = re.match(r'^#?binclude\s+([^\s"\';]+)', stripped, re.IGNORECASE)
+            if m_bin:
+                inc_file = m_bin.group(1).strip()
+                cur_dir = os.path.dirname(os.path.abspath(filename)) if filename != '<input>' else None
+                full = None
+                for d in ([cur_dir] if cur_dir else []) + list(self.path_dirs) + list(self.include_dirs):
+                    cand = os.path.join(d, inc_file)
+                    if os.path.exists(cand):
+                        full = os.path.abspath(cand)
+                        break
+                emitted = f'INCBIN "{full}"' if full else f'INCBIN {inc_file}'
+                result.append((emitted, self._line_num, filename))
+                i += 1
+                continue
             # === Пропускаем информационные директивы zasm ===
-            if stripped.startswith('#target'):
+            if stripped.startswith('#target') or re.match(r'^target\s+\S', stripped, re.IGNORECASE):
                 parts = stripped.split()
                 if len(parts) > 1:
                     self.target = parts[1].lower()
@@ -565,12 +615,42 @@ class Preprocessor:
     # ВЫЧИСЛЕНИЕ УСЛОВИЙ #if
     # =============================================
 
+    def _prescan_equ(self, lines):
+        """Предскан EQU/DEF-литералов для условий IF/IFDEF (прямые ссылки вперёд)."""
+        self._equ_vals = {}
+        pat = re.compile(
+            r'^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:?\s+(?:EQU|DEF)\s+(.+?)\s*(?:;.*)?$',
+            re.IGNORECASE)
+        for line in lines:
+            m = pat.match(line)
+            if not m:
+                continue
+            num = self._parse_literal(m.group(2))
+            if num is not None:
+                self._equ_vals.setdefault(m.group(1).upper(), num)
+
+    def _parse_literal(self, text):
+        """Числовой литерал с суффиксами (0FFH/101B/177Q/255D/0x1F) или простое арифм. выражение."""
+        t = text.strip()
+        if not t:
+            return None
+        safe = re.sub(r'[^0-9A-Fa-fxHhBbQqOoDd+\-*/%()\s]', '', t)
+        safe = re.sub(r'([0-9A-Fa-f]+)[hH]\b', r'0x\1', safe)
+        safe = re.sub(r'\b([01]+)[bB]\b', r'0b\1', safe)
+        safe = re.sub(r'\b([0-7]+)[qQOo]\b', r'0o\1', safe)
+        safe = re.sub(r'\b([0-9]+)[dD]\b', r'\1', safe)
+        try:
+            return int(eval(safe, {'__builtins__': {}}, {}))
+        except Exception:
+            return None
+
     def _eval_condition(self, condition):
         """Вычислить условие #if"""
         try:
             # Подставляем #define
-            for name in sorted(self.defines.keys(), key=len, reverse=True):
-                _val = str(self.defines[name])
+            _all = {**self._equ_vals, **self.defines}
+            for name in sorted(_all.keys(), key=len, reverse=True):
+                _val = str(_all[name])
                 if not re.match(r'^(0[xX][0-9a-fA-F]+|\d+)$', _val):
                     if not (_val.startswith('(') and _val.endswith(')')):
                         _val = f'({_val})'
@@ -585,8 +665,9 @@ class Preprocessor:
     def _eval_expression(self, expr):
         """Вычислить арифметическое/логическое выражение"""
         # Подстановка #define
-        for name in sorted(self.defines.keys(), key=len, reverse=True):
-            _val = str(self.defines[name])
+        _all = {**self._equ_vals, **self.defines}
+        for name in sorted(_all.keys(), key=len, reverse=True):
+            _val = str(_all[name])
             if not re.match(r'^(0[xX][0-9a-fA-F]+|\d+)$', _val):
                 if not (_val.startswith('(') and _val.endswith(')')):
                     _val = f'({_val})'

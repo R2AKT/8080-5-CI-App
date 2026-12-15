@@ -269,7 +269,7 @@ ALL_MNEMONICS = set(MNEMONICS) | set(MNEMONICS_8080) | set(MNEMONICS_8085)
 
 # Регулярные выражения для форматов чисел
 _RE_HEX_PREFIX = re.compile(r'^0[xX]([0-9A-Fa-f]+)$')
-_RE_HEX_SUFFIX = re.compile(r'^([0-9][0-9A-Fa-f]*)[hH]$')
+_RE_HEX_SUFFIX = re.compile(r'^([0-9A-Fa-f][0-9A-Fa-f]*)[hH]$')
 _RE_DECIMAL    = re.compile(r'^([0-9]+)[dD]?$')
 _RE_BINARY     = re.compile(r'^([01]+)[bB]$')
 _RE_OCTAL      = re.compile(r'^([0-7]+)[qQoO]$')
@@ -281,7 +281,7 @@ def parse_number(text: str) -> int | None:
 
     Поддерживаемые форматы:
       0xFF, 0XFF        — шестнадцатеричный с префиксом
-      0FFH, 0ffh, FFH   — шестнадцатеричный с суффиксом (обязательна ведущая цифра)
+      0FFH, 0ffh, FFH, C3H   — шестнадцатеричный с суффиксом (ведущая цифра не обязательна)
       255, 255D         — десятичный
       101101B           — двоичный
       177Q, 177O        — восьмеричный
@@ -445,8 +445,8 @@ class ExpressionParser:
         # 0x... / 0X...
         expr = re.sub(r'\b0[xX]([0-9A-Fa-f]+)\b',
                       lambda m: str(int(m.group(1), 16)), expr)
-        # ...H / ...h (должен начинаться с цифры)
-        expr = re.sub(r'\b([0-9][0-9A-Fa-f]*)[hH]\b',
+        # ...H / ...h (ведущая цифра не обязательна: C3H допустимо)
+        expr = re.sub(r'\b([0-9A-Fa-f][0-9A-Fa-f]*)[hH]\b',
                       lambda m: str(int(m.group(1), 16)), expr)
         # ...B / ...b
         expr = re.sub(r'\b([01]+)[bB]\b',
@@ -454,6 +454,8 @@ class ExpressionParser:
         # ...Q / ...q / ...O / ...o
         expr = re.sub(r'\b([0-7]+)[qQoO]\b',
                       lambda m: str(int(m.group(1), 8)), expr)
+        # ...D / ...d (десятичное)
+        expr = re.sub(r'\b([0-9]+)[dD]\b', lambda m: m.group(1), expr)
         return expr
 
     def _eval(self, expr, line_num=0):
