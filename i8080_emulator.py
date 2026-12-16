@@ -55,7 +55,7 @@ class I8080Emulator(QObject):
         self.irq_pending = 0x00    # Ожидающие прерывания
         self.sod = 0               # Serial Output Data
         self.sid = 0               # Serial Input Data
-        self.irq_enabled_85 = False  # Глобальное разрешение прерываний (8085)
+        self.irq_enabled_85 = False  # MSE (Mask Set Enable): разрешение маскируемых RST 5.5/6.5/7.5 (ставится SIM); ГЛОБАЛЬНОЕ разрешение — interrupts_enabled (DI/EI)
         self.iff1 = False          # IFF1 - flip-flop 1 (8085)
         self.iff2 = False          # IFF2 - flip-flop 2 (8085)
         self.i_reg = 0x00          # I register (interrupt vector, 8085)
@@ -952,21 +952,30 @@ class I8080Emulator(QObject):
         """RIM — Read Interrupt Mask (только 8085).
         Результат в аккумуляторе:
           Бит 7: SID (Serial Input Data)
-          Бит 6: IFF2 (flip-flop 2)
-          Бит 5: IFF1 (flip-flop 1)
-          Бит 4: ожидающее прерывание 7.5
-          Бит 3: MSE (маска прерываний включена)
-          Биты 2,1,0: маски прерываний 7.5, 6.5, 5.5
+          Бит 6: любое прерывание в ожидании (TRAP/RST 7.5/6.5/5.5)
+          Бит 5: TRAP pending
+          Бит 4: RST 7.5 pending
+          Бит 3: RST 6.5 pending
+          Бит 2: RST 5.5 pending
+          Бит 1: MSE (разрешение маскируемых прерываний)
+          Бит 0: IFF1 (глобальное разрешение прерываний)
         """
         acc = 0
         acc |= (self.sid << 7)           # Бит 7: SID
-        acc |= (int(self.iff2) << 6)     # Бит 6: IFF2
-        acc |= (int(self.iff1) << 5)     # Бит 5: IFF1
-        if self.irq_pending & 0x80:      # Бит 4: ожидающее прерывание 7.5
-            acc |= 0x10
+        if self.irq_pending:
+            acc |= 0x40                  # Бит 6: любое прерывание в ожидании
+        if self.irq_pending & 0x80:
+            acc |= 0x20                  # Бит 5: TRAP pending
+        if self.irq_pending & 0x40:
+            acc |= 0x10                  # Бит 4: RST 7.5 pending
+        if self.irq_pending & 0x20:
+            acc |= 0x08                  # Бит 3: RST 6.5 pending
+        if self.irq_pending & 0x10:
+            acc |= 0x04                  # Бит 2: RST 5.5 pending
         if self.irq_enabled_85:
-            acc |= 0x08                  # Бит 3: MSE
-        acc |= self.irq_mask & 0x07      # Биты 2,1,0: маски
+            acc |= 0x02                  # Бит 1: MSE
+        if self.iff1:
+            acc |= 0x01                  # Бит 0: IFF1
         self.a = acc
 
     # =============================================
@@ -1383,15 +1392,15 @@ class I8080Emulator(QObject):
                 if vector == 0x3C:  # RST 7.5
                     if self.irq_mask & 0x04:
                         return
-                    self.irq_pending |= 0x80
+                    self.irq_pending |= 0x40  # бит 6: RST 7.5 pending
                 elif vector == 0x34:  # RST 6.5
                     if self.irq_mask & 0x02:
                         return
-                    self.irq_pending |= 0x40
+                    self.irq_pending |= 0x20  # бит 5: RST 6.5 pending
                 elif vector == 0x2C:  # RST 5.5
                     if self.irq_mask & 0x01:
                         return
-                    self.irq_pending |= 0x20
+                    self.irq_pending |= 0x10  # бит 4: RST 5.5 pending
         self._pending_interrupts.append(vector)
 
     def has_pending_interrupt(self) -> bool:
@@ -1404,14 +1413,21 @@ class I8080Emulator(QObject):
         if not self._pending_interrupts:
             return False
 
-        # 8085: TRAP (0x24) не маскируется — обрабатывается даже при IFF1=0
-        is_trap = (self.cpu_type == "i8085" and
-                   self._pending_interrupts and self._pending_interrupts[0] == 0x24)
-        if not self.interrupts_enabled and not is_trap:
-            return False  # Прерывания запрещены (DI)
+        # 8085: выбираем вектор наивысшего приоритета (TRAP > RST 7.5 > RST 6.5 > RST 5.5 > INTR)
+        _prio = {0x24: 0, 0x3C: 1, 0x34: 2, 0x2C: 3, 0x38: 4}
+        vector = min(self._pending_interrupts, key=lambda v: _prio.get(v, 5))
 
-        # Извлекаем вектор
-        vector = self._pending_interrupts.pop(0)
+        # 8085: TRAP (0x24) не маскируется — обрабатывается даже при DI
+        is_trap = (self.cpu_type == "i8085" and vector == 0x24)
+        if not self.interrupts_enabled and not is_trap:
+            return False  # Прерывания запрещены (DI) — оставляем в очереди
+
+        # Извлекаем прерывание и сбрасываем защёлку в irq_pending
+        self._pending_interrupts.remove(vector)
+        if self.cpu_type == "i8085":
+            _latch = {0x24: 0x80, 0x3C: 0x40, 0x34: 0x20, 0x2C: 0x10}
+            if vector in _latch:
+                self.irq_pending &= ~_latch[vector]
 
         # Запрещаем прерывания на время обработки
         self.interrupts_enabled = False
@@ -1432,17 +1448,17 @@ class I8080Emulator(QObject):
             rst_num = (vector - 0xC7) // 8
             self.pc = rst_num * 8
             self.cycles += 12  # RST: 12 тактов
-        elif vector == 0x24:  # 8085 TRAP → RST 3 (адрес 0x18)
-            self.pc = 0x18
+        elif vector == 0x24:  # 8085 TRAP → выделенный адрес 0x0024
+            self.pc = 0x0024
             self.cycles += 12
-        elif vector == 0x2C:  # 8085 RST 5.5 → RST 5 (адрес 0x28)
-            self.pc = 0x28
+        elif vector == 0x2C:  # 8085 RST 5.5 → выделенный адрес 0x002C
+            self.pc = 0x002C
             self.cycles += 12
-        elif vector == 0x34:  # 8085 RST 6.5 → RST 6 (адрес 0x30)
-            self.pc = 0x30
+        elif vector == 0x34:  # 8085 RST 6.5 → выделенный адрес 0x0034
+            self.pc = 0x0034
             self.cycles += 12
-        elif vector == 0x3C:  # 8085 RST 7.5 → RST 7 (адрес 0x38)
-            self.pc = 0x38
+        elif vector == 0x3C:  # 8085 RST 7.5 → выделенный адрес 0x003C
+            self.pc = 0x003C
             self.cycles += 12
         elif vector == 0x38:  # 8085 INTR → вектор из I-регистра
             # Старший байт из I-регистра, младший — с шины (упрощённо: 0x00)

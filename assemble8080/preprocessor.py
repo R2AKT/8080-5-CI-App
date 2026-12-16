@@ -81,7 +81,9 @@ class Preprocessor:
             if m_ifdef:
                 kind = m_ifdef.group(1).lower()
                 name = m_ifdef.group(2).upper()
-                defined = (name in self.defines) or (name in self._equ_vals)
+                # #define/SET могут быть записаны в любом регистре: сверяем без учёта регистра
+                defined = (name in self._equ_vals) or any(
+                    k.upper() == name for k in self.defines)
                 value = defined if kind == 'ifdef' else not defined
                 if skip_depth > 0:
                     skip_depth += 1
@@ -204,7 +206,10 @@ class Preprocessor:
             # === SET NAME=expr — присваивание символа (M80), строка не попадает в вывод ===
             m_set = re.match(r'^SET\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$', stripped, re.IGNORECASE)
             if m_set:
-                _v = m_set.group(2).strip().rstrip(';').strip()
+                # Отбрасываем инлайн-комментарий; подставляем уже известные символы
+                # (SET snapshot-семантика: значение фиксируется в момент присваивания)
+                _v = m_set.group(2).split(';')[0].strip()
+                _v = self._substitute_symbols(_v, self._symbol_values()).strip()
                 _n = self._parse_literal(_v)
                 self.defines[m_set.group(1).upper()] = str(_n) if _n is not None else _v
                 i += 1
@@ -367,6 +372,8 @@ class Preprocessor:
             with open(full_path, 'r', encoding='utf-8', errors='replace') as f:
                 content = f.read()
             lines = content.split('\n')
+            # EQU/DEF из включённого файла видны условиям основного файла (прямые ссылки)
+            self._prescan_equ(lines, self._equ_vals)
             saved_line = self._line_num
             self._line_num = 0
             self._process_lines(lines, inc_file, result, depth + 1)
@@ -615,77 +622,147 @@ class Preprocessor:
     # ВЫЧИСЛЕНИЕ УСЛОВИЙ #if
     # =============================================
 
-    def _prescan_equ(self, lines):
-        """Предскан EQU/DEF-литералов для условий IF/IFDEF (прямые ссылки вперёд)."""
-        self._equ_vals = {}
+    def _prescan_equ(self, lines, target=None):
+        """Предскан EQU/DEF для условий IF/IFDEF/IFNDEF (прямые ссылки вперёд).
+
+        Имена symbols хранятся в верхнем регистре — ассемблер по умолчанию не
+        чувствителен к регистру, поэтому `mode EQU 1` должно отвечать на `IF MODE`
+        и `IFDEF Mode`. Предскан видит только те EQU, которые находятся в активном
+        коде (не внутри ложной ветви IF): для этого учитывает вложенность IF/ELSE/ENDIF
+        и не добавляет EQU из отключённых блоков. Значения, которые не удаётся вычислить,
+        пропускаются. Предскан не переопределяет символы, заданные через SET или #define.
+        """
+        if target is None:
+            self._equ_vals = {}
+            target = self._equ_vals
         pat = re.compile(
             r'^\s*([A-Za-z_][A-Za-z0-9_]*)\s*:?\s+(?:EQU|DEF)\s+(.+?)\s*(?:;.*)?$',
             re.IGNORECASE)
+        if_pat = re.compile(r'^\.?IF\b', re.IGNORECASE)
+        else_pat = re.compile(r'^\.?ELSE\b', re.IGNORECASE)
+        endif_pat = re.compile(r'^\.?ENDIF\b', re.IGNORECASE)
+        skip = 0
         for line in lines:
+            stripped = line.strip()
+            if if_pat.match(stripped):
+                skip += 1
+                continue
+            if else_pat.match(stripped):
+                skip = max(0, skip - 1)  # грубо: ELSE в ложной ветви включает её
+                continue
+            if endif_pat.match(stripped):
+                skip = max(0, skip - 1)
+                continue
+            if skip > 0:
+                continue  # EQU внутри ложной ветви не виден предскану
             m = pat.match(line)
             if not m:
                 continue
             num = self._parse_literal(m.group(2))
             if num is not None:
-                self._equ_vals.setdefault(m.group(1).upper(), num)
+                target.setdefault(m.group(1).upper(), num)
 
     def _parse_literal(self, text):
-        """Числовой литерал с суффиксами (0FFH/101B/177Q/255D/0x1F) или простое арифм. выражение."""
+        """Числовой литерал с суффиксами (0FFH/101B/177Q/255D/0x1F) или выражение.
+
+        Поддерживает C-операторы сравнения/логики (`!=`, `<=`, `>=`, `==`,
+        `&&`, `||`),十六进制/двоичные/восьмеричные/десятичные суффиксы и
+        неизвестные идентификаторы как 0 — так `mode EQU 1` отвечает на
+        `IF mode`. Возвращает None, если выражение не удаётся вычислить.
+        """
         t = text.strip()
         if not t:
             return None
-        safe = re.sub(r'[^0-9A-Fa-fxHhBbQqOoDd+\-*/%()\s]', '', t)
+        safe = t
+        # C-операторы -> Python
+        safe = safe.replace('&&', ' and ').replace('||', ' or ')
+        safe = re.sub(r'(?<![=!<>])=(?!=)', ' == ', safe)
+        # Suffixes -> Python literals
         safe = re.sub(r'([0-9A-Fa-f]+)[hH]\b', r'0x\1', safe)
         safe = re.sub(r'\b([01]+)[bB]\b', r'0b\1', safe)
         safe = re.sub(r'\b([0-7]+)[qQOo]\b', r'0o\1', safe)
         safe = re.sub(r'\b([0-9]+)[dD]\b', r'\1', safe)
+        # Неизвестные идентификаторы -> 0
+        def _zero_unknown(m):
+            name = m.group(0)
+            if name in ('and', 'or', 'not', 'True', 'False', 'None'):
+                return name
+            return '0'
+        safe = re.sub(r'\b[A-Za-z_][A-Za-z0-9_]*\b', _zero_unknown, safe)
         try:
             return int(eval(safe, {'__builtins__': {}}, {}))
         except Exception:
             return None
 
     def _eval_condition(self, condition):
-        """Вычислить условие #if"""
+        """Вычислить условие #if.
+
+        Неизвестные идентификаторы трактуются как 0, а не отбрасываются;
+        результат сравнения — булево значение. Ошибки вычисления не должны
+        молча превращаться в `False`: они пробрасываются как PreprocessorError,
+        чтобы пользователь увидел причину.
+        """
         try:
-            # Подставляем #define
-            _all = {**self._equ_vals, **self.defines}
-            for name in sorted(_all.keys(), key=len, reverse=True):
-                _val = str(_all[name])
-                if not re.match(r'^(0[xX][0-9a-fA-F]+|\d+)$', _val):
-                    if not (_val.startswith('(') and _val.endswith(')')):
-                        _val = f'({_val})'
-                pattern = r'\b' + re.escape(name) + r'\b'
-                condition = re.sub(pattern, _val, condition)
+            _all = self._symbol_values()
+            expr = self._substitute_symbols(condition, _all)
+            value = self._eval_expression(expr)
+            if value is None:
+                raise PreprocessorError(
+                    f'Не удалось вычислить условие: {condition}', self._line_num)
+            return bool(value)
+        except PreprocessorError:
+            raise
+        except Exception as e:
+            raise PreprocessorError(
+                f'Ошибка вычисления условия {condition!r}: {e}', self._line_num)
 
-            # Вычисляем выражение
-            return self._eval_expression(condition) != 0
-        except Exception:
-            return False
+    def _symbol_values(self):
+        """Объединённая карта символов для условий: EQU/DEF + SET/#define.
 
-    def _eval_expression(self, expr):
-        """Вычислить арифметическое/логическое выражение"""
-        # Подстановка #define
-        _all = {**self._equ_vals, **self.defines}
+        Имена в верхнем регистре; SET/#define имеют приоритет над предсканом.
+        """
+        _all = {k.upper(): v for k, v in self._equ_vals.items()}
+        _all.update({k.upper(): v for k, v in self.defines.items()})
+        return _all
+
+    def _substitute_symbols(self, expr, _all):
+        """Подставить значения символов (длинные имена раньше коротких).
+
+        Имена символов ассемблера по умолчанию нечувствительны к регистру,
+        поэтому замена выполняется с re.IGNORECASE. Lambda-замена исключает
+        интерпретацию обратных ссылок в значении символа.
+        """
         for name in sorted(_all.keys(), key=len, reverse=True):
             _val = str(_all[name])
             if not re.match(r'^(0[xX][0-9a-fA-F]+|\d+)$', _val):
                 if not (_val.startswith('(') and _val.endswith(')')):
                     _val = f'({_val})'
             pattern = r'\b' + re.escape(name) + r'\b'
-            expr = re.sub(pattern, _val, expr)
+            expr = re.sub(pattern, lambda _m, v=_val: v, expr, flags=re.IGNORECASE)
+        return expr
+
+    def _eval_expression(self, expr):
+        """Вычислить арифметическое/логическое выражение"""
+        _all = self._symbol_values()
+        expr = self._substitute_symbols(expr, _all)
 
         # Замена операторов
         expr = expr.replace('&&', ' and ')
         expr = expr.replace('||', ' or ')
-        expr = expr.replace('!', ' not ')
+        expr = re.sub(r'!(?!=)', ' not ', expr)  # '!=' остаётся валидным сравнением Python
         # C-style: single '=' means equality (==), but not '==', '<=', '>=', '!='
         import re as _re
         expr = _re.sub(r'(?<![=!<>])=(?!=)', '==', expr)
 
         # Безопасное вычисление
         try:
-            # Разрешаем цифры, буквы, $, x, операторы и скобки
-            safe_expr = re.sub(r'[^0-9A-Za-z_$x+\-*/%<>()&|~=\s]', '', expr)
+            # Разрешаем цифры, буквы, $, x, операторы и скобки (! нужно для !=)
+            safe_expr = re.sub(r'[^0-9A-Za-z_$x+\-*/%<>()&|~=\s!]', '', expr)
+            # Числовые суффиксы H/B/Q/O/D -> Python-литералы (до обращения неизвестных в 0)
+            safe_expr = re.sub(r'\b([0-9A-Fa-f]+)[hH]\b', r'0x\1', safe_expr)
+            safe_expr = re.sub(r'\b([01]+)[bB]\b', r'0b\1', safe_expr)
+            safe_expr = re.sub(r'\b([0-7]+)[qQOo]\b', r'0o\1', safe_expr)
+            safe_expr = re.sub(r'\b([0-9]+)[dD]\b', r'\1', safe_expr)
             # Убираем ведущие нули из десятичных чисел (00100 -> 100)
             def _strip_zeros(m):
                 s = m.group(0)
@@ -706,6 +783,7 @@ class Preprocessor:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore", SyntaxWarning)
                 return eval(safe_expr)
-        except Exception:
-            return 0
+        except Exception as e:
+            raise PreprocessorError(
+                f'Ошибка вычисления выражения {expr!r}: {e}', self._line_num)
 

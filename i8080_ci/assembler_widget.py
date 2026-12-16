@@ -1172,6 +1172,23 @@ class AssemblerWidget(QWidget):
         
         return tab_index
 
+    def _prompt_unsaved_tab(self, tab_info):
+        """Спросить о несохранённых изменениях вкладки. Возвращает 'save'/'discard'/'cancel'."""
+        title = self._tab_title(tab_info['file_path'])
+        msg_box = QMessageBox(self)
+        msg_box.setWindowTitle(_tr("asm_unsaved_title"))
+        msg_box.setText(_tr("asm_unsaved_msg").format(file=title))
+        btn_save = msg_box.addButton(_tr("btn_save"), QMessageBox.AcceptRole)
+        btn_discard = msg_box.addButton(_tr("btn_discard"), QMessageBox.DestructiveRole)
+        btn_cancel = msg_box.addButton(_tr("btn_cancel"), QMessageBox.RejectRole)
+        msg_box.exec()
+        clicked = msg_box.clickedButton()
+        if clicked == btn_save:
+            return 'save'
+        elif clicked == btn_cancel:
+            return 'cancel'
+        return 'discard'
+
     def _on_tab_close(self, index):
         """Close a tab."""
         if not hasattr(self, '_tab_infos') or index >= len(self._tab_infos):
@@ -1182,25 +1199,12 @@ class AssemblerWidget(QWidget):
         
         # Check for unsaved changes
         if editor.document().isModified():
-            title = self._tab_title(tab_info['file_path'])
-            msg_box = QMessageBox(self)
-            msg_box.setWindowTitle(_tr("asm_unsaved_title"))
-            msg_box.setText(_tr("asm_unsaved_msg").format(file=title))
-            btn_save = msg_box.addButton(_tr("btn_save"), QMessageBox.AcceptRole)
-            btn_discard = msg_box.addButton(_tr("btn_discard"), QMessageBox.DestructiveRole)
-            btn_cancel = msg_box.addButton(_tr("btn_cancel"), QMessageBox.RejectRole)
-            msg_box.exec()
-            reply = msg_box.clickedButton()
-            if reply == btn_save:
-                reply = QMessageBox.Save
-            elif reply == btn_cancel:
-                reply = QMessageBox.Cancel
-            else:
-                reply = QMessageBox.Discard
-            if reply == QMessageBox.Save:
-                self._save_tab(index)
-            elif reply == QMessageBox.Cancel:
-                return
+            choice = self._prompt_unsaved_tab(tab_info)
+            if choice == 'cancel':
+                return  # пользователь отменил — вкладка остаётся открытой
+            if choice == 'save':
+                if not self._save_tab(index):
+                    return  # сохранение не удалось/отменено — вкладка остаётся открытой
         
         # Remove from tab widget
         self.tab_widget.removeTab(index)
@@ -1272,9 +1276,9 @@ class AssemblerWidget(QWidget):
         return None
 
     def _save_tab(self, index):
-        """Save a specific tab."""
+        """Сохранить вкладку. True при успехе, False при отмене/ошибке."""
         if index < 0 or index >= len(self._tab_infos):
-            return
+            return False
         tab_info = self._tab_infos[index]
         editor = tab_info['editor']
         file_path = tab_info['file_path']
@@ -1284,7 +1288,7 @@ class AssemblerWidget(QWidget):
                 self, _tr("asm_save_title"), "",
                 _tr("asm_file_filter_save"))
             if not file_path:
-                return
+                return False  # пользователь отменил выбор — вкладка остаётся открытой
             tab_info['file_path'] = file_path
         
         editor.expand_all_folds()
@@ -1302,9 +1306,11 @@ class AssemblerWidget(QWidget):
                 if orig_enc and not orig_enc.startswith('utf-8'):
                     self.main_window.log(_tr("asm_saved_utf8").format(path=file_path))
                     tab_info['encoding'] = 'utf-8'
+            return True
         except Exception as e:
             QMessageBox.critical(self, _tr("asm_err_title"),
                                  _tr("asm_save_err").format(e=e))
+            return False  # ошибка записи — вкладка остаётся открытой
 
     # =============================================
     # WORKSPACE SUPPORT
@@ -1322,6 +1328,17 @@ class AssemblerWidget(QWidget):
                 ws = json.load(f)
             self._workspace_path = path
             ws_dir = os.path.dirname(path)
+
+            # Спросить о несохранённых изменениях текущих вкладок перед их закрытием
+            if hasattr(self, '_tab_infos'):
+                for idx, ti in enumerate(self._tab_infos):
+                    if ti['editor'].document().isModified():
+                        choice = self._prompt_unsaved_tab(ti)
+                        if choice == 'cancel':
+                            return  # пользователь отменил — workspace не открываем
+                        if choice == 'save':
+                            if not self._save_tab(idx):
+                                return  # сохранение не удалось — workspace не открываем
             
             # Close ALL existing tabs
             while self.tab_widget.count() > 0:
@@ -1339,8 +1356,11 @@ class AssemblerWidget(QWidget):
                     try:
                         content, enc, converted = read_text_auto(full_path)
                         self._add_tab(full_path, content, encoding=enc)
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        # Не глотаем молча: сообщаем о читаемом файле и открываем пустую вкладку
+                        if self.main_window is not None:
+                            self.main_window.log(f"Workspace: не удалось прочитать {fpath}: {e}")
+                        self._add_tab(full_path, "")
                 else:
                     # File doesn't exist, create empty tab
                     self._add_tab(full_path, "")
@@ -1382,10 +1402,19 @@ class AssemblerWidget(QWidget):
                 else:
                     files.append(ti['file_path'])
         
+        # active — индекс текущей вкладки в списке `files` (только именованные),
+        # иначе после переоткрытия укажет не на ту вкладку или выйдет за диапазон
+        cur_idx = self.tab_widget.currentIndex()
+        if 0 <= cur_idx < len(self._tab_infos) and self._tab_infos[cur_idx]['file_path']:
+            active = sum(1 for ni in range(cur_idx)
+                         if self._tab_infos[ni]['file_path'])
+        else:
+            active = 0  # текущая вкладка безымянная — по умолчанию первый файл
+
         ws = {
             'version': 1,
             'files': files,
-            'active': self.tab_widget.currentIndex(),
+            'active': active,
         }
         
         try:

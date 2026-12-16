@@ -139,4 +139,82 @@ check("DS 3,55H: явный fill перекрывает #target",
 print("\n" + "=" * 60)
 print(f"ИТОГ: {passed} passed, {failed} failed")
 print("=" * 60)
+# --- 6. Раунд 2: SET+комментарий, !=, hex, snapshot, IFDEF-регистр, include+EQU ---
+section("6. Препроцессор: раунд 2 (SET/IF/IFDEF/include)")
+
+# 6.1 SET с инлайн-комментарием
+src = '''        .asm8080
+        SET FLAG = 1 ; инлайн-комментарий
+        IF FLAG
+        DB 11
+        ELSE
+        DB 22
+        ENDIF
+        END
+'''
+r = assemble(src)
+check("SET с комментарием: success", r.success, True)
+check("SET с комментарием: IF FLAG -> DB 11 (0x0B)", bytes([0x0B]) in r.binary, True)
+check("SET с комментарием: ветвь ELSE отключена", bytes([0x16]) not in r.binary, True)
+
+# 6.2 C-оператор != в IF
+src = '''        .asm8080
+        IF 2 != 1
+        DB 11
+        ELSE
+        DB 22
+        ENDIF
+        END
+'''
+r = assemble(src)
+check("IF 2 != 1: success", r.success, True)
+check("IF 2 != 1: ветвь включена (0x0B)", bytes([0x0B]) in r.binary, True)
+
+# 6.3 hex-суффикс H в условии IF (в т.ч. ведущая цифра)
+r = assemble('        .asm8080\nIF C3H\nDB 11\nELSE\nDB 22\nENDIF\nEND\n')
+check("IF C3H: hex в условии -> ветвь включена", r.success and bytes([0x0B]) in r.binary, True)
+r = assemble('        .asm8080\nIF 0FFH\nDB 11\nELSE\nDB 22\nENDIF\nEND\n')
+check("IF 0FFH: hex с ведущим нулём -> ветвь включена", r.success and bytes([0x0B]) in r.binary, True)
+
+# 6.4 SET snapshot-семантика: Y фиксируется на момент SET
+src = '''        .asm8080
+        SET X = 1
+        SET Y = X + 1
+        SET X = 9
+        IF Y = 2
+        DB 11
+        ELSE
+        DB 22
+        ENDIF
+        END
+'''
+r = assemble(src)
+check("SET snapshot: Y = X+1 зафиксировано (X=9 не влияет)",
+      r.success and bytes([0x0B]) in r.binary, True)
+
+# 6.5 IFDEF видит #define любого регистра
+src = '''        .asm8080
+        #define Debug 1
+        IFDEF debug
+        DB 11
+        ELSE
+        DB 22
+        ENDIF
+        END
+'''
+r = assemble(src)
+check("IFDEF debug (смешанный регистр #define): ветвь включена",
+      r.success and bytes([0x0B]) in r.binary, True)
+
+# 6.6 EQU из #include виден условиям основного файла
+d = tempfile.mkdtemp()
+with open(os.path.join(d, 'conf.inc'), 'w', encoding='utf-8') as f:
+    f.write('FLAG EQU 1\n')
+with open(os.path.join(d, 'main.asm'), 'w', encoding='utf-8') as f:
+    f.write('        .asm8080\n#include "conf.inc"\nIF FLAG\nDB 11\nELSE\nDB 22\nENDIF\nEND\n')
+r = assemble(open(os.path.join(d, 'main.asm'), encoding='utf-8').read(),
+             filename=os.path.join(d, 'main.asm'))
+check("include: EQU из включённого файла виден IF",
+      r.success and bytes([0x0B]) in r.binary, True)
+
 sys.exit(1 if failed else 0)
