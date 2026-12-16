@@ -1,5 +1,5 @@
 """
-Постоянная приёмка запуска .COM в обоих профилях CP/M: sign-on → DIR → DUMP CH.COM.
+Постоянная приёмка запуска .COM в профиле CP/M (micro80_cpm_full): sign-on → DIR → DUMP CH.COM.
 
 Сценарий (headless, QT offscreen, реальный Keyboard8x8):
   1. sign-on до «A>»;
@@ -106,14 +106,17 @@ def type_string(kb, s, emu, settle=SETTLE):
 
 
 # Ожидаемый каталог каждого образа (имена без .COM)
+# Единый полный образ CP/M (c:\AI\CP_M @312dee0): micro80_cpm_full.img — полная
+# поставка из 10 программ. Первоначальная компактная версия (4 программы) удалена
+# при консолидации: в ней найдены ошибки и ограничения, в полной они устранены.
+FULL_SET = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP",
+            "ED", "SUBMIT", "LOAD", "SYSGEN"]
 EXPECTED = {
-    "micro80_cpm": ["CH", "DUMP", "ROMDISK", "PWRETOOL"],
-    "micro80_cpm_full": ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP",
-                         "ED", "SUBMIT", "LOAD", "SYSGEN"],
+    "micro80_cpm_full": FULL_SET,
 }
 
-# Блок DUMP.COM в образе (банк 0): DUMP — вторая программа, блок 1 данных.
-# Адрес данных: 0x2000 + 1*2048 = 0x2800 (карта блоков: блок 1 → 0x2800).
+# Блок DUMP.COM в образе (банк 0): DUMP — слот 1 каталога, первый блок карты = 2.
+# Адрес данных: 0x1800 + 2*2048 = 0x2800 (блок n → 0x1800+n*2048).
 DUMP_DATA_ADDR = 0x2800
 
 for profile, expected_names in EXPECTED.items():

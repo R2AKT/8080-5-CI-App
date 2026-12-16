@@ -7,10 +7,17 @@
 ; todo Расширена поддержка VT-52 (из моего МОНИТОРА РК86)
 ; todo Поддержка РК-86 (для этого нужен позиционно независимый код)
 ; todo Отслеживание позиции курсора. Теперь не зависит от рабочих ячеек МОНИТОРа.
-; Для МИКРО-80 (Стандартный МОНИТОР и М/80К) и ЮТ-88 (МОНИТОР-F) 
+; Для МИКРО-80 (Стандартный МОНИТОР и М/80К) и ЮТ-88 (МОНИТОР-F)
 ; используется системная переменная EK_ADR = 0F75AH
 ; todo Эмуляция графических символов (использование +-! и т.п.)
 ; todo Исправлен порядок обработки контрольных символов (обрабатываются независимо от активной Esc- последовательности)
+;
+; Мнемоники: Intel 8080 (см. OPCODE_REFERENCE.md). Конвертация из Z80-синтаксиса:
+;   LD r,nn->MVI r,nn; LD r,(HL)->MOV r,M; LD (HL),r->MOV M,r; LD (HL),imm->MVI M,nn;
+;   LD HL/DE,nnnn->LXI H/D,nnnn; LD A,(addr)->LDA addr; LD (addr),A->STA addr;
+;   INC/DEC r->INR/DCR r; OR A->ORA A; XOR A->XRA A; CP nn->CPI nn;
+;   безуд. JP->JMP; условные JP Z/NZ/C/NC->JZ/JNZ/JC/JNC; PUSH/POP AF->PUSH/POP PSW;
+;   RRCA->RRC (циклический сдвиг вправо с переносом); EX DE,HL->XCHG.
 ;
 ; Таблица поддерживаемых кодов (+ означает наличие поддержки)
 ;
@@ -24,7 +31,7 @@
 ; G			Exit graphics mode		Use normal US/UK character set
 ; +H		Cursor home 			Move cursor to the upper left corner.
 ; I			Reverse line feed 		Insert a line above the cursor, then move the cursor into it.
-; 									May cause a reverse scroll if the cursor was on the first line.
+; 									May cause a reverse scroll if the cursor is on the first line.
 ; +J		Clear to end of screen 	Clear screen from cursor onwards.
 ; +K		Clear to end of line 	Clear line from cursor onwards.
 ; L			Insert line 			Insert a line.
@@ -34,264 +41,261 @@
 ; 									providing backward compatibility with the VT05.
 ; +Z			ident					Identify what the terminal is, see notes below.
 ; =			Alternate keypad		Changes the character codes returned by the keypad.
-; >			Exit alternate keypad	Changes the character codes returned by the keypad. 
+; >			Exit alternate keypad	Changes the character codes returned by the keypad.
 ;
 ; Таблица дополнительных поддерживаемых кодов
 ;
 ; +E	Clear screen			Clear whole screen GEMDOS/TOS extension
 
-	CPU		8080
-	Z80SYNTAX	EXCLUSIVE
+        CPU     8080
 
-	include	cfg.inc
-	include	syscalls.inc
+        INCLUDE cfg.inc
+        INCLUDE syscalls.inc
 
-	ORG	TERM_ADDR
+        ORG     TERM_ADDR
 
-	JP	VT52_CO		; 0 Печать символа на экран
-	JP	VT52_CI		; 3 Ввод символа с клавиатуры
-	JP	VT52_CST	; 6 Состояние клавиатуры
-	JP	VT52_MSG	; 9 Печать ASCIIZ строки
+        JMP     VT52_CO          ; 0 Печать символа на экран
+        JMP     VT52_CI          ; 3 Ввод символа с клавиатуры
+        JMP     VT52_CST         ; 6 Состояние клавиатуры
+        JMP     VT52_MSG         ; 9 Печать ASCIIZ строки
 
 VT52_CST:
-	LD	A, (IDENT)
-	OR	A
-	LD	A, 0
-	RET	NZ
-	JP	GetKeyboardStatus
+        LDA     IDENT            ; LD A,(IDENT)
+        ORA     A                ; OR A
+        MVI     A,0              ; LD A,0
+        RNZ                      ; RET NZ
+        JMP     GetKeyboardStatus
 
 VT52_CI:
-	PUSH	HL
-	LD	HL, IDENT
-	LD	A, 1BH
-	CP	(HL)
-	JP	Z, VT52_CI1
-	LD	A, '/'
-	CP	(HL)
-	JP	Z, VT52_CI2
-	LD	A, 'K'
-	CP	(HL)
-	JP	Z, VT52_CI3
-	POP	HL
+        PUSH    H                ; PUSH HL
+        LXI     H,IDENT          ; LD HL,IDENT
+        MVI     A,1BH            ; LD A,1BH
+        CMP     M                ; CP (HL)
+        JZ      VT52_CI1         ; JP Z,VT52_CI1
+        MVI     A,'/'            ; LD A,'/'
+        CMP     M                ; CP (HL)
+        JZ      VT52_CI2         ; JP Z,VT52_CI2
+        MVI     A,'K'            ; LD A,'K'
+        CMP     M                ; CP (HL)
+        JZ      VT52_CI3         ; JP Z,VT52_CI3
+        POP     H                ; POP HL
 
-	PUSH	AF
+        PUSH    PSW              ; PUSH AF
 Unpress:
-	CALL	VT52_CST	; Ждем отпускания
-	INC	A		
-	JP	Z, Unpress
-	POP	AF
-	
-	JP	InputSymbol
+        CALL    VT52_CST         ; Ждем отпускания
+        INR     A                ; INC A
+        JZ      Unpress          ; JP Z,Unpress
+        POP     PSW              ; POP AF
+
+        JMP     InputSymbol
 
 ;---------------------------------------------------------
 
 VT52_CI1:
-	LD	(HL), '/'
-	POP	HL
-	RET
+        MVI     M,'/'            ; LD (HL),'/'  (8080: MVI M,data)
+        POP     H                ; POP HL
+        RET
 VT52_CI2:
-	LD	(HL), 'K'
-	POP	HL
-	RET
+        MVI     M,'K'            ; LD (HL),'K'  (8080: MVI M,data)
+        POP     H                ; POP HL
+        RET
 VT52_CI3:
-	LD	(HL), 0
-	POP	HL
-	RET
+        MVI     M,0              ; LD (HL),0    (8080: MVI M,data)
+        POP     H                ; POP HL
+        RET
 
 VT52_MSG:
-	LD      A,(HL)
-        AND     A
-        RET     Z
-	PUSH	BC
-	LD	C, A
-        CALL    TERM_ADDR
-	POP	BC
-        INC     HL
-        JP      VT52_MSG
+        MOV     A,M              ; LD A,(HL)  — символ из строки по HL
+        ANA     A                ; AND A — проверка на конец строки (NUL)
+        RZ                       ; RET Z
+        PUSH    B                ; PUSH BC
+        MOV     C,A              ; LD C,A
+        CALL    TERM_ADDR        ; CALL PrintCharFromC (адрес терминала)
+        POP     B                ; POP BC
+        INX     H                ; INC HL — переход к следующему символу строки
+        JMP     VT52_MSG
 
 ; Данная переменная одинакова для МОНИТОР и M/80K
-EK_ADR	EQU	0F75AH		;  Текущий адрес экрана в позиции курсора
+EK_ADR  EQU     0F75AH           ; Текущий адрес экрана в позиции курсора
 
 VT52_CO:
-	PUSH	HL
-	PUSH	BC
-	PUSH	DE
-	PUSH	AF
+        PUSH    H                ; PUSH HL
+        PUSH    B                ; PUSH BC
+        PUSH    D                ; PUSH DE
+        PUSH    PSW              ; PUSH AF
 
-	LD	A,(EscSequenceState)
-	OR	A				; CP 00h
-	JP	NZ, ProcessEscSequence
+        LDA     EscSequenceState ; LD A,(EscSequenceState)
+        ORA     A                ; OR A (оригинал: OR A; CP 00h)
+        JNZ     ProcessEscSequence ; JP NZ,ProcessEscSequence
 
-	LD	HL, PrintCAndExit	; Кладем в стек адрес возврата из эмулятора терминала
-	PUSH	HL
+        LXI     H,PrintCAndExit  ; LD HL,PrintCAndExit — адрес возврата из эмулятора
+        PUSH    H                ; PUSH HL
 
-	LD	A,C		
-	CP	' '             ; ' '
-	RET	NC		; JP NC, PrintCAndExit
+        MOV     A,C              ; LD A,C
+        CPI     ' '              ; CP ' '
+        RNC                      ; RET NC (печатать символ)
 
-	CP	08h
-	RET	Z		; JP Z, PrintCAndExit
-	CP	0Ah
-	RET	Z		; JP Z, PrintCAndExit
-	CP	0Dh
-	RET	Z		; JP Z, PrintCAndExit
-	CP	1Fh
-	RET	Z		; JP Z, PrintCAndExit
-	POP	HL
-	CP	1Bh
-	JP	NZ,ExitTerm
-	LD	A,01h
-	LD	(EscSequenceState),A
+        CPI     08h              ; CP 08h
+        RZ                       ; RET Z
+        CPI     0Ah              ; CP 0Ah
+        RZ                       ; RET Z
+        CPI     0Dh              ; CP 0Dh
+        RZ                       ; RET Z
+        CPI     1Fh              ; CP 1Fh
+        RZ                       ; RET Z
+        POP     H                ; POP HL
+        CPI     1Bh              ; CP 1Bh
+        JNZ     ExitTerm         ; JP NZ,ExitTerm
+        MVI     A,01h            ; LD A,01h
+        STA     EscSequenceState ; LD (EscSequenceState),A
 
 ExitTerm:
-	POP	AF
-	POP	DE
-	POP	BC
-	POP	HL
-	RET
-	
+        POP     PSW              ; POP AF
+        POP     D                ; POP DE
+        POP     B                ; POP BC
+        POP     H                ; POP HL
+        RET
+
 ProcessEscSequence:
-	LD	A,(EscSequenceState)
-	CP	01h
-	JP	NZ,LF5B9
-	LD	DE, EndEscSeqPrintCAndExit
-	PUSH	DE
-	LD	A,C
-	
-	CP	'A'             ; 'A' Cursor up
-	LD	C,19h
-	RET	Z		; JP Z, EndEscSeqPrintCAndExit
+        LDA     EscSequenceState ; LD A,(EscSequenceState)
+        CPI     01h              ; CP 01h
+        JNZ     LF5B9            ; JP NZ,LF5B9
+        LXI     D,EndEscSeqPrintCAndExit ; LD DE,EndEscSeqPrintCAndExit
+        PUSH    D                ; PUSH DE
+        MOV     A,C              ; LD A,C
 
-	CP	'B'             ; 'B' Cursor down
-	LD	C,1Ah
-	RET	Z		; JP Z, EndEscSeqPrintCAndExit
-	
-	CP	'C'             ; 'C' Cursor right
-	LD	C,18h
-	RET	Z		; JP Z, EndEscSeqPrintCAndExit
+        CPI     'A'              ; CP 'A' — Cursor up
+        MVI     C,19h            ; LD C,19h
+        RZ                       ; RET Z (-> EndEscSeqPrintCAndExit)
 
-	CP	'D'             ; 'D' Cursor left
-	LD	C,08h
-	RET	Z		; JP Z, EndEscSeqPrintCAndExit
+        CPI     'B'              ; CP 'B' — Cursor down
+        MVI     C,1Ah            ; LD C,1Ah
+        RZ                       ; RET Z
 
-	CP	'E'             ; 'E' Clear Screen - расширение с Atari
-	LD	C,1Fh
-	RET	Z		; JP Z, EndEscSeqPrintCAndExit
+        CPI     'C'              ; CP 'C' — Cursor right
+        MVI     C,18h            ; LD C,18h
+        RZ                       ; RET Z
 
-	CP	'H'             ; 'H' Cursor home
-	LD	C,0Ch
-	RET	Z		; JP Z, EndEscSeqPrintCAndExit
-	POP	HL
-	LD	C, A		; Восстанавливаем C
+        CPI     'D'              ; CP 'D' — Cursor left
+        MVI     C,08h            ; LD C,08h
+        RZ                       ; RET Z
 
-	CP	'J'             ; 'J' Clear to end of screen
-	JP	NZ,LF58A
-	LD	HL,(EK_ADR)
-	LD	A,0F0h
-	LD	B,' '           ; ' '
-LF581:	LD	(HL),B
-	INC	HL
-	CP	H
-	JP	NZ,LF581
-	JP	ExitEscSequence
+        CPI     'E'              ; CP 'E' — Clear Screen (расширение с Atari)
+        MVI     C,1Fh            ; LD C,1Fh
+        RZ                       ; RET Z
 
-LF58A:	CP	'K'             ; 'K' Clear to end of line
-	JP	NZ,ESC_Y
-	LD	HL,(EK_ADR)
-	LD	A,L
-	AND	0C0h
-	ADD	A,40h           ; '@'
-	LD	B,' '           ; ' '
-LF59A:	LD	(HL),B
-	INC	HL
-	CP	L
-	JP	NZ,LF59A
-	JP	ExitEscSequence
+        CPI     'H'              ; CP 'H' — Cursor home
+        MVI     C,0Ch            ; LD C,0Ch
+        RZ                       ; RET Z
+        POP     H                ; POP HL
+        MOV     C,A              ; LD C,A — восстанавливаем C
 
-ESC_Y:	CP	'Y'             ; 'Y' Move cursor to position
-	JP	NZ,ESC_Z
+        CPI     'J'              ; CP 'J' — Clear to end of screen
+        JNZ     LF58A            ; JP NZ,LF58A
+        LHLD    EK_ADR           ; LD HL,(EK_ADR)
+        MVI     A,0F0h           ; LD A,0F0h
+        MVI     B,' '            ; LD B,' '
+LF581:  MOV     M,B              ; LD (HL),B
+        INX     H                ; INC HL
+        CMP     H                ; CP H
+        JNZ     LF581            ; JP NZ,LF581
+        JMP     ExitEscSequence
 
-	; --- Гашение текущего курсора
-	LD	HL, (EK_ADR)
-	LD	DE, -07FFH
-	ADD	HL,DE
-	LD	(HL),00h
-	; -----
-	LD	A,02h
-	LD	(EscSequenceState),A
-	JP	ExitTerm
+LF58A:  CPI     'K'              ; CP 'K' — Clear to end of line
+        JNZ     ESC_Y            ; JP NZ,ESC_Y
+        LHLD    EK_ADR           ; LD HL,(EK_ADR)
+        MOV     A,L              ; LD A,L
+        ANI     0C0h             ; AND 0C0h
+        ADI     40h              ; ADD A,40h ('@')
+        MVI     B,' '            ; LD B,' '
+LF59A:  MOV     M,B              ; LD (HL),B
+        INX     H                ; INC HL
+        CMP     L                ; CP L
+        JNZ     LF59A            ; JP NZ,LF59A
+        JMP     ExitEscSequence
 
-ESC_Z:	CP	'Z'
-	JP	NZ, ESC_SL
-	LD	A, 1BH
-	LD	(IDENT), A
-	JP	ExitEscSequence
+ESC_Y:  CPI     'Y'              ; CP 'Y' — Move cursor to position
+        JNZ     ESC_Z            ; JP NZ,ESC_Z
+
+        ; --- Гашение текущего курсора
+        LHLD    EK_ADR           ; LD HL,(EK_ADR)
+        LXI     D,-07FFH         ; LD DE,-07FFH
+        DAD     D                ; ADD HL,DE
+        MVI     M,00h            ; LD (HL),00h  (8080: MVI M,data — гашение курсора)
+        ; -----
+        MVI     A,02h            ; LD A,02h
+        STA     EscSequenceState ; LD (EscSequenceState),A
+        JMP     ExitTerm
+
+ESC_Z:  CPI     'Z'              ; CP 'Z'
+        JNZ     ESC_SL           ; JP NZ,ESC_SL
+        MVI     A,1BH            ; LD A,1BH
+        STA     IDENT            ; LD (IDENT),A
+        JMP     ExitEscSequence
 
 ESC_SL:
-	CP	'/'
-	JP	Z, ExitEscSequence
+        CPI     '/'              ; CP '/'
+        JZ      ExitEscSequence  ; JP Z,ExitEscSequence
 
 EndEscSeqPrintCAndExit:
-	XOR	A
-	LD	(EscSequenceState),A
+        XRA     A                ; XOR A
+        STA     EscSequenceState ; LD (EscSequenceState),A
 
 PrintCAndExit:
-	CALL	PrintCharFromC
-	JP	ExitTerm
+        CALL    PrintCharFromC   ; CALL PrintCharFromC
+        JMP     ExitTerm
 
-LF5B9:	LD	A,C
-	CP	1Bh
-	JP	NZ,LF5C9
-	LD	A,01h
-	LD	(EscSequenceState),A
-	LD	C,1Fh
-	JP	PrintCAndExit
+LF5B9:  MOV     A,C              ; LD A,C
+        CPI     1Bh              ; CP 1Bh
+        JNZ     LF5C9            ; JP NZ,LF5C9
+        MVI     A,01h            ; LD A,01h
+        STA     EscSequenceState ; LD (EscSequenceState),A
+        MVI     C,1Fh            ; LD C,1Fh
+        JMP     PrintCAndExit
 
-LF5C9:	LD	A,(EscSequenceState)
-	CP	02h
-	JP	NZ,LF5E0
-		
-	XOR	A
-	LD	A,C
-	SBC	A,20h           ; ' '
-	LD	(LF616),A
-	LD	A,03h
-	
-	LD	(EscSequenceState),A
-	JP	ExitTerm
+LF5C9:  LDA     EscSequenceState ; LD A,(EscSequenceState)
+        CPI     02h              ; CP 02h
+        JNZ     LF5E0            ; JP NZ,LF5E0
 
-LF5E0:	XOR	A
-	LD	A,C
-	SBC	A,20h           ; ' '
-	CP	3Fh             ; '?'
-	JP	C,LF5EB
-	LD	A,3Fh           ; '?'
-LF5EB:	LD	L,A
-	LD	A,(LF616)
-	RRCA
-	RRCA
-	LD	C,A
-	AND	0C0h
-	OR	L
-	LD	L,A
-	LD	A,C
-	AND	07h
-	OR	0E8h
-	LD	H,A
+        XRA     A                ; XOR A
+        MOV     A,C              ; LD A,C
+        SBI     20h              ; SBC A,20h (' ')
+        STA     LF616            ; LD (LF616),A
+        MVI     A,03h            ; LD A,03h
+        STA     EscSequenceState ; LD (EscSequenceState),A
+        JMP     ExitTerm
 
-	; --- Новая позиция курсора
-	LD	(EK_ADR),HL
-	LD	DE, -07FFH
-	ADD	HL,DE
-	LD	(HL),80h
+LF5E0:  XRA     A                ; XOR A
+        MOV     A,C              ; LD A,C
+        SBI     20h              ; SBC A,20h (' ')
+        CPI     3Fh              ; CP 3Fh ('?')
+        JC      LF5EB            ; JP C,LF5EB
+        MVI     A,3Fh            ; LD A,3Fh ('?')
+LF5EB:  MOV     L,A              ; LD L,A
+        LDA     LF616            ; LD A,(LF616)
+        RRC                      ; RRCA (циклический сдвиг вправо)
+        RRC                      ; RRCA
+        MOV     C,A              ; LD C,A
+        ANI     0C0h             ; AND 0C0h
+        ORA     L                ; OR L
+        MOV     L,A              ; LD L,A
+        MOV     A,C              ; LD A,C
+        ANI     07h              ; AND 07h
+        ORI     0E8h             ; OR 0E8h
+        MOV     H,A              ; LD H,A
+
+        ; --- Новая позиция курсора
+        SHLD    EK_ADR           ; LD (EK_ADR),HL
+        LXI     D,-07FFH         ; LD DE,-07FFH
+        DAD     D                ; ADD HL,DE
+        MVI     M,80h            ; LD (HL),80h  (8080: MVI M,data — установка курсора)
 
 ExitEscSequence:
-	XOR	A
-	LD	(EscSequenceState),A
-	JP	ExitTerm
+        XRA     A                ; XOR A
+        STA     EscSequenceState ; LD (EscSequenceState),A
+        JMP     ExitTerm
 
-IDENT:	DB	00h
+IDENT:          DB 00h
 EscSequenceState:
-	DB	00h
-LF616:	DB	00h
-
+                DB 00h
+LF616:          DB 00h

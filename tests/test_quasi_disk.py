@@ -18,7 +18,7 @@
      Проверка точных байт, неизменности соседних областей и восстановления SP.
   4. CPU: обычный доступ (MOV M,A / MOV A,M / выборка инструкций) в основную
      карту при активном банке; XTHL; сохранение PC при прерывании — в банк.
-  5. Профиль micro80_cpm загружается штатно и содержит quasi_disk.
+  5. Профиль micro80_cpm_full загружается штатно и содержит quasi_disk.
 
 Запуск: python tests/test_quasi_disk.py
 """
@@ -389,15 +389,15 @@ check("прерывание: SP уменьшен на 2", emu.sp, 0x207E)
 check("прерывание: PC -> адрес RST 0 (0x00)", emu.pc, 0x00)
 
 # =====================================================================
-section("5. Профиль micro80_cpm: штатная загрузка с квазидиском")
+section("5. Профиль micro80_cpm_full: штатная загрузка с квазидиском")
 # =====================================================================
 try:
     from modules.system import ComputerSystem
     sys_ = ComputerSystem()
-    sys_.load_profile("micro80_cpm")
+    sys_.load_profile("micro80_cpm_full")
     dev_names = list(sys_.devices.keys())
     has_qd = any("Quasi" in n or "quasi" in n.lower() for n in dev_names)
-    check("профиль micro80_cpm загружен", sys_.profile_name, "micro80_cpm")
+    check("профиль micro80_cpm_full загружен", sys_.profile_name, "micro80_cpm_full")
     check("профиль содержит квазидиск", has_qd, True)
     check("шина профиля: стековая маршрутизация включена",
           sys_.bus.stack_cycle_routing_enabled, True)
@@ -405,7 +405,7 @@ try:
     region_names = [r.name for r in sys_.memory_regions]
     check("профиль: есть Monitor ROM", any("Monitor" in n for n in region_names), True)
 except Exception as e:
-    check(f"профиль micro80_cpm загружен (исключение: {e})", False, True)
+    check(f"профиль micro80_cpm_full загружен (исключение: {e})", False, True)
 
 # =====================================================================
 # Итог

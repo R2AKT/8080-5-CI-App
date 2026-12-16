@@ -10,7 +10,7 @@ Enter → comerr печатает «FOOBAR?» → новый промпт «A>»
 (C48Ah) по адресу C645h в CCP@C400. (Негативный контроль на расходной копии со старым
 байтом подтверждён: «FOOBAR?» отсутствует, вместо него мусор.)
 
-Проверяется для профилей micro80_cpm (базовый) и micro80_cpm_full (полный):
+Проверяется в профиле CP/M micro80_cpm_full (полная поставка 10 программ; первоначальная компактная версия удалена при консолидации):
   1. Sign-on: загрузка до приглашения «A>» в пределах шагов.
   2. FOOBAR → comerr печатает «FOOBAR?» (адрес команды, а не мусор).
   3. DIR после FOOBAR работает: каталог печатается (DUMP в видеопамяти) — промпт
@@ -114,7 +114,7 @@ def type_string(kb, s, emu, settle=SETTLE):
             emu.run(settle)
 
 
-PROFILES = ["micro80_cpm", "micro80_cpm_full"]
+PROFILES = ["micro80_cpm_full"]
 
 for profile in PROFILES:
     section(f"Профиль {profile}: неизвестная команда FOOBAR")

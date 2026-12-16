@@ -1,17 +1,19 @@
 ; ═══════════════════════════════════════════════════════════════════════
 ; Редиректор терминала для МИКРО-80/ЮТ-88 CP/M 2.2
 ; ═══════════════════════════════════════════════════════════════════════
+; Минимальный терминал: таблица переходов, которая напрямую
+; перенаправляет четыре точки входа терминала CP/M на стандартные
+; точки входа МОНИТОРа Micro-80 (адреса из syscalls.inc).
+; Мнемоники: Intel 8080 (см. OPCODE_REFERENCE.md).
 
-	CPU		8080
-	Z80SYNTAX	EXCLUSIVE
+        CPU     8080
 
-	INCLUDE	CFG.INC
-	INCLUDE	syscalls.inc
+        INCLUDE CFG.INC
+        INCLUDE syscalls.inc
 
-	ORG	TERM_ADDR
+        ORG     TERM_ADDR       ; сегмент терминала CP/M
 
-	JP	PrintCharFromC		; 0 Печать символа на экран
-	JP	InputSymbol		; 3 Ввод символа с клавиатуры
-	JP	GetKeyboardStatus	; 6 Состояние клавиатуры
-	JP	PrintString		; 9 Печать ASCIIZ строки
-
+        JMP     PrintCharFromC      ; 0  Печать символа на экран
+        JMP     InputSymbol         ; 3  Ввод символа с клавиатуры
+        JMP     GetKeyboardStatus   ; 6  Состояние клавиатуры
+        JMP     PrintString         ; 9  Печать ASCIIZ строки

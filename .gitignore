@@ -18,6 +18,7 @@ _ref_page.html
 Release/
 
 # Tool artifacts and local analysis temp (regeneratable)
+artifacts/
 .xerj-data/
 .xerj*.log
 _xerj_node.log

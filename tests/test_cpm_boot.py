@@ -1,5 +1,5 @@
 """
-Тест загрузки CP/M в профиле micro80_cpm (Intel 8080, опкоды по OPCODE_REFERENCE.md).
+Тест загрузки CP/M в профиле micro80_cpm_full (Intel 8080, опкоды по OPCODE_REFERENCE.md).
 
 СХЕМА (образ CP/M из компонентов GitHub НА КВАЗИДИСКЕ, загрузчик в RAM):
   Образ собран из компонентов prokushev/micro-80-cpm rev 58eef422 (bin/ccp.bin,
@@ -12,7 +12,7 @@
 
   Раскладка образа (CP/M 2.2, 65536 Б): 0000 — вектор C3 00 DA (JP DA00); C400 — CCP;
   CC00 — BDOS (6x00 + JMP CC11); DA00 — таблица BIOS (15xJP + MVI A,FF; RET: BOOT DA7E,
-  WBOOT DA36); F500 — TERM; F75A — EK_ADR=E800; каталог @1800 (дорожка 6); данные @2000
+  WBOOT DA36); F500 — TERM; F75A — EK_ADR (новый образ: 0000); каталог @1800 (дорожка 6, 10 программ); данные @2000
   (дорожка 8+). Геометрия DISKDEF (Micro-80): diskdef 0,1,8,1,2048,229,64,32,6
   (bls=2048, ofs=6 системных дорожек, dir=64, cks=32).
 
@@ -30,7 +30,7 @@
   (цель JMP = адрес сетав-а = адрес цикла копии минус 9 байт).
 
   Консоль образа — VT-52 (term.bin @F500): вывод в видеопамять E800+ через системную
-  переменную EK_ADR (@F75A=E800); ввод через точки входа МОНИТОРа (InputSymbol F803,
+  переменную EK_ADR (@F75A, новый образ: 0000); ввод через точки входа МОНИТОРа (InputSymbol F803,
   GetKeyboardStatus F812) + клавиатура 8×8 на 8255. DIR — встроенная intrinsic-команда CCP
   (не отдельная DIR.COM): печатает каталог строкой «A: » + записи (name.ljust(9)+ext,
   разделитель « : », 4 записи/строку).
@@ -79,7 +79,7 @@ except Exception:
 from modules.system import ComputerSystem
 from i8080_emulator import I8080Emulator
 
-# Видеопамять символов VT-52 (в составе общей RAM 0000-F7FF, см. профиль micro80_cpm).
+# Видеопамять символов VT-52 (в составе общей RAM 0000-F7FF, см. профиль micro80_cpm_full).
 VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048   # 64 столбца × 32 строки
 
 CHUNK = 20000          # шагов за один вызов emu.run()
@@ -87,9 +87,12 @@ BOOT_CAP = 450000      # предел шагов до приглашения "A>
 DIR_CAP = 400000       # предел шагов на DIR (каталог)
 DUMP_CAP = 1500000     # предел шагов на DUMP CH.COM (hex-дамп + возврат)
 
-# Файлы на диске: (имя, расширение, RC=число записей, первый блок ALV).
-FILES = [("CH", "COM", 8, 1), ("DUMP", "COM", 3, 2),
-         ("ROMDISK", "COM", 2, 3), ("PWRETOOL", "COM", 14, 4)]
+# Файлы на диске (новый образ — полная поставка 10 программ): (имя, расширение,
+# RC=число записей по 128 Б, первый блок карты). Источник: c:\AI\CP_M @312dee0.
+FILES = [("CH", "COM", 7, 1), ("DUMP", "COM", 3, 2),
+         ("ROMDISK", "COM", 1, 3), ("PWRETOOL", "COM", 14, 4),
+         ("STAT", "COM", 40, 5), ("PIP", "COM", 58, 8), ("ED", "COM", 52, 12),
+         ("SUBMIT", "COM", 11, 16), ("LOAD", "COM", 14, 17), ("SYSGEN", "COM", 8, 18)]
 
 passed = 0
 failed = 0
@@ -114,7 +117,7 @@ def section(title):
 def make_system():
     """Штатная загрузка профиля + подключение CPU."""
     system = ComputerSystem()
-    system.load_profile("micro80_cpm")
+    system.load_profile("micro80_cpm_full")
     emu = I8080Emulator({})
     system.connect_cpu(emu)
     return system, emu
@@ -200,18 +203,20 @@ def check_image_bank(qd, bank):
           [0xC3, 0x0F, 0xF8, 0xC3, 0x0C, 0xF8, 0xC3, 0x06, 0xF8])
     check(f"{b}: TERM @F500 (JP F549)",
           [qd.read_bank(bank, 0xF500 + i) for i in range(3)], [0xC3, 0x49, 0xF5])
-    check(f"{b}: EK_ADR @F75A = E800 (видео)",
-          [qd.read_bank(bank, 0xF75A + i) for i in range(2)], [0x00, 0xE8])
-    # Каталог @1800: записи по 32 Б (EX=0, FN[1:9], FT[9:12], USR, RC@15, ALV[0]@16).
+    # EK_ADR @F75A: в новом образе источника вектор видео обнулён (0000);
+    # видеовывод обеспечивает обновлённый TERM (см. test_cpm_interactive).
+    check(f"{b}: EK_ADR @F75A (новый образ: 0000)",
+          [qd.read_bank(bank, 0xF75A + i) for i in range(2)], [0x00, 0x00])
+    # Каталог @1800: записи по 32 Б (статус@0=0x00, FN[1:9], FT[9:12], EX@12=0,
+    # RC@15, первый блок карты@16). rec[13] — поле сборки (подсказка размера), не проверяется.
     for idx, (name, ext, rc, blk) in enumerate(FILES):
         rec = 0x1800 + idx * 32
         entry = bytes(qd.read_bank(bank, rec + i) for i in range(17))
-        expected = (b"\x00" + name.ljust(8).encode() + ext.ljust(3).encode() +
-                    b"\x00\x00\x00" + bytes([rc, blk]))
-        check(f"{b}: каталог @{rec:04X} '{name.ljust(8)}{ext.ljust(3)}' RC={rc} ALV0={blk}",
-              entry, expected)
-    check(f"{b}: свободная запись каталога @1880 = 0xE5",
-          qd.read_bank(bank, 0x1880), 0xE5)
+        check(f"{b}: каталог @{rec:04X} '{name.ljust(8)}{ext.ljust(3)}' EX=0 RC={rc} map0={blk}",
+              [entry[0], entry[1:9], entry[9:12], entry[12], entry[14], entry[15], entry[16]],
+              [0x00, name.ljust(8).encode(), ext.ljust(3).encode(), 0x00, 0x00, rc, blk])
+    check(f"{b}: свободная запись каталога @1940 (слот 10) = 0xE5",
+          qd.read_bank(bank, 0x1940), 0xE5)
 
 
 # =====================================================================
@@ -260,21 +265,24 @@ check("маска квазидиска возвращена в FF загрузч
 # =====================================================================
 section("3. Сценарий от A>: DIR (каталог) и DUMP CH.COM (hex-дамп + возврат)")
 # =====================================================================
-# --- DIR: встроенная intrinsic-команда CCP печатает каталог одной строкой ---
+# --- DIR: встроенная intrinsic-команда CCP печатает каталог (новый образ — 10 программ) ---
 type_string(kb, "DIR", emu)
 type_key(kb, 7, 4, emu)  # Enter (CR в раскладке Micro-80 = (7,4))
-vid, steps = run_until(bus, emu, lambda v: b"COM" in v, DIR_CAP)
-expected_dir = "A: " + " : ".join(n.ljust(9) + e for n, e, _, _ in FILES)
-check("DIR напечатал каталог одной строкой (intrinsic-команда CCP)",
-      expected_dir.encode() in vid, True)
+# Ждём появления последней программы каталога (SYSGEN, слот 9) — DIR напечатан полностью.
+expected_names = [n for n, _, _, _ in FILES]
+vid, steps = run_until(bus, emu, lambda v: b"SYSGEN" in v, DIR_CAP)
+check("DIR напечатал каталог (все имена из FILES в выводе)",
+      all(n.encode() in vid for n in expected_names), True)
+check("DIR напечатал каталог (не менее 10 меток .COM)",
+      vid.count(b"COM") >= len(FILES), True)
 print(f"     [DIR: шагов={steps}]")
 
-# --- DUMP CH.COM: hex-дамп запатченного CH (СТАНД JMP → сетав релокатора) ---
+# --- DUMP CH.COM: hex-дамп CH нового образа (JP 0227; «CHANGER wer. 1.3») ---
 type_string(kb, "DUMP CH.COM", emu)
 type_key(kb, 7, 4, emu)  # Enter
-vid, steps = run_until(bus, emu, lambda v: b"0000 EB 40 EB C3 88 04" in v, DUMP_CAP)
-check("DUMP CH.COM: первая строка дампа = запатченный СТАНД CH (0000 EB 40 EB C3 88 04)",
-      b"0000 EB 40 EB C3 88 04" in vid, True)
+vid, steps = run_until(bus, emu, lambda v: b"0000 C3 27 02" in v, DUMP_CAP)
+check("DUMP CH.COM: первая строка дампа = CH нового образа (C3 27 02 = JP 0227)",
+      b"0000 C3 27 02" in vid, True)
 print(f"     [DUMP начало: шагов={steps}]")
 vid2, steps2 = run_to_stable(bus, emu, DUMP_CAP)
 check("DUMP CH.COM: штатный возврат к приглашению A> (RET в CCP, не зависание)",

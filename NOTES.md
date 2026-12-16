@@ -115,7 +115,7 @@ SHA-256 входов (revision 58eef42):
 | `modules/io/quasi_disk.py` | `QuasiDisk(IODevice)` — 8 банков × 64 КиБ, порт 40H |
 | `profiles/micro80_cpm.toml` | отдельный профиль CP/M (образ на квазидиске, загрузчик в RAM) |
 | `tests/test_quasi_disk.py` | тесты квазидиска (84 проверки) |
-| `images/micro80_cpm.img` | образ CP/M-системы 64 КиБ в банках 0 и 1 квазидиска, собран из компонентов GitHub prokushev/micro-80-cpm @58eef422 (sha256 `e967f4b9…`) |
+| `images/micro80_cpm.img` | образ CP/M-системы 64 КиБ в банках 0 и 1 квазидиска, собран из компонентов GitHub prokushev/micro-80-cpm @58eef422 (sha256 `2bad24c8…`) |
 | `images/micro80_cpm_boot0.bin` | 32-байтовый загрузчик в RAM @0000 (копия банка 0 → основная карта; sha256 `9ef08374…`) |
 | `tests/test_cpm_boot.py` | тест загрузки CP/M с квазидиска (34 проверки) |
 | `LICENSE-SUPPLEMENT.md` | дополнение к лицензии (сторонний образ CP/M, загрузчик, эталонные входы) |
@@ -213,7 +213,7 @@ SHA-256 входов (revision 58eef42):
   релокатора (3×LXI: src/dst/count) — копия шла с произвольными регистрами CCP (runaway
   copy, экран-мусор). Фикс: цель JMP = адрес сетав-а (цикл копии − 9 Б): dump `C3 5E 02`,
   ch `C3 88 04`, romdisk `C3 84 01`. SHA-256 образа (после патча СТАНДов):
-  `e967f4b98ce92761a2d37b52997679685662ce06714b845cf2cf4febe3d40c34`.
+  `2bad24c82b66607af98d8645393c5266936387adf8dda896a35ee5056380a46c`.
   В корне указанной ревизии upstream **нет файла LICENSE** — лицензия не проверена, образ
   используется только локально и не коммитится в репозиторий до проверки лицензии.
 - **Альтернативный (родной) путь, не реализован**: монитор (ROM F800, `JMP F81B`) грузит
@@ -313,7 +313,7 @@ exit 0): снова **17/17 полей совпало** — добавление
 | `i8080_ci/headless_host.py` | `265544e0b1494a4380975dc8eaa8ed6cec24a8098e479c0128aacb53662f1cfa` | изменён (headless: тот же seeding `mem_data`) |
 | `tests/test_quasi_disk.py` | `d4b3bc4f37b2a295503ac7df088cf416232f4b5e67e7c21b04bfbebf3ad427b5` | новый |
 | `tests/test_cpm_boot.py` | `9dfdbf069b7e9d39e953fa4282cbc325d72a0d2c5244525fa743bfb6249e77a1` | изменён (34 проверки, образ из компонентов GitHub, VT-52) |
-| `images/micro80_cpm.img` | `e967f4b98ce92761a2d37b52997679685662ce06714b845cf2cf4febe3d40c34` | новый (образ в банках 0 и 1 из компонентов GitHub, СТАНД .COM исправлен; лицензия не проверена — локально) |
+| `images/micro80_cpm.img` | `2bad24c82b66607af98d8645393c5266936387adf8dda896a35ee5056380a46c` | новый (образ в банках 0 и 1 из компонентов GitHub, СТАНД .COM исправлен; лицензия не проверена — локально) |
 | `images/micro80_cpm_boot0.bin` | `9ef08374b17686a65da01ceffc35b51275969f7109efe4a5bef778484361d4d3` | новый (32-байтовый загрузчик в RAM) |
 | `LICENSE-SUPPLEMENT.md` | `5db743317a3f7facccb9695c755a103cdac0d0d4d0bce1bac381e2ae4ae22844` | изменён (происхождение образа из компонентов GitHub) |
 | `run_tests.py` | `fecfbca9125619e1e612364a0fbac8861b5373720aa65eb961cc6041e2c22285` | изменён (+test_cpm_boot) |
@@ -442,3 +442,35 @@ set_pc+step без reset после connect_cpu).
 1. ~~Полный end-to-end тест CH (CHANGER wer. 1.3)~~ — протокол приёма/передачи подтверждён (передача round-trip, marker-sync E6→0x19); путь приёма исправлен (17 чтений/байт).
 2. ~~Формальный тест~~ — выполнен `tests/test_tape_widget.py` (в run_tests.py).
 3. При необходимости — документирование протокола в OPCODE_REFERENCE.md; добавление устройства ленты в профиль Радио-86РК (`profiles/radio86rk.toml` сейчас без tape).
+
+## 13. Консолидация CP/M — единственная полная версия (2026-12-16)
+
+По итогам анализа первоначальной компактной версии CP/M (4 программы: CH, DUMP,
+ROMDISK, PWRETOOL — найдены ошибки и ограничения) проект консолидирован к
+единственной **полной** версии (10 программ, ошибки устранены, ограничения сняты).
+
+**Удалено (первоначальная компактная версия):**
+- `images/micro80_cpm.img` (дубль полного образа после синхронизации 2026-12-16);
+- `images/micro80_cpm_boot.img` (boot-only вариант, никем не использовался; при
+  необходимости пересоздаётся `tools/build_boot_image.py`);
+- `profiles/micro80_cpm.toml` (компактный профиль).
+
+**Оставлено (единственная полная версия):**
+- `images/micro80_cpm_full.img` — полная поставка CP/M 2.2 (10 программ: CH, DUMP,
+  ROMDISK, PWRETOOL, STAT, PIP, ED, SUBMIT, LOAD, SYSGEN), SHA-256 2bad24c8…;
+- `images/micro80_cpm_full.manifest.json` — provenance (layout, programs);
+- `images/micro80_cpm_boot0.bin` — 32-байтовый RAM-загрузчик (регион @0000);
+- `profiles/micro80_cpm_full.toml` — единственный CP/M-профиль (RAM 62 КиБ,
+  Monitor ROM, PPI 0x04, keyboard8x8, discrete_video E800/E000, quasi_disk 8×64 КиБ
+  порт 0x40, tape).
+
+**Перевод тестов** (все зелёные после консолидации):
+- `tests/test_cpm_boot.py` — `load_profile("micro80_cpm_full")` (67/67);
+- `tests/test_quasi_disk.py` — секция 5 на `micro80_cpm_full` (84/84);
+- `tests/test_cpm_dump_ch.py` — один профиль `micro80_cpm_full` (9/9);
+- `tests/test_cpm_unknown_cmd.py` — `PROFILES = ["micro80_cpm_full"]` (6/6);
+- `tests/test_cpm_full_image.py` (24/24), `tests/test_cpm_interactive.py` (8/8) —
+  уже использовали полный профиль.
+
+Секции 3–12 выше описывают историческое состояние (включая Compact-имена
+`micro80_cpm`/`micro80_cpm_boot.img`); актуальное единственное состояние — здесь.

@@ -1,31 +1,6 @@
 {
   "revision": "58eef42275a7a3beea98d4c4b96c431d0a8e63fc",
-  "source": "prokushev/micro-80-cpm",
   "files": {
-    "bin/bdos.bin": {
-      "size": 3584,
-      "sha256": "9b15e719cb3a8cac9f5a4efffae03b69e8272807796c636756d21d95c16f9802"
-    },
-    "bin/bdosCD00.bin": {
-      "size": 3584,
-      "sha256": "5153050ad1502accd5ceba391a6db4d9fe49e744aabfb9497b406d0b447d3374"
-    },
-    "bin/bios.bin": {
-      "size": 554,
-      "sha256": "847df9e1c187c9184ca5db0bb78365c880bd0721c06988f22d4b4f4248bace35"
-    },
-    "bin/biosDB00.bin": {
-      "size": 623,
-      "sha256": "6af307de0102ccf8cab4fd49b19a935a15d499a811479adc1c9ee1628b9e1e82"
-    },
-    "bin/ccp.bin": {
-      "size": 1913,
-      "sha256": "497430bede4c62a60944100110a341997781dfbd1900c753a94398467363ac9d"
-    },
-    "bin/ccpC500.bin": {
-      "size": 1913,
-      "sha256": "feda1653dcebb81e0323163eafd014e7eb3693e0c356fff456d1af830af95bc5"
-    },
     "bin/DDT0MOV.bin": {
       "size": 139,
       "sha256": "ffab6ef845db673f68ed55b901674c2a245d1a0f52e051d217740190411f320a"
@@ -38,9 +13,33 @@
       "size": 2364,
       "sha256": "5df09e48048a39835d9700318328489b64936a9f4648d13819c54c1b8137b556"
     },
+    "bin/bdos.bin": {
+      "size": 3584,
+      "sha256": "9b15e719cb3a8cac9f5a4efffae03b69e8272807796c636756d21d95c16f9802"
+    },
+    "bin/bdosCD00.bin": {
+      "size": 3584,
+      "sha256": "5153050ad1502accd5ceba391a6db4d9fe49e744aabfb9497b406d0b447d3374"
+    },
+    "bin/bios.bin": {
+      "size": 623,
+      "sha256": "dad2dd4c9c770c6d335ef4b839d3e1d6f710fda997a42876340a97b08c40df7f"
+    },
+    "bin/biosDB00.bin": {
+      "size": 623,
+      "sha256": "2d680722cbd15f1256b26f7389b626f94a8acea6b119dd4d8d25f3d52d63743e"
+    },
+    "bin/ccp.bin": {
+      "size": 1913,
+      "sha256": "59c45870ccd59f14bfec316b9282eb660c10f55cff2305a0930e30455889bafa"
+    },
+    "bin/ccpC500.bin": {
+      "size": 1913,
+      "sha256": "feda1653dcebb81e0323163eafd014e7eb3693e0c356fff456d1af830af95bc5"
+    },
     "bin/loader.bin": {
-      "size": 11998,
-      "sha256": "70c3662e981a83cdd5b270507c90eb22fdd3e77f0e9e111addeca906d24b3484"
+      "size": 11947,
+      "sha256": "0275fa5e384db7bfd42359000ac558e16e5d32473dd06de2b6058f5b8e8fb44b"
     },
     "bin/monterm.bin": {
       "size": 12,
@@ -58,21 +57,21 @@
       "size": 355,
       "sha256": "3dcee3da95144c511368a4c9ecd930d95e9916010e15d92a61f238d1b84cba63"
     },
-    "com/asm.com": {
-      "size": 8171,
-      "sha256": "6d617428591356895c422ffb149503e9606c24441e2ea627293164287422240e"
-    },
     "com/BASIC.COM": {
       "size": 24320,
       "sha256": "244cbc57f82e9597ade4c151ebf95ae73ae7811f53631970e8816ae4d18a9a28"
     },
+    "com/asm.com": {
+      "size": 8171,
+      "sha256": "6d617428591356895c422ffb149503e9606c24441e2ea627293164287422240e"
+    },
     "com/ch.com": {
-      "size": 926,
-      "sha256": "d0d496e8390bf09338416bed945c8087635992a567ce26761bfb9699d6774d48"
+      "size": 829,
+      "sha256": "872559a4c5d30fd93da6b3a6116f2a5e6c4522076736ac4724c0e416cd86aafa"
     },
     "com/dump.com": {
-      "size": 372,
-      "sha256": "c6144d0e84b1f9ea1a2035286c560dce91a09e120f9534488259c94752610fbd"
+      "size": 275,
+      "sha256": "79be409cd9548ff4a89d8a411de01a8ccb2607cd95434ea3e1481ec05954f61d"
     },
     "com/ed.com": {
       "size": 6656,
@@ -95,8 +94,8 @@
       "sha256": "4e209e513927bec39c6880997f3f4dd8605e9512ae97229a4043fff11be1582f"
     },
     "com/romdisk.com": {
-      "size": 154,
-      "sha256": "f82d20b89cc21c7034965c8092496ca8dbbbe871c4ede7a317953e98bf4ec345"
+      "size": 57,
+      "sha256": "dc48b20cb115bb29e158a1eaae4a88487194b9b3a18c86f489ee6511d8682b12"
     },
     "com/stat.com": {
       "size": 5120,
@@ -119,8 +118,8 @@
       "sha256": "0309fdf015cde9d243fe65a01cb3c47fc6fe5483a0a0fc781b2b5db75edea9f3"
     },
     "inc/cfg.inc": {
-      "size": 1830,
-      "sha256": "a92e798d1e86e1ca4c09df9ca13dd6df3a94ae6b58b608adb81c7eb6a0c84ae7"
+      "size": 1862,
+      "sha256": "d6561e7eb8bcdc8e7e4356cd1fbc35735405ecc1adf3646db9099bad30efe7d8"
     },
     "inc/dskdef.mac": {
       "size": 9040,
@@ -131,24 +130,38 @@
       "sha256": "323988aef19e5330bed3ca5879fd2f95738b85c99ac61735577b5133e27b0d23"
     },
     "src/bios/bios.asm": {
-      "size": 14376,
-      "sha256": "f1d23acb788af108d5337b3e4152d29d7a72e6dfc830c95a69efb32599e10d55"
+      "size": 25155,
+      "sha256": "4c665b4e765fcc42c6dd4ccc5980727a60973d8de60f7b2a8cf8426c215dcb2e"
     },
     "src/comheader/comheader.asm": {
-      "size": 699,
-      "sha256": "c55f0490cd88fd18e6d0f7dd37b654c12d6d7743518c6bebddfa03be47fc9fd3"
+      "size": 1341,
+      "sha256": "5eb93787deff41b352df2a540ef245fe80c1cbfc929b48093bacaaee041fc177"
     },
     "src/monterm/monterm.asm": {
-      "size": 860,
-      "sha256": "bd8253f5d61b3056805de5be81b660c7367a24a8742e179c15dd18bd632bc4f0"
+      "size": 1365,
+      "sha256": "d364fcfe3102470372aa62a94ed0ec57ece1b88471c0179a5b1c83668a2c30f3"
     },
     "src/vt52term/info.txt": {
       "size": 3432,
       "sha256": "d9e3106b676ac15d6b6eaa0b96c952765b1e5480adda579dd15c0609cf6edf94"
     },
     "src/vt52term/vt52term.asm": {
-      "size": 7180,
-      "sha256": "d0b02b141fd071176d47be851cb61dc51676458464996c34375c917722e9d75e"
+      "size": 13469,
+      "sha256": "73252efb33c39cfd5405b919413031e2376a2a3c7f8e45dbeb9c9ede1dd0e3b3"
+    },
+    "inc/vt52term.inc": {
+      "size": 626,
+      "sha256": "66750fca540f0f4a421e1cb92ebb433bcc45c1c94e2c99aeff408b9814e427ea"
     }
+  },
+  "provenance": {
+    "source_repo": "https://github.com/prokushev/micro-80-cpm",
+    "source_revision": "58eef42275a7a3beea98d4c4b96c431d0a8e63fc",
+    "canonical_clone": "C:\\xerj-data\\micro-80-cpm-git",
+    "local_update": "2026-12-11: восстановлен sign-on BIOS_HELLO=1 (HELLO: \"*MikrO/80* CP/M 2.2\" + отметка \"Recompiled in 8080-5 CI project (c) R2AKT\"); удалена MS-DOS-вставка из comheader.asm (plain COM по 0100H); добавлены все обязательные программы поставки (STAT/PIP/ED/SUBMIT/LOAD/ASM/DDT/SYSGEN + адресные и терминальные варианты). Родные копирайты сохранены: CCP — \"COPYRIGHT (C) 1979, DIGITAL RESEARCH\".",
+    "local_patch": "2026-12-15: исправлен дефект CCP staddr (неизвестная команда). bin/ccp.bin: файл offset 0x245 (адрес C645, fillfcb) — STA C48Ah (32 8A C4) заменено на SHLD C48Ah (22 8A C4): staddr теперь хранит АДРЕС первого непробельного символа команды, а не символ; comerr печатает имя команды из combuf вместо мусора из ROM. Размер ccp.bin не изменился (1913 Б). Аналогичный класс дефекта присут в bin/ccpC500.bin (STA 008Ah @0x245, база ~0x0100) — не используется в поставочном образе; патч на него не переносился без проверки её адресации. Пересобранные образы (cpm_packed.img) содержат пропатченный CCP (C645 == 22 8A C4).",
+    "local_rebuild_intel8080": "2026-12-15: исходники src/{bios,comheader,monterm,vt52term} конвертированы в мнемоники Intel 8080 (строго по OPCODE_REFERENCE.md); bin/{bios,biosDB00,monterm,vt52term,vt52termf600} пересобраны из новых исходников тулчейном 8080-ci (assemble8080) с перекрёстной проверкой asw+p2bin канонического клона — побайтово идентично. bios содержит HELLO верхним регистром (RECOMPILED IN 8080-5 CI PROJECT (C) R2AKT) для английской кодировки Микро-80. Добавлен inc/vt52term.inc (векторная таблица терминала, INCLUDE-ится из bios.asm). Инструмент: tools/rebuild_bins_from_intel.py; верификация: tools/verify_intel_conversion.py.",
+    "note": "Локальная выборка частично переконвертирована: документация .md в UTF-8 (перевод), некоторые .COM могут отличаться байтами от репозитория. Канонический источник — git-клон в xerj-data.",
+    "updated": "2026-12-15"
   }
 }
