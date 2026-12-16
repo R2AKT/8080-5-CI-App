@@ -1,20 +1,20 @@
 """
-Тест полного образа CP/M 2.2 (профиль micro80_cpm_full): набор поставки из 10 программ.
+Тест полного образа CP/M 2.2 (профиль micro80_cpm_full): набор поставки из 13 программ.
 
-ОБРАЗ images/micro80_cpm_full.img (65536 Б) — полный образ квазидиска поставки CP/M 2.2:
+ОБРАЗ images/micro80_cpm_full.img (524288 Б = 8 банков × 64 КиБ) — полный образ
+квазидиска поставки CP/M 2.2:
   ядро (CCP @C400, BDOS @CC00, BIOS @DA00, терминал VT-52 @F500, вектор @0000 = JP DA00,
-  EK_ADR @F75A = E800) + каталог @1800 из 10 программ + данные файлов @2000 (блоки 2048 Б):
-  CH, DUMP, ROMDISK, PWRETOOL (утилиты Микро-80/ЮТ-88) и STAT, PIP, ED, SUBMIT,
-  LOAD, SYSGEN (стандартные CP/M 2.2). Не вошли: ASM (место), DDT (исходник),
-  BASIC (место), POWER (сборщик пересборки).
+  EK_ADR @F75A = E800) + каталог @1800 из 13 программ + данные файлов (блоки 2048 Б):
+  CH, DUMP, ROMDISK, PWRETOOL (утилиты Микро-80/ЮТ-88), STAT, PIP, ED, SUBMIT,
+  LOAD, SYSGEN (стандартные CP/M 2.2) + ASM, POWER, BASIC. Не вошёл: DDT (исходник).
 
-Загрузка — та же схема, что и micro80_cpm: 32-байтовый загрузчик images/micro80_cpm_boot0.bin
+Загрузка — классическая схема квазидиска: 32-байтовый загрузчик images/micro80_cpm_boot0.bin
 в RAM @0000 копирует банк 0 квазидиска в основную карту через стековые циклы и передаёт
 управление BIOS (JMP DA00) → CCP «A>».
 
 Проверяется:
   1. Профиль и образ: квазидиск содержит полный образ (вектор JP DA00, система размещена,
-     EK_ADR, каталог из 14 программ); загрузчик в RAM; устройства зарегистрированы.
+     EK_ADR = E800, каталог из 13 программ); загрузчик в RAM; устройства зарегистрированы.
   2. Загрузка: PC=0000 → загрузчик → RAM → «A>» в видеопамяти VT-52.
   3. Сценарий от «A>»: DIR печатает каталог (имена программ в видеопамяти).
 
@@ -44,11 +44,11 @@ from i8080_emulator import I8080Emulator
 VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048   # видеопамять символов VT-52 (64×32)
 CHUNK = 20000
 BOOT_CAP = 600000      # предел шагов до приглашения «A>»
-DIR_CAP = 400000       # предел шагов на DIR (каталог из 10 программ)
+DIR_CAP = 400000       # предел шагов на DIR (каталог из 13 программ)
 
 # Ожидаемые программы полного образа поставки (имя без расширения, верхний регистр).
 EXPECTED = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP", "ED", "SUBMIT",
-            "LOAD", "SYSGEN"]
+            "LOAD", "ASM", "POWER", "SYSGEN", "BASIC"]
 
 passed = 0
 failed = 0
@@ -153,23 +153,33 @@ check("клавиатура в профиле", "Keyboard" in system.devices, Tr
 check("монитор ПЗУ не тронут @F800 (C3 1B F8)",
       [bus.read(0xF800 + i) for i in range(3)], [0xC3, 0x1B, 0xF8])
 
-# Полный образ в банках 0 и 1: вектор сброса + система + EK_ADR.
-for bank in (0, 1):
-    b = f"банк {bank}"
-    check(f"{b}: вектор сброса @0000 = JP DA00 (C3 00 DA)",
-          [qd.read_bank(bank, i) for i in range(3)], [0xC3, 0x00, 0xDA])
-    check(f"{b}: CCP @C400 размещён (не нули)", any(qd.read_bank(bank, 0xC400 + i) for i in range(8)), True)
-    check(f"{b}: BDOS @CC00 размещён (не нули)", any(qd.read_bank(bank, 0xCC00 + i) for i in range(8)), True)
-    check(f"{b}: BIOS @DA00 размещён (не нули)", any(qd.read_bank(bank, 0xDA00 + i) for i in range(8)), True)
-    check(f"{b}: TERM @F500 размещён (не нули)", any(qd.read_bank(bank, 0xF500 + i) for i in range(8)), True)
-    # Адрес видео (EK_ADR) полный образ задаёт рутинами BIOS при загрузке, а не в образе;
-    # работоспособность видео проверяется загрузкой до «A>» (раздел 2).
+# Банк 0 — RAM-образ: вектор сброса + система + EK_ADR = E800.
+check("банк 0: вектор сброса @0000 = JP DA00 (C3 00 DA)",
+      [qd.read_bank(0, i) for i in range(3)], [0xC3, 0x00, 0xDA])
+check("банк 0: CCP @C400 размещён (не нули)", any(qd.read_bank(0, 0xC400 + i) for i in range(8)), True)
+check("банк 0: BDOS @CC00 размещён (не нули)", any(qd.read_bank(0, 0xCC00 + i) for i in range(8)), True)
+check("банк 0: BIOS @DA00 размещён (не нули)", any(qd.read_bank(0, 0xDA00 + i) for i in range(8)), True)
+check("банк 0: TERM @F500 размещён (не нули)", any(qd.read_bank(0, 0xF500 + i) for i in range(8)), True)
+# EK_ADR @F75A = E800 предзаполнен в образе (системная переменная позиции курсора
+# VT52-терминала; монитор ROM инициализирует её при первом выводе символа).
+check("банк 0: EK_ADR @F75A = E800 (позиция курсора VT52)",
+      [qd.read_bank(0, 0xF75A + i) for i in range(2)], [0x00, 0xE8])
+# Банк 1 — дисковый WBOOT-регион: CCP @0000, BDOS @0800 + каталог + данные.
+check("банк 1: WBOOT-регион CCP @0000 (JMP C727)",
+      [qd.read_bank(1, i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("банк 1: WBOOT-регион BDOS @0800 (не нули)", any(qd.read_bank(1, 0x0800 + i) for i in range(8)), True)
+check("банк 1: блоки данных @2000 не нули", any(qd.read_bank(1, 0x2000 + i) for i in range(64)), True)
+# Банки 2-4 — данные блоков 29-42, банки 5-7 — резерв (нули).
+check("банк 2: блоки данных @2000 не нули", any(qd.read_bank(2, 0x2000 + i) for i in range(64)), True)
+check("банки 3-7: резерв (нули)",
+      all(qd.read_bank(b, a) == 0 for b in (3, 4, 5, 6, 7)
+          for a in (0x0000, 0x2000, 0xF75A)), True)
 
-# Каталог банка 0: все 14 ожидаемых программ присутствуют.
+# Каталог банка 0: все 13 ожидаемых программ присутствуют.
 names0 = catalog_names(qd, 0)
 missing = [p for p in EXPECTED if not any(n.startswith(p + '.') for n in names0)]
-check("каталог банка 0 содержит все 10 программ поставки", missing, [])
-check("каталог банка 1 содержит все 10 программ поставки",
+check("каталог банка 0 содержит все 13 программ поставки", missing, [])
+check("каталог банка 1 содержит все 13 программ поставки",
       [p for p in EXPECTED if not any(n.startswith(p + '.') for n in catalog_names(qd, 1))], [])
 
 # =====================================================================

@@ -12,7 +12,7 @@
 
   Раскладка образа (CP/M 2.2, 65536 Б): 0000 — вектор C3 00 DA (JP DA00); C400 — CCP;
   CC00 — BDOS (6x00 + JMP CC11); DA00 — таблица BIOS (15xJP + MVI A,FF; RET: BOOT DA7E,
-  WBOOT DA36); F500 — TERM; F75A — EK_ADR (новый образ: 0000); каталог @1800 (дорожка 6, 10 программ); данные @2000
+  WBOOT DA36); F500 — TERM; F75A — EK_ADR = E800 (позиция курсора VT52); каталог @1800 (13 программ); данные @2000; 8 банков × 64 КиБ
   (дорожка 8+). Геометрия DISKDEF (Micro-80): diskdef 0,1,8,1,2048,229,64,32,6
   (bls=2048, ofs=6 системных дорожек, dir=64, cks=32).
 
@@ -30,7 +30,7 @@
   (цель JMP = адрес сетав-а = адрес цикла копии минус 9 байт).
 
   Консоль образа — VT-52 (term.bin @F500): вывод в видеопамять E800+ через системную
-  переменную EK_ADR (@F75A, новый образ: 0000); ввод через точки входа МОНИТОРа (InputSymbol F803,
+  переменную EK_ADR (@F75A = E800 — предзаполненная позиция курсора VT52); ввод через точки входа МОНИТОРа (InputSymbol F803,
   GetKeyboardStatus F812) + клавиатура 8×8 на 8255. DIR — встроенная intrinsic-команда CCP
   (не отдельная DIR.COM): печатает каталог строкой «A: » + записи (name.ljust(9)+ext,
   разделитель « : », 4 записи/строку).
@@ -87,12 +87,14 @@ BOOT_CAP = 450000      # предел шагов до приглашения "A>
 DIR_CAP = 400000       # предел шагов на DIR (каталог)
 DUMP_CAP = 1500000     # предел шагов на DUMP CH.COM (hex-дамп + возврат)
 
-# Файлы на диске (новый образ — полная поставка 10 программ): (имя, расширение,
-# RC=число записей по 128 Б, первый блок карты). Источник: c:\AI\CP_M @312dee0.
+# Файлы на диске (полный образ — поставка 13 программ): (имя, расширение,
+# RC=число записей по 128 Б, первый блок карты). Источник: c:\AI\CP_M @25c98f1.
 FILES = [("CH", "COM", 7, 1), ("DUMP", "COM", 3, 2),
          ("ROMDISK", "COM", 1, 3), ("PWRETOOL", "COM", 14, 4),
          ("STAT", "COM", 40, 5), ("PIP", "COM", 58, 8), ("ED", "COM", 52, 12),
-         ("SUBMIT", "COM", 11, 16), ("LOAD", "COM", 14, 17), ("SYSGEN", "COM", 8, 18)]
+         ("SUBMIT", "COM", 11, 16), ("LOAD", "COM", 14, 17),
+         ("ASM", "COM", 64, 18), ("POWER", "COM", 116, 22),
+         ("SYSGEN", "COM", 8, 30), ("BASIC", "COM", 190, 31)]
 
 passed = 0
 failed = 0
@@ -203,10 +205,10 @@ def check_image_bank(qd, bank):
           [0xC3, 0x0F, 0xF8, 0xC3, 0x0C, 0xF8, 0xC3, 0x06, 0xF8])
     check(f"{b}: TERM @F500 (JP F549)",
           [qd.read_bank(bank, 0xF500 + i) for i in range(3)], [0xC3, 0x49, 0xF5])
-    # EK_ADR @F75A: в новом образе источника вектор видео обнулён (0000);
-    # видеовывод обеспечивает обновлённый TERM (см. test_cpm_interactive).
-    check(f"{b}: EK_ADR @F75A (новый образ: 0000)",
-          [qd.read_bank(bank, 0xF75A + i) for i in range(2)], [0x00, 0x00])
+    # EK_ADR @F75A = E800: системная переменная позиции курсора VT52-терминала
+    # предзаполнена в образе (монитор ROM инициализирует её при первом выводе).
+    check(f"{b}: EK_ADR @F75A = E800 (позиция курсора VT52)",
+          [qd.read_bank(bank, 0xF75A + i) for i in range(2)], [0x00, 0xE8])
     # Каталог @1800: записи по 32 Б (статус@0=0x00, FN[1:9], FT[9:12], EX@12=0,
     # RC@15, первый блок карты@16). rec[13] — поле сборки (подсказка размера), не проверяется.
     for idx, (name, ext, rc, blk) in enumerate(FILES):
@@ -215,12 +217,39 @@ def check_image_bank(qd, bank):
         check(f"{b}: каталог @{rec:04X} '{name.ljust(8)}{ext.ljust(3)}' EX=0 RC={rc} map0={blk}",
               [entry[0], entry[1:9], entry[9:12], entry[12], entry[14], entry[15], entry[16]],
               [0x00, name.ljust(8).encode(), ext.ljust(3).encode(), 0x00, 0x00, rc, blk])
-    check(f"{b}: свободная запись каталога @1940 (слот 10) = 0xE5",
-          qd.read_bank(bank, 0x1940), 0xE5)
+    check(f"{b}: свободная запись каталога @19A0 (слот 13) = 0xE5",
+          qd.read_bank(bank, 0x19A0), 0xE5)
+
+
+def check_wboot_bank(qd):
+    """Проверить банк 1 — дисковый WBOOT-регион полного образа (512 КиБ).
+
+    Банк 1 не является RAM-образом: в нём CCP @0000 и BDOS @0800 (источник WBOOT),
+    каталог идентичен банку 0, данные блоков — по дисковой геометрии
+    (блок N -> дорожка 6+2N, банк floor(t/64)+1, офсет (t mod 64)×0x400).
+    """
+    check("банк 1: WBOOT-регион CCP @0000 (JMP C727)",
+          [qd.read_bank(1, i) for i in range(3)], [0xC3, 0x27, 0xC7])
+    check("банк 1: WBOOT-регион BDOS @0800 (6x00 + JMP CC11)",
+          [qd.read_bank(1, 0x0800 + i) for i in range(8)],
+          [0, 0, 0, 0, 0, 0, 0xC3, 0x11])
+    entry = bytes(qd.read_bank(1, 0x1800 + i) for i in range(17))
+    check("банк 1: каталог @1800 идентичен банку 0 (CH COM EX=0 RC=7 map0=1)",
+          [entry[0], entry[1:9], entry[9:12], entry[12], entry[14], entry[15], entry[16]],
+          [0x00, b"CH      ", b"COM", 0x00, 0x00, 7, 1])
+    check("банк 1: свободная запись каталога @19A0 (слот 13) = 0xE5",
+          qd.read_bank(1, 0x19A0), 0xE5)
+    check("банк 1: блоки данных @2000 не нули",
+          any(qd.read_bank(1, 0x2000 + i) for i in range(64)), True)
+    check("банк 2: блоки данных @2000 не нули (блоки 29-42)",
+          any(qd.read_bank(2, 0x2000 + i) for i in range(64)), True)
+    check("банки 3-7: резерв/запас (нули)",
+          all(qd.read_bank(b, a) == 0 for b in (3, 4, 5, 6, 7)
+              for a in (0x0000, 0x2000, 0xF75A)), True)
 
 
 # =====================================================================
-section("1. Профиль, загрузчик в RAM и образ на квазидиске (банки 0 и 1)")
+section("1. Профиль, загрузчик в RAM и образ на квазидиске (8 банков × 64 КиБ)")
 # =====================================================================
 system, emu = make_system()
 bus = system.bus
@@ -233,7 +262,7 @@ check("RAM-регион 0000-F7FF", (ram.start, ram.end), (0x0000, 0xF7FF))
 check("загрузчик в RAM @0000 (MVI A,FE; OUT 40)",
       [bus.read(i) for i in range(4)], [0x3E, 0xFE, 0xD3, 0x40])
 check_image_bank(qd, 0)
-check_image_bank(qd, 1)
+check_wboot_bank(qd)
 check("монитор ПЗУ не тронут @F800 (C3 1B F8)",
       [bus.read(0xF800 + i) for i in range(3)], [0xC3, 0x1B, 0xF8])
 check("RAM C400 до загрузки пуста (образ ещё не скопирован)", bus.read(0xC400), 0x00)
@@ -256,28 +285,31 @@ check("после загрузки RAM DA00 = копия BIOS (C3 7E DA)",
       [bus.read(0xDA00 + i) for i in range(3)], [0xC3, 0x7E, 0xDA])
 check("после загрузки RAM F500 = копия TERM (C3 49 F5)",
       [bus.read(0xF500 + i) for i in range(3)], [0xC3, 0x49, 0xF5])
-check("банк 0 квазидиска не изменён загрузчиком (C400)",
+check("банк 0 квазидиска не изменён загрузчиком (CCP @C400)",
       [qd.read_bank(0, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
-check("банк 1 квазидиска не изменён загрузчиком (C400)",
-      [qd.read_bank(1, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("банк 1 квазидиска не изменён загрузчиком (каталог CH @1800)",
+      [qd.read_bank(1, 0x1800 + i) for i in range(9)], [0x00] + [ord(c) for c in "CH      "])
 check("маска квазидиска возвращена в FF загрузчиком", bus.io_read(0x40), 0xFF)
 
 # =====================================================================
 section("3. Сценарий от A>: DIR (каталог) и DUMP CH.COM (hex-дамп + возврат)")
 # =====================================================================
-# --- DIR: встроенная intrinsic-команда CCP печатает каталог (новый образ — 10 программ) ---
+# --- DIR: встроенная intrinsic-команда CCP печатает каталог (полный образ — 13 программ) ---
 type_string(kb, "DIR", emu)
 type_key(kb, 7, 4, emu)  # Enter (CR в раскладке Micro-80 = (7,4))
-# Ждём появления последней программы каталога (SYSGEN, слот 9) — DIR напечатан полностью.
+# Ждём появления последней программы каталога (BASIC, слот 12) — DIR напечатан полностью.
 expected_names = [n for n, _, _, _ in FILES]
-vid, steps = run_until(bus, emu, lambda v: b"SYSGEN" in v, DIR_CAP)
+vid, steps = run_until(bus, emu, lambda v: b"BASIC" in v, DIR_CAP)
 check("DIR напечатал каталог (все имена из FILES в выводе)",
       all(n.encode() in vid for n in expected_names), True)
-check("DIR напечатал каталог (не менее 10 меток .COM)",
+check("DIR напечатал каталог (не менее 13 меток .COM)",
       vid.count(b"COM") >= len(FILES), True)
 print(f"     [DIR: шагов={steps}]")
 
-# --- DUMP CH.COM: hex-дамп CH нового образа (JP 0227; «CHANGER wer. 1.3») ---
+# --- DUMP CH.COM: hex-дамп CH полного образа (JP 0227; «CHANGER wer. 1.3») ---
+# Стабилизация после DIR: сканирование клавиатуры перед вводом команды
+emu.run(5000)
+
 type_string(kb, "DUMP CH.COM", emu)
 type_key(kb, 7, 4, emu)  # Enter
 vid, steps = run_until(bus, emu, lambda v: b"0000 C3 27 02" in v, DUMP_CAP)
@@ -293,10 +325,10 @@ print(f"     [DUMP завершён: шагов={steps2}]")
 section("4. Целостность системы и bus.reset()")
 # =====================================================================
 check("маска квазидиска не изменилась за сценарием", bus.io_read(0x40), 0xFF)
-check("банк 0 по-прежнему содержит образ (C400)",
+check("банк 0 по-прежнему содержит образ (CCP @C400)",
       [qd.read_bank(0, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
-check("банк 1 по-прежнему содержит образ (C400)",
-      [qd.read_bank(1, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("банк 1 по-прежнему содержит WBOOT-регион (CCP @0000)",
+      [qd.read_bank(1, i) for i in range(3)], [0xC3, 0x27, 0xC7])
 check("монитор ПЗУ по-прежнему цел @F800", bus.read(0xF800), 0xC3)
 
 # bus.reset(): RAM-регион восстанавливает загрузчик из initial_data (pre-boot state),
@@ -307,8 +339,8 @@ check("bus.reset(): загрузчик восстановлен @0000",
 check("bus.reset(): RAM C400 снова пуста (pre-boot)", bus.read(0xC400), 0x00)
 check("bus.reset(): образ в банке 0 квазидиска сохранён (C400)",
       [qd.read_bank(0, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
-check("bus.reset(): образ в банке 1 квазидиска сохранён (C400)",
-      [qd.read_bank(1, 0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("bus.reset(): банк 1 квазидиска — WBOOT-регион сохранён (CCP @0000)",
+      [qd.read_bank(1, i) for i in range(3)], [0xC3, 0x27, 0xC7])
 check("bus.reset(): маска квазидиска FF", bus.io_read(0x40), 0xFF)
 
 # =====================================================================

@@ -143,6 +143,28 @@ class QuasiDisk(IODevice):
             return
         self.load_bank(bank, data[:self.bank_size])
 
+    def load_image_file(self, path):
+        """Прочитать образ из файла и разложить его по банкам квазидиска.
+
+        Файл не больше размера банка становится банками 0 и 1 (классическая
+        схема: банк 0 — RAM-образ, банк 1 — дубль под WBOOT-регион). Файл больше
+        банка разкладывается по банкам 0..N-1 (полная сборка 8 × 64 КиБ = 512 КиБ).
+        При OSError банки остаются пустыми (профиль загружается без образа).
+        """
+        try:
+            with open(path, 'rb') as f:
+                data = f.read()
+        except OSError:
+            return
+        if len(data) <= self.bank_size:
+            self.load_bank(0, data)
+            self.load_bank(1, data)
+        else:
+            for i in range(self.num_banks):
+                chunk = data[i * self.bank_size:(i + 1) * self.bank_size]
+                if chunk:
+                    self.load_bank(i, chunk)
+
     def read_bank(self, bank, addr):
         return self.banks[bank].get(addr & (self.bank_size - 1), 0x00)
 

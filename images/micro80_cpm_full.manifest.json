@@ -1,118 +1,176 @@
 {
   "image": "images/micro80_cpm_full.img",
-  "image_sha256": "2bad24c82b66607af98d8645393c5266936387adf8dda896a35ee5056380a46c",
-  "size": 65536,
-  "source": "c:/AI/CP_M @312dee0 images/micro80_cpm.img (синхронизация 2026-12-16; полный образ = основной образ источника, 10 программ)",
-  "layout": {
-    "reset_vector": 0,
-    "catalog": 6144,
-    "data0": 8192,
+  "image_sha256": "4e1863cb630c9fd5fb79e37742e4fd24a2fdb3154055c120faa94f294bf966c7",
+  "size": 524288,
+  "source": "c:/AI/CP_M @25c98f1 images/micro80_cpm.img (полная сборка tools/build_full_image.py: 8 банков × 64 КиБ, 13 программ; EK_ADR=E800 предзаполнен; синхронизация 2026-12-16)",
+  "banks": {
+    "count": 8,
+    "bank_size": 65536,
+    "bank0": "RAM-образ (boot0 копирует его в основную карту при сбросе): вектор JP DA00 @0000, CCP @C400, BDOS @CC00, BIOS @DA00, TERM @F500, EK_ADR @F75A = E800, каталог @1800 (13 записей + 51×0xE5), блоки данных 1..20 @2000..BFFF (до CCP)",
+    "bank1": "диск WBOOT: CCP @0000, BDOS @0800 (источник WBOOT, дорожки 0-5), каталог @1800 (идентичен банку 0), блоки данных 1..28 @2000..FFFF",
+    "bank2": "диск: блоки данных 29..42 @0000..6FFF (остальное — нули)",
+    "banks3_7": "резерв (нули; доступны при патче BIOS на 2-байтный номер дорожки)"
+  },
+  "geometry": {
     "block_size": 2048,
-    "system": {
-      "ccp": 50176,
-      "bdos": 52224,
-      "bios": 55808,
-      "term": 62720
-    }
+    "block_track": "t = 6 + 2N (1-основанный номер блока N)",
+    "bank": "floor(t / 64) + 1",
+    "offset": "(t mod 64) × 0x400"
   },
   "programs": [
     {
-      "name": "CH.COM",
-      "size_bytes": 829,
-      "blocks": [
-        0
-      ]
-    },
-    {
-      "name": "DUMP.COM",
-      "size_bytes": 275,
+      "name": "CH",
+      "ext": "COM",
+      "size": 829,
+      "rc": 7,
       "blocks": [
         1
       ]
     },
     {
-      "name": "ROMDISK.COM",
-      "size_bytes": 57,
+      "name": "DUMP",
+      "ext": "COM",
+      "size": 275,
+      "rc": 3,
       "blocks": [
         2
       ]
     },
     {
-      "name": "PWRETOOL.COM",
-      "size_bytes": 1792,
+      "name": "ROMDISK",
+      "ext": "COM",
+      "size": 57,
+      "rc": 1,
       "blocks": [
         3
       ]
     },
     {
-      "name": "STAT.COM",
-      "size_bytes": 5120,
+      "name": "PWRETOOL",
+      "ext": "COM",
+      "size": 1792,
+      "rc": 14,
       "blocks": [
-        4,
-        5,
-        6
+        4
       ]
     },
     {
-      "name": "PIP.COM",
-      "size_bytes": 7424,
+      "name": "STAT",
+      "ext": "COM",
+      "size": 5120,
+      "rc": 40,
       "blocks": [
-        7,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "PIP",
+      "ext": "COM",
+      "size": 7424,
+      "rc": 58,
+      "blocks": [
         8,
         9,
-        10
+        10,
+        11
       ]
     },
     {
-      "name": "ED.COM",
-      "size_bytes": 6656,
+      "name": "ED",
+      "ext": "COM",
+      "size": 6656,
+      "rc": 52,
       "blocks": [
-        11,
         12,
         13,
-        14
-      ]
-    },
-    {
-      "name": "SUBMIT.COM",
-      "size_bytes": 1408,
-      "blocks": [
+        14,
         15
       ]
     },
     {
-      "name": "LOAD.COM",
-      "size_bytes": 1792,
+      "name": "SUBMIT",
+      "ext": "COM",
+      "size": 1408,
+      "rc": 11,
       "blocks": [
         16
       ]
     },
     {
-      "name": "SYSGEN.COM",
-      "size_bytes": 944,
+      "name": "LOAD",
+      "ext": "COM",
+      "size": 1792,
+      "rc": 14,
       "blocks": [
         17
+      ]
+    },
+    {
+      "name": "ASM",
+      "ext": "COM",
+      "size": 8171,
+      "rc": 64,
+      "blocks": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "name": "POWER",
+      "ext": "COM",
+      "size": 14848,
+      "rc": 116,
+      "blocks": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "name": "SYSGEN",
+      "ext": "COM",
+      "size": 944,
+      "rc": 8,
+      "blocks": [
+        30
+      ]
+    },
+    {
+      "name": "BASIC",
+      "ext": "COM",
+      "size": 24320,
+      "rc": 190,
+      "blocks": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
       ]
     }
   ],
   "not_included": [
     {
-      "name": "ASM.COM",
-      "reason": "нужно 4 блока, в Region 2000-C3FF влезло 3"
-    },
-    {
       "name": "DDT.COM",
       "reason": "исходник ddt.com отсутствует в наборе GitHub"
-    },
-    {
-      "name": "BASIC.COM",
-      "reason": "нужно 12 блоков, влезло 2"
-    },
-    {
-      "name": "POWER.COM",
-      "reason": "не включён сборщиком пересборки (1a34f14)"
     }
   ],
-  "catalog_note": "каталог в формате BDOS prokushev CP/M 2.2: EX@12, RC@15 (число 128-байтных записей = ceil(size/128)), карта однобайтовых блоков @16-31 (блок n -> адрес 0x1800+n*2048, данные с блока 1 = 0x2000); пустые слоты 10-63 = 0xE5 CCP-патч (2026-12-15): ld (staddr),a -> shld staddr (адрес команды для comerr) — фикс мусора при неизвестной команде.",
+  "catalog_note": "каталог @1800 (банки 0 и 1) в формате BDOS prokushev CP/M 2.2: EX@12, RC@15 (число 128-байтных записей = ceil(size/128)), карта блоков @16-31 (блок n -> дорожка 6+2n); пустые слоты 13-63 = 0xE5; CCP-патч (2026-12-15): ld (staddr),a -> shld staddr (адрес команды для comerr) — фикс мусора при неизвестной команде.",
   "synced": "2026-12-16"
 }

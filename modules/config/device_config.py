@@ -249,8 +249,9 @@ class DeviceFactory:
         # === Параметры квазидиска Микро-80: предзагрузка образа CP/M в банк ===
         if device is not None and dev_type == "quasi_disk":
             if "file" in dev_config:
-                device.load_bank_file(0, dev_config["file"])
-                device.load_bank_file(1, dev_config["file"])
+                # Образ раскладывается по банкам: малый (<= банка) — банки 0+1,
+                # крупный (например полная сборка 512 КиБ) — все банки квазидиска.
+                device.load_image_file(dev_config["file"])
 
         # === ОБЩИЙ блок загрузки знакогенератора ===
         # Теперь охватывает и 8275/8276, и discrete_video

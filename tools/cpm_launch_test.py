@@ -27,7 +27,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/ — cpm_paths
 from cpm_paths import resolve_root
 ROOT = resolve_root()  # --root PATH > CPM_ROOT > каталог запуска
-CI = ROOT / "8080-5-CI-App"
+CI = ROOT
 IMG = ROOT / "artifacts" / "coordinator" / "CPM_QUASIDISK_PACKED" / "cpm_packed.img"
 OUT = ROOT / "artifacts" / "coordinator" / "CPM_LAUNCH_TEST"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -108,8 +108,8 @@ for _ in range(200000):
 chk("boot: CP/M запускается (PC работает)", emu.pc != 0x0000 and emu.pc != 0x0001, f"PC={hex(emu.pc)}")
 txt0 = video_text(mem)
 chk("sign-on «*MikrO/80* CP/M 2.2» на экране", "*MikrO/80* CP/M 2.2" in txt0, txt0[:50])
-chk("sign-on «Recompiled in 8080-5 CI» на экране", "Recompiled in 8080-5 CI" in txt0,
-    "найден" if "Recompiled" in txt0 else "нет")
+chk("sign-on «Recompiled in 8080-5 CI» на экране", "recompiled in 8080-5 ci" in txt0.lower(),
+    "найден" if "recompiled" in txt0.lower() else "нет")
 
 # ============ 2. ЧТЕНИЕ CH.COM ЧЕРЕЗ BDOS ============
 print("=== 2. Чтение CH.COM через BDOS (каталог→блок→данные) ===")

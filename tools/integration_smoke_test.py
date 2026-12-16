@@ -3,7 +3,7 @@
 
 Назначение: демонстрация и проверка того, что комплект проекта (образ + профиль +
 платформа 8080-5-CI-App) используется ВНУТРИЕНШНИМ способом — его можно взять в
-другой проект как есть: образ images/micro80_cpm.img, профиль profiles/micro80_cpm.toml
+другой проект как есть: образ images/micro80_cpm_full.img, профиль profiles/micro80_cpm_full.toml
 (настоящий TOML, не копия) и эмулятор из субмодуля.
 
 Цепочка: boot образа (загрузчик RAM + квазидиск) -> sign-on -> «A>» -> DIR ->
@@ -28,8 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/ — cpm_paths
 from cpm_paths import resolve_root
 
 ROOT = resolve_root()  # --root PATH > CPM_ROOT > каталог запуска
-CI = ROOT / "8080-5-CI-App"
-IMG = ROOT / "images" / "micro80_cpm.img"
+CI = ROOT
+IMG = ROOT / "images" / "micro80_cpm_full.img"
 OUT = ROOT / "artifacts" / "coordinator" / "CPM_INTEGRATION_SMOKE"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -67,9 +67,9 @@ def video_text(mem, n=0x1000, base=0xE800):
 
 # ============ 1. Образ и профиль (интеграция поставки) ============
 print("=== 1. Образ и профиль ===")
-chk("образ существует: images/micro80_cpm.img", IMG.is_file(), str(IMG))
+chk("образ существует: images/micro80_cpm_full.img", IMG.is_file(), str(IMG))
 img = IMG.read_bytes() if IMG.is_file() else b""
-chk("образ: размер 64 КиБ", len(img) == 65536, f"{len(img)} байт")
+chk("образ: размер 512 КиБ (8 банков × 64 КиБ)", len(img) == 8 * 65536, f"{len(img)} байт")
 chk("образ: вектор JP DA00 @0",
     img[:3] == bytes([0xC3, 0x00, 0xDA]),
     img[:3].hex() if img else "—")
@@ -78,11 +78,11 @@ boot0 = boot0_path.read_bytes() if boot0_path.is_file() else b""
 chk("RAM-загрузчик: images/micro80_cpm_boot0.bin — 32 байта", len(boot0) == 32,
     f"{len(boot0)} байт")
 
-# Настоящий профиль micro80_cpm.toml — как его берёт внешний потребитель:
+# Настоящий профиль micro80_cpm_full.toml — как его берёт внешний потребитель:
 # разбор TOML и регистрация как внешнего профиля (схема cpm_scenario_chain_test);
 # host.load_profile подключает mem_data как живую шину системы.
-toml = tomllib.loads((ROOT / "profiles" / "micro80_cpm.toml").read_text(encoding="utf-8"))
-config = toml["profiles"]["micro80_cpm"]
+toml = tomllib.loads((ROOT / "profiles" / "micro80_cpm_full.toml").read_text(encoding="utf-8"))
+config = toml["profiles"]["micro80_cpm_full"]
 system_profiles._external_profiles["micro80_cpm_integration"] = {
     "name": "micro80_cpm_integration",
     "description": "CP/M integration smoke — настоящий профиль micro80_cpm",
@@ -100,9 +100,9 @@ if not (ROOT / "layouts" / "micro80.json").exists():
 host = HeadlessHost(project_root=str(ROOT))
 try:
     host.load_profile("micro80_cpm_integration")
-    chk("профиль micro80_cpm.toml загружается (HeadlessHost)", True)
+    chk("профиль micro80_cpm_full.toml загружается (HeadlessHost)", True)
 except Exception as e:  # noqa: BLE001
-    chk("профиль micro80_cpm.toml загружается (HeadlessHost)", False, repr(e))
+    chk("профиль micro80_cpm_full.toml загружается (HeadlessHost)", False, repr(e))
     sys.exit(1)
 
 emu = host.emulator
@@ -201,7 +201,7 @@ report = {
     "root": str(ROOT),
     "image": str(IMG),
     "image_sha256": __import__("hashlib").sha256(img).hexdigest() if img else None,
-    "profile": "profiles/micro80_cpm.toml (micro80_cpm)",
+    "profile": "profiles/micro80_cpm_full.toml (micro80_cpm_full)",
     "passed": passed,
     "total": len(results),
     "ok": passed == len(results),

@@ -12,7 +12,8 @@
      comaddr@C488 == 08 C4.
   C. ccpC500.bin: назначение (CCP@C500), байты по тому же смещению,
      применён ли патч (и если нет — корректно ли это для её адресации).
-  D. images/micro80_cpm.img == cpm_packed.img (SHA-256).
+  D. images/micro80_cpm_full.img — полный образ 512 КиБ (размер, вектор JP DA00,
+     каталог @1800 на 13 программ, пропатченный CCP@C645).
   E. Свежесть манифеста _ref_micro80/github/manifest.json: фактические SHA
      ccp.bin/ccpC500.bin против манифеста; описывает ли манифест локальный патч.
 
@@ -136,11 +137,15 @@ patched_c5 = b245[0] == 0x22
 chk("ccpC500.bin: тот же класс дефекта staddr (STA, не SHLD) — задокументировать",
     b245[0] == 0x32, f"{'ПАТЧЕН (SHLD)' if patched_c5 else 'исходный STA 008Ah — дефект того же класса'}")
 
-# ============ D. images/micro80_cpm.img == cpm_packed.img ============
-dist_img = (ROOT / "images" / "micro80_cpm.img").read_bytes()
-chk("images/micro80_cpm.img == cpm_packed.img (SHA-256)",
-    hashlib.sha256(dist_img).hexdigest() == hashlib.sha256(img).hexdigest(),
-    hashlib.sha256(dist_img).hexdigest()[:16])
+# ============ D. images/micro80_cpm_full.img — полный образ 512 КиБ ============
+# С 2026-12-16 основной образ — полный 512 КиБ (build_full_image.py), cpm_packed.img
+# — отдельный 64 КиБ артефакт компактной упаковки; равенство больше не требуется.
+dist_img = (ROOT / "images" / "micro80_cpm_full.img").read_bytes()
+used_slots = sum(1 for i in range(64) if dist_img[0x1800 + i * 32] != 0xE5)
+chk("images/micro80_cpm_full.img — полный образ: 512 КиБ, вектор JP DA00, каталог @1800 (13 программ), пропатченный CCP@C645",
+    len(dist_img) == 524288 and dist_img[0:3] == bytes([0xC3, 0x00, 0xDA])
+    and used_slots == 13 and dist_img[0xC645:0xC648] == bytes([0x22, 0x8A, 0xC4]),
+    f"размер={len(dist_img)}, вектор={dist_img[0:3].hex()}, программ в каталоге: {used_slots}")
 
 # ============ E. Свежесть манифеста ============
 man = json.loads((GH / "manifest.json").read_text(encoding="utf-8"))

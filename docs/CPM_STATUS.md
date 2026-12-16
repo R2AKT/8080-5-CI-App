@@ -1,10 +1,10 @@
 # Статус проекта CP/M для Микро-80 / Intel 8080
 
-**Дата:** 2026-12-15 · **Ветка main** (стабильная поставка) · **Ветка cpm-future** (богатая платформа, слита с main)
+**Дата:** 2026-12-16 · **Ветка main** (стабильная поставка) · **Ветка cpm-future** (богатая платформа, слита с main)
 
 ## Кратко
 
-CP/M 2.2 реконструирована для Микро-80 / i8080-5 CI. Поставка completa: ядро (BIOS/BDOS/CCP/загрузчик/терминал) + все обязательные утилиты, sign-on восстановлен, MS-DOS-вставка убрана, образ квазидиска упакован (64 КиБ, без дублей блоков), протестирован на эмуляторе 8080-ci. По итогам верификации 2026-12-13…15 исправлены два дефекта: **каталог образа в формате BDOS** (запуск внешних .COM) и **мусорное сообщение CCP при неизвестной команде** (патч staddr). Ветка `cpm-future` подготовлена под богатую платформу (прерывания/таймер/RTC/CF IDE/USART/UART/FPU) и содержит все исправления (слияние main).
+CP/M 2.2 реконструирована для Микро-80 / i8080-5 CI. Поставка полная: ядро (BIOS/BDOS/CCP/загрузчик/терминал) + все обязательные утилиты, sign-on восстановлен, MS-DOS-вставка убрана, образ квазидиска — полный 512 КиБ (8 банков × 64 КиБ, все 13 программ), протестирован на эмуляторе 8080-ci. По итогам верификации 2026-12-13…15 исправлены два дефекта: **каталог образа в формате BDOS** (запуск внешних .COM) и **мусорное сообщение CCP при неизвестной команде** (патч staddr). Ветка `cpm-future` подготовлена под богатую платформу (прерывания/таймер/RTC/CF IDE/USART/UART/FPU) и содержит все исправления (слияние main).
 
 ## Переносимость путей и интеграция (2026-12-15)
 
@@ -54,11 +54,12 @@ cpm-future, verify okay); переиндексация xerj — лог `artifact
 - MS-DOS-вставка убрана из `comheader.asm` — чистый COM @0100H.
 - Манифест `ref_micro80/github/manifest.json` пересобран (37 файлов, sha256+provenance).
 
-**Образ квазидиска (коммит `1a34f14`, обновлён фиксами):**
-- `artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img` — ровно 64 КиБ, чистая пересборка (без дублей аллок-блоков), приоритет исходным файлам GitHub. sha256 `2bad24c8…` (после пересборки из исходников Intel 8080; до этого `950ad026…` — после патча staddr).
-- Каталог: 10 программ (CH/DUMP/ROMDISK/PWRETOOL приоритет + STAT/PIP/ED/SUBMIT/LOAD/SYSGEN) в формате BDOS. Система: CCP@C400/BDOS@CC00/BIOS@DA00/TERM@F500, вектор JP DA00, каталог@1800.
-- `images/micro80_cpm.img` (используется профилями `micro80_cpm` и `micro80_future`) — заменён на исправленную сборку (та же геометрия, 10 программ, пропатченный CCP).
-- Не вошло (превышение 64 КиБ): ASM (нужно 4 блк), BASIC (12 блк), DDT (из частей), POWER (14848 Б).
+**Образ квазидиска — полная сборка (обновлено 2026-12-16, `tools/build_full_image.py`):**
+- `images/micro80_cpm.img` (используется профилями `micro80_cpm` и `micro80_future`) — полный образ 512 КиБ = 8 банков × 64 КиБ со ВСЕМИ 13 программами (CH, DUMP, ROMDISK, PWRETOOL, STAT, PIP, ED, SUBMIT, LOAD, ASM, POWER, SYSGEN, BASIC; 42 блока данных = 86016 Б). sha256 `4e1863cb…`; замещает минимальную 64 КиБ сборку (sha `2bad24c8…`) по тому же пути — старая версия сохранена в git-истории.
+- Раскладка (геометрия квазидиска: дорожка t = 6 + 2N, банк = floor(t/64) + 1, офсет = (t mod 64) × 0x400, блок 2048 Б): банк 0 — RAM-образ (вектор `JP DA00`@0, система CCP@C400/BDOS@CC00/BIOS@DA00/TERM@F500, каталог@1800 в формате BDOS, блоки 1–20); банк 1 — диск дорожек 0–63 (блоки 1–28 + WBOOT-регион CCP+BDOS); банк 2 — дорожки 64–127 (блоки 29–42); банки 3–4 — свободный запас (дорожки 128–255); банки 5–7 зарезервированы (доступны при патче BIOS на 2-байтный номер дорожки — 1-байтный TRACK штатного BIOS адресует дорожки 0–255 = 256 КиБ). POWER занимает два банка (блоки 22–28 в банке 1, блок 29 в банке 2).
+- Верификация: `tools/build_full_image.py` — 12/12 PASS (структура + геометрическая round-trip сверка всех 13 программ + flat-load boot: sign-on, `A>`, DIR — все 13 имён); отчёт `artifacts/coordinator/CPM_FULL_IMAGE/full_image_report.json`. `tools/integration_smoke_test.py` — 12/12 PASS.
+- `artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img` — отдельный 64 КиБ артефакт компактной упаковки минимальной сборки (10 программ, без дублей аллок-блоков); больше НЕ byte-идентичен основному образу.
+- DDT не включён как отдельный .COM; DDT-модули присутствуют в `bin/` (DDT0MOV.bin, DDT1ASM.bin, DDT2MON.bin). ASM/POWER/BASIC вошли в полный образ (ранее не помещались в 64 КиБ).
 
 **Полный образ + тест выполнения (коммит `19d2979`, пересобран):**
 - `cpm_full.img` (14 программ в каталоге) + headless-тест — 9/9 PASS (с пропатченным CCP).
@@ -85,7 +86,7 @@ cpm-future, verify okay); переиндексация xerj — лог `artifact
 
 ## Инструменты и данные
 
-- `tools/`: `apply_cpm_update.py`, `build_quasidisk.py`, `cpm_full_image_test.py`, `cpm_update_smoke.py`, `sync_micro80_cpm.py`, `update_ref_manifest.py`, `verify_future_profile.py`, `cpm_launch_test.py`, `cpm_unknown_cmd_test.py`, `diag_ccp_disasm.py`, `patch_ccp_staddr.py`, `verify_third_party_image.py`, `verify_third_party_unknown_cmd_fix.py`, `verify_intel_conversion.py` (двойной тулчейн 8080-ci + asw для конвертированных исходников).
+- `tools/`: `apply_cpm_update.py`, `build_quasidisk.py`, `build_full_image.py` (полный образ 512 КиБ), `cpm_full_image_test.py`, `cpm_update_smoke.py`, `sync_micro80_cpm.py`, `update_ref_manifest.py`, `verify_future_profile.py`, `cpm_launch_test.py`, `cpm_unknown_cmd_test.py`, `diag_ccp_disasm.py`, `patch_ccp_staddr.py`, `verify_third_party_image.py`, `verify_third_party_unknown_cmd_fix.py`, `verify_intel_conversion.py` (двойной тулчейн 8080-ci + asw для конвертированных исходников).
 - Данные: `ref_micro80/github/` (выборка + манифест; ccp.bin пропатчен на входе сборки), клон `C:\xerj-data\micro-80-cpm-git`, образы `images/`, профили `profiles/`.
 - Документация: `docs/CPM_REQUIRED_PROGRAMS.md`, `docs/CPM_OPEN_SOURCES_AND_VERSION.md`, `docs/CPM_MATERIALS_ANALYSIS.md`, `docs/CPM_WORKABILITY_REPORT.md`, `docs/CPM_UNKNOWN_CMD_FIX_20261215.md`, `docs/CPM_UNKNOWN_CMD_CROSSCHECK_20261215.md`, `docs/CPM_COM_LAUNCH_CROSSCHECK_20261214.md`, `CHAT_PROMPT.md`, `OPCODE_REFERENCE.md` (обязательный источник ISA).
 - Навыки: `.agents/skills/cpm-delivery-verify/SKILL.md` (конвейер поставки, дополнен поведенческими проверками CCP/BDOS), `.agents/skills/cpm-binary-patch-verify/SKILL.md` (цикл исправления дефекта в бинарнике: дизассемблер → идемпотентный патч → пересборка → динамический тест → демо «до/после» → фиксация), `smallc-platform-smoke` (smoke .COM/bare).
@@ -105,13 +106,13 @@ cpm-future, verify okay); переиндексация xerj — лог `artifact
 ## Git / xerj
 
 - Ветки: `main` (поставка + образы + тесты + фиксы), `cpm-future` (богатая платформа; слита с main — содержит фиксы).
-- Бандлы: `C:\xerj-data\backups\cp-m-2026-12-15-boot-image.bundle` (обе ветки main + cpm-future после пересборки boot-образа, verify okay, полная история; замещает `cp-m-2026-12-15-intel8080-rebuild.bundle`). Предыдущие бандлы (`cp-m-2026-12-15.bundle`, `cp-m-2026-12-15-intel8080.bundle`, `cp-m-2026-12-15-intel8080-rebuild.bundle`) сохранены.
-- xerj: проект проиндексирован (префикс `cpm`, сервер localhost:9200 активен); переиндексация после конвертации, пересборки Intel 8080 и пересборки boot-образа (логи `artifacts/coordinator/DEEP_AUDIT_20261215/xerj_index_intel8080.log`, `xerj_index_intel8080_rebuild.log`, `xerj_index_boot_image.log`, ok=true); отчёт `docs/CPM_DEEP_AUDIT_20261215.md` и секция конвертации находятся поиском `xerj search --prefix cpm` («Глубокий аудит CP/M», «мнемоники Intel 8080»); клон (`micro80-cpm`), cpm22-brouhaha (`cpm22-official`).
+- Бандлы: `C:\xerj-data\backups\cp-m-2026-12-16-full-image-final.bundle` (обе ветки main + cpm-future после полного образа 512 КиБ: код + образы + документация + лог переиндексации xerj + манифест; verify okay, полная история). Предыдущие бандлы (`cp-m-2026-12-16-full-image.bundle` — без лога xerj, `cp-m-2026-12-15-boot-image.bundle`, `cp-m-2026-12-15-cleanup.bundle`, `cp-m-2026-12-15-portability.bundle` и др.) сохранены.
+- xerj: проект проиндексирован (префикс `cpm`, сервер localhost:9200 активен); переиндексация после конвертации, пересборки Intel 8080, пересборки boot-образа и полного образа 512 КиБ (логи `artifacts/coordinator/DEEP_AUDIT_20261215/xerj_index_intel8080.log`, `xerj_index_intel8080_rebuild.log`, `xerj_index_boot_image.log`, `artifacts/coordinator/CPM_FULL_IMAGE/xerj_index_full_image.log` — 690 файлов/15132 записей/16 датасетов, ok=true, exit=3); отчёт `docs/CPM_DEEP_AUDIT_20261215.md` и секция конвертации находятся поиском `xerj search --prefix cpm` («Глубокий аудит CP/M», «мнемоники Intel 8080»); клон (`micro80-cpm`), cpm22-brouhaha (`cpm22-official`).
 
 ## Следующие шаги
 
 1. **cpm-future:** BIOS-слой богатой платформы (обработка прерываний i8259, таймер i8253, RTC i512vi1, CF IDE); интерактивный прогон с вводом команд (клавиатура: press/release + settle).
-2. **main:** при необходимости добавить невошедшие программы (ASM/BASIC/DDT/POWER) за счёт уплотнения или расширения образа; интеграция MOVCPM/MLOAD/SD/LIB/HEXCOM.
+2. **main:** интеграция MOVCPM/MLOAD/SD/LIB/HEXCOM; опционально — отдельный ddt.com (модули DDT уже в `bin/`); полный образ 512 КиБ уже вмещает все 13 программ, банки 5–7 — резерв под рост (патч BIOS на 2-байтный TRACK).
 3. **Общее:** OCR скан-PDF репозитория (PLM-80 Manual, ASM.pdf) для полноты поиска; интерактивная приёмка (sign-on/DIR/загрузка .COM с клавиатуры) с учётом known-ограничения декодирования строк клавиатуры Radio-86RK (строки 0/1/2/4 при one-hot-скане монитора — обход через layout_file + settle-печать).
 
 ## Очистка проекта (2026-12-15)

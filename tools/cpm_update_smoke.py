@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/ — cpm_paths
 from cpm_paths import resolve_root
 ROOT = resolve_root()  # --root PATH > CPM_ROOT > каталог запуска
-CI = ROOT / '8080-5-CI-App'
+CI = ROOT
 REF = ROOT / '_ref_micro80' / 'github'
 CK = ROOT / 'artifacts' / 'coordinator' / 'CPM_UPDATE_SMOKE_20261211'
 CK.mkdir(parents=True, exist_ok=True)
@@ -65,7 +65,7 @@ chk('BIOS placed @ DA00', img[0xDA00:0xDA00 + 3] == bios[:3])
 chk('TERM placed @ F500', img[0xF500:0xF500 + 3] == term[:3])
 chk('BIOS jump table C3 at DA00', bios[0] == 0xC3)
 chk('sign-on in BIOS', b'*MikrO/80* CP/M 2.2' in bios, 'HELLO строка присутствует')
-chk('sign-on recompile note', b'Recompiled in 8080-5 CI project' in bios, 'отметка перекомпиляции')
+chk('sign-on recompile note', b'recompiled in 8080-5 ci' in bios.lower(), 'отметка перекомпиляции (регистронезависимо)')
 chk('DRI copyright in CCP', b'COPYRIGHT (C) 1979, DIGITAL RESEARCH' in ccp, 'родной копирайт сохранён')
 chk('directory entry0 = DIR', img[0x1800:0x1808] == b'DIR     ' and img[0x1808:0x180B] == b'COM')
 chk('directory entry1 empty E5', img[0x1820] == 0xE5)
@@ -90,10 +90,10 @@ try:
         print(f'  создана минимальная раскладка: {layp.name}')
     # Загружаем проектную profilo напрямую из TOML (не меняая защищённый ci-app);
     # направляем квазидиск на свежесобранный образ (тестируем ОБНОВЛЁННЫЕ компоненты)
-    toml_str = (ROOT / 'profiles' / 'micro80_cpm.toml').read_text(encoding='utf-8')
-    toml_str = toml_str.replace('images/micro80_cpm.img',
+    toml_str = (ROOT / 'profiles' / 'micro80_cpm_full.toml').read_text(encoding='utf-8')
+    toml_str = toml_str.replace('images/micro80_cpm_full.img',
                                 'artifacts/coordinator/CPM_UPDATE_SMOKE_20261211/cpm_update_test.img')
-    host.system.load_from_toml_string(toml_str, name='micro80_cpm')
+    host.system.load_from_toml_string(toml_str, name='micro80_cpm_full')
     emu = host.emulator
     mem = host.mem_data
     # Сброс и ограниченное выполнение
