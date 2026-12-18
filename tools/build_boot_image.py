@@ -15,6 +15,7 @@ Layout (64 КиБ):
 
 Тест: структура (размер/вектор/размещение системы/пустой каталог/HELLO) + headless boot.
 Отчёт: artifacts/coordinator/CPM_BOOT_IMAGE/boot_image_report.json.
+Headless-тест: профиль micro80_cpm_full с заменой образа квазидиска на boot-only.
 
 Запуск:  python tools\\build_boot_image.py [--root PATH]  (рабочий каталог: --root > CPM_ROOT > каталог запуска)
 Код возврата: 0 = PASS, 1 = FAIL.
@@ -24,7 +25,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/ — cpm_paths
 from cpm_paths import resolve_root
-ROOT = resolve_root(); REF = ROOT/'_ref_micro80'/'github'; CI = ROOT/'8080-5-CI-App'
+ROOT = resolve_root(); REF = ROOT/'_ref_micro80'/'github'; CI = ROOT
 OUT = ROOT/'artifacts'/'coordinator'/'CPM_BOOT_IMAGE'; OUT.mkdir(parents=True, exist_ok=True)
 CAT = 0x1800; CCP = 0xC400
 # Система: (имя модуля в bin/, адрес размещения) — тот же набор, что в build_quasidisk.
@@ -77,9 +78,15 @@ try:
     if not (ROOT/'layouts'/'micro80.json').exists():
         (ROOT/'layouts').mkdir(exist_ok=True)
         (ROOT/'layouts'/'micro80.json').write_text(json.dumps({"default": "ascii"}), encoding='utf-8')
-    toml = (ROOT/'profiles'/'micro80_cpm.toml').read_text(encoding='utf-8')
-    toml = toml.replace("images/micro80_cpm.img", "images/micro80_cpm_boot.img")
-    host.system.load_from_toml_string(toml, name="micro80_boot")
+    import tomllib
+    from modules.config import system_profiles
+    toml_text = (ROOT/'profiles'/'micro80_cpm_full.toml').read_text(encoding='utf-8')
+    toml_text = toml_text.replace("images/micro80_cpm_full.img", "images/micro80_cpm_boot.img")
+    config = tomllib.loads(toml_text)["profiles"]["micro80_cpm_full"]
+    system_profiles._external_profiles["micro80_boot"] = {
+        "name": "micro80_boot", "description": "boot-only вариант образа",
+        "config": config, "filepath": ""}
+    host.load_profile("micro80_boot")
     emu = host.emulator
     if hasattr(emu, "reset"): emu.reset()
     for _ in range(300000): emu.step()

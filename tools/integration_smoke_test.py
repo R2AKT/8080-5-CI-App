@@ -6,8 +6,8 @@
 другой проект как есть: образ images/micro80_cpm_full.img, профиль profiles/micro80_cpm_full.toml
 (настоящий TOML, не копия) и эмулятор из субмодуля.
 
-Цепочка: boot образа (загрузчик RAM + квазидиск) -> sign-on -> «A>» -> DIR ->
-неизвестная команда FOOBAR -> внешний .COM (CH).
+Цепочка: boot (RAM-образ micro80_cpm_ram.img + квазидиск 256 КиБ) -> sign-on ->
+«A>» -> DIR -> неизвестная команда FOOBAR -> внешний .COM (CH).
 
 Запуск (рабочий каталог: --root PATH > CPM_ROOT > каталог запуска, см. cpm_paths.py):
     python tools\\integration_smoke_test.py
@@ -69,14 +69,20 @@ def video_text(mem, n=0x1000, base=0xE800):
 print("=== 1. Образ и профиль ===")
 chk("образ существует: images/micro80_cpm_full.img", IMG.is_file(), str(IMG))
 img = IMG.read_bytes() if IMG.is_file() else b""
-chk("образ: размер 512 КиБ (8 банков × 64 КиБ)", len(img) == 8 * 65536, f"{len(img)} байт")
-chk("образ: вектор JP DA00 @0",
-    img[:3] == bytes([0xC3, 0x00, 0xDA]),
+chk("образ квазидиска: размер РОВНО 256 КиБ (4 банка × 64 КиБ)", len(img) == 4 * 65536, f"{len(img)} байт")
+chk("образ квазидиска: WBOOT-регион CCP @0 (C3 27 C7)",
+    img[:3] == bytes([0xC3, 0x27, 0xC7]),
     img[:3].hex() if img else "—")
-boot0_path = ROOT / "images" / "micro80_cpm_boot0.bin"
-boot0 = boot0_path.read_bytes() if boot0_path.is_file() else b""
-chk("RAM-загрузчик: images/micro80_cpm_boot0.bin — 32 байта", len(boot0) == 32,
-    f"{len(boot0)} байт")
+ram_path = ROOT / "images" / "micro80_cpm_ram.img"
+ram_img = ram_path.read_bytes() if ram_path.is_file() else b""
+chk("RAM-образ: images/micro80_cpm_ram.img — 65536 байт", len(ram_img) == 65536,
+    f"{len(ram_img)} байт")
+chk("RAM-образ: вектор JP DA00 @0",
+    ram_img[:3] == bytes([0xC3, 0x00, 0xDA]),
+    ram_img[:3].hex() if ram_img else "—")
+chk("RAM-образ: система CCP/BDOS/BIOS/TERM размещена (не нули)",
+    all(any(ram_img[a:a + 256]) for a in (0xC400, 0xCC00, 0xDA00, 0xF500)),
+    "CCP@C400 BDOS@CC00 BIOS@DA00 TERM@F500")
 
 # Настоящий профиль micro80_cpm_full.toml — как его берёт внешний потребитель:
 # разбор TOML и регистрация как внешнего профиля (схема cpm_scenario_chain_test);
@@ -107,20 +113,20 @@ except Exception as e:  # noqa: BLE001
 
 emu = host.emulator
 mem = host.mem_data
-# Плоская загрузка образа (схема cpm_scenario_chain_test): система CP/M занимает
-# 0x0000-0xF7FF (вектор @0 = JP DA00), монитор ROM F800+ уже в mem_data после
-# load_profile. Типы устройств квазидиска/ленты в профиле в текущем фабрикаторе
-# устройств 8080-5-CI-App не реализованы (пропускаются молча) — boot от них не зависит.
-for i, b in enumerate(img[:0xF800]):
+# Плоская загрузка RAM-образа (схема 2026-12-18): система CP/M занимает 0x0000-F7FF
+# (вектор @0 = JP DA00), монитор ROM F800+ уже в mem_data после load_profile (регион
+# RAM file=images/micro80_cpm_ram.img переносится в mem_data штатно). Плоская загрузка
+# — страховка: RAM-образ ложится в mem_data, даже если фабрикатор не загрузил file=.
+for i, b in enumerate(ram_img[:0xF800]):
     mem[i] = b
 emu.set_pc(0x0000)
 emu.halted = False
 
 # ============ 2. BOOT ============
 print("=== 2. BOOT ===")
-# Загрузчик квазидиска копирует банк 0 в основную карту ~31728 итераций (сотни
-# тысяч шагов), при этом экран стабилен (баннер монитора) — поэтому критерий
-# завершения boot — ПОЯВЛЕНИЕ sign-on, а не стабильность экрана.
+# RAM-образ грузится напрямую в RAM (цикл копирования отсутствует): sign-on
+# «*MikrO/80* CP/M 2.2» появляется сразу после PC=0 — критерий завершения boot —
+# ПОЯВЛЕНИЕ sign-on, а не стабильность экрана.
 steps = 0
 while steps < BOOT_CAP:
     for _ in range(CHUNK):
@@ -176,9 +182,9 @@ print("=== 3. Цепочка: DIR -> FOOBAR -> CH ===")
 # включает только сами символы; CR в буфере ломает сопоставление с таблицей команд) ---
 inject_cmd(b"DIR")
 st, txt = run_until_stable()
-chk("DIR: имена каталога в видео (STAT/SYSGEN/PWRETOOL)",
-    all(n in txt for n in ("STAT", "SYSGEN", "PWRETOOL")),
-    "найдены" if all(n in txt for n in ("STAT", "SYSGEN", "PWRETOOL")) else txt[:80])
+chk("DIR: имена каталога в видео (STAT/SYSGEN/PWRETOOL/M80/FORLIB)",
+    all(n in txt for n in ("STAT", "SYSGEN", "PWRETOOL", "M80", "FORLIB")),
+    "найдены" if all(n in txt for n in ("STAT", "SYSGEN", "PWRETOOL", "M80", "FORLIB")) else txt[:80])
 chk("DIR: возврат к промпту «A>»", "A>" in txt, f"шагов={st}")
 
 # --- FOOBAR (неизвестная команда) ---

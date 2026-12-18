@@ -12,8 +12,9 @@
      comaddr@C488 == 08 C4.
   C. ccpC500.bin: назначение (CCP@C500), байты по тому же смещению,
      применён ли патч (и если нет — корректно ли это для её адресации).
-  D. images/micro80_cpm_full.img — полный образ 512 КиБ (размер, вектор JP DA00,
-     каталог @1800 на 13 программ, пропатченный CCP@C645).
+  D. images/micro80_cpm_full.img — полный образ 256 КиБ (размер, WBOOT CCP@0,
+     каталог @1800 на 19 программ, пропатченный CCP@0x245) + images/micro80_cpm_ram.img —
+     RAM-образ (размер, вектор JP DA00, пропатченный CCP@C645).
   E. Свежесть манифеста _ref_micro80/github/manifest.json: фактические SHA
      ccp.bin/ccpC500.bin против манифеста; описывает ли манифест локальный патч.
 
@@ -137,15 +138,22 @@ patched_c5 = b245[0] == 0x22
 chk("ccpC500.bin: тот же класс дефекта staddr (STA, не SHLD) — задокументировать",
     b245[0] == 0x32, f"{'ПАТЧЕН (SHLD)' if patched_c5 else 'исходный STA 008Ah — дефект того же класса'}")
 
-# ============ D. images/micro80_cpm_full.img — полный образ 512 КиБ ============
-# С 2026-12-16 основной образ — полный 512 КиБ (build_full_image.py), cpm_packed.img
-# — отдельный 64 КиБ артефакт компактной упаковки; равенство больше не требуется.
+# ============ D. images/micro80_cpm_full.img — полный образ 256 КиБ ============
+# Схема 2026-12-18: два артефакта — образ квазидиска РОВНО 256 КиБ (4 файла-банка,
+# build_full_image.py) + отдельный RAM-образ micro80_cpm_ram.img; cpm_packed.img —
+# отдельный 64 КиБ артефакт компактной упаковки; равенство больше не требуется.
 dist_img = (ROOT / "images" / "micro80_cpm_full.img").read_bytes()
+ram_img = (ROOT / "images" / "micro80_cpm_ram.img").read_bytes()
 used_slots = sum(1 for i in range(64) if dist_img[0x1800 + i * 32] != 0xE5)
-chk("images/micro80_cpm_full.img — полный образ: 512 КиБ, вектор JP DA00, каталог @1800 (13 программ), пропатченный CCP@C645",
-    len(dist_img) == 524288 and dist_img[0:3] == bytes([0xC3, 0x00, 0xDA])
-    and used_slots == 13 and dist_img[0xC645:0xC648] == bytes([0x22, 0x8A, 0xC4]),
-    f"размер={len(dist_img)}, вектор={dist_img[0:3].hex()}, программ в каталоге: {used_slots}")
+chk("images/micro80_cpm_full.img — полный образ: 256 КиБ, WBOOT CCP@0 (C3 27 C7), каталог @1800 (19 программ), пропатченный CCP@0x245",
+    len(dist_img) == 262144 and dist_img[0:3] == bytes([0xC3, 0x27, 0xC7])
+    and used_slots == 19 and dist_img[0x0245:0x0248] == bytes([0x22, 0x8A, 0xC4]),
+    f"размер={len(dist_img)}, WBOOT={dist_img[0:3].hex()}, программ в каталоге: {used_slots}")
+chk("images/micro80_cpm_ram.img — RAM-образ: 64 КиБ, вектор JP DA00@0, CCP@C400 (патч staddr@C645)",
+    len(ram_img) == 65536 and ram_img[0:3] == bytes([0xC3, 0x00, 0xDA])
+    and ram_img[0xC400:0xC403] == bytes([0xC3, 0x27, 0xC7])
+    and ram_img[0xC645:0xC648] == bytes([0x22, 0x8A, 0xC4]),
+    f"размер={len(ram_img)}, вектор={ram_img[0:3].hex()}")
 
 # ============ E. Свежесть манифеста ============
 man = json.loads((GH / "manifest.json").read_text(encoding="utf-8"))

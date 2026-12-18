@@ -1,5 +1,65 @@
 # Changelog / Журнал изменений
 
+## Unreleased (2026-12-18) — CP/M: квазидиск ровно 256 КиБ (4×64 КиБ) + отдельный RAM-образ 64 КиБ
+
+Схема 2026-12-18: образ квазидиска РОВНО 262144 Б (4 банка × 64 КиБ, БЕЗ банка RAM-образа
+внутри); RAM-образ базовой CP/M — отдельный артефакт `images/micro80_cpm_ram.img` (65536 Б),
+грузится напрямую в регион RAM профиля. Конфигурация C1: 19 программ (13 базовых +
+DDT/M80/L80/LIB80/F80/FORLIB), геометрия dks=123/ofs=6/bls=2048 не изменялась. Контент
+взят из c:\AI\CP_M (ветка C1), CP_M не изменялся. Рабочий каталог — этот проект (master).
+
+### Образы и раскладка
+- `images/micro80_cpm_full.img` — образ квазидиска 262144 Б (4 файла-банка × 64 КиБ,
+  дорожки 0–255): файл-банк 0 — WBOOT CCP@0x0000 + BDOS@0x0800 (дорожки 0–5), каталог
+  @0x1800 (дорожки 6–7), данные блоков 1..28; банк 1 — данные 29..60; банк 2 — данные
+  61..92; банк 3 — свободный запас (нули). 92 блока = 184 КиБ ≤ 246 КиБ (dks=123).
+  sha256 496e7d2bdef3f18b…; байт-воспроизводимо `tools/build_full_image.py` (19/19 PASS).
+- `images/micro80_cpm_ram.img` — НОВЫЙ артефакт: RAM-образ 65536 Б (вектор JP DA00@0,
+  CCP@C400, BDOS@CC00, BIOS@DA00, TERM@F500, EK_ADR@F75A=E800, каталог 19 записей @1800,
+  данные 1..20 @2000, ALV@DC07 по блокам каталога — фикс краша ED + DPB dks=123 @DB75).
+  sha256 98e163d4dd9956a2…
+- `images/micro80_cpm_boot.img` — перегенерирован `tools/build_boot_image.py` (boot-only
+  вариант, 65536 Б, пустой каталог; sha f081a2e8…). `images/micro80_cpm_boot0.bin` —
+  legacy-артефакт (в новой схеме не используется: RAM-образ грузится напрямую).
+
+### Код
+- `modules/io/quasi_disk.py` — `load_image_file()`: файл-банк i → драйвер-банк (i+1) %
+  num_banks (штатный SETTRK мапит дорожки 0–255 в драйвер-банки 1–4, маски FD/FB/F7/EF;
+  драйвер-банк 0 / маска FE при 256 КиБ не используется). Ядро драйвера не изменено.
+- `profiles/micro80_cpm_full.toml` — RAM-регион 0000-F7FF file=images/micro80_cpm_ram.img;
+  quasi_disk file=images/micro80_cpm_full.img (256 КиБ); проза новой схемы (два артефакта,
+  раскладка банков, цепочка загрузки монитор → RAM-образ → BIOS/SETTRK → квазидиск).
+- `images/micro80_cpm_full.manifest.json` — перегенерируется сборщиком: два артефакта
+  (SHA/размеры), 4 файла-банка + драйвер-маппинг, геометрия C1, 19 программ
+  (размеры/RC/карты блоков), catalog_note.
+- `_ref_micro80/github/com/` — добавлены 6 бинарников C1: DDT.COM, M80.COM, L80.COM,
+  LIB80.COM, F80.COM, FORLIB.REL (источники: cpm.z80.de Lineo license, deramp.com
+  Microsoft v3.44; скопированы из c:\AI\CP_M).
+
+### Тесты и инструменты
+- `tools/build_full_image.py` — переписан под новую схему (два артефакта, 4 банка, 19
+  программ): 19/19 PASS (размеры; вектор/система/EK_ADR/ALV/DPB в RAM-образе; каталог;
+  WBOOT; round-trip блоков из банков; headless boot sign-on + «A>» + DIR) + запись manifest.
+- `tests/test_cpm_boot.py` — 65/65: RAM-образ через шину (вектор/система/таблица BIOS/
+  EK_ADR/ALV/DPB/каталог 19 программ/слот @1A60), драйвер-банки квазидиска 1–4, boot →
+  «A>», DIR (все 19 имён), DUMP CH.COM («0000 C3 27 02» → возврат), bus.reset().
+- `tests/test_cpm_full_image.py` — 30/30: RAM-образ + квазидиск (драйвер-банки 1–4),
+  boot → «A>», DIR — все 19 имён (ожидание последней программы FORLIB).
+- `tests/test_cpm_dump_ch.py` — 9/9 (FULL_SET 19 имён; блок DUMP и каталог в
+  драйвер-банке 1); `tests/test_cpm_interactive.py` 8/8; `tests/test_cpm_unknown_cmd.py`
+  6/6; `tests/test_quasi_disk.py` 84/84 (регрессия маппинга не затронута).
+- `tools/integration_smoke_test.py` — expectations новой схемы (256 КиБ; WBOOT CCP @0;
+  RAM-образ 65536 Б + вектор + система; плоская загрузка RAM-образа; DIR с C1-именами):
+  14/14 PASS. `tools/build_boot_image.py` — исправлены пути (CI = корень; профиль
+  micro80_cpm_full с заменой образа квазидиска): 6/6 PASS.
+- Полный шлюз run_tests.py: 48/48 файлов, 1395 проверок, 0 провалов, 0 ошибок.
+
+### Документация
+- `docs/MICRO80_QUASIDISK.md` (реализованная схема: цепочка загрузки монитор → RAM-образ
+  → BIOS/SETTRK → квазидиск 256 КиБ), `NOTES.md` (§15 + строка статусов), `docs/CPM_STATUS.md`
+  (размеры/артефакты/SHA), `LICENSE-SUPPLEMENT.md` (§2, §5 — новые SHA/размеры),
+  `CPM_REVIEW_CHECKLIST.md` (раунд 2026-12-18), `PROJECT_SNAPSHOT.md` (пересобран).
+
 ## Unreleased (2026-12-16) — CP/M: полный образ 512 КиБ (13 программ) + EK_ADR = E800
 
 Синхронизация с источником c:\AI\CP_M @25c98f1 (продолжение после @312dee0 — полная

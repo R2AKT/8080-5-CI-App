@@ -1,22 +1,30 @@
 """
-Тест полного образа CP/M 2.2 (профиль micro80_cpm_full): набор поставки из 13 программ.
+Тест полного образа CP/M 2.2 (профиль micro80_cpm_full): поставка из 19 программ (C1).
 
-ОБРАЗ images/micro80_cpm_full.img (524288 Б = 8 банков × 64 КиБ) — полный образ
-квазидиска поставки CP/M 2.2:
-  ядро (CCP @C400, BDOS @CC00, BIOS @DA00, терминал VT-52 @F500, вектор @0000 = JP DA00,
-  EK_ADR @F75A = E800) + каталог @1800 из 13 программ + данные файлов (блоки 2048 Б):
-  CH, DUMP, ROMDISK, PWRETOOL (утилиты Микро-80/ЮТ-88), STAT, PIP, ED, SUBMIT,
-  LOAD, SYSGEN (стандартные CP/M 2.2) + ASM, POWER, BASIC. Не вошёл: DDT (исходник).
+СХЕМА 2026-12-18: образ квазидиска РОВНО 256 КиБ (4 банка × 64 КиБ, дорожки 0-255,
+геометрия C1: dks=123, ofs=6, bls=2048); RAM-образ базовой CP/M — ОТДЕЛЬНЫЙ артефакт
+images/micro80_cpm_ram.img (64 КиБ). Банка RAM-образа внутри квазидиска НЕТ.
 
-Загрузка — классическая схема квазидиска: 32-байтовый загрузчик images/micro80_cpm_boot0.bin
-в RAM @0000 копирует банк 0 квазидиска в основную карту через стековые циклы и передаёт
-управление BIOS (JMP DA00) → CCP «A>».
+Артефакты:
+  * images/micro80_cpm_full.img — образ квазидиска, 262144 Б (4 × 64 КиБ). Файл-банк k
+    = дорожки 64k..64k+63; загрузчик раскладывает файл-банки 0-3 в драйвер-банки 1-4
+    (штатный SETTRK: дорожки 0-63→FD/банк 1, 64-127→FB/банк 2, 128-191→F7/банк 3,
+    192-255→EF/банк 4; драйвер-банк 0 / маска FE не используется).
+      драйвер-банк 1: WBOOT CCP@0x0000 + BDOS@0x0800 (дорожки 0-5), каталог @0x1800,
+                      блоки данных 1..28;
+      драйвер-банк 2: блоки данных 29..60; драйвер-банк 3: блоки 61..92;
+      драйвер-банк 4: свободный запас (нули).
+  * images/micro80_cpm_ram.img — RAM-образ 65536 Б: вектор JP DA00@0, CCP@C400,
+    BDOS@CC00, BIOS@DA00, TERM@F500, EK_ADR@F75A=E800, каталог @1800 (19 записей),
+    блоки данных 1..20 @2000, ALV@DC07 + DPB dks=123 @DB75. Грузится напрямую в регион
+    RAM профиля (плоская загрузка 8080-ci: PC=0 → JP DA00 → BOOT → CCP «A>»).
 
 Проверяется:
-  1. Профиль и образ: квазидиск содержит полный образ (вектор JP DA00, система размещена,
-     EK_ADR = E800, каталог из 13 программ); загрузчик в RAM; устройства зарегистрированы.
-  2. Загрузка: PC=0000 → загрузчик → RAM → «A>» в видеопамяти VT-52.
-  3. Сценарий от «A>»: DIR печатает каталог (имена программ в видеопамяти).
+  1. Профиль и образы: RAM-регион 0000-F7FF с RAM-образом (вектор JP DA00, система,
+     EK_ADR, ALV/DPB, каталог 19 программ); квазидиск (образ 256 КиБ в драйвер-банках
+     1-4: WBOOT/каталог/данные); устройства зарегистрированы; монитор ПЗУ цел.
+  2. Загрузка: PC=0000 → RAM-образ (JP DA00) → BIOS BOOT → «A>» в видеопамяти VT-52.
+  3. Сценарий от «A>»: DIR печатает каталог (имена 19 программ в видеопамяти).
 
 Запуск: python tests/test_cpm_full_image.py
 """
@@ -44,11 +52,12 @@ from i8080_emulator import I8080Emulator
 VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048   # видеопамять символов VT-52 (64×32)
 CHUNK = 20000
 BOOT_CAP = 600000      # предел шагов до приглашения «A>»
-DIR_CAP = 400000       # предел шагов на DIR (каталог из 13 программ)
+DIR_CAP = 400000       # предел шагов на DIR (каталог из 19 программ)
 
-# Ожидаемые программы полного образа поставки (имя без расширения, верхний регистр).
+# Ожидаемые программы полного образа поставки (19, конфигурация C1).
 EXPECTED = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP", "ED", "SUBMIT",
-            "LOAD", "ASM", "POWER", "SYSGEN", "BASIC"]
+            "LOAD", "ASM", "POWER", "SYSGEN", "BASIC",
+            "DDT", "M80", "L80", "LIB80", "F80", "FORLIB"]
 
 passed = 0
 failed = 0
@@ -57,10 +66,10 @@ failed = 0
 def check(name, actual, expected):
     global passed, failed
     if actual == expected:
-        print(f"  \u2705 {name}")
+        print(f"  ✅ {name}")
         passed += 1
     else:
-        print(f"  \u274c {name}: ожидалось {expected!r}, получено {actual!r}")
+        print(f"  ❌ {name}: ожидалось {expected!r}, получено {actual!r}")
         failed += 1
 
 
@@ -96,11 +105,7 @@ def run_until(bus, emu, done, cap):
 
 
 def type_key(kb, row, col, emu, press=150, release=250):
-    """Нажать клавишу (row,col), дать монитору отсканировать, отпустить.
-
-    Короткое удержание + выдержка без автоповтора: при слишком долгом удержании
-    первый символ команды дублируется (артефакт сканирования клавиатуры сразу после загрузки).
-    """
+    """Нажать клавишу (row,col), дать монитору отсканировать, отпустить."""
     kb.press_key(row, col)
     emu.run(press)
     kb.release_key(row, col)
@@ -120,7 +125,7 @@ def type_string(kb, s, emu):
 
 
 def catalog_names(qd, bank):
-    """Имена файлов из каталога квазидиска @1800 (записи по 32 Б: EX, FN[1:9], FT[9:12])."""
+    """Имена файлов из каталога квазидиска @1800 (записи по 32 Б)."""
     names = []
     for idx in range(64):
         rec = 0x1800 + idx * 32
@@ -135,7 +140,7 @@ def catalog_names(qd, bank):
 
 
 # =====================================================================
-section("1. Профиль micro80_cpm_full и полный образ на квазидиске")
+section("1. Профиль micro80_cpm_full: RAM-образ + образ квазидиска 256 КиБ")
 # =====================================================================
 system, emu = make_system()
 bus = system.bus
@@ -145,67 +150,80 @@ kb = system.devices["Keyboard"]
 ram = next(r for r in bus.memory_regions
            if getattr(r, "start", None) == 0x0000 and getattr(r, "end", None) == 0xF7FF)
 check("RAM-регион 0000-F7FF", (ram.start, ram.end), (0x0000, 0xF7FF))
-check("загрузчик в RAM @0000 (MVI A,FE; OUT 40)",
-      [bus.read(i) for i in range(4)], [0x3E, 0xFE, 0xD3, 0x40])
+# RAM-образ (отдельный артефакт) загружен напрямую в регион RAM (file= профиля).
+check("RAM-образ: вектор сброса @0000 = JP DA00 (C3 00 DA)",
+      [bus.read(i) for i in range(3)], [0xC3, 0x00, 0xDA])
+check("RAM-образ: CCP @C400 (JMP C727)", [bus.read(0xC400 + i) for i in range(3)],
+      [0xC3, 0x27, 0xC7])
+check("RAM-образ: BDOS @CC00 (6x00 + JMP CC11)",
+      [bus.read(0xCC00 + i) for i in range(8)], [0, 0, 0, 0, 0, 0, 0xC3, 0x11])
+check("RAM-образ: BIOS @DA00 (JP DA7E)", [bus.read(0xDA00 + i) for i in range(3)],
+      [0xC3, 0x7E, 0xDA])
+check("RAM-образ: TERM @F500 (JP F549)", [bus.read(0xF500 + i) for i in range(3)],
+      [0xC3, 0x49, 0xF5])
+check("RAM-образ: EK_ADR @F75A = E800 (позиция курсора VT52)",
+      [bus.read(0xF75A + i) for i in range(2)], [0x00, 0xE8])
+check("RAM-образ: ALV @DC07 != все 0xFF (корень краша ED устранён)",
+      any(bus.read(0xDC07 + i) != 0xFF for i in range(16)), True)
+check("RAM-образ: DPB dks=123 (dks-1=0x7A @DB75-76)",
+      [bus.read(0xDB75), bus.read(0xDB76)], [0x7A, 0x00])
+check("RAM-образ: каталог @1800 — первая запись CH.COM",
+      [bus.read(0x1800 + i) for i in range(9)], [0x00] + [ord(c) for c in "CH      "])
+# Устройства и монитор ПЗУ.
 check("квазидиск в профиле", "QuasiDisk" in system.devices, True)
 check("лента в профиле", "Tape" in system.devices, True)
 check("клавиатура в профиле", "Keyboard" in system.devices, True)
 check("монитор ПЗУ не тронут @F800 (C3 1B F8)",
       [bus.read(0xF800 + i) for i in range(3)], [0xC3, 0x1B, 0xF8])
-
-# Банк 0 — RAM-образ: вектор сброса + система + EK_ADR = E800.
-check("банк 0: вектор сброса @0000 = JP DA00 (C3 00 DA)",
-      [qd.read_bank(0, i) for i in range(3)], [0xC3, 0x00, 0xDA])
-check("банк 0: CCP @C400 размещён (не нули)", any(qd.read_bank(0, 0xC400 + i) for i in range(8)), True)
-check("банк 0: BDOS @CC00 размещён (не нули)", any(qd.read_bank(0, 0xCC00 + i) for i in range(8)), True)
-check("банк 0: BIOS @DA00 размещён (не нули)", any(qd.read_bank(0, 0xDA00 + i) for i in range(8)), True)
-check("банк 0: TERM @F500 размещён (не нули)", any(qd.read_bank(0, 0xF500 + i) for i in range(8)), True)
-# EK_ADR @F75A = E800 предзаполнен в образе (системная переменная позиции курсора
-# VT52-терминала; монитор ROM инициализирует её при первом выводе символа).
-check("банк 0: EK_ADR @F75A = E800 (позиция курсора VT52)",
-      [qd.read_bank(0, 0xF75A + i) for i in range(2)], [0x00, 0xE8])
-# Банк 1 — дисковый WBOOT-регион: CCP @0000, BDOS @0800 + каталог + данные.
-check("банк 1: WBOOT-регион CCP @0000 (JMP C727)",
+# Образ квазидиска (256 КиБ) в драйвер-банках 1-4.
+check(" квазидиск, драйвер-банк 1: WBOOT CCP @0x0000 (JMP C727)",
       [qd.read_bank(1, i) for i in range(3)], [0xC3, 0x27, 0xC7])
-check("банк 1: WBOOT-регион BDOS @0800 (не нули)", any(qd.read_bank(1, 0x0800 + i) for i in range(8)), True)
-check("банк 1: блоки данных @2000 не нули", any(qd.read_bank(1, 0x2000 + i) for i in range(64)), True)
-# Банки 2-4 — данные блоков 29-42, банки 5-7 — резерв (нули).
-check("банк 2: блоки данных @2000 не нули", any(qd.read_bank(2, 0x2000 + i) for i in range(64)), True)
-check("банки 3-7: резерв (нули)",
-      all(qd.read_bank(b, a) == 0 for b in (3, 4, 5, 6, 7)
-          for a in (0x0000, 0x2000, 0xF75A)), True)
-
-# Каталог банка 0: все 13 ожидаемых программ присутствуют.
-names0 = catalog_names(qd, 0)
-missing = [p for p in EXPECTED if not any(n.startswith(p + '.') for n in names0)]
-check("каталог банка 0 содержит все 13 программ поставки", missing, [])
-check("каталог банка 1 содержит все 13 программ поставки",
+check("квазидиск, драйвер-банк 1: WBOOT BDOS @0x0800 (не нули)",
+      any(qd.read_bank(1, 0x0800 + i) for i in range(8)), True)
+check("квазидиск, драйвер-банк 1: каталог @1800 содержит все 19 программ",
       [p for p in EXPECTED if not any(n.startswith(p + '.') for n in catalog_names(qd, 1))], [])
+check("квазидиск, драйвер-банк 1: блоки данных @2000 не нули",
+      any(qd.read_bank(1, 0x2000 + i) for i in range(64)), True)
+check("квазидиск, драйвер-банк 2: блоки данных @0000 не нули",
+      any(qd.read_bank(2, 0x0000 + i) for i in range(64)), True)
+check("квазидиск, драйвер-банк 3: блоки данных @0000 не нули",
+      any(qd.read_bank(3, 0x0000 + i) for i in range(64)), True)
+check("квазидиск, драйвер-банк 4: свободный запас (нули)",
+      all(qd.read_bank(4, a) == 0 for a in (0x0000, 0x2000, 0xF800)), True)
+check("квазидиск: каталог драйвер-банка 1 == каталог RAM-образа",
+      bytes(qd.read_bank(1, 0x1800 + i) for i in range(2048)) ==
+      bytes(bus.read(0x1800 + i) for i in range(2048)), True)
 
 # =====================================================================
-section("2. Загрузка полного образа CP/M до приглашения A> (видео VT-52)")
+section("2. Загрузка RAM-образа CP/M до приглашения A> (видео VT-52)")
 # =====================================================================
-emu.set_pc(0x0000)  # штатный вектор сброса: загрузчик в RAM
+emu.set_pc(0x0000)  # RAM-образ @0000: вектор JP DA00 → BIOS BOOT
 vid, steps = run_until(bus, emu, lambda v: b"A>" in v, BOOT_CAP)
 check("загрузка достигла приглашения A> в видеопамяти", b"A>" in vid, True)
 check("загрузка в пределах шагов", steps < BOOT_CAP, True)
 print(f"     [boot: шагов={steps}]")
-check("после загрузки RAM C400 = копия CCP (не нули)", any(bus.read(0xC400 + i) for i in range(8)), True)
-check("после загрузки RAM DA00 = копия BIOS (не нули)", any(bus.read(0xDA00 + i) for i in range(8)), True)
-check("банк 0 квазидиска не изменён загрузчиком (C400 не нули)",
-      any(qd.read_bank(0, 0xC400 + i) for i in range(8)), True)
+check("после загрузки RAM C400 = CCP (C3 27 C7)",
+      [bus.read(0xC400 + i) for i in range(3)], [0xC3, 0x27, 0xC7])
+check("после загрузки RAM DA00 = BIOS (C3 7E DA)",
+      [bus.read(0xDA00 + i) for i in range(3)], [0xC3, 0x7E, 0xDA])
+check("после загрузки RAM F500 = TERM (C3 49 F5)",
+      [bus.read(0xF500 + i) for i in range(3)], [0xC3, 0x49, 0xF5])
+check("образ квазидиска не изменён загрузкой (драйвер-банк 1 WBOOT CCP @0)",
+      [qd.read_bank(1, i) for i in range(3)], [0xC3, 0x27, 0xC7])
 
 # =====================================================================
-section("3. Сценарий от A>: DIR печатает каталог полного образа")
+section("3. Сценарий от A>: DIR печатает каталог полного образа (19 программ)")
 # =====================================================================
-# Выдержка после загрузки: стабилизация сканирования клавиатуры перед вводом команды.
-emu.run(5000)
+emu.run(5000)  # стабилизация сканирования клавиатуры перед вводом команды
 type_string(kb, "DIR", emu)
 type_key(kb, 7, 4, emu)  # Enter (CR в раскладке Micro-80 = (7,4))
-vid, steps = run_until(bus, emu, lambda v: b"STAT" in v and b"PWRETOOL" in v, DIR_CAP)
-check("DIR напечатал каталог: STAT и PWRETOOL в видеопамяти",
-      (b"STAT" in vid, b"PWRETOOL" in vid), (True, True))
-print(f"     [DIR: шагов={steps}]")
+vid, steps = run_until(bus, emu, lambda v: b"FORLIB" in v, DIR_CAP)  # ждём последнюю программу каталога
+dir_names = [nm for nm in EXPECTED if nm.encode() in vid]
+check("DIR напечатал каталог: не менее 10 из 19 имён", len(dir_names) >= 10, True)
+print(f"     [DIR: шагов={steps}; имён={len(dir_names)}: {dir_names}]")
+check("DIR: базовые и C1-имена на экране (CH, STAT, PIP, ED, BASIC, DDT, M80, FORLIB)",
+      all(nm.encode() in vid for nm in ("CH", "STAT", "PIP", "ED", "BASIC", "DDT", "M80", "FORLIB")),
+      True)
 
 # =====================================================================
 print("\n" + "=" * 60)

@@ -15,7 +15,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/ — cpm_paths
 from cpm_paths import resolve_root
-ROOT = resolve_root(); REF = ROOT/'_ref_micro80'/'github'; CI = ROOT/'8080-5-CI-App'
+ROOT = resolve_root(); REF = ROOT/'_ref_micro80'/'github'; CI = ROOT
 OUT = ROOT/'artifacts'/'coordinator'/'CPM_QUASIDISK_PACKED'; OUT.mkdir(parents=True, exist_ok=True)
 CAT = 0x1800; DATA0 = 0x2000; BLK = 2048; CCP = 0xC400
 
@@ -123,6 +123,9 @@ chk("пустые слоты каталога = 0xE5 (маркер конца д
     all(img[CAT + i*32] == 0xE5 for i in range(cat_slot, 64)),
     f"слоты {cat_slot}..63 = 0xE5, хвосты обнулены")
 
+# Записываем образ ПЕРЕД headless-тестом, чтобы тест грузил новый образ.
+ip = OUT/'cpm_packed.img'; ip.write_bytes(bytes(img))
+
 # Функциональный тест (headless boot)
 try:
     sys.path.insert(0, str(CI))
@@ -132,9 +135,15 @@ try:
     if not (ROOT/'roms'/'micro80_font.rom').exists(): (ROOT/'roms'/'micro80_font.rom').write_bytes(bytes([0x55])*1024)
     if not (ROOT/'layouts'/'micro80.json').exists():
         (ROOT/'layouts').mkdir(exist_ok=True); (ROOT/'layouts'/'micro80.json').write_text(json.dumps({"default":"ascii"}), encoding='utf-8')
-    toml = (ROOT/'profiles'/'micro80_cpm.toml').read_text(encoding='utf-8')
-    toml = toml.replace("images/micro80_cpm.img", "artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img")
-    host.system.load_from_toml_string(toml, name="micro80_packed")
+    import tomllib
+    from modules.config import system_profiles
+    toml_text = (ROOT/'profiles'/'micro80_cpm_full.toml').read_text(encoding='utf-8')
+    toml_text = toml_text.replace("images/micro80_cpm_ram.img", "artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img")
+    config = tomllib.loads(toml_text)["profiles"]["micro80_cpm_full"]
+    system_profiles._external_profiles["micro80_packed"] = {
+        "name": "micro80_packed", "description": "компактная упаковка 64 КиБ",
+        "config": config, "filepath": ""}
+    host.load_profile("micro80_packed")
     emu = host.emulator
     if hasattr(emu,"reset"): emu.reset()
     for _ in range(300000): emu.step()
@@ -142,7 +151,6 @@ try:
 except Exception as e:
     chk("headless boot", False, f"{type(e).__name__}: {e}")
 
-ip = OUT/'cpm_packed.img'; ip.write_bytes(bytes(img))
 sha = hashlib.sha256(bytes(img)).hexdigest()
 passed = sum(1 for t in tests if t['pass']); total = len(tests)
 report = {"image":str(ip),"sha256":sha,"size":len(img),

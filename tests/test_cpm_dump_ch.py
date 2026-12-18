@@ -106,19 +106,22 @@ def type_string(kb, s, emu, settle=SETTLE):
 
 
 # Ожидаемый каталог каждого образа (имена без .COM)
-# Единый полный образ CP/M (c:\AI\CP_M @25c98f1): micro80_cpm_full.img — полная
-# поставка из 13 программ (512 КиБ, 8 банков × 64 КиБ, EK_ADR=E800). Первоначальная
-# компактная версия (4 программы) удалена при консолидации: в ней найдены ошибки и
-# ограничения, в полной они устранены.
+# Полный образ CP/M (схема 2026-12-18): images/micro80_cpm_full.img — образ квазидиска
+# РОВНО 256 КиБ (4 файла-банка × 64 КиБ, дорожки 0-255) + отдельный RAM-образ
+# images/micro80_cpm_ram.img (64 КиБ); поставка из 19 программ (конфигурация C1,
+# геометрия dks=123, ofs=6, bls=2048; EK_ADR=E800 предзаполнен в RAM-образе).
 FULL_SET = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP",
-            "ED", "SUBMIT", "LOAD", "ASM", "POWER", "SYSGEN", "BASIC"]
+            "ED", "SUBMIT", "LOAD", "ASM", "POWER", "SYSGEN", "BASIC",
+            "DDT", "M80", "L80", "LIB80", "F80", "FORLIB"]
 EXPECTED = {
     "micro80_cpm_full": FULL_SET,
 }
 
-# Блок DUMP.COM в образе (банк 0): DUMP — слот 1 каталога, первый блок карты = 2.
-# Адрес данных: 0x1800 + 2*2048 = 0x2800 (блок n → 0x1800+n*2048).
+# Блок DUMP.COM в образе квазидиска: DUMP — слот 1 каталога, первый блок карты = 2.
+# Геометрия C1: блок N → дорожка t=6+2N; файл-банк = floor(t/64); загрузчик раскладывает
+# файл-банк 0 в драйвер-банк 1 квазидиска. Блок 2 → t=10 → офсет (10 mod 64)×0x400 = 0x2800.
 DUMP_DATA_ADDR = 0x2800
+DUMP_BANK = 1          # драйвер-банк квазидиска (файл-банк 0 → драйвер-банк 1)
 
 for profile, expected_names in EXPECTED.items():
     section(f"Профиль {profile}: sign-on → DIR → DUMP CH.COM")
@@ -127,7 +130,7 @@ for profile, expected_names in EXPECTED.items():
     kb = system.devices["Keyboard"]
 
     # 1. Sign-on до приглашения A>
-    emu.set_pc(0x0000)  # штатный вектор сброса: загрузчик в RAM
+    emu.set_pc(0x0000)  # штатный вектор сброса: RAM-образ @0000 (JP DA00)
     vid, steps = run_until(bus, emu, lambda v: b"A>" in v, BOOT_CAP)
     check(f"[{profile}] sign-on достиг приглашения A>", b"A>" in vid, True)
     check(f"[{profile}] sign-on в пределах шагов", steps < BOOT_CAP, True)
@@ -165,7 +168,7 @@ for profile, expected_names in EXPECTED.items():
     qd = system.devices["QuasiDisk"]
     tpa = bytes(bus.read((0x0100 + i) & 0xFFFF) for i in range(16))
     # TPA должен совпадать с DUMP.COM из образа (блок 1 данных = 0x2800)
-    dump_blk = bytes(qd.read_bank(0, DUMP_DATA_ADDR + i) for i in range(16))
+    dump_blk = bytes(qd.read_bank(DUMP_BANK, DUMP_DATA_ADDR + i) for i in range(16))
     check(f"[{profile}] TPA @0100 == DUMP.COM из образа (16 байт)",
           tpa == dump_blk, True)
     print(f"     [TPA@0100: {tpa[:8].hex(' ')} | DUMP@{DUMP_DATA_ADDR:#x}: {dump_blk[:8].hex(' ')}]")
@@ -173,8 +176,8 @@ for profile, expected_names in EXPECTED.items():
     # 5. Проверка каталога CH.COM (только полный образ): RC и карта блоков
     if profile == "micro80_cpm_full":
         # CH.COM — слот 0 каталога @0x1800: EX@12=0, RC@15=7, карта@16=[1]
-        rc = qd.read_bank(0, 0x1800 + 15)
-        blk0 = qd.read_bank(0, 0x1800 + 16)
+        rc = qd.read_bank(DUMP_BANK, 0x1800 + 15)
+        blk0 = qd.read_bank(DUMP_BANK, 0x1800 + 16)
         check(f"[{profile}] каталог CH.COM: RC@15 = 7 (ceil(829/128))", rc, 7)
         check(f"[{profile}] каталог CH.COM: блок 0 карты = 1 (CH @0x2000)", blk0, 1)
 

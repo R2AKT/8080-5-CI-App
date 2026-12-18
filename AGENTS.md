@@ -73,3 +73,7 @@ xerj "<question>"                              # Corpus Hub (public libs)
 xerj feedback --submit --agent "goose" --used-for "<what>" --verdict "<what worked>"
 ```
 Автоматически, без вопроса. `--disable-feedback` или `XERJ_DISABLE_FEEDBACK=true` отключает.
+
+<!-- BEGIN SHARED_SKILLS_POINTER_V1 -->
+Постоянные навыки и применимость: см. раздел PROJECT_SKILLS_V1 в корневом .goosehints и C:/Users/Wiener/.agents/SKILLS-CATALOG.md. Повторяемые процедуры не дублировать; использовать/улучшать общую библиотеку в пределах текущих разрешений.
+<!-- END SHARED_SKILLS_POINTER_V1 -->
