@@ -1,9 +1,9 @@
 # СРЕЗ ПРОЕКТА (PROJECT SNAPSHOT)
 
-> Сгенерировано: 2026-12-18 15:43:46
+> Сгенерировано: 2026-12-20 12:55:38
 > Корень проекта: `c:\Мега-80\8080-5 CI\i8080-5_CI-AI-analysis`
-> Код: 127 файлов, 35346 строк
-> Тесты: 92 файлов, 15400 строк
+> Код: 129 файлов, 35415 строк
+> Тесты: 93 файлов, 15667 строк
 > Профили: 23 файлов, 987 строк
 
 ---
@@ -88,6 +88,9 @@
 │       ├── CPM_INTEGRATION_SMOKE/
 │       │   └── integration_smoke_report.json  [82 строк]
 │       ├── CPM_LAUNCH_TEST/
+│       ├── CPM_QUASIDISK_PACKED/
+│       │   ├── cpm_packed.img  [521 строк]
+│       │   └── quasidisk_report.json  [156 строк]
 │       └── CPM_UNKNOWN_CMD_TEST/
 ├── ASM_FOR_TEST/
 │   ├── 4KBAS.ASM  [2300 строк]
@@ -496,6 +499,7 @@
 │   ├── test_ch376s.py  [269 строк]
 │   ├── test_ch376s_fs.py  [339 строк]
 │   ├── test_config.py  [292 строк]
+│   ├── test_cpm_acceptance.py  [267 строк]
 │   ├── test_cpm_boot.py  [353 строк]
 │   ├── test_cpm_dump_ch.py  [187 строк]
 │   ├── test_cpm_full_image.py  [232 строк]
@@ -552,7 +556,7 @@
 │   ├── apply_cpm_update.py  [75 строк]
 │   ├── build_boot_image.py  [107 строк]
 │   ├── build_full_image.py  [437 строк]
-│   ├── build_quasidisk.py  [156 строк]
+│   ├── build_quasidisk.py  [164 строк]
 │   ├── cpm_full_image_test.py  [238 строк]
 │   ├── cpm_launch_test.py  [198 строк]
 │   ├── cpm_paths.py  [101 строк]
@@ -572,7 +576,7 @@
 │   ├── rebuild_bins_from_intel.py  [163 строк]
 │   ├── sync_micro80_cpm.py  [133 строк]
 │   ├── update_ref_manifest.py  [60 строк]
-│   ├── verify_audit_chain.py  [173 строк]
+│   ├── verify_audit_chain.py  [181 строк]
 │   ├── verify_intel_conversion.py  [548 строк]
 │   ├── verify_third_party_image.py  [113 строк]
 │   └── verify_third_party_unknown_cmd_fix.py  [61 строк]
@@ -599,17 +603,16 @@
 ├── 8080-5 CI_app_Micro-80.png  [530 строк]
 ├── 8080-5 CI_app_Specialist.png  [305 строк]
 ├── 8080-5 CI_app_trace.png  [331 строк]
-├── _cpm256_probe_tmp.py  [312 строк]
-├── _t_boot.txt  [89 строк]
-├── _t_bootimg.txt  [10 строк]
-├── _t_dump.txt  [21 строк]
-├── _t_full.txt  [48 строк]
-├── _t_gate.txt  [59 строк]
-├── _t_int.txt  [28 строк]
-├── _t_qd.txt  [108 строк]
-├── _t_smoke.txt  [19 строк]
+├── _cpm_acc_docs_tmp.py  [146 строк]
+├── _cpm_b3457_diag_tmp.py  [112 строк]
+├── _cpm_b3457_probe_tmp.py  [106 строк]
+├── _t_acc.txt  [36 строк]
+├── _t_diag.txt  [63 строк]
+├── _t_gate.txt  [60 строк]
+├── _t_probe.txt  [61 строк]
 ├── _t_snap.txt  []
-├── _t_unk.txt  [17 строк]
+├── _x1.txt  [95 строк]
+├── _x2.txt  [76 строк]
 ├── _xerj_node.log  [1132 строк]
 ├── Addendum.txt  [81 строк]
 ├── AGENTS.md  [79 строк]
@@ -625,11 +628,11 @@
 ├── audit_cycle3.py  [206 строк]
 ├── audit_cycle4.py  [153 строк]
 ├── build_linux.sh  [42 строк]
-├── CHANGES.md  [3230 строк]
+├── CHANGES.md  [3250 строк]
 ├── claude_desktop_config.json  [7 строк]
 ├── clean_pycache.py  [87 строк]
 ├── config.json  [10 строк]
-├── CPM_REVIEW_CHECKLIST.md  [170 строк]
+├── CPM_REVIEW_CHECKLIST.md  [199 строк]
 ├── DOCS_AUDIT_REPORT.md  [41 строк]
 ├── Doxyfile  [2970 строк]
 ├── FINAL_OUTPUT.json  [3 строк]
@@ -650,16 +653,16 @@
 ├── mcp_server.py  [1213 строк]
 ├── md2html.py  [372 строк]
 ├── micro-80_bp_preset.json  [77 строк]
-├── NOTES.md  [576 строк]
+├── NOTES.md  [597 строк]
 ├── OPCODE_REFERENCE.md  [781 строк]
-├── PROJECT_SNAPSHOT.md  [61691 строк]
+├── PROJECT_SNAPSHOT.md  [61395 строк]
 ├── pyproject.toml  [61 строк]
 ├── README.md  [408 строк]
 ├── RELEASE_AUDIT_REPORT.md  [78 строк]
 ├── RELEASE_AUDIT_TASKS.md  [80 строк]
 ├── RELEASE_REMEDIATION_TASKS.md  [9 строк]
 ├── requirements.txt  [22 строк]
-├── run_tests.py  [119 строк]
+├── run_tests.py  [120 строк]
 ├── SCRIPTS_GUIDE.md  [551 строк]
 ├── USER_GUIDE.html  [1475 строк]
 ├── USER_GUIDE.md  [1453 строк]
@@ -670,9 +673,9 @@
 
 ■ РАЗДЕЛ 2: ОПИСАНИЕ МОДУЛЕЙ
 
-### `_cpm256_probe_tmp.py` (312 строк)
+### `_cpm_acc_docs_tmp.py` (146 строк)
 
-> Patch docs under the new 256 KiB quasi-disk + separate RAM image scheme (CRLF-safe, idempotent).
+> Patch docs for the B3/B4/B5/B7 acceptance round (CRLF-safe, idempotent).
 
 **Импорты (2):**
 - `io`
@@ -682,9 +685,49 @@
 - `read(rel)`
 - `write(rel, text, crlf)`
 - `patch(rel, pairs)`
-- `append(rel, block)`
+- `append(rel, block, marker)`
 
-**Константы:** ROOT, NOTES_ROW_OLD, NOTES_ROW_NEW, NOTES_S15, CHANGES_NEW, CHECKLIST_NEW, QUASIDISK_NEW
+**Константы:** ROOT, CHECKLIST_ROUND, CHANGES_ENTRY, NOTES_S16
+
+---
+
+### `_cpm_b3457_diag_tmp.py` (112 строк)
+
+> Diagnose: boot -> FOOBAR -> DIR -> DUMP CH.COM; print screens at each phase.
+
+**Импорты (4):**
+- `os`
+- `sys`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+
+**Функции (5):**
+- `video_lines(bus)`
+- `show(tag, bus, limit)`
+- `run_until(bus, emu, done, cap, chunk)`
+- `type_key(kb, row, col, emu, press, release)`
+- `type_string(kb, s, emu, settle)`
+
+**Константы:** FULL_SET
+
+---
+
+### `_cpm_b3457_probe_tmp.py` (106 строк)
+
+> Probe: capture screen formats for DUMP CH.COM / STAT / DUMP PIP.COM (B3/B5 acceptance design).
+
+**Импорты (4):**
+- `os`
+- `sys`
+- `from modules.system import ComputerSystem`
+- `from i8080_emulator import I8080Emulator`
+
+**Функции (3):**
+- `video_lines(bus)`
+- `type_key(kb, row, col, emu, press, release)`
+- `type_string(kb, s, emu, settle)`
+
+**Константы:** CHUNK
 
 ---
 
@@ -920,7 +963,7 @@
 
 ---
 
-### `run_tests.py` (119 строк)
+### `run_tests.py` (120 строк)
 
 > Run all unit tests as scripts and collect results.
 
@@ -2392,7 +2435,7 @@
 
 ---
 
-### `tools/build_quasidisk.py` (156 строк)
+### `tools/build_quasidisk.py` (164 строк)
 
 > build_quasidisk.py — чистая пересборка 64КБ образа квазидиска (без дублей блоков).
 
@@ -2623,7 +2666,7 @@
 
 ---
 
-### `tools/verify_audit_chain.py` (173 строк)
+### `tools/verify_audit_chain.py` (181 строк)
 
 > verify_audit_chain.py — цепочная верификация «исходник→бинарник→сборка→образ»
 
@@ -2887,13 +2930,14 @@
 
 ■ РАЗДЕЛ 3: ПОЛНЫЙ КОД КЛЮЧЕВЫХ ФАЙЛОВ
 
-### `_cpm256_probe_tmp.py` (312 строк)
+### `_cpm_acc_docs_tmp.py` (146 строк)
 
-<!-- FILE: _cpm256_probe_tmp.py -->
+<!-- FILE: _cpm_acc_docs_tmp.py -->
 ```python
 # -*- coding: utf-8 -*-
-"""Patch docs under the new 256 KiB quasi-disk + separate RAM image scheme (CRLF-safe, idempotent)."""
-import io, os
+"""Patch docs for the B3/B4/B5/B7 acceptance round (CRLF-safe, idempotent)."""
+import io
+import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -2923,9 +2967,9 @@ def patch(rel, pairs):
     print(f"OK {rel} ({len(pairs)} patches, CRLF={crlf})")
 
 
-def append(rel, block):
+def append(rel, block, marker):
     text, crlf = read(rel)
-    if block.strip().splitlines()[0] in text:
+    if marker in text:
         print(f"SKIP {rel} (already appended)")
         return
     if not text.endswith("\n"):
@@ -2934,277 +2978,342 @@ def append(rel, block):
     print(f"OK {rel} (appended {len(block)} chars)")
 
 
-# ============ NOTES.md ============
-NOTES_ROW_OLD = "| **Загрузка CP/M** | ✅ **PASS** | `tests/test_cpm_boot.py` — 54/54: **образ CP/M собран из компонентов GitHub (bin/ccp,bdos,bios,term + com/)** и лежит в банках 0 и 1 квазидиска; 32-байтовый загрузчик в RAM (0000) копирует банк 0 в основную карту через стековые циклы → «A>» (консоль VT-52, term.bin @F500 через монитор ПЗУ); сценарий DIR (каталог одной строкой) + DUMP CH.COM (hex-дамп запатченного СТАНД, возврат к «A>»); ввод с клавиатуры обрабатывается CCP; CCP/BDOS **не** подменялись |"
-NOTES_ROW_NEW = "| **Загрузка CP/M** | ✅ **PASS** | `tests/test_cpm_boot.py` — 65/65 (схема 2026-12-18): RAM-образ грузится напрямую в регион RAM профиля (file=) → «A>»; образ квазидиска 256 КиБ разложен в драйвер-банках 1–4 (SETTRK: FD/FB/F7/EF); сценарий DIR (каталог 19 программ) + DUMP CH.COM (hex-дамп, возврат к «A>»); bus.reset() восстанавливает RAM-образ; CCP/BDOS **не** подменялись |"
+# ============ CPM_REVIEW_CHECKLIST.md ============
+patch("CPM_REVIEW_CHECKLIST.md", [
+    ("## B. Проверка образа (единственная полная версия — 13 программ)",
+     "## B. Проверка образа (единственная полная версия — 19 программ, конфигурация C1)"),
+    ("""- [ ] B3. Клавиатурный `DUMP CH.COM` — hex-дамп совпадает с байтами файла ch.com
+      в образе (независимая сверка «образ vs дамп»).""",
+     """- [x] B3. Клавиатурный `DUMP CH.COM` — hex-дамп совпадает с байтами файла ch.com
+      в образе (независимая сверка «образ vs дамп»). ✅ 2026-12-20:
+      tests/test_cpm_acceptance.py — строки дампа на экране парсятся и сверяются
+      с байтами CH.COM в образе (драйвер-банк 1 @0x2000) и с исходным файлом
+      _ref_micro80/github/com/CH.COM."""),
+    ("""- [ ] B4. Неизвестная команда `FOOBAR?` -> новый промпт `A>` -> `DIR` работает.""",
+     """- [x] B4. Неизвестная команда `FOOBAR?` -> новый промпт `A>` -> `DIR` работает.
+      ✅ 2026-12-20: tests/test_cpm_acceptance.py (+ test_cpm_unknown_cmd.py) —
+      FOOBAR → «FOOBAR?» → A> → DIR печатает каталог (19 имён C1)."""),
+    ("""- [ ] B5. Full: чтение файла через границу блока 2048 Б (файл пересекает два блока)
+      и `STAT` («A: R/W, SPACE: 468k»).""",
+     """- [x] B5. Full: чтение файла через границу блока 2048 Б (файл пересекает два блока)
+      и `STAT` («A: R/W, SPACE: 60k» — фактический вывод для геометрии C1; DPB хранит
+      dks-1 = 122, 30 свободных блоков × 2 КиБ). ✅ 2026-12-20: tests/test_cpm_acceptance.py —
+      DUMP PIP.COM (7424 Б, блоки 8-11): строки 07F0/0800 непрерывны и == байтам образа
+      на границе блоков 8/9; STAT печатает «A: R/W, SPACE: 60k»."""),
+    ("""- [ ] B7. CCP@C400, BDOS@CC00, BIOS@DA00 — адреса ядра не смещены (карта образа).""",
+     """- [x] B7. CCP@C400, BDOS@CC00, BIOS@DA00 — адреса ядра не смещены (карта образа).
+      ✅ 2026-12-20: tests/test_cpm_acceptance.py — статическая карта до запуска
+      (вектор JP DA00@0, CCP@C400=C3 27 C7, BDOS@CC00, BIOS@DA00=C3 7E DA, TERM@F500,
+      монитор@F800; WBOOT CCP@0 + BDOS@0x800 в драйвер-банке 1 квазидиска) и после
+      запуска: GOCPM ставит warm-boot вектор JP DA03@0."""),
+])
 
-NOTES_S15 = """
-## 15. Квазидиск ровно 256 КиБ (4×64 КиБ) + отдельный RAM-образ 64 КиБ — конфигурация C1 (19 программ)
-
-Задача (2026-12-18): привести образ квазидиска Микро-80 CP/M к требованиям — образ
-квазидиска **РОВНО 262144 Б (4 банка × 64 КиБ), БЕЗ банка RAM-образа системы внутри**;
-RAM-образ базовой CP/M — **отдельный артефакт** (65536 Б). Рабочий каталог — этот проект
-(i8080-5 CI, ветка master); из c:\\AI\\CP_M взяты только рабочие образы/контент (ветка C1:
-DDT/M80/L80/LIB80/F80/FORLIB), CP_M не изменялся.
-
-**Два артефакта:**
-- `images/micro80_cpm_full.img` — образ квазидиска, 262144 Б (4 файла-банка × 64 КиБ,
-  дорожки 0–255, геометрия C1: dks=123, ofs=6, bls=2048). Файл-банк k = дорожки
-  64k..64k+63: банк 0 — WBOOT CCP@0x0000 + BDOS@0x0800 (дорожки 0–5), каталог @0x1800
-  (дорожки 6–7), данные блоков 1..28; банк 1 — данные 29..60; банк 2 — данные 61..92;
-  банк 3 — свободный запас (нули). 92 блока данных = 184 КиБ ≤ 246 КиБ (dks=123).
-  sha256 `496e7d2bdef3f18b…`; байт-воспроизводимо `tools/build_full_image.py` (19/19 PASS).
-- `images/micro80_cpm_ram.img` — RAM-образ базовой CP/M, 65536 Б: вектор JP DA00@0,
-  CCP@C400, BDOS@CC00, BIOS@DA00, TERM@F500, EK_ADR@F75A=E800, каталог @1800 (19 записей
-  + 45×0xE5), данные блоков 1..20 @2000, ALV@DC07 (по блокам каталога — фикс краша ED)
-  и DPB dks=123 @DB75. sha256 `98e163d4dd9956a2…`. Грузится напрямую в регион RAM
-  профиля (file= / плоская загрузка PC=0); банк RAM-образа внутри квазидиска НЕ создан.
-
-**Цепочка загрузки:** монитор ПЗУ (F800-FFFF; о квазидиске не знает — работает только
-через PPI) → RAM-образ базовой CP/M грузится напрямую в регион RAM 0000-F7FF (профиль
-`micro80_cpm_full.toml`: RAM-регион file=images/micro80_cpm_ram.img; плоская загрузка
-8080-ci: первые 0xF800 байт в RAM, PC=0) → вектор JP DA00 → BIOS BOOT (sign-on
-«*MikrO/80* CP/M 2.2») → SETUP → CCP «A>» → дальше квазидиском управляет сам BIOS
-(SETTRK/READ/WRITE: DSKN → OUT 40h, ENDI0 → 0FFh). Старый 32-байтовый загрузчик
-`images/micro80_cpm_boot0.bin` в новой схеме НЕ используется (legacy-артефакт).
-
-**Маппинг банков (ключевое решение):** штатный BIOS SETTRK мапит дорожку t в маску
-RLC^(1+floor(t/64)) от 0FE: дорожки 0–63→FD (драйвер-банк 1), 64–127→FB (банк 2),
-128–191→F7 (банк 3), 192–255→EF (банк 4); драйвер-банк 0 / маска FE при 256 КиБ не
-используется. Поэтому `quasi_disk.load_image_file()` изменён: файл-банк i → драйвер-банк
-(i+1) % num_banks. Это правка прелоад-хелпера (наш код), а не ядра аппаратной модели
-драйвера (8 банков × 64 КиБ, порт 40h, _bank_for_mask, стек-маршрутизация — не тронуты);
-штатный BIOS/драйвер квазидиска не изменялись.
-
-**Профиль** `profiles/micro80_cpm_full.toml`: RAM-регион 0000-F7FF file=
-images/micro80_cpm_ram.img; quasi_disk (порт 40h) file=images/micro80_cpm_full.img;
-проза под новую схему (два артефакта, раскладка банков, цепочка загрузки, 19 программ).
-
-**Каталог (19 программ, конфигурация C1):** 13 базовых (CH/DUMP/ROMDISK/PWRETOOL/STAT/
-PIP/ED/SUBMIT/LOAD/ASM/POWER/SYSGEN/BASIC) + DDT/M80/L80/LIB80/F80/FORLIB. Пакующая
-аллокация от блока 1: CH[1], DUMP[2], ROMDISK[3], PWRETOOL[4], STAT[5-7], PIP[8-11],
-ED[12-15], SUBMIT[16], LOAD[17], ASM[18-21], POWER[22-29], SYSGEN[30], BASIC[31-42],
-DDT[43-45], M80[46-55], L80[56-61], LIB80[62-64], F80[65-78], FORLIB[79-92]. Блок N →
-дорожка 6+2N; максимальная дорожка 190 < 256. Первый свободный слот каталога — 19
-(@0x1A60 = 0xE5). Источники компонентов: _ref_micro80/github (prokushev/micro-80-cpm
-rev 58eef422 + C1-бинарники cpm.z80.de / deramp.com).
-
-**Тесты и инструменты:** test_cpm_full_image 30/30 (RAM-образ через шину + квазидиск
-драйвер-банки 1–4; boot → «A>»; DIR — все 19 имён); test_cpm_boot 65/65 (каталог 19
-программ, свободный слот @1A60, драйвер-банки, DUMP CH.COM «0000 C3 27 02», bus.reset());
-test_cpm_dump_ch 9/9 (FULL_SET 19 имён, блок DUMP в драйвер-банке 1); test_cpm_interactive
-8/8; test_cpm_unknown_cmd 6/6; test_quasi_disk 84/84. Инструменты: build_full_image 19/19
-PASS (+ запись manifest); integration_smoke_test 14/14 PASS; build_boot_image 6/6 PASS
-(перегенерирован boot-only вариант `images/micro80_cpm_boot.img`, sha `f081a2e8…`).
-Полный шлюз run_tests.py: **48/48 файлов, 1395 проверок, 0 провалов**.
-
-**Релиз (решение 2026-12-18):** в этом проекте нет Release//корневого manifest.json —
-«релиз» = синхронизация `images/micro80_cpm_full.manifest.json` (перегенерируется сборщиком:
-два артефакта, 4 банка, геометрия C1, 19 программ) + документация; образы потребляются
-профилями/тестами напрямую из images/. Адаптация make_release.py из CP_M — возможный
-следующий шаг (открытый пункт A3/A4 чек-листа).
+CHECKLIST_ROUND = """
+### Приёмка B3/B4/B5/B7 — 2026-12-20 (tests/test_cpm_acceptance.py)
+- Добавлен приёмочный тест `tests/test_cpm_acceptance.py` (22 проверки, одна headless-сессия,
+  QT offscreen + реальный Keyboard8x8, профиль micro80_cpm_full): **B7** — статическая карта
+  ядра до запуска (вектор JP DA00@0, CCP@C400, BDOS@CC00, BIOS@DA00, TERM@F500, монитор@F800;
+  WBOOT CCP@0 + BDOS@0x800 в драйвер-банке 1 квазидиска) и после запуска (GOCPM ставит
+  warm-boot вектор JP DA03@0 → DA36 WBOOT); **B4** — FOOBAR → «FOOBAR?» → A> → DIR (19 имён);
+  **B3** — DUMP CH.COM: строки дампа на экране == байтам CH.COM в образе (независимая сверка
+  «образ vs дамп») и == исходному файлу; **B5** — DUMP PIP.COM: чтение через границу блока
+  2048 Б (строки 07F0/0800 непрерывны, == байтам образа на границе блоков 8/9) + STAT
+  «A: R/W, SPACE: 60k».
+- Формат дампа (подтверждён диагностикой): строки «ADDR XX XX ...» — адрес = смещение файла,
+  16 байт на строку; каталог DIR печатается как «A: ИМЯ COM : ...» с выравниванием.
+- Полный шлюз: **49/49 файлов, 1417 проверок, 0 провалов** (до раунда 48/48, 1395).
+- Пункты B3/B4/B5/B7 закрыты; B1/B2/B6 покрыты существующими тестами (test_cpm_boot,
+  test_cpm_full_image, test_cpm_dump_ch) — ручная приёмка в IDE (по-прежнему открыта:
+  сценарии автоматизированы headless-эквивалентно, IDE-сессия вручную не выполнялась).
 """
-
-patch("NOTES.md", [(NOTES_ROW_OLD, NOTES_ROW_NEW)])
-append("NOTES.md", NOTES_S15)
+append("CPM_REVIEW_CHECKLIST.md", CHECKLIST_ROUND,
+       "### Приёмка B3/B4/B5/B7 — 2026-12-20")
 
 # ============ CHANGES.md ============
-CHANGES_NEW = """## Unreleased (2026-12-18) — CP/M: квазидиск ровно 256 КиБ (4×64 КиБ) + отдельный RAM-образ 64 КиБ
+CHANGES_ENTRY = """## Unreleased (2026-12-20) — CP/M: приёмка B3/B4/B5/B7 (tests/test_cpm_acceptance.py)
 
-Схема 2026-12-18: образ квазидиска РОВНО 262144 Б (4 банка × 64 КиБ, БЕЗ банка RAM-образа
-внутри); RAM-образ базовой CP/M — отдельный артефакт `images/micro80_cpm_ram.img` (65536 Б),
-грузится напрямую в регион RAM профиля. Конфигурация C1: 19 программ (13 базовых +
-DDT/M80/L80/LIB80/F80/FORLIB), геометрия dks=123/ofs=6/bls=2048 не изменялась. Контент
-взят из c:\\AI\\CP_M (ветка C1), CP_M не изменялся. Рабочий каталог — этот проект (master).
+Новый приёмочный тест пунктов B3/B4/B5/B7 чек-листа (CPM_REVIEW_CHECKLIST.md, раздел B) —
+одна headless-сессия (QT offscreen, реальный Keyboard8x8), профиль micro80_cpm_full:
+- **B7** — статическая карта ядра до запуска (вектор JP DA00@0000, CCP@C400, BDOS@CC00,
+  BIOS@DA00, TERM@F500, монитор ROM@F800; WBOOT CCP@0x0000 + BDOS@0x0800 в драйвер-банке 1
+  квазидиска) и после запуска: рутина GOCPM ставит warm-boot вектор JP DA03@0000.
+- **B4** — FOOBAR → comerr «FOOBAR?» → новый промпт A> → DIR печатает каталог (19 имён C1).
+- **B3** — DUMP CH.COM: hex-строки дампа на экране («ADDR XX XX ...», 16 Б/строка, адрес =
+  смещение файла) парсятся и сверяются с байтами ch.com в образе (независимая сверка
+  «образ vs дамп») и с исходным файлом _ref_micro80/github/com/CH.COM.
+- **B5** — DUMP PIP.COM: чтение файла через границу блока 2048 Б (строки 07F0/0800
+  непрерывны и совпадают с байтами образа на границе блоков 8/9); STAT → «A: R/W,
+  SPACE: 60k» (30 свободных блоков × 2 КиБ; DPB хранит dks-1 = 122).
 
-### Образы и раскладка
-- `images/micro80_cpm_full.img` — образ квазидиска 262144 Б (4 файла-банка × 64 КиБ,
-  дорожки 0–255): файл-банк 0 — WBOOT CCP@0x0000 + BDOS@0x0800 (дорожки 0–5), каталог
-  @0x1800 (дорожки 6–7), данные блоков 1..28; банк 1 — данные 29..60; банк 2 — данные
-  61..92; банк 3 — свободный запас (нули). 92 блока = 184 КиБ ≤ 246 КиБ (dks=123).
-  sha256 496e7d2bdef3f18b…; байт-воспроизводимо `tools/build_full_image.py` (19/19 PASS).
-- `images/micro80_cpm_ram.img` — НОВЫЙ артефакт: RAM-образ 65536 Б (вектор JP DA00@0,
-  CCP@C400, BDOS@CC00, BIOS@DA00, TERM@F500, EK_ADR@F75A=E800, каталог 19 записей @1800,
-  данные 1..20 @2000, ALV@DC07 по блокам каталога — фикс краша ED + DPB dks=123 @DB75).
-  sha256 98e163d4dd9956a2…
-- `images/micro80_cpm_boot.img` — перегенерирован `tools/build_boot_image.py` (boot-only
-  вариант, 65536 Б, пустой каталог; sha f081a2e8…). `images/micro80_cpm_boot0.bin` —
-  legacy-артефакт (в новой схеме не используется: RAM-образ грузится напрямую).
-
-### Код
-- `modules/io/quasi_disk.py` — `load_image_file()`: файл-банк i → драйвер-банк (i+1) %
-  num_banks (штатный SETTRK мапит дорожки 0–255 в драйвер-банки 1–4, маски FD/FB/F7/EF;
-  драйвер-банк 0 / маска FE при 256 КиБ не используется). Ядро драйвера не изменено.
-- `profiles/micro80_cpm_full.toml` — RAM-регион 0000-F7FF file=images/micro80_cpm_ram.img;
-  quasi_disk file=images/micro80_cpm_full.img (256 КиБ); проза новой схемы (два артефакта,
-  раскладка банков, цепочка загрузки монитор → RAM-образ → BIOS/SETTRK → квазидиск).
-- `images/micro80_cpm_full.manifest.json` — перегенерируется сборщиком: два артефакта
-  (SHA/размеры), 4 файла-банка + драйвер-маппинг, геометрия C1, 19 программ
-  (размеры/RC/карты блоков), catalog_note.
-- `_ref_micro80/github/com/` — добавлены 6 бинарников C1: DDT.COM, M80.COM, L80.COM,
-  LIB80.COM, F80.COM, FORLIB.REL (источники: cpm.z80.de Lineo license, deramp.com
-  Microsoft v3.44; скопированы из c:\\AI\\CP_M).
-
-### Тесты и инструменты
-- `tools/build_full_image.py` — переписан под новую схему (два артефакта, 4 банка, 19
-  программ): 19/19 PASS (размеры; вектор/система/EK_ADR/ALV/DPB в RAM-образе; каталог;
-  WBOOT; round-trip блоков из банков; headless boot sign-on + «A>» + DIR) + запись manifest.
-- `tests/test_cpm_boot.py` — 65/65: RAM-образ через шину (вектор/система/таблица BIOS/
-  EK_ADR/ALV/DPB/каталог 19 программ/слот @1A60), драйвер-банки квазидиска 1–4, boot →
-  «A>», DIR (все 19 имён), DUMP CH.COM («0000 C3 27 02» → возврат), bus.reset().
-- `tests/test_cpm_full_image.py` — 30/30: RAM-образ + квазидиск (драйвер-банки 1–4),
-  boot → «A>», DIR — все 19 имён (ожидание последней программы FORLIB).
-- `tests/test_cpm_dump_ch.py` — 9/9 (FULL_SET 19 имён; блок DUMP и каталог в
-  драйвер-банке 1); `tests/test_cpm_interactive.py` 8/8; `tests/test_cpm_unknown_cmd.py`
-  6/6; `tests/test_quasi_disk.py` 84/84 (регрессия маппинга не затронута).
-- `tools/integration_smoke_test.py` — expectations новой схемы (256 КиБ; WBOOT CCP @0;
-  RAM-образ 65536 Б + вектор + система; плоская загрузка RAM-образа; DIR с C1-именами):
-  14/14 PASS. `tools/build_boot_image.py` — исправлены пути (CI = корень; профиль
-  micro80_cpm_full с заменой образа квазидиска): 6/6 PASS.
-- Полный шлюз run_tests.py: 48/48 файлов, 1395 проверок, 0 провалов, 0 ошибок.
-
-### Документация
-- `docs/MICRO80_QUASIDISK.md` (реализованная схема: цепочка загрузки монитор → RAM-образ
-  → BIOS/SETTRK → квазидиск 256 КиБ), `NOTES.md` (§15 + строка статусов), `docs/CPM_STATUS.md`
-  (размеры/артефакты/SHA), `LICENSE-SUPPLEMENT.md` (§2, §5 — новые SHA/размеры),
-  `CPM_REVIEW_CHECKLIST.md` (раунд 2026-12-18), `PROJECT_SNAPSHOT.md` (пересобран).
+`run_tests.py` — в список добавлен tests/test_cpm_acceptance.py: полный шлюз **49/49 файлов,
+1417 проверок, 0 провалов** (до раунда 48/48, 1395). CPM_REVIEW_CHECKLIST.md — B3/B4/B5/B7
+закрыты (✅ с доказательствами), заголовок раздела B обновлён (19 программ), B5: фактический
+вывод STAT «60k» вместо устаревшего «468k». NOTES.md — §16.
 
 """
-
 patch("CHANGES.md", [("# Changelog / Журнал изменений\n",
-                      "# Changelog / Журнал изменений\n\n" + CHANGES_NEW.rstrip("\n") + "\n")])
+                      "# Changelog / Журнал изменений\n\n" + CHANGES_ENTRY.rstrip("\n") + "\n")])
 
-# ============ docs/CPM_STATUS.md ============
-patch("docs/CPM_STATUS.md", [
-    ("**Дата:** 2026-12-16 · **Ветка main** (стабильная поставка) · **Ветка cpm-future** (богатая платформа, слита с main)",
-     "**Дата:** 2026-12-18 · **Ветка master** (этот проект; схема 2026-12-18 — квазидиск 256 КиБ + отдельный RAM-образ) · источник c:\\AI\\CP_M (ветки main/cpm-future)"),
-    ("образ квазидиска — полный 512 КиБ (8 банков × 64 КиБ, все 13 программ)",
-     "образ квазидиска — РОВНО 256 КиБ (4 банка × 64 КиБ, все 19 программ конфигурации C1) + отдельный RAM-образ 64 КиБ (схема 2026-12-18)"),
-    ("""**Образ квазидиска — полная сборка (обновлено 2026-12-16, `tools/build_full_image.py`):**
-- `images/micro80_cpm.img` (используется профилями `micro80_cpm` и `micro80_future`) — полный образ 512 КиБ = 8 банков × 64 КиБ со ВСЕМИ 13 программами (CH, DUMP, ROMDISK, PWRETOOL, STAT, PIP, ED, SUBMIT, LOAD, ASM, POWER, SYSGEN, BASIC; 42 блока данных = 86016 Б). sha256 `4e1863cb…`; замещает минимальную 64 КиБ сборку (sha `2bad24c8…`) по тому же пути — старая версия сохранена в git-истории.
-- Раскладка (геометрия квазидиска: дорожка t = 6 + 2N, банк = floor(t/64) + 1, офсет = (t mod 64) × 0x400, блок 2048 Б): банк 0 — RAM-образ (вектор `JP DA00`@0, система CCP@C400/BDOS@CC00/BIOS@DA00/TERM@F500, каталог@1800 в формате BDOS, блоки 1–20); банк 1 — диск дорожек 0–63 (блоки 1–28 + WBOOT-регион CCP+BDOS); банк 2 — дорожки 64–127 (блоки 29–42); банки 3–4 — свободный запас (дорожки 128–255); банки 5–7 зарезервированы (доступны при патче BIOS на 2-байтный номер дорожки — 1-байтный TRACK штатного BIOS адресует дорожки 0–255 = 256 КиБ). POWER занимает два банка (блоки 22–28 в банке 1, блок 29 в банке 2).
-- Верификация: `tools/build_full_image.py` — 12/12 PASS (структура + геометрическая round-trip сверка всех 13 программ + flat-load boot: sign-on, `A>`, DIR — все 13 имён); отчёт `artifacts/coordinator/CPM_FULL_IMAGE/full_image_report.json`. `tools/integration_smoke_test.py` — 12/12 PASS.
-- `artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img` — отдельный 64 КиБ артефакт компактной упаковки минимальной сборки (10 программ, без дублей аллок-блоков); больше НЕ byte-идентичен основному образу.
-- DDT не включён как отдельный .COM; DDT-модули присутствуют в `bin/` (DDT0MOV.bin, DDT1ASM.bin, DDT2MON.bin). ASM/POWER/BASIC вошли в полный образ (ранее не помещались в 64 КиБ).""",
-     """**Образ квазидиска — полная сборка (обновлено 2026-12-18, `tools/build_full_image.py`):**
-- Два артефакта (схема 2026-12-18): `images/micro80_cpm_full.img` — образ квазидиска, РОВНО 262144 Б = 4 банка × 64 КиБ (дорожки 0–255) со ВСЕМИ 19 программами конфигурации C1 (13 базовых + DDT/M80/L80/LIB80/F80/FORLIB; 92 блока данных = 184 КиБ), sha256 `496e7d2b…`; и `images/micro80_cpm_ram.img` — RAM-образ базовой CP/M, 65536 Б (вектор `JP DA00`@0, CCP@C400/BDOS@CC00/BIOS@DA00/TERM@F500, EK_ADR@F75A=E800, каталог @1800 из 19 записей, данные 1..20 @2000, ALV@DC07 + DPB dks=123 @DB75), sha256 `98e163d4…`. Банка RAM-образа внутри квазидиска НЕТ.
-- Раскладка (геометрия C1: дорожка t = 6 + 2N, файл-банк = floor(t/64), офсет = (t mod 64) × 0x400, блок 2048 Б; загрузчик `load_image_file` раскладывает файл-банки 0–3 в драйвер-банки 1–4 — SETTRK: дорожки 0–63→FD/банк 1, 64–127→FB/банк 2, 128–191→F7/банк 3, 192–255→EF/банк 4): файл-банк 0 — WBOOT CCP@0x0000 + BDOS@0x0800 (дорожки 0–5), каталог @0x1800, данные блоков 1..28; банк 1 — данные 29..60; банк 2 — данные 61..92; банк 3 — свободный запас (дорожки 192–255). Цепочка загрузки: монитор ROM → RAM-образ (профиль file= / flat-load PC=0) → BIOS BOOT (sign-on) → CCP «A>» → квазидиск через SETTRK/READ/WRITE.
-- Верификация: `tools/build_full_image.py` — 19/19 PASS (размеры/вектор/система/EK_ADR/ALV/DPB, каталог 19 программ, WBOOT, round-trip блоков из банков, headless boot sign-on + «A>» + DIR — все 19 имён; + запись manifest); отчёт `artifacts/coordinator/CPM_FULL_IMAGE/full_image_report.json`. `tools/integration_smoke_test.py` — 14/14 PASS; `tools/build_boot_image.py` — 6/6 PASS (boot-only вариант `images/micro80_cpm_boot.img`, sha `f081a2e8…`).
-- DDT вошёл в каталог как отдельный .COM (C1); DDT-модули присутствуют также в `bin/` (DDT0MOV.bin, DDT1ASM.bin, DDT2MON.bin). 32-байтовый загрузчик `images/micro80_cpm_boot0.bin` — legacy-артефакт (в новой схеме не используется: RAM-образ грузится напрямую)."""),
-    ("`build_full_image.py` (полный образ 512 КиБ)", "`build_full_image.py` (полный образ 256 КиБ + RAM-образ)"),
-    ("полный образ 512 КиБ уже вмещает все 13 программ, банки 5–7 — резерв под рост (патч BIOS на 2-байтный TRACK).",
-     "полный образ 256 КиБ вмещает все 19 программ C1, файл-банк 3 (дорожки 192–255) — резерв под рост."),
-])
+# ============ NOTES.md ============
+NOTES_S16 = """
+## 16. Приёмка B3/B4/B5/B7 — 2026-12-20
 
-# ============ LICENSE-SUPPLEMENT.md ============
-patch("LICENSE-SUPPLEMENT.md", [
-    ("""- Образы: `images/micro80_cpm_full.img` (полная система CP/M 2.2, каталог из
-  13 программ, 512 КиБ = 8 банков × 64 КиБ — единственный образ CP/M проекта),
-  `images/micro80_cpm_boot0.bin` (32-байтовый RAM-загрузчик); SHA-256 зафиксированы
-  в `images/micro80_cpm_full.manifest.json`. Первоначальная компактная версия
-  (4 программы: `micro80_cpm.img`, `micro80_cpm_boot.img`) удалена при
-  консолидации 2026-12-16 — в ней найдены ошибки и ограничения, в полной
-  они устранены.""",
-     """- Образы: `images/micro80_cpm_full.img` (образ квазидиска, РОВНО 256 КиБ = 4 банка ×
-  64 КиБ, дорожки 0–255, каталог из 19 программ конфигурации C1), `images/micro80_cpm_ram.img`
-  (RAM-образ базовой CP/M, 64 КиБ — отдельный артефакт, грузится напрямую в регион RAM
-  профиля), `images/micro80_cpm_boot.img` (boot-only вариант, пустой каталог),
-  `images/micro80_cpm_boot0.bin` (32-байтовый RAM-загрузчик — legacy, в новой схеме не
-  используется); SHA-256 зафиксированы в `images/micro80_cpm_full.manifest.json`
-  (перегенерируется сборщиком). Первоначальная компактная версия (4 программы) удалена
-  при консолидации 2026-12-16 — в ней найдены ошибки и ограничения, в полной они устранены."""),
-    ("### Артефакты CP/M в этом репозитории (SHA-256, синхронизация 2026-12-16)",
-     "### Артефакты CP/M в этом репозитории (SHA-256, схема 2026-12-18)"),
-    ("""| `images/micro80_cpm_full.img` | 524288 Б | `4e1863cb630c9fd5…` | c:\\AI\\CP_M @25c98f1 — полная поставка CP/M 2.2, 13 программ, 8 банков × 64 КиБ, EK_ADR=E800 (единственный образ CP/M проекта) |
-| `images/micro80_cpm_boot0.bin` | 32 Б | `9ef08374b17686a6…` | собственный 32-байтовый RAM-загрузчик (MIT) |""",
-     """| `images/micro80_cpm_full.img` | 262144 Б | `496e7d2bdef3f18b…` | образ квазидиска РОВНО 256 КиБ (4 файла-банка × 64 КиБ, дорожки 0–255), 19 программ конфигурации C1, геометрия dks=123/ofs=6/bls=2048 (основной образ CP/M проекта) |
-| `images/micro80_cpm_ram.img` | 65536 Б | `98e163d4dd9956a2…` | RAM-образ базовой CP/M (вектор JP DA00, CCP/BDOS/BIOS/TERM, EK_ADR=E800, каталог 19 записей, ALV@DC07 + DPB dks=123) — отдельный артефакт |
-| `images/micro80_cpm_boot.img` | 65536 Б | `f081a2e81f695247…` | boot-only вариант (система + пустой каталог), перегенерирован tools/build_boot_image.py |
-| `images/micro80_cpm_boot0.bin` | 32 Б | `9ef08374b17686a6…` | собственный 32-байтовый RAM-загрузчик (MIT) — legacy, в новой схеме не используется |"""),
-])
+Пункты чек-листа B3/B4/B5/B7 (CPM_REVIEW_CHECKLIST.md, раздел B) закрыты новым тестом
+`tests/test_cpm_acceptance.py` (22 проверки, одна headless-сессия, QT offscreen + реальный
+Keyboard8x8, профиль micro80_cpm_full):
+- **B7** — статическая карта ядра до запуска (вектор JP DA00@0, CCP@C400=C3 27 C7,
+  BDOS@CC00, BIOS@DA00=C3 7E DA, TERM@F500, монитор ROM@F800; WBOOT CCP@0 + BDOS@0x800
+  в драйвер-банке 1 квазидиска) и после запуска: GOCPM перенаправляет вектор сброса на
+  свой warm-boot вход (JP DA03@0 → DA36) — ядро не смещено.
+- **B4** — FOOBAR → comerr «FOOBAR?» → новый промпт A> → DIR печатает каталог (19 имён C1).
+- **B3** — DUMP CH.COM: hex-строки дампа на экране сверяются с байтами CH.COM в образе
+  (драйвер-банк 1 @0x2000) и с исходным файлом — независимая сверка «образ vs дамп».
+- **B5** — DUMP PIP.COM (7424 Б, блоки 8-11): чтение через границу блока 2048 Б (строки
+  07F0/0800 непрерывны, == байтам образа на границе блоков 8/9); STAT → «A: R/W,
+  SPACE: 60k» (30 свободных блоков × 2 КиБ; DPB хранит dks-1 = 122 — отсюда 60k).
 
-# ============ CPM_REVIEW_CHECKLIST.md ============
-CHECKLIST_NEW = """
-### Квазидиск ровно 256 КиБ + отдельный RAM-образ — 2026-12-18 (этот проект)
-- Схема изменена в нашем проекте (c:\\Мега-80\\8080-5 CI\\i8080-5_CI-AI-analysis, ветка master):
-  образ квазидиска РОВНО 262144 Б (4 файла-банка × 64 КиБ, дорожки 0–255, БЕЗ банка RAM-образа
-  внутри) + отдельный RAM-образ `images/micro80_cpm_ram.img` (65536 Б), грузится напрямую в
-  регион RAM профиля (file=). Контент взят из c:\\AI\\CP_M (ветка C1: DDT/M80/L80/LIB80/F80/
-  FORLIB), CP_M не изменялся. Штатный BIOS/драйвер квазидиска не изменялись.
-- `images/micro80_cpm_full.img` sha 496e7d2b…; `images/micro80_cpm_ram.img` sha 98e163d4…;
-  `images/micro80_cpm_boot.img` (boot-only) перегенерирован — sha f081a2e8…. Manifest
-  перегенерируется сборщиком (два артефакта, 4 банка, геометрия C1, 19 программ).
-- `QuasiDisk.load_image_file()`: файл-банк i → драйвер-банк (i+1) (SETTRK: дорожки 0–255 →
-  драйвер-банки 1–4, маски FD/FB/F7/EF; драйвер-банк 0 / маска FE при 256 КиБ не используется).
-  Ядро драйвера (8 банков × 64 КиБ, порт 40h, стек-маршрутизация, _bank_for_mask) не тронуто.
-- Каталог: 19 программ (92 блока = 184 КиБ ≤ 246 КиБ dks=123); первый свободный слот 19
-  @0x1A60 = 0xE5; ALV@DC07 по блокам каталога (фикс краша ED); DPB dks=123 @DB75; EK_ADR@F75A=
-  E800 в RAM-образе. Цепочка загрузки: монитор → RAM-образ → BIOS BOOT (sign-on) → CCP «A>» →
-  квазидиск через SETTRK/READ/WRITE.
-- Тесты: test_cpm_boot 65/65, test_cpm_full_image 30/30, test_cpm_dump_ch 9/9,
-  test_cpm_interactive 8/8, test_cpm_unknown_cmd 6/6, test_quasi_disk 84/84; инструменты:
-  build_full_image 19/19, integration_smoke_test 14/14, build_boot_image 6/6. Полный шлюз:
-  48/48 файлов, 1395 проверок, 0 провалов, 0 ошибок.
-- **A3/A4 (релиз)**: в нашем проекте нет Release//корневого manifest.json — «релиз» считается
-  синхронизацией `images/micro80_cpm_full.manifest.json` + документации; образы потребляются
-  профилями/тестами напрямую из images/ (решение 2026-12-18). Адаптация make_release.py из
-  CP_M — возможный следующий шаг (в этот раунд не выполнялась).
-- **B3/B4/B5/B7 ручная приёмка** — по-прежнему открыты (ручная приёмка в IDE не выполнялась;
-  сценарии покрыты тестами шлюза: DUMP CH.COM, FOOBAR?→A>→DIR, запуск .COM, карта образа).
+Диагностика (при разработке): формат строк дампа — «ADDR XX XX ...» (адрес = смещение
+файла, 16 Б/строка); каталог DIR печатается как «A: ИМЯ COM : ...» с выравниванием по 8+3;
+ввод команд буферизуется монитором и обрабатывается после дорисовки предыдущего вывода.
+Полный шлюз: 49/49 файлов, 1417 проверок, 0 провалов (run_tests.py: добавлен новый тест).
 """
-append("CPM_REVIEW_CHECKLIST.md", CHECKLIST_NEW)
-
-# ============ docs/MICRO80_QUASIDISK.md ============
-QUASIDISK_NEW = """
----
-
-## Реализованная схема (2026-12-18): квазидиск 256 КиБ + отдельный RAM-образ
-
-Карточка выше реализована и принята в этом проекте (ветка master). Итоговая схема:
-
-**Цепочка загрузки:** монитор ПЗУ (F800-FFFF; о квазидиске НЕ знает — работает только через
-PPI) → RAM-образ базовой CP/M грузится напрямую в регион RAM 0000-F7FF (профиль
-`micro80_cpm_full.toml`: RAM-регион file=images/micro80_cpm_ram.img; плоская загрузка
-8080-ci: первые 0xF800 байт в RAM, PC=0) → вектор JP DA00 → BIOS BOOT (sign-on
-«*MikrO/80* CP/M 2.2») → SETUP → CCP «A>» → дальше квазидиском управляет сам BIOS
-(SETTRK/READ/WRITE: DSKN → OUT 40h, ENDI0 → 0FFh).
-
-**Два артефакта:**
-1. `images/micro80_cpm_full.img` — образ квазидиска, РОВНО 262144 Б (4 банка × 64 КиБ,
-   дорожки 0–255, геометрия C1: dks=123, ofs=6, bls=2048; 19 программ = 92 блока = 184 КиБ).
-   Файл-банк k = дорожки 64k..64k+63 (банк 0: WBOOT CCP@0x0000 + BDOS@0x0800, каталог
-   @0x1800, данные 1..28; банк 1: данные 29..60; банк 2: данные 61..92; банк 3: свободный
-   запас). sha256 496e7d2bdef3f18b…
-2. `images/micro80_cpm_ram.img` — RAM-образ базовой CP/M, 65536 Б: вектор JP DA00@0,
-   CCP@C400, BDOS@CC00, BIOS@DA00, TERM@F500, EK_ADR@F75A=E800, каталог @1800 (19 записей),
-   данные блоков 1..20 @2000, ALV@DC07 (фикс краша ED), DPB dks=123 @DB75.
-   sha256 98e163d4dd9956a2…
-
-**Маппинг банков:** штатный BIOS SETTRK мапит дорожку t в маску RLC^(1+floor(t/64)) от 0FE:
-дорожки 0–63→FD (драйвер-банк 1), 64–127→FB (банк 2), 128–191→F7 (банк 3), 192–255→EF
-(банк 4). Загрузчик `QuasiDisk.load_image_file()` раскладывает файл-банки 0–3 в драйвер-
-банки 1–4; драйвер-банк 0 / маска FE при 256 КиБ не используется. Ядро аппаратной модели
-драйвера (8 банков × 64 КиБ, порт 40h, стек-маршрутизация, _bank_for_mask) не изменялось;
-стек-циклы при выбранном банке идут в банк, обычные доступы и выборка — в основную карту.
-
-**Геометрия блока данных (штатный BIOS, bls=2048, ofs=6):** блок N (1-основанный) →
-дорожка t = 6 + 2N; файл-банк = floor(t/64); офсет = (t mod 64) × 0x400. Блок = 2048 Б =
-2 дорожки × 1024 Б. Максимальная дорожка каталога 19 программ = 190 < 256.
-
-**Верификация:** `tools/build_full_image.py` 19/19 PASS (размеры, вектор/система/EK_ADR/
-ALV/DPB, каталог 19 программ, WBOOT, round-trip блоков из банков, headless boot sign-on +
-«A>» + DIR) + запись manifest; тесты: test_cpm_boot 65/65, test_cpm_full_image 30/30,
-test_cpm_dump_ch 9/9, test_cpm_interactive 8/8, test_cpm_unknown_cmd 6/6, test_quasi_disk
-84/84; tools/integration_smoke_test.py 14/14, tools/build_boot_image.py 6/6 (boot-only
-вариант `micro80_cpm_boot.img`). Полный шлюз run_tests.py: 48/48 файлов, 1395 проверок,
-0 провалов. 32-байтовый загрузчик `images/micro80_cpm_boot0.bin` — legacy-артефакт, в новой
-схеме не используется (RAM-образ грузится напрямую).
-"""
-append("docs/MICRO80_QUASIDISK.md", QUASIDISK_NEW)
+append("NOTES.md", NOTES_S16, "## 16. Приёмка B3/B4/B5/B7")
 
 print("ALL DOC PATCHES OK")
 ```
-<!-- END FILE: _cpm256_probe_tmp.py -->
+<!-- END FILE: _cpm_acc_docs_tmp.py -->
+
+### `_cpm_b3457_diag_tmp.py` (112 строк)
+
+<!-- FILE: _cpm_b3457_diag_tmp.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Diagnose: boot -> FOOBAR -> DIR -> DUMP CH.COM; print screens at each phase."""
+import os
+import sys
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+try:
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication.instance() or QApplication([])
+except Exception:
+    _app = None
+
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048
+FULL_SET = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP",
+            "ED", "SUBMIT", "LOAD", "ASM", "POWER", "SYSGEN", "BASIC",
+            "DDT", "M80", "L80", "LIB80", "F80", "FORLIB"]
+
+
+def video_lines(bus):
+    raw = bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))
+    return [raw[r * 64:(r + 1) * 64].decode('latin-1').rstrip() for r in range(32)]
+
+
+def show(tag, bus, limit=14):
+    print(f'--- {tag} ---')
+    for i, ln in enumerate(video_lines(bus)):
+        if ln.strip():
+            print(f'{i:02d}|{ln}')
+        if i >= 31:
+            break
+
+
+def run_until(bus, emu, done, cap, chunk=20000):
+    steps = 0
+    while steps < cap:
+        emu.run(chunk)
+        steps += chunk
+        if done(bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))):
+            break
+    return steps
+
+
+def type_key(kb, row, col, emu, press=150, release=250):
+    kb.press_key(row, col)
+    emu.run(press)
+    kb.release_key(row, col)
+    emu.run(release)
+
+
+def type_string(kb, s, emu, settle=3000):
+    rev = {}
+    for (r, c), (a, b) in kb.keymap.items():
+        rev.setdefault(a, (r, c))
+        rev.setdefault(b, (r, c))
+    missing = [ch for ch in s if ch not in rev]
+    if missing:
+        print(f'  !! chars missing from keymap: {missing!r}')
+    for ch in s:
+        if ch in rev:
+            type_key(kb, *rev[ch], emu)
+            emu.run(settle)
+
+
+system = ComputerSystem()
+system.load_profile('micro80_cpm_full')
+emu = I8080Emulator({})
+system.connect_cpu(emu)
+bus = system.bus
+kb = system.devices['Keyboard']
+
+# pre-boot vector check
+print('pre-boot @0000:', bytes(bus.read(i) for i in range(3)).hex(' '))
+
+emu.set_pc(0x0000)
+steps = run_until(bus, emu, lambda v: b'A>' in v, 600000)
+print(f'BOOT steps={steps}')
+show('after boot', bus)
+
+emu.run(5000)
+type_string(kb, 'FOOBAR', emu)
+type_key(kb, 7, 4, emu)
+steps = run_until(bus, emu, lambda v: b'FOOBAR?' in v, 400000)
+print(f'FOOBAR steps={steps}')
+show('after FOOBAR', bus)
+
+type_string(kb, 'DIR', emu)
+type_key(kb, 7, 4, emu)
+steps = run_until(bus, emu, lambda v: all(n.encode() in v for n in FULL_SET), 400000)
+print(f'DIR steps={steps}')
+show('after DIR', bus)
+
+emu.run(5000)
+type_string(kb, 'DUMP CH.COM', emu)
+type_key(kb, 7, 4, emu)
+show('right after typing DUMP CH.COM (0 steps)', bus)
+emu.run(100000)
+show('after 100k more steps', bus)
+steps = run_until(bus, emu, lambda v: b'01B0' in v or b'0200' in v, 1500000)
+print(f'DUMP render steps={steps}')
+show('after DUMP render', bus)
+print('post-boot @0000:', bytes(bus.read(i) for i in range(3)).hex(' '))
+print('DIAG DONE')
+```
+<!-- END FILE: _cpm_b3457_diag_tmp.py -->
+
+### `_cpm_b3457_probe_tmp.py` (106 строк)
+
+<!-- FILE: _cpm_b3457_probe_tmp.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Probe: capture screen formats for DUMP CH.COM / STAT / DUMP PIP.COM (B3/B5 acceptance design)."""
+import os
+import sys
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+try:
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication.instance() or QApplication([])
+except Exception:
+    _app = None
+
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048
+CHUNK = 20000
+
+
+def video_lines(bus):
+    raw = bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))
+    return [raw[r * 64:(r + 1) * 64] for r in range(32)]
+
+
+def type_key(kb, row, col, emu, press=150, release=250):
+    kb.press_key(row, col)
+    emu.run(press)
+    kb.release_key(row, col)
+    emu.run(release)
+
+
+def type_string(kb, s, emu, settle=3000):
+    rev = {}
+    for (r, c), (a, b) in kb.keymap.items():
+        rev.setdefault(a, (r, c))
+        rev.setdefault(b, (r, c))
+    for ch in s:
+        if ch in rev:
+            type_key(kb, *rev[ch], emu)
+            emu.run(settle)
+
+
+system = ComputerSystem()
+system.load_profile('micro80_cpm_full')
+emu = I8080Emulator({})
+system.connect_cpu(emu)
+bus = system.bus
+kb = system.devices['Keyboard']
+
+emu.set_pc(0x0000)
+steps = 0
+while steps < 600000:
+    emu.run(CHUNK)
+    steps += CHUNK
+    if b'A>' in bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE)):
+        break
+print(f'BOOT done steps={steps}')
+
+# 1. DUMP CH.COM — формат hex-строк
+emu.run(5000)
+type_string(kb, 'DUMP CH.COM', emu)
+type_key(kb, 7, 4, emu)
+emu.run(700000)
+print('=== DUMP CH.COM screen ===')
+for i, ln in enumerate(video_lines(bus)):
+    t = ln.decode('latin-1').rstrip()
+    if t.strip():
+        print(f'{i:02d}|{t}')
+
+# 2. STAT — формат вывода
+type_string(kb, 'STAT', emu)
+type_key(kb, 7, 4, emu)
+emu.run(300000)
+print('=== STAT screen ===')
+for i, ln in enumerate(video_lines(bus)):
+    t = ln.decode('latin-1').rstrip()
+    if t.strip():
+        print(f'{i:02d}|{t}')
+
+# 3. DUMP PIP.COM —是多блочный файл (граница 2048 Б внутри)
+type_string(kb, 'DUMP PIP.COM', emu)
+type_key(kb, 7, 4, emu)
+emu.run(700000)
+print('=== DUMP PIP.COM screen ===')
+for i, ln in enumerate(video_lines(bus)):
+    t = ln.decode('latin-1').rstrip()
+    if t.strip():
+        print(f'{i:02d}|{t}')
+
+# 4. Байты CH.COM и PIP.COM из драйвер-банка 1 (для сверки формата)
+qd = system.devices['QuasiDisk']
+ch = bytes(qd.read_bank(1, 0x2000 + i) for i in range(32))
+pip_b = bytes(qd.read_bank(1, 0x5800 + i) for i in range(32))
+print('CH.COM[0:32]  =', ch.hex(' '))
+print('PIP[0:32]     =', pip_b.hex(' '))
+# граница блока: PIP offset 2048 (track 24 boundary) -> 0x5800+0x800 = 0x6000
+pip_mid = bytes(qd.read_bank(1, 0x6000 + i) for i in range(32))
+print('PIP[2048:2080]=', pip_mid.hex(' '))
+print('PROBE DONE')
+```
+<!-- END FILE: _cpm_b3457_probe_tmp.py -->
 
 ### `audit_cycle1.py` (135 строк)
 
@@ -8155,7 +8264,7 @@ print(f"Tables: {body_html.count('<table>')}")
 ```
 <!-- END FILE: md2html.py -->
 
-### `run_tests.py` (119 строк)
+### `run_tests.py` (120 строк)
 
 <!-- FILE: run_tests.py -->
 ```python
@@ -8189,7 +8298,8 @@ unit_tests = [
     'tests/test_cpm_boot.py', 'tests/test_quasi_disk.py',
     'tests/test_cpm_full_image.py',
     'tests/test_cpm_interactive.py',
-    'tests/test_cpm_unknown_cmd.py', 'tests/test_cpm_dump_ch.py', 'tests/test_assembler_gaps.py',
+    'tests/test_cpm_unknown_cmd.py', 'tests/test_cpm_dump_ch.py',
+    'tests/test_cpm_acceptance.py', 'tests/test_assembler_gaps.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
@@ -34865,7 +34975,7 @@ if __name__ == "__main__":
 ```
 <!-- END FILE: tools/build_full_image.py -->
 
-### `tools/build_quasidisk.py` (156 строк)
+### `tools/build_quasidisk.py` (164 строк)
 
 <!-- FILE: tools/build_quasidisk.py -->
 ```python
@@ -34886,7 +34996,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/ — cpm_paths
 from cpm_paths import resolve_root
-ROOT = resolve_root(); REF = ROOT/'_ref_micro80'/'github'; CI = ROOT/'8080-5-CI-App'
+ROOT = resolve_root(); REF = ROOT/'_ref_micro80'/'github'; CI = ROOT
 OUT = ROOT/'artifacts'/'coordinator'/'CPM_QUASIDISK_PACKED'; OUT.mkdir(parents=True, exist_ok=True)
 CAT = 0x1800; DATA0 = 0x2000; BLK = 2048; CCP = 0xC400
 
@@ -34994,6 +35104,9 @@ chk("пустые слоты каталога = 0xE5 (маркер конца д
     all(img[CAT + i*32] == 0xE5 for i in range(cat_slot, 64)),
     f"слоты {cat_slot}..63 = 0xE5, хвосты обнулены")
 
+# Записываем образ ПЕРЕД headless-тестом, чтобы тест грузил новый образ.
+ip = OUT/'cpm_packed.img'; ip.write_bytes(bytes(img))
+
 # Функциональный тест (headless boot)
 try:
     sys.path.insert(0, str(CI))
@@ -35003,9 +35116,15 @@ try:
     if not (ROOT/'roms'/'micro80_font.rom').exists(): (ROOT/'roms'/'micro80_font.rom').write_bytes(bytes([0x55])*1024)
     if not (ROOT/'layouts'/'micro80.json').exists():
         (ROOT/'layouts').mkdir(exist_ok=True); (ROOT/'layouts'/'micro80.json').write_text(json.dumps({"default":"ascii"}), encoding='utf-8')
-    toml = (ROOT/'profiles'/'micro80_cpm.toml').read_text(encoding='utf-8')
-    toml = toml.replace("images/micro80_cpm.img", "artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img")
-    host.system.load_from_toml_string(toml, name="micro80_packed")
+    import tomllib
+    from modules.config import system_profiles
+    toml_text = (ROOT/'profiles'/'micro80_cpm_full.toml').read_text(encoding='utf-8')
+    toml_text = toml_text.replace("images/micro80_cpm_ram.img", "artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img")
+    config = tomllib.loads(toml_text)["profiles"]["micro80_cpm_full"]
+    system_profiles._external_profiles["micro80_packed"] = {
+        "name": "micro80_packed", "description": "компактная упаковка 64 КиБ",
+        "config": config, "filepath": ""}
+    host.load_profile("micro80_packed")
     emu = host.emulator
     if hasattr(emu,"reset"): emu.reset()
     for _ in range(300000): emu.step()
@@ -35013,7 +35132,6 @@ try:
 except Exception as e:
     chk("headless boot", False, f"{type(e).__name__}: {e}")
 
-ip = OUT/'cpm_packed.img'; ip.write_bytes(bytes(img))
 sha = hashlib.sha256(bytes(img)).hexdigest()
 passed = sum(1 for t in tests if t['pass']); total = len(tests)
 report = {"image":str(ip),"sha256":sha,"size":len(img),
@@ -35999,7 +36117,7 @@ print('manifest обновлён, файлов:', len(man['files']))
 ```
 <!-- END FILE: tools/update_ref_manifest.py -->
 
-### `tools/verify_audit_chain.py` (173 строк)
+### `tools/verify_audit_chain.py` (181 строк)
 
 <!-- FILE: tools/verify_audit_chain.py -->
 ```python
@@ -36017,8 +36135,9 @@ print('manifest обновлён, файлов:', len(man['files']))
      comaddr@C488 == 08 C4.
   C. ccpC500.bin: назначение (CCP@C500), байты по тому же смещению,
      применён ли патч (и если нет — корректно ли это для её адресации).
-  D. images/micro80_cpm_full.img — полный образ 512 КиБ (размер, вектор JP DA00,
-     каталог @1800 на 13 программ, пропатченный CCP@C645).
+  D. images/micro80_cpm_full.img — полный образ 256 КиБ (размер, WBOOT CCP@0,
+     каталог @1800 на 19 программ, пропатченный CCP@0x245) + images/micro80_cpm_ram.img —
+     RAM-образ (размер, вектор JP DA00, пропатченный CCP@C645).
   E. Свежесть манифеста _ref_micro80/github/manifest.json: фактические SHA
      ccp.bin/ccpC500.bin против манифеста; описывает ли манифест локальный патч.
 
@@ -36142,15 +36261,22 @@ patched_c5 = b245[0] == 0x22
 chk("ccpC500.bin: тот же класс дефекта staddr (STA, не SHLD) — задокументировать",
     b245[0] == 0x32, f"{'ПАТЧЕН (SHLD)' if patched_c5 else 'исходный STA 008Ah — дефект того же класса'}")
 
-# ============ D. images/micro80_cpm_full.img — полный образ 512 КиБ ============
-# С 2026-12-16 основной образ — полный 512 КиБ (build_full_image.py), cpm_packed.img
-# — отдельный 64 КиБ артефакт компактной упаковки; равенство больше не требуется.
+# ============ D. images/micro80_cpm_full.img — полный образ 256 КиБ ============
+# Схема 2026-12-18: два артефакта — образ квазидиска РОВНО 256 КиБ (4 файла-банка,
+# build_full_image.py) + отдельный RAM-образ micro80_cpm_ram.img; cpm_packed.img —
+# отдельный 64 КиБ артефакт компактной упаковки; равенство больше не требуется.
 dist_img = (ROOT / "images" / "micro80_cpm_full.img").read_bytes()
+ram_img = (ROOT / "images" / "micro80_cpm_ram.img").read_bytes()
 used_slots = sum(1 for i in range(64) if dist_img[0x1800 + i * 32] != 0xE5)
-chk("images/micro80_cpm_full.img — полный образ: 512 КиБ, вектор JP DA00, каталог @1800 (13 программ), пропатченный CCP@C645",
-    len(dist_img) == 524288 and dist_img[0:3] == bytes([0xC3, 0x00, 0xDA])
-    and used_slots == 13 and dist_img[0xC645:0xC648] == bytes([0x22, 0x8A, 0xC4]),
-    f"размер={len(dist_img)}, вектор={dist_img[0:3].hex()}, программ в каталоге: {used_slots}")
+chk("images/micro80_cpm_full.img — полный образ: 256 КиБ, WBOOT CCP@0 (C3 27 C7), каталог @1800 (19 программ), пропатченный CCP@0x245",
+    len(dist_img) == 262144 and dist_img[0:3] == bytes([0xC3, 0x27, 0xC7])
+    and used_slots == 19 and dist_img[0x0245:0x0248] == bytes([0x22, 0x8A, 0xC4]),
+    f"размер={len(dist_img)}, WBOOT={dist_img[0:3].hex()}, программ в каталоге: {used_slots}")
+chk("images/micro80_cpm_ram.img — RAM-образ: 64 КиБ, вектор JP DA00@0, CCP@C400 (патч staddr@C645)",
+    len(ram_img) == 65536 and ram_img[0:3] == bytes([0xC3, 0x00, 0xDA])
+    and ram_img[0xC400:0xC403] == bytes([0xC3, 0x27, 0xC7])
+    and ram_img[0xC645:0xC648] == bytes([0x22, 0x8A, 0xC4]),
+    f"размер={len(ram_img)}, вектор={ram_img[0:3].hex()}")
 
 # ============ E. Свежесть манифеста ============
 man = json.loads((GH / "manifest.json").read_text(encoding="utf-8"))
@@ -39108,10 +39234,30 @@ class TapeWidget(QWidget):
 
 ■ РАЗДЕЛ 4: ИЗМЕНЕНИЯ РЕФАКТОРИНГА
 
-Источник: `CHANGES.md` (3230 строк)
+Источник: `CHANGES.md` (3250 строк)
 
 ```markdown
 # Changelog / Журнал изменений
+
+## Unreleased (2026-12-20) — CP/M: приёмка B3/B4/B5/B7 (tests/test_cpm_acceptance.py)
+
+Новый приёмочный тест пунктов B3/B4/B5/B7 чек-листа (CPM_REVIEW_CHECKLIST.md, раздел B) —
+одна headless-сессия (QT offscreen, реальный Keyboard8x8), профиль micro80_cpm_full:
+- **B7** — статическая карта ядра до запуска (вектор JP DA00@0000, CCP@C400, BDOS@CC00,
+  BIOS@DA00, TERM@F500, монитор ROM@F800; WBOOT CCP@0x0000 + BDOS@0x0800 в драйвер-банке 1
+  квазидиска) и после запуска: рутина GOCPM ставит warm-boot вектор JP DA03@0000.
+- **B4** — FOOBAR → comerr «FOOBAR?» → новый промпт A> → DIR печатает каталог (19 имён C1).
+- **B3** — DUMP CH.COM: hex-строки дампа на экране («ADDR XX XX ...», 16 Б/строка, адрес =
+  смещение файла) парсятся и сверяются с байтами ch.com в образе (независимая сверка
+  «образ vs дамп») и с исходным файлом _ref_micro80/github/com/CH.COM.
+- **B5** — DUMP PIP.COM: чтение файла через границу блока 2048 Б (строки 07F0/0800
+  непрерывны и совпадают с байтами образа на границе блоков 8/9); STAT → «A: R/W,
+  SPACE: 60k» (30 свободных блоков × 2 КиБ; DPB хранит dks-1 = 122).
+
+`run_tests.py` — в список добавлен tests/test_cpm_acceptance.py: полный шлюз **49/49 файлов,
+1417 проверок, 0 провалов** (до раунда 48/48, 1395). CPM_REVIEW_CHECKLIST.md — B3/B4/B5/B7
+закрыты (✅ с доказательствами), заголовок раздела B обновлён (19 программ), B5: фактический
+вывод STAT «60k» вместо устаревшего «468k». NOTES.md — §16.
 
 ## Unreleased (2026-12-18) — CP/M: квазидиск ровно 256 КиБ (4×64 КиБ) + отдельный RAM-образ 64 КиБ
 
@@ -42346,7 +42492,7 @@ Menu title and items update on language switch.
 
 ■ РАЗДЕЛ 5: ТЕСТЫ
 
-Всего тестовых файлов: 92, строк: 15400
+Всего тестовых файлов: 93, строк: 15667
 
 ### `tests/PPI_3D_8x8x8_Flame.py` (224 строк)
 
@@ -48618,6 +48764,280 @@ else:
     print(" ❌ Есть проваленные тесты.")
 ```
 <!-- END FILE: tests/test_config.py -->
+
+### `tests/test_cpm_acceptance.py` (267 строк)
+
+<!-- FILE: tests/test_cpm_acceptance.py -->
+```python
+"""
+Приёмка образа CP/M micro80_cpm_full по пунктам B3/B4/B5/B7 чек-листа
+(CPM_REVIEW_CHECKLIST.md, раздел B «Проверка образа»), схема 2026-12-18:
+образ квазидиска РОВНО 256 КиБ (4 файла-банка × 64 КиБ) + отдельный RAM-образ 64 КиБ.
+
+Сценарий (headless, QT offscreen, реальный Keyboard8x8), одна сессия:
+  B7. Карта адресов ядра не смещена: вектор JP DA00@0000, CCP@C400, BDOS@CC00,
+      BIOS@DA00, TERM@F500, монитор ROM@F800; WBOOT-регион квазидиска
+      (драйвер-банк 1): CCP@0x0000 + BDOS@0x0800.
+  B4. Неизвестная команда FOOBAR -> comerr «FOOBAR?» -> новый промпт «A>» ->
+      DIR работоспособен (каталог из 19 имён конфигурации C1).
+  B3. DUMP CH.COM: hex-дамп на экране сверяется с байтами ch.com В ОБРАЗЕ
+      (независимая сверка «образ vs дамп»: строки экрана == байты файла в
+      драйвер-банке 1 по геометрии C1) и с исходным файлом _ref_micro80.
+  B5. DUMP PIP.COM: чтение файла через границу блока 2048 Б (строки 07F0/0800
+      непрерывны и совпадают с байтами образа на границе блоков 8/9 файла);
+      STAT -> «A: R/W, SPACE: 60k» (30 свободных блоков × 2 КиБ; DPB хранит
+      dks-1 = 122, отсюда 60k, а не 62k — конвенция DPB CP/M 2.2).
+
+Методика: после каждой команды — run_until по появлению ожидаемого вывода в
+видеопамяти VT-52 (E800-EFFF, 64×32); ввод — type_string/type_key по раскладке
+layouts/micro80.json (Enter = (7,4)). Строки дампа парсятся регулярным
+выражением «ADDR XX XX ...» (16 байт на строку, адрес = смещение в файле).
+
+Запуск: python tests/test_cpm_acceptance.py
+"""
+import os
+import re
+import sys
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+    sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+try:
+    from PySide6.QtWidgets import QApplication
+    _app = QApplication.instance() or QApplication([])
+except Exception:
+    _app = None
+
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048   # видеопамять символов VT-52 (64×32)
+VIDEO_ROWS, VIDEO_COLS = 32, 64
+CHUNK = 20000
+BOOT_CAP = 600000       # предел шагов до приглашения «A>»
+CMD_CAP = 400000        # предел шагов на FOOBAR? / каталог DIR
+DUMP_CAP = 1500000      # предел шагов на отрисовку строк DUMP CH.COM
+STAT_CAP = 2000000      # предел шагов на завершение DUMP CH.COM + вывод STAT
+PIP_CAP = 6000000       # предел шагов на строки границы блока DUMP PIP.COM
+SETTLE = 3000           # выдержка между клавишами (в темпе потребления терминала)
+
+# Каталог конфигурации C1: 19 программ (13 базовых + DDT/M80/L80/LIB80/F80/FORLIB).
+FULL_SET = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP",
+            "ED", "SUBMIT", "LOAD", "ASM", "POWER", "SYSGEN", "BASIC",
+            "DDT", "M80", "L80", "LIB80", "F80", "FORLIB"]
+
+# Геометрия C1 (блок N -> дорожка t=6+2N; файл-банк = floor(t/64); загрузчик
+# раскладывает файл-банк 0 в драйвер-банк 1 квазидиска):
+CH_BASE = 0x2000        # CH.COM — блок 1, дорожка 8 (файл-банк 0 -> драйвер-банк 1)
+PIP_BASE = 0x5800       # PIP.COM — блоки 8-11, дорожки 22-29 (тот же драйвер-банк 1)
+QD_BANK = 1             # драйвер-банк квазидиска для данных файла-банка 0
+
+DUMP_LINE_RE = re.compile(r'^([0-9A-F]{4}) ((?:[0-9A-F]{2} ?){1,16})\s*$')
+
+passed = 0
+failed = 0
+
+
+def check(name, actual, expected):
+    global passed, failed
+    if actual == expected:
+        print(f"  ✅ {name}")
+        passed += 1
+    else:
+        print(f"  ❌ {name}: ожидалось {expected!r}, получено {actual!r}")
+        failed += 1
+
+
+def section(title):
+    print("\n" + "=" * 60)
+    print(title)
+    print("-" * 60)
+
+
+def make_system(profile):
+    """Штатная загрузка профиля + подключение CPU."""
+    system = ComputerSystem()
+    system.load_profile(profile)
+    emu = I8080Emulator({})
+    system.connect_cpu(emu)
+    return system, emu
+
+
+def video_text(bus):
+    """Содержимое видеопамяти символов VT-52 (E800-EFFF) как bytes."""
+    return bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))
+
+
+def run_until(bus, emu, done, cap):
+    """Крутить чанками, пока done(видео) или предел шагов."""
+    steps = 0
+    while steps < cap:
+        emu.run(CHUNK)
+        steps += CHUNK
+        if done(video_text(bus)):
+            break
+    return video_text(bus), steps
+
+
+def type_key(kb, row, col, emu, press=150, release=250):
+    """Нажать клавишу (row,col), дать монитору отсканировать, отпустить."""
+    kb.press_key(row, col)
+    emu.run(press)
+    kb.release_key(row, col)
+    emu.run(release)
+
+
+def type_string(kb, s, emu, settle=SETTLE):
+    """Напечатать строку s посимвольно по раскладке keyboard8x8 (Micro-80)."""
+    rev = {}
+    for (r, c), (a, b) in kb.keymap.items():
+        rev.setdefault(a, (r, c))
+        rev.setdefault(b, (r, c))
+    for ch in s:
+        if ch in rev:
+            type_key(kb, *rev[ch], emu)
+            emu.run(settle)
+
+
+def parse_dump_lines(vid_bytes):
+    """Разобрать видеопамять на строки hex-дампа «ADDR XX XX ...» (16 Б/строка).
+
+    Возвращает список (адрес, [байты]); незавершённые/чужие строки отбрасываются.
+    """
+    text = vid_bytes.decode('latin-1')
+    out = []
+    for r in range(VIDEO_ROWS):
+        row = text[r * VIDEO_COLS:(r + 1) * VIDEO_COLS].rstrip()
+        m = DUMP_LINE_RE.match(row)
+        if m:
+            out.append((int(m.group(1), 16), [int(x, 16) for x in m.group(2).split()]))
+    return out
+
+
+PROFILE = "micro80_cpm_full"
+section(f"Профиль {PROFILE}: приёмка B7/B4/B3/B5 (схема 256 КиБ + RAM-образ)")
+system, emu = make_system(PROFILE)
+bus = system.bus
+kb = system.devices["Keyboard"]
+qd = system.devices["QuasiDisk"]
+
+# ── B7. Карта адресов ядра не смещена ────────────────────────────────────────
+# RAM-образ грузется напрямую в регион RAM профиля (file=); квазидиск — отдельный
+# образ 256 КиБ. Векторы подтверждают: CCP@C400, BDOS@CC00, BIOS@DA00, TERM@F500,
+# монитор@F800, вектор сброса JP DA00@0000; WBOOT-регион квазидиска (драйвер-банк 1):
+# CCP@0x0000 + BDOS@0x0800.
+# B7.1 Статическая карта (до запуска): профильный загрузчик размещает RAM-образ
+#     и ROM, образ квазидиска — в драйвер-банке; векторы проставлены сборщиком.
+check("[B7] вектор сброса @0000 = JP DA00 (C3 00 DA)",
+      bytes(bus.read(i) for i in range(0, 3)), bytes([0xC3, 0x00, 0xDA]))
+check("[B7] CCP@C400 = JMP C727 (C3 27 C7)",
+      bytes(bus.read(i) for i in range(0xC400, 0xC403)), bytes([0xC3, 0x27, 0xC7]))
+check("[B7] BDOS@CC00 = 00×6 + JMP CC11 (C3 11)",
+      bytes(bus.read(i) for i in range(0xCC00, 0xCC08)), bytes([0, 0, 0, 0, 0, 0, 0xC3, 0x11]))
+check("[B7] BIOS@DA00 = JMP DA7E (C3 7E DA)",
+      bytes(bus.read(i) for i in range(0xDA00, 0xDA03)), bytes([0xC3, 0x7E, 0xDA]))
+check("[B7] TERM@F500 = JMP F549 (C3 49 F5)",
+      bytes(bus.read(i) for i in range(0xF500, 0xF503)), bytes([0xC3, 0x49, 0xF5]))
+check("[B7] монитор ROM@F800 = JMP F81B (C3 1B F8)",
+      bytes(bus.read(i) for i in range(0xF800, 0xF803)), bytes([0xC3, 0x1B, 0xF8]))
+check("[B7] WBOOT квазидиска (драйвер-банк 1): CCP@0x0000 = C3 27 C7",
+      bytes(qd.read_bank(QD_BANK, i) for i in range(0, 3)), bytes([0xC3, 0x27, 0xC7]))
+check("[B7] WBOOT квазидиска (драйвер-банк 1): BDOS@0x0800 = 00×6 + C3 11",
+      bytes(qd.read_bank(QD_BANK, 0x800 + i) for i in range(8)),
+      bytes([0, 0, 0, 0, 0, 0, 0xC3, 0x11]))
+
+# B7.2 Запуск: при sign-on рутина GOCPM BIOS перенаправляет вектор сброса на свой
+#     warm-boot вход (JP DA03 → DA36, WBOOT-вход) — статическая карта уже
+#     проверена выше, здесь подтверждаем, что запуск не сместил ядро.
+emu.set_pc(0x0000)
+vid, steps = run_until(bus, emu, lambda v: b"A>" in v, BOOT_CAP)
+check("[B7] sign-on достиг приглашения A>", b"A>" in vid, True)
+check("[B7] sign-on в пределах шагов", steps < BOOT_CAP, True)
+check("[B7] после запуска GOCPM ставит warm-boot вектор @0000 = JP DA03 (C3 03 DA)",
+      bytes(bus.read(i) for i in range(0, 3)), bytes([0xC3, 0x03, 0xDA]))
+print(f"     [boot: шагов={steps}]")
+
+# ── B4. Неизвестная команда -> comerr -> новый промпт -> DIR ─────────────────
+emu.run(5000)  # стабилизация сканирования клавиатуры перед вводом
+type_string(kb, "FOOBAR", emu)
+type_key(kb, 7, 4, emu)  # Enter (CR в раскладке Micro-80 = (7,4))
+vid, steps = run_until(bus, emu, lambda v: b"FOOBAR?" in v, CMD_CAP)
+check("[B4] comerr напечатал «FOOBAR?» (новый промпт после неизвестной команды)",
+      b"FOOBAR?" in vid, True)
+check("[B4] обработка FOOBAR в пределах шагов", steps < CMD_CAP, True)
+print(f"     [FOOBAR: шагов={steps}]")
+
+type_string(kb, "DIR", emu)
+type_key(kb, 7, 4, emu)
+vid, steps = run_until(bus, emu,
+                       lambda v: all(n.encode() in v for n in FULL_SET), CMD_CAP)
+check(f"[B4] DIR после FOOBAR печатает каталог ({len(FULL_SET)} имён)",
+      all(n.encode() in vid for n in FULL_SET), True)
+check("[B4] DIR после FOOBAR в пределах шагов", steps < CMD_CAP, True)
+print(f"     [DIR: шагов={steps}]")
+
+# ── B3. DUMP CH.COM: дамп на экране == байты ch.com в образе («образ vs дамп») ─
+emu.run(5000)
+type_string(kb, "DUMP CH.COM", emu)
+type_key(kb, 7, 4, emu)
+vid, steps = run_until(bus, emu,
+                       lambda v: len(parse_dump_lines(v)) >= 8, DUMP_CAP)
+lines = parse_dump_lines(vid)
+check("[B3] DUMP CH.COM: на экране >= 8 строк hex-дампа", len(lines) >= 8, True)
+print(f"     [DUMP CH.COM: строк на экране={len(lines)}, шагов={steps}]")
+
+img_ch = bytes(qd.read_bank(QD_BANK, CH_BASE + i) for i in range(0x400))
+mismatch = [(a, bs) for (a, bs) in lines if a + len(bs) <= len(img_ch)
+            and bs != list(img_ch[a:a + len(bs)])]
+check("[B3] все строки дампа == байты CH.COM в образе (адрес = смещение файла)",
+      mismatch, [])
+src_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "_ref_micro80", "github", "com", "CH.COM")
+with open(src_path, 'rb') as f:
+    src_ch = f.read()
+check("[B3] байты CH.COM в образе == исходный файл _ref_micro80/github/com/CH.COM",
+      img_ch[:len(src_ch)] == src_ch, True)
+
+# ── B5. STAT: сводка по диску ────────────────────────────────────────────────
+# Ввод STAT буферизуется, пока DUMP CH.COM дорисовывается; вывод появится после.
+type_string(kb, "STAT", emu)
+type_key(kb, 7, 4, emu)
+vid, steps = run_until(bus, emu, lambda v: b"SPACE: 60k" in v, STAT_CAP)
+check("[B5] STAT: «A: R/W» на экране", b"A: R/W" in vid, True)
+check("[B5] STAT: «SPACE: 60k» (30 свободных блоков × 2 КиБ; DPB dks-1=122)",
+      b"SPACE: 60k" in vid, True)
+print(f"     [STAT: шагов={steps}]")
+
+# ── B5. DUMP PIP.COM: чтение через границу блока 2048 Б ──────────────────────
+# PIP.COM = 7424 Б (блоки 8-11): строка 07F0 — конец блока 8 (дорожка 22-23),
+# строка 0800 — начало блока 9 (дорожка 24). Непрерывность и совпадение с образом
+# на границе подтверждают, что BDOS-чтение через границу блока 2048 Б корректно.
+type_string(kb, "DUMP PIP.COM", emu)
+type_key(kb, 7, 4, emu)
+vid, steps = run_until(
+    bus, emu,
+    lambda v: {0x7F0, 0x800} <= {a for (a, _) in parse_dump_lines(v)}, PIP_CAP)
+lines = parse_dump_lines(vid)
+by_addr = {a: bs for (a, bs) in lines}
+img_pip = bytes(qd.read_bank(QD_BANK, PIP_BASE + i) for i in range(0x1000))
+check("[B5] DUMP PIP.COM: строка 07F0 (конец блока 8) == образ",
+      by_addr.get(0x7F0), list(img_pip[0x7F0:0x800]))
+check("[B5] DUMP PIP.COM: строка 0800 (начало блока 9, граница 2048 Б) == образ",
+      by_addr.get(0x800), list(img_pip[0x800:0x810]))
+print(f"     [DUMP PIP.COM: граница блока отрисована, шагов={steps}]")
+
+print("\n" + "=" * 60)
+print(f"ИТОГ: {passed} passed, {failed} failed")
+print("=" * 60)
+sys.exit(1 if failed else 0)
+```
+<!-- END FILE: tests/test_cpm_acceptance.py -->
 
 ### `tests/test_cpm_boot.py` (353 строк)
 
@@ -61075,16 +61495,13 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 - `.mcp.json` (13 строк)
 - `Addendum.txt` (81 строк)
 - `FINAL_OUTPUT.json` (3 строк)
-- `_t_boot.txt` (89 строк)
-- `_t_bootimg.txt` (10 строк)
-- `_t_dump.txt` (21 строк)
-- `_t_full.txt` (48 строк)
-- `_t_gate.txt` (59 строк)
-- `_t_int.txt` (28 строк)
-- `_t_qd.txt` (108 строк)
-- `_t_smoke.txt` (19 строк)
+- `_t_acc.txt` (36 строк)
+- `_t_diag.txt` (63 строк)
+- `_t_gate.txt` (60 строк)
+- `_t_probe.txt` (61 строк)
 - `_t_snap.txt` (0 строк)
-- `_t_unk.txt` (17 строк)
+- `_x1.txt` (95 строк)
+- `_x2.txt` (76 строк)
 - `claude_desktop_config.json` (7 строк)
 - `config.json` (10 строк)
 - `micro-80_bp_preset.json` (77 строк)
@@ -61109,6 +61526,7 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 - `artifacts/coordinator/CPM_FULL_IMAGE/full_image_report.json` (328 строк)
 - `artifacts/coordinator/CPM_FULL_IMAGE_TEST_20261216/full_image_manifest.json` (70 строк)
 - `artifacts/coordinator/CPM_INTEGRATION_SMOKE/integration_smoke_report.json` (82 строк)
+- `artifacts/coordinator/CPM_QUASIDISK_PACKED/quasidisk_report.json` (156 строк)
 - `docs/ocr/ASM.txt` (94 строк)
 - `docs/ocr/PLM80_Programming_Manual.txt` (379 строк)
 - `docs/release-audit/evidence/cpm_unknown_cmd_test.txt` (30 строк)
@@ -61369,6 +61787,7 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 - `_ref_micro80/github/src/monterm/monterm.asm` (.asm, 19 строк)
 - `_ref_micro80/github/src/vt52term/vt52term.asm` (.asm, 301 строк)
 - `artifacts/coordinator/CPM_FULL_IMAGE_TEST_20261216/cpm_full.img` (.img, 543 строк)
+- `artifacts/coordinator/CPM_QUASIDISK_PACKED/cpm_packed.img` (.img, 521 строк)
 - `assembler_example/01_hello/hello.asm` (.asm, 24 строк)
 - `assembler_example/01_hello/hello.map` (.map, 13 строк)
 - `assembler_example/02_directives/defs.inc` (.inc, 7 строк)
@@ -61392,4 +61811,4 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 
 ---
 
-*Конец среза. Сгенерировано 2026-12-18 15:43:46.*
+*Конец среза. Сгенерировано 2026-12-20 12:55:38.*
