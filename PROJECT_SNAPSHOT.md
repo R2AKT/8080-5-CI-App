@@ -1,9 +1,9 @@
 # СРЕЗ ПРОЕКТА (PROJECT SNAPSHOT)
 
-> Сгенерировано: 2026-12-20 12:55:38
+> Сгенерировано: 2026-12-21 17:27:21
 > Корень проекта: `c:\Мега-80\8080-5 CI\i8080-5_CI-AI-analysis`
-> Код: 129 файлов, 35415 строк
-> Тесты: 93 файлов, 15667 строк
+> Код: 126 файлов, 35394 строк
+> Тесты: 94 файлов, 16036 строк
 > Профили: 23 файлов, 987 строк
 
 ---
@@ -221,14 +221,14 @@
 ├── assemble8080/
 │   ├── __init__.py  [61 строк]
 │   ├── __main__.py  [19 строк]
-│   ├── assembler.py  [2105 строк]
+│   ├── assembler.py  [2222 строк]
 │   ├── errors.py  [37 строк]
 │   ├── librarian.py  [91 строк]
-│   ├── linker.py  [367 строк]
+│   ├── linker.py  [379 строк]
 │   ├── mapfile.py  [165 строк]
 │   ├── numbers.py  [84 строк]
 │   ├── objfile.py  [160 строк]
-│   ├── preprocessor.py  [789 строк]
+│   ├── preprocessor.py  [1002 строк]
 │   └── symbols.py  [77 строк]
 ├── assembler_example/
 │   ├── 01_hello/
@@ -281,6 +281,9 @@
 │   │   │   └── package_test.txt  [16 строк]
 │   │   ├── REPORT.md  [95 строк]
 │   │   └── SUMMARY.md  [39 строк]
+│   ├── superpowers/
+│   │   └── plans/
+│   │       └── 2026-12-21-assemble8080-m80-tdl.md  [106 строк]
 │   ├── CPM_ACCEPTANCE_TASKS.md  [64 строк]
 │   ├── CPM_COM_LAUNCH_CROSSCHECK_20261214.md  [52 строк]
 │   ├── CPM_DEEP_AUDIT_20261215.md  [288 строк]
@@ -492,6 +495,7 @@
 │   ├── test_assembler_gaps.py  [220 строк]
 │   ├── test_assembler_include.py  [188 строк]
 │   ├── test_assembler_linker.py  [296 строк]
+│   ├── test_assembler_m80_tdl.py  [369 строк]
 │   ├── test_banked.py  [57 строк]
 │   ├── test_banked_rom.py  [116 строк]
 │   ├── test_bin_compare.py  [126 строк]
@@ -603,16 +607,7 @@
 ├── 8080-5 CI_app_Micro-80.png  [530 строк]
 ├── 8080-5 CI_app_Specialist.png  [305 строк]
 ├── 8080-5 CI_app_trace.png  [331 строк]
-├── _cpm_acc_docs_tmp.py  [146 строк]
-├── _cpm_b3457_diag_tmp.py  [112 строк]
-├── _cpm_b3457_probe_tmp.py  [106 строк]
-├── _t_acc.txt  [36 строк]
-├── _t_diag.txt  [63 строк]
-├── _t_gate.txt  [60 строк]
-├── _t_probe.txt  [61 строк]
-├── _t_snap.txt  []
-├── _x1.txt  [95 строк]
-├── _x2.txt  [76 строк]
+├── _view.txt  [46 строк]
 ├── _xerj_node.log  [1132 строк]
 ├── Addendum.txt  [81 строк]
 ├── AGENTS.md  [79 строк]
@@ -628,7 +623,7 @@
 ├── audit_cycle3.py  [206 строк]
 ├── audit_cycle4.py  [153 строк]
 ├── build_linux.sh  [42 строк]
-├── CHANGES.md  [3250 строк]
+├── CHANGES.md  [3296 строк]
 ├── claude_desktop_config.json  [7 строк]
 ├── clean_pycache.py  [87 строк]
 ├── config.json  [10 строк]
@@ -655,14 +650,14 @@
 ├── micro-80_bp_preset.json  [77 строк]
 ├── NOTES.md  [597 строк]
 ├── OPCODE_REFERENCE.md  [781 строк]
-├── PROJECT_SNAPSHOT.md  [61395 строк]
+├── PROJECT_SNAPSHOT.md  [61814 строк]
 ├── pyproject.toml  [61 строк]
 ├── README.md  [408 строк]
 ├── RELEASE_AUDIT_REPORT.md  [78 строк]
 ├── RELEASE_AUDIT_TASKS.md  [80 строк]
 ├── RELEASE_REMEDIATION_TASKS.md  [9 строк]
 ├── requirements.txt  [22 строк]
-├── run_tests.py  [120 строк]
+├── run_tests.py  [121 строк]
 ├── SCRIPTS_GUIDE.md  [551 строк]
 ├── USER_GUIDE.html  [1475 строк]
 ├── USER_GUIDE.md  [1453 строк]
@@ -672,64 +667,6 @@
 ---
 
 ■ РАЗДЕЛ 2: ОПИСАНИЕ МОДУЛЕЙ
-
-### `_cpm_acc_docs_tmp.py` (146 строк)
-
-> Patch docs for the B3/B4/B5/B7 acceptance round (CRLF-safe, idempotent).
-
-**Импорты (2):**
-- `io`
-- `os`
-
-**Функции (4):**
-- `read(rel)`
-- `write(rel, text, crlf)`
-- `patch(rel, pairs)`
-- `append(rel, block, marker)`
-
-**Константы:** ROOT, CHECKLIST_ROUND, CHANGES_ENTRY, NOTES_S16
-
----
-
-### `_cpm_b3457_diag_tmp.py` (112 строк)
-
-> Diagnose: boot -> FOOBAR -> DIR -> DUMP CH.COM; print screens at each phase.
-
-**Импорты (4):**
-- `os`
-- `sys`
-- `from modules.system import ComputerSystem`
-- `from i8080_emulator import I8080Emulator`
-
-**Функции (5):**
-- `video_lines(bus)`
-- `show(tag, bus, limit)`
-- `run_until(bus, emu, done, cap, chunk)`
-- `type_key(kb, row, col, emu, press, release)`
-- `type_string(kb, s, emu, settle)`
-
-**Константы:** FULL_SET
-
----
-
-### `_cpm_b3457_probe_tmp.py` (106 строк)
-
-> Probe: capture screen formats for DUMP CH.COM / STAT / DUMP PIP.COM (B3/B5 acceptance design).
-
-**Импорты (4):**
-- `os`
-- `sys`
-- `from modules.system import ComputerSystem`
-- `from i8080_emulator import I8080Emulator`
-
-**Функции (3):**
-- `video_lines(bus)`
-- `type_key(kb, row, col, emu, press, release)`
-- `type_string(kb, s, emu, settle)`
-
-**Константы:** CHUNK
-
----
 
 ### `audit_cycle1.py` (135 строк)
 
@@ -963,7 +900,7 @@
 
 ---
 
-### `run_tests.py` (120 строк)
+### `run_tests.py` (121 строк)
 
 > Run all unit tests as scripts and collect results.
 
@@ -1005,7 +942,7 @@
 
 ---
 
-### `assemble8080/assembler.py` (2105 строк)
+### `assemble8080/assembler.py` (2222 строк)
 
 > assemble8080 — компактный макроассемблер Intel 8080.
 
@@ -1028,8 +965,8 @@
   - Методы (6): __init__(self, symbols, defines), _strip_comment(line), parse(self, expr, line_num), _process_high_low(self, expr), _convert_numbers(expr), _eval(self, expr, line_num)
 - **Assembler**
   - Двухпроходный ассемблер Intel 8080.
-  - Методы (21): __init__(self, now), _sym_key(self, name), _store_symbol(self, name, value), _get_mnemonics(self), _write(self, data), _strip_comment(line), _parse_label(self, line), assemble(self, source, filename), _is_import_symbol(self, operand_str), _parse_label_addend(self, op_str), _track_relocation(self, offset, size, symbol, addend), _encode_instruction(self, mnemonic, opcode, fmt, operands, line_num), _parse_operand(self, operand_str, line_num, allow_current), _decode_string_escapes(s), _parse_db(self, operand, line_num)
-    - ... и ещё 6
+  - Методы (22): __init__(self, now), _sym_key(self, name), _store_symbol(self, name, value), _get_mnemonics(self), _write(self, data), _strip_comment(line), _parse_label(self, line), assemble(self, source, filename), _is_import_symbol(self, operand_str), _parse_label_addend(self, op_str), _track_relocation(self, offset, size, symbol, addend), _encode_instruction(self, mnemonic, opcode, fmt, operands, line_num), _parse_operand(self, operand_str, line_num, allow_current), _decode_string_escapes(s), _parse_db(self, operand, line_num)
+    - ... и ещё 7
 
 **Функции (5):**
 - `parse_number(text)`
@@ -1075,7 +1012,7 @@
 
 ---
 
-### `assemble8080/linker.py` (367 строк)
+### `assemble8080/linker.py` (379 строк)
 
 > Linker for i8080-5 CI.
 
@@ -1094,7 +1031,7 @@
 
 **Функции (5):**
 - `parse_link_script(text)`
-- `link(objects, origin, size, fill)`
+- `link(objects, origin, size, fill, trim)`
 - `_obj_from_json(d)`
 - `_resolve_libraries(objects, libraries)`
 - `link_from_script(script_path)`
@@ -1166,7 +1103,7 @@
 
 ---
 
-### `assemble8080/preprocessor.py` (789 строк)
+### `assemble8080/preprocessor.py` (1002 строк)
 
 > Препроцессор ассемблера.
 
@@ -1181,8 +1118,8 @@
   - Методы (1): __init__(self, message, line)
 - **Preprocessor**
   - Препроцессор ассемблера
-  - Методы (19): __init__(self, include_dirs), process(self, source, filename), _process_lines(self, lines, filename, result, depth), _parse_include(self, line), _process_include(self, inc_file, result, depth, current_dir), _parse_define(self, line), _substitute(self, line), _is_macro_definition(self, line), _parse_macro_definition(self, lines, start_i, filename), _expand_macro(self, line, macro_name, params, body), _split_macro_args(self, args_str), _expand_rept(self, lines, filename), _normalize_dot_directives(self, line), _prescan_equ(self, lines, target), _parse_literal(self, text)
-    - ... и ещё 4
+  - Методы (21): __init__(self, include_dirs), process(self, source, filename), _process_lines(self, lines, filename, result, depth), _parse_include(self, line), _process_include(self, inc_file, result, depth, current_dir), _parse_define(self, line), _substitute(self, line), _is_macro_definition(self, line), _parse_macro_definition(self, lines, start_i, filename), _expand_macro(self, line, macro_name, params, body), _split_macro_args(self, args_str), _bracket_balance(s), _split_bracket_branches(rest), _expand_rept(self, lines, filename), _normalize_dot_directives(self, line)
+    - ... и ещё 6
 
 ---
 
@@ -2929,391 +2866,6 @@
 ---
 
 ■ РАЗДЕЛ 3: ПОЛНЫЙ КОД КЛЮЧЕВЫХ ФАЙЛОВ
-
-### `_cpm_acc_docs_tmp.py` (146 строк)
-
-<!-- FILE: _cpm_acc_docs_tmp.py -->
-```python
-# -*- coding: utf-8 -*-
-"""Patch docs for the B3/B4/B5/B7 acceptance round (CRLF-safe, idempotent)."""
-import io
-import os
-
-ROOT = os.path.dirname(os.path.abspath(__file__))
-
-
-def read(rel):
-    raw = open(os.path.join(ROOT, rel), "rb").read()
-    crlf = b"\r\n" in raw
-    return raw.decode("utf-8").replace("\r\n", "\n"), crlf
-
-
-def write(rel, text, crlf):
-    out = text.replace("\n", "\r\n") if crlf else text
-    open(os.path.join(ROOT, rel), "wb").write(out.encode("utf-8"))
-
-
-def patch(rel, pairs):
-    text, crlf = read(rel)
-    for old, new in pairs:
-        n = text.count(old)
-        if n == 1:
-            text = text.replace(old, new)
-        elif n == 0 and text.count(new) >= 1:
-            pass  # уже применено
-        else:
-            raise AssertionError(f"{rel}: count={n} for {old[:70]!r}")
-    write(rel, text, crlf)
-    print(f"OK {rel} ({len(pairs)} patches, CRLF={crlf})")
-
-
-def append(rel, block, marker):
-    text, crlf = read(rel)
-    if marker in text:
-        print(f"SKIP {rel} (already appended)")
-        return
-    if not text.endswith("\n"):
-        text += "\n"
-    write(rel, text + block, crlf)
-    print(f"OK {rel} (appended {len(block)} chars)")
-
-
-# ============ CPM_REVIEW_CHECKLIST.md ============
-patch("CPM_REVIEW_CHECKLIST.md", [
-    ("## B. Проверка образа (единственная полная версия — 13 программ)",
-     "## B. Проверка образа (единственная полная версия — 19 программ, конфигурация C1)"),
-    ("""- [ ] B3. Клавиатурный `DUMP CH.COM` — hex-дамп совпадает с байтами файла ch.com
-      в образе (независимая сверка «образ vs дамп»).""",
-     """- [x] B3. Клавиатурный `DUMP CH.COM` — hex-дамп совпадает с байтами файла ch.com
-      в образе (независимая сверка «образ vs дамп»). ✅ 2026-12-20:
-      tests/test_cpm_acceptance.py — строки дампа на экране парсятся и сверяются
-      с байтами CH.COM в образе (драйвер-банк 1 @0x2000) и с исходным файлом
-      _ref_micro80/github/com/CH.COM."""),
-    ("""- [ ] B4. Неизвестная команда `FOOBAR?` -> новый промпт `A>` -> `DIR` работает.""",
-     """- [x] B4. Неизвестная команда `FOOBAR?` -> новый промпт `A>` -> `DIR` работает.
-      ✅ 2026-12-20: tests/test_cpm_acceptance.py (+ test_cpm_unknown_cmd.py) —
-      FOOBAR → «FOOBAR?» → A> → DIR печатает каталог (19 имён C1)."""),
-    ("""- [ ] B5. Full: чтение файла через границу блока 2048 Б (файл пересекает два блока)
-      и `STAT` («A: R/W, SPACE: 468k»).""",
-     """- [x] B5. Full: чтение файла через границу блока 2048 Б (файл пересекает два блока)
-      и `STAT` («A: R/W, SPACE: 60k» — фактический вывод для геометрии C1; DPB хранит
-      dks-1 = 122, 30 свободных блоков × 2 КиБ). ✅ 2026-12-20: tests/test_cpm_acceptance.py —
-      DUMP PIP.COM (7424 Б, блоки 8-11): строки 07F0/0800 непрерывны и == байтам образа
-      на границе блоков 8/9; STAT печатает «A: R/W, SPACE: 60k»."""),
-    ("""- [ ] B7. CCP@C400, BDOS@CC00, BIOS@DA00 — адреса ядра не смещены (карта образа).""",
-     """- [x] B7. CCP@C400, BDOS@CC00, BIOS@DA00 — адреса ядра не смещены (карта образа).
-      ✅ 2026-12-20: tests/test_cpm_acceptance.py — статическая карта до запуска
-      (вектор JP DA00@0, CCP@C400=C3 27 C7, BDOS@CC00, BIOS@DA00=C3 7E DA, TERM@F500,
-      монитор@F800; WBOOT CCP@0 + BDOS@0x800 в драйвер-банке 1 квазидиска) и после
-      запуска: GOCPM ставит warm-boot вектор JP DA03@0."""),
-])
-
-CHECKLIST_ROUND = """
-### Приёмка B3/B4/B5/B7 — 2026-12-20 (tests/test_cpm_acceptance.py)
-- Добавлен приёмочный тест `tests/test_cpm_acceptance.py` (22 проверки, одна headless-сессия,
-  QT offscreen + реальный Keyboard8x8, профиль micro80_cpm_full): **B7** — статическая карта
-  ядра до запуска (вектор JP DA00@0, CCP@C400, BDOS@CC00, BIOS@DA00, TERM@F500, монитор@F800;
-  WBOOT CCP@0 + BDOS@0x800 в драйвер-банке 1 квазидиска) и после запуска (GOCPM ставит
-  warm-boot вектор JP DA03@0 → DA36 WBOOT); **B4** — FOOBAR → «FOOBAR?» → A> → DIR (19 имён);
-  **B3** — DUMP CH.COM: строки дампа на экране == байтам CH.COM в образе (независимая сверка
-  «образ vs дамп») и == исходному файлу; **B5** — DUMP PIP.COM: чтение через границу блока
-  2048 Б (строки 07F0/0800 непрерывны, == байтам образа на границе блоков 8/9) + STAT
-  «A: R/W, SPACE: 60k».
-- Формат дампа (подтверждён диагностикой): строки «ADDR XX XX ...» — адрес = смещение файла,
-  16 байт на строку; каталог DIR печатается как «A: ИМЯ COM : ...» с выравниванием.
-- Полный шлюз: **49/49 файлов, 1417 проверок, 0 провалов** (до раунда 48/48, 1395).
-- Пункты B3/B4/B5/B7 закрыты; B1/B2/B6 покрыты существующими тестами (test_cpm_boot,
-  test_cpm_full_image, test_cpm_dump_ch) — ручная приёмка в IDE (по-прежнему открыта:
-  сценарии автоматизированы headless-эквивалентно, IDE-сессия вручную не выполнялась).
-"""
-append("CPM_REVIEW_CHECKLIST.md", CHECKLIST_ROUND,
-       "### Приёмка B3/B4/B5/B7 — 2026-12-20")
-
-# ============ CHANGES.md ============
-CHANGES_ENTRY = """## Unreleased (2026-12-20) — CP/M: приёмка B3/B4/B5/B7 (tests/test_cpm_acceptance.py)
-
-Новый приёмочный тест пунктов B3/B4/B5/B7 чек-листа (CPM_REVIEW_CHECKLIST.md, раздел B) —
-одна headless-сессия (QT offscreen, реальный Keyboard8x8), профиль micro80_cpm_full:
-- **B7** — статическая карта ядра до запуска (вектор JP DA00@0000, CCP@C400, BDOS@CC00,
-  BIOS@DA00, TERM@F500, монитор ROM@F800; WBOOT CCP@0x0000 + BDOS@0x0800 в драйвер-банке 1
-  квазидиска) и после запуска: рутина GOCPM ставит warm-boot вектор JP DA03@0000.
-- **B4** — FOOBAR → comerr «FOOBAR?» → новый промпт A> → DIR печатает каталог (19 имён C1).
-- **B3** — DUMP CH.COM: hex-строки дампа на экране («ADDR XX XX ...», 16 Б/строка, адрес =
-  смещение файла) парсятся и сверяются с байтами ch.com в образе (независимая сверка
-  «образ vs дамп») и с исходным файлом _ref_micro80/github/com/CH.COM.
-- **B5** — DUMP PIP.COM: чтение файла через границу блока 2048 Б (строки 07F0/0800
-  непрерывны и совпадают с байтами образа на границе блоков 8/9); STAT → «A: R/W,
-  SPACE: 60k» (30 свободных блоков × 2 КиБ; DPB хранит dks-1 = 122).
-
-`run_tests.py` — в список добавлен tests/test_cpm_acceptance.py: полный шлюз **49/49 файлов,
-1417 проверок, 0 провалов** (до раунда 48/48, 1395). CPM_REVIEW_CHECKLIST.md — B3/B4/B5/B7
-закрыты (✅ с доказательствами), заголовок раздела B обновлён (19 программ), B5: фактический
-вывод STAT «60k» вместо устаревшего «468k». NOTES.md — §16.
-
-"""
-patch("CHANGES.md", [("# Changelog / Журнал изменений\n",
-                      "# Changelog / Журнал изменений\n\n" + CHANGES_ENTRY.rstrip("\n") + "\n")])
-
-# ============ NOTES.md ============
-NOTES_S16 = """
-## 16. Приёмка B3/B4/B5/B7 — 2026-12-20
-
-Пункты чек-листа B3/B4/B5/B7 (CPM_REVIEW_CHECKLIST.md, раздел B) закрыты новым тестом
-`tests/test_cpm_acceptance.py` (22 проверки, одна headless-сессия, QT offscreen + реальный
-Keyboard8x8, профиль micro80_cpm_full):
-- **B7** — статическая карта ядра до запуска (вектор JP DA00@0, CCP@C400=C3 27 C7,
-  BDOS@CC00, BIOS@DA00=C3 7E DA, TERM@F500, монитор ROM@F800; WBOOT CCP@0 + BDOS@0x800
-  в драйвер-банке 1 квазидиска) и после запуска: GOCPM перенаправляет вектор сброса на
-  свой warm-boot вход (JP DA03@0 → DA36) — ядро не смещено.
-- **B4** — FOOBAR → comerr «FOOBAR?» → новый промпт A> → DIR печатает каталог (19 имён C1).
-- **B3** — DUMP CH.COM: hex-строки дампа на экране сверяются с байтами CH.COM в образе
-  (драйвер-банк 1 @0x2000) и с исходным файлом — независимая сверка «образ vs дамп».
-- **B5** — DUMP PIP.COM (7424 Б, блоки 8-11): чтение через границу блока 2048 Б (строки
-  07F0/0800 непрерывны, == байтам образа на границе блоков 8/9); STAT → «A: R/W,
-  SPACE: 60k» (30 свободных блоков × 2 КиБ; DPB хранит dks-1 = 122 — отсюда 60k).
-
-Диагностика (при разработке): формат строк дампа — «ADDR XX XX ...» (адрес = смещение
-файла, 16 Б/строка); каталог DIR печатается как «A: ИМЯ COM : ...» с выравниванием по 8+3;
-ввод команд буферизуется монитором и обрабатывается после дорисовки предыдущего вывода.
-Полный шлюз: 49/49 файлов, 1417 проверок, 0 провалов (run_tests.py: добавлен новый тест).
-"""
-append("NOTES.md", NOTES_S16, "## 16. Приёмка B3/B4/B5/B7")
-
-print("ALL DOC PATCHES OK")
-```
-<!-- END FILE: _cpm_acc_docs_tmp.py -->
-
-### `_cpm_b3457_diag_tmp.py` (112 строк)
-
-<!-- FILE: _cpm_b3457_diag_tmp.py -->
-```python
-# -*- coding: utf-8 -*-
-"""Diagnose: boot -> FOOBAR -> DIR -> DUMP CH.COM; print screens at each phase."""
-import os
-import sys
-
-try:
-    sys.stdout.reconfigure(encoding='utf-8')
-except Exception:
-    pass
-
-os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-try:
-    from PySide6.QtWidgets import QApplication
-    _app = QApplication.instance() or QApplication([])
-except Exception:
-    _app = None
-
-from modules.system import ComputerSystem
-from i8080_emulator import I8080Emulator
-
-VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048
-FULL_SET = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP",
-            "ED", "SUBMIT", "LOAD", "ASM", "POWER", "SYSGEN", "BASIC",
-            "DDT", "M80", "L80", "LIB80", "F80", "FORLIB"]
-
-
-def video_lines(bus):
-    raw = bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))
-    return [raw[r * 64:(r + 1) * 64].decode('latin-1').rstrip() for r in range(32)]
-
-
-def show(tag, bus, limit=14):
-    print(f'--- {tag} ---')
-    for i, ln in enumerate(video_lines(bus)):
-        if ln.strip():
-            print(f'{i:02d}|{ln}')
-        if i >= 31:
-            break
-
-
-def run_until(bus, emu, done, cap, chunk=20000):
-    steps = 0
-    while steps < cap:
-        emu.run(chunk)
-        steps += chunk
-        if done(bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))):
-            break
-    return steps
-
-
-def type_key(kb, row, col, emu, press=150, release=250):
-    kb.press_key(row, col)
-    emu.run(press)
-    kb.release_key(row, col)
-    emu.run(release)
-
-
-def type_string(kb, s, emu, settle=3000):
-    rev = {}
-    for (r, c), (a, b) in kb.keymap.items():
-        rev.setdefault(a, (r, c))
-        rev.setdefault(b, (r, c))
-    missing = [ch for ch in s if ch not in rev]
-    if missing:
-        print(f'  !! chars missing from keymap: {missing!r}')
-    for ch in s:
-        if ch in rev:
-            type_key(kb, *rev[ch], emu)
-            emu.run(settle)
-
-
-system = ComputerSystem()
-system.load_profile('micro80_cpm_full')
-emu = I8080Emulator({})
-system.connect_cpu(emu)
-bus = system.bus
-kb = system.devices['Keyboard']
-
-# pre-boot vector check
-print('pre-boot @0000:', bytes(bus.read(i) for i in range(3)).hex(' '))
-
-emu.set_pc(0x0000)
-steps = run_until(bus, emu, lambda v: b'A>' in v, 600000)
-print(f'BOOT steps={steps}')
-show('after boot', bus)
-
-emu.run(5000)
-type_string(kb, 'FOOBAR', emu)
-type_key(kb, 7, 4, emu)
-steps = run_until(bus, emu, lambda v: b'FOOBAR?' in v, 400000)
-print(f'FOOBAR steps={steps}')
-show('after FOOBAR', bus)
-
-type_string(kb, 'DIR', emu)
-type_key(kb, 7, 4, emu)
-steps = run_until(bus, emu, lambda v: all(n.encode() in v for n in FULL_SET), 400000)
-print(f'DIR steps={steps}')
-show('after DIR', bus)
-
-emu.run(5000)
-type_string(kb, 'DUMP CH.COM', emu)
-type_key(kb, 7, 4, emu)
-show('right after typing DUMP CH.COM (0 steps)', bus)
-emu.run(100000)
-show('after 100k more steps', bus)
-steps = run_until(bus, emu, lambda v: b'01B0' in v or b'0200' in v, 1500000)
-print(f'DUMP render steps={steps}')
-show('after DUMP render', bus)
-print('post-boot @0000:', bytes(bus.read(i) for i in range(3)).hex(' '))
-print('DIAG DONE')
-```
-<!-- END FILE: _cpm_b3457_diag_tmp.py -->
-
-### `_cpm_b3457_probe_tmp.py` (106 строк)
-
-<!-- FILE: _cpm_b3457_probe_tmp.py -->
-```python
-# -*- coding: utf-8 -*-
-"""Probe: capture screen formats for DUMP CH.COM / STAT / DUMP PIP.COM (B3/B5 acceptance design)."""
-import os
-import sys
-
-try:
-    sys.stdout.reconfigure(encoding='utf-8')
-except Exception:
-    pass
-
-os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-try:
-    from PySide6.QtWidgets import QApplication
-    _app = QApplication.instance() or QApplication([])
-except Exception:
-    _app = None
-
-from modules.system import ComputerSystem
-from i8080_emulator import I8080Emulator
-
-VIDEO_BASE, VIDEO_SIZE = 0xE800, 2048
-CHUNK = 20000
-
-
-def video_lines(bus):
-    raw = bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))
-    return [raw[r * 64:(r + 1) * 64] for r in range(32)]
-
-
-def type_key(kb, row, col, emu, press=150, release=250):
-    kb.press_key(row, col)
-    emu.run(press)
-    kb.release_key(row, col)
-    emu.run(release)
-
-
-def type_string(kb, s, emu, settle=3000):
-    rev = {}
-    for (r, c), (a, b) in kb.keymap.items():
-        rev.setdefault(a, (r, c))
-        rev.setdefault(b, (r, c))
-    for ch in s:
-        if ch in rev:
-            type_key(kb, *rev[ch], emu)
-            emu.run(settle)
-
-
-system = ComputerSystem()
-system.load_profile('micro80_cpm_full')
-emu = I8080Emulator({})
-system.connect_cpu(emu)
-bus = system.bus
-kb = system.devices['Keyboard']
-
-emu.set_pc(0x0000)
-steps = 0
-while steps < 600000:
-    emu.run(CHUNK)
-    steps += CHUNK
-    if b'A>' in bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE)):
-        break
-print(f'BOOT done steps={steps}')
-
-# 1. DUMP CH.COM — формат hex-строк
-emu.run(5000)
-type_string(kb, 'DUMP CH.COM', emu)
-type_key(kb, 7, 4, emu)
-emu.run(700000)
-print('=== DUMP CH.COM screen ===')
-for i, ln in enumerate(video_lines(bus)):
-    t = ln.decode('latin-1').rstrip()
-    if t.strip():
-        print(f'{i:02d}|{t}')
-
-# 2. STAT — формат вывода
-type_string(kb, 'STAT', emu)
-type_key(kb, 7, 4, emu)
-emu.run(300000)
-print('=== STAT screen ===')
-for i, ln in enumerate(video_lines(bus)):
-    t = ln.decode('latin-1').rstrip()
-    if t.strip():
-        print(f'{i:02d}|{t}')
-
-# 3. DUMP PIP.COM —是多блочный файл (граница 2048 Б внутри)
-type_string(kb, 'DUMP PIP.COM', emu)
-type_key(kb, 7, 4, emu)
-emu.run(700000)
-print('=== DUMP PIP.COM screen ===')
-for i, ln in enumerate(video_lines(bus)):
-    t = ln.decode('latin-1').rstrip()
-    if t.strip():
-        print(f'{i:02d}|{t}')
-
-# 4. Байты CH.COM и PIP.COM из драйвер-банка 1 (для сверки формата)
-qd = system.devices['QuasiDisk']
-ch = bytes(qd.read_bank(1, 0x2000 + i) for i in range(32))
-pip_b = bytes(qd.read_bank(1, 0x5800 + i) for i in range(32))
-print('CH.COM[0:32]  =', ch.hex(' '))
-print('PIP[0:32]     =', pip_b.hex(' '))
-# граница блока: PIP offset 2048 (track 24 boundary) -> 0x5800+0x800 = 0x6000
-pip_mid = bytes(qd.read_bank(1, 0x6000 + i) for i in range(32))
-print('PIP[2048:2080]=', pip_mid.hex(' '))
-print('PROBE DONE')
-```
-<!-- END FILE: _cpm_b3457_probe_tmp.py -->
 
 ### `audit_cycle1.py` (135 строк)
 
@@ -8264,7 +7816,7 @@ print(f"Tables: {body_html.count('<table>')}")
 ```
 <!-- END FILE: md2html.py -->
 
-### `run_tests.py` (120 строк)
+### `run_tests.py` (121 строк)
 
 <!-- FILE: run_tests.py -->
 ```python
@@ -8300,6 +7852,7 @@ unit_tests = [
     'tests/test_cpm_interactive.py',
     'tests/test_cpm_unknown_cmd.py', 'tests/test_cpm_dump_ch.py',
     'tests/test_cpm_acceptance.py', 'tests/test_assembler_gaps.py',
+    'tests/test_assembler_m80_tdl.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
@@ -8501,7 +8054,7 @@ if __name__ == "__main__":
 ```
 <!-- END FILE: assemble8080/__main__.py -->
 
-### `assemble8080/assembler.py` (2105 строк)
+### `assemble8080/assembler.py` (2222 строк)
 
 <!-- FILE: assemble8080/assembler.py -->
 ```python
@@ -9156,7 +8709,7 @@ class Assembler:
         if m:
             candidate = m.group(1).upper()
             # Проверяем, что это не мнемоника
-            if candidate not in ALL_MNEMONICS and candidate not in ('ORG', 'DB', 'DW', 'DS', 'EQU', 'END', 'DM', 'BYTE', 'WORD', 'DEFL', 'REPT', 'ENDM', 'XDEF', 'XREF', 'SECTION', 'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR', 'MACRO', 'ENDM', 'CPU', 'ASEG', 'TITLE', 'DEF', 'EXPORT', 'IMPORT', 'EXTERN', 'PUBLIC', 'ASM8080', 'ASM8085', 'INCBIN', '.INCBIN'):
+            if candidate not in ALL_MNEMONICS and candidate not in ('ORG', 'DB', 'DW', 'DS', 'EQU', 'END', 'DM', 'BYTE', 'WORD', 'DEFL', 'REPT', 'ENDM', 'XDEF', 'XREF', 'SECTION', 'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR', 'MACRO', 'ENDM', 'CPU', 'ASEG', 'TITLE', 'DEF', 'EXPORT', 'IMPORT', 'EXTERN', 'PUBLIC', 'ASM8080', 'ASM8085', 'INCBIN', '.INCBIN', 'EXTRN', 'DC', 'DCS', 'DSW', 'CSEG', 'DSEG', 'BSEG', 'PAGE', 'PABS', 'PHEX', 'LADDR', 'SALL', 'I8080', 'GLOBL', 'AREA', 'MODULE', 'LIST', 'NLIST'):
                 return m.group(1), False, m.group(2)
         # Метки нет
         return None, False, line
@@ -9249,6 +8802,11 @@ class Assembler:
                 self.cpu_type = "i8085" if _cpu_arg == '8085' else "i8080"
                 self.cpu_set_by_directive = True
                 continue
+            # .I8080 — TDL-директива процессора (аналог CPU i8080)
+            if mnemonic == 'I8080':
+                self.cpu_type = "i8080"
+                self.cpu_set_by_directive = True
+                continue
             # XDEF/XREF/SECTION/IF/ENDIF/ELSE/LOCAL/ENDLOCAL/ERROR — no-op
             # ASxxxx directives: .area, .module, .list, .nlist, .globl
             if mnemonic in ('AREA', 'MODULE', 'LIST', 'NLIST'):
@@ -9264,7 +8822,8 @@ class Assembler:
             if mnemonic in ('XDEF', 'XREF', 'SECTION', '.XDEF', '.XREF', '.SECTION',
                            'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR',
                            '.IF', '.ENDIF', '.ELSE', '.LOCAL', '.ENDLOCAL', '.ERROR',
-                           'CPU', 'ASEG', 'TITLE', '.TITLE',
+                           'CPU', 'ASEG', 'CSEG', 'DSEG', 'BSEG', 'PAGE',
+                           'PABS', 'PHEX', 'LADDR', 'SALL', 'TITLE', '.TITLE',
                            'ENDR', 'DATA', 'BLKB', 'DISKDEF', 'IRP', 'ASSERT',
                            'DEFW', '.DATA', '.BLKB', '.DISKDEF', '.IRP', '.ASSERT',
                            '.DEFW', '#DATA', '#ASSERT', 'ASMPC', 'MACRO', 'ALIGN', '.ALIGN',
@@ -9295,11 +8854,12 @@ class Assembler:
                             self._exports.add(name.upper())
                 continue
 
-            # IMPORT / EXTERN — declare external symbols
-            if mnemonic in ('IMPORT', 'EXTERN', '.IMPORT', '.EXTERN'):
+            # IMPORT / EXTERN / EXTRN — declare external symbols
+            # M80/TDL: EXTRN sym[:type] — суффикс :type (BYTE/WORD/NEAR и др.) отбрасывается
+            if mnemonic in ('IMPORT', 'EXTERN', 'EXTRN', '.IMPORT', '.EXTERN', '.EXTRN'):
                 if operand:
                     for name in self._split_operands(operand):
-                        name = name.strip()
+                        name = re.sub(r':\s*\w+\s*$', '', name.strip())
                         if name:
                             _imp_key = self._sym_key(name)
                             self._imports.add(_imp_key)
@@ -9398,12 +8958,28 @@ class Assembler:
             # REPT/ENDM — no-op (уже расширены препроцессором)
             if mnemonic in ('REPT', 'ENDM', '.REPT', '.ENDM'):
                 continue
-            # DS — резервирование
-            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE'):
+            # DS / DSW — резервирование (DSW — слова: 2 байта на элемент, TDL)
+            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE', 'DSW', '.DSW'):
                 self.expr_parser.pc = location
                 ds_parts = self._split_operands(operand)
                 count = self.expr_parser.parse(ds_parts[0], line_num)
+                if mnemonic == 'DSW':
+                    count *= 2
                 location += count
+                self.pc = location
+                continue
+
+            # DC/DCS — TDL-директивы данных: смешанный список строк, [выражений], чисел
+            if mnemonic in ('DC', 'DCS'):
+                _dc_total = 0
+                for _dc_part in self._split_data_list(operand):
+                    if _dc_part.startswith("'") or _dc_part.startswith('"'):
+                        _qch = _dc_part[0]
+                        _eq = _dc_part.find(_qch, 1)
+                        _dc_total += len(self._decode_string_escapes(_dc_part[1:_eq])) if _eq > 0 else 1
+                    else:
+                        _dc_total += 1
+                location += _dc_total
                 self.pc = location
                 continue
 
@@ -9611,8 +9187,8 @@ class Assembler:
             if mnemonic in ('EXPORT', 'PUBLIC', '.EXPORT', '.PUBLIC'):
                 continue
 
-            # IMPORT / EXTERN (pass 2: no-op)
-            if mnemonic in ('IMPORT', 'EXTERN', '.IMPORT', '.EXTERN'):
+            # IMPORT / EXTERN / EXTRN (pass 2: no-op)
+            if mnemonic in ('IMPORT', 'EXTERN', 'EXTRN', '.IMPORT', '.EXTERN', '.EXTRN'):
                 continue
 
             # #code SECTION, ADDRESS, SIZE - section (zasm)
@@ -9696,17 +9272,52 @@ class Assembler:
             # REPT/ENDM — no-op
             if mnemonic in ('REPT', 'ENDM', '.REPT', '.ENDM'):
                 continue
-            # DS (optional: DS N,fill)
-            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE'):
+            # DS / DSW (optional: DS N,fill); DSW — слова: 2 байта на элемент (TDL)
+            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE', 'DSW', '.DSW'):
                 self.expr_parser.pc = location
                 ds_parts = self._split_operands(operand)
                 count = self.expr_parser.parse(ds_parts[0], line_num)
+                if mnemonic == 'DSW':
+                    count *= 2
                 fill = self._ds_fill
                 if len(ds_parts) > 1:
                     fill = self.expr_parser.parse(ds_parts[1], line_num) & 0xFF
                 self._write(bytearray([fill] * count))
                 self.listing.append((location, bytes([fill] * count), text.strip()))
                 location += count
+                self.pc = location
+                continue
+
+            # DC/DCS — TDL-директивы данных: смешанный список (pass 2)
+            if mnemonic in ('DC', 'DCS'):
+                _dc_data = bytearray()
+                for _dc_part in self._split_data_list(operand):
+                    if _dc_part.startswith('[') and _dc_part.endswith(']'):
+                        _dc_inner = _dc_part[1:-1].strip()
+                        if _dc_inner.upper() == 'CR':
+                            _dc_data.append(0x0D)
+                        elif _dc_inner.upper() == 'LF':
+                            _dc_data.append(0x0A)
+                        else:
+                            try:
+                                _dc_data.append(self.expr_parser.parse(_dc_inner, line_num) & 0xFF)
+                            except Exception:
+                                _dc_data.append(0)
+                    elif _dc_part.startswith("'") or _dc_part.startswith('"'):
+                        _qch = _dc_part[0]
+                        _eq = _dc_part.find(_qch, 1)
+                        if _eq > 0:
+                            _dc_data.extend(self._decode_string_escapes(_dc_part[1:_eq]))
+                        else:
+                            _dc_data.extend(self._decode_string_escapes(_dc_part.lstrip("'\"")))
+                    else:
+                        try:
+                            _dc_data.append(self.expr_parser.parse(_dc_part, line_num) & 0xFF)
+                        except Exception:
+                            _dc_data.append(0)
+                self._write(_dc_data)
+                self.listing.append((location, bytes(_dc_data), text.strip()))
+                location += len(_dc_data)
                 self.pc = location
                 continue
 
@@ -9765,10 +9376,16 @@ class Assembler:
                 self.cpu_type = "i8085" if _cpu_arg == '8085' else "i8080"
                 self.cpu_set_by_directive = True
                 continue
+            # .I8080 — TDL-директива процессора (аналог CPU i8080, pass 2)
+            if mnemonic == 'I8080':
+                self.cpu_type = "i8080"
+                self.cpu_set_by_directive = True
+                continue
             if mnemonic in ('XDEF', 'XREF', 'SECTION', '.XDEF', '.XREF', '.SECTION',
                            'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR',
                            '.IF', '.ENDIF', '.ELSE', '.LOCAL', '.ENDLOCAL', '.ERROR',
-                           'CPU', 'ASEG', 'TITLE', '.TITLE',
+                           'CPU', 'ASEG', 'CSEG', 'DSEG', 'BSEG', 'PAGE',
+                           'PABS', 'PHEX', 'LADDR', 'SALL', 'TITLE', '.TITLE',
                            'ENDR', 'DATA', 'BLKB', 'DISKDEF', 'IRP', 'ASSERT',
                            'DEFW', '.DATA', '.BLKB', '.DISKDEF', '.IRP', '.ASSERT',
                            '.DEFW', '#DATA', '#ASSERT', 'ASMPC', 'MACRO', 'ALIGN', '.ALIGN',
@@ -10272,6 +9889,20 @@ class Assembler:
                 if end_quote > 0:
                     result.extend(self._decode_string_escapes(part[1:end_quote]))
                     continue
+            # Скобочный литерал [expr] (TDL): [00], [CR], [LF], [SYM]
+            if part.startswith('[') and part.endswith(']'):
+                _inner = part[1:-1].strip()
+                if _inner.upper() == 'CR':
+                    result.append(0x0D)
+                elif _inner.upper() == 'LF':
+                    result.append(0x0A)
+                else:
+                    try:
+                        result.append(self.expr_parser.parse(_inner, line_num) & 0xFF)
+                    except Exception:
+                        result.append(0)
+                continue
+
             # Числовое выражение
             if part.upper() == 'CR':
                 result.append(0x0D)
@@ -10291,14 +9922,18 @@ class Assembler:
         result = bytearray()
         parts = self._split_operands(operand)
         for part in parts:
-            value = self.expr_parser.parse(part.strip(), line_num)
+            _p = part.strip()
+            # Скобочный литерал [expr] (TDL) в DW
+            if _p.startswith('[') and _p.endswith(']'):
+                _p = _p[1:-1].strip()
+            value = self.expr_parser.parse(_p, line_num)
             result.append(value & 0xFF)
             result.append((value >> 8) & 0xFF)
-            sym = self._is_import_symbol(part)
+            sym = self._is_import_symbol(_p)
             if sym is not None:
                 self._track_relocation(self._write_pos + len(result) - 2, 2, sym)
             else:
-                parsed = self._parse_label_addend(part)
+                parsed = self._parse_label_addend(_p)
                 if parsed is not None:
                     upper, addend = parsed
                     if upper not in self.symbols:
@@ -10405,6 +10040,41 @@ class Assembler:
         if current:
             parts.append(current)
 
+        return parts
+
+    def _split_data_list(self, operand):
+        """Разбить операнды директивы данных (DC/DCS) по запятым И пробелам,
+        с учётом кавычек, <...> и [...] (TDL-списки данных)."""
+        parts = []
+        cur = ''
+        in_quotes = False
+        quote_char = None
+        bracket_depth = 0
+        for ch in operand:
+            if bracket_depth > 0:
+                cur += ch
+                if ch in '[<':
+                    bracket_depth += 1
+                elif ch in ']>':
+                    bracket_depth -= 1
+            elif ch in ('"', "'") and not in_quotes:
+                in_quotes = True
+                quote_char = ch
+                cur += ch
+            elif ch == quote_char and in_quotes:
+                in_quotes = False
+                cur += ch
+            elif ch in '[<':
+                bracket_depth = 1
+                cur += ch
+            elif ch in (',', ' ', '\t') and not in_quotes:
+                if cur.strip():
+                    parts.append(cur.strip())
+                cur = ''
+            else:
+                cur += ch
+        if cur.strip():
+            parts.append(cur.strip())
         return parts
 
 
@@ -10755,7 +10425,7 @@ def load_library(path: str) -> dict:
 ```
 <!-- END FILE: assemble8080/librarian.py -->
 
-### `assemble8080/linker.py` (367 строк)
+### `assemble8080/linker.py` (379 строк)
 
 <!-- FILE: assemble8080/linker.py -->
 ```python
@@ -10813,6 +10483,7 @@ def parse_link_script(text: str) -> dict:
         "origin": 0,
         "size": 0x10000,
         "fill": 0xFF,
+        "trim": False,
     }
     
     for line in text.split('\n'):
@@ -10839,11 +10510,15 @@ def parse_link_script(text: str) -> dict:
         elif upper.startswith('FILL'):
             val = line[4:].strip()
             config["fill"] = int(val, 0) if val.startswith('0x') or val.startswith('0X') else int(val)
+        elif upper.startswith('COMFILE'):
+            # COM-режим: образ без fill-хвоста (трим до последнего байта данных)
+            config["trim"] = True
     
     return config
 
 
-def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF) -> LinkResult:
+def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF,
+         trim: bool = False) -> LinkResult:
     """Link multiple object files into a single binary.
     
     Args:
@@ -10851,6 +10526,8 @@ def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF) 
         origin: base address for output
         size: total output size
         fill: fill value for gaps
+        trim: COM-режим — образ = origin + сумма данных модулей
+            (без fill-хвоста до SIZE); используется для .COM-файлов
     
     Returns:
         LinkResult
@@ -10910,7 +10587,11 @@ def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF) 
         return LinkResult(success=False, errors=errors)
     
     # Step 4: Allocate output buffer
-    output_size = max(size, origin + max((o.org + o.size for o in objects), default=0))
+    # trim=True (COMFILE): образ = origin + сумма данных модулей, без fill-хвоста до SIZE
+    if trim:
+        output_size = max(cursor, origin)
+    else:
+        output_size = max(size, origin + max((o.org + o.size for o in objects), default=0))
     output = bytearray([fill] * output_size)
     
     # Step 5: Place object data at its assigned base
@@ -11105,6 +10786,7 @@ def link_from_script(script_path: str) -> LinkResult:
         origin=config["origin"],
         size=config["size"],
         fill=config["fill"],
+        trim=config.get("trim", False),
     )
     
     if not result.success:
@@ -11559,7 +11241,7 @@ def obj_from_asm_result(result, source_name: str = "") -> ObjectFile:
 ```
 <!-- END FILE: assemble8080/objfile.py -->
 
-### `assemble8080/preprocessor.py` (789 строк)
+### `assemble8080/preprocessor.py` (1002 строк)
 
 <!-- FILE: assemble8080/preprocessor.py -->
 ```python
@@ -11597,6 +11279,7 @@ class Preprocessor:
         self._line_num = 0
         self.target = "bin"  # #target: rom or bin
         self._equ_vals = {}     # EQU/DEF-литералы предскана (для условий IF)
+        self._opsyn_aliases = {}  # .OPSYN: {ИМЯ: цель} — алиасы директив/мнемоник (TDL)
 
     # =============================================
     # ГЛАВНЫЙ ВХОД
@@ -11611,6 +11294,7 @@ class Preprocessor:
         self.defines = {}  # ← Сбрасываем #define
         self.macros = {}   # ← Сбрасываем макросы
         self.path_dirs = []  # ← Сбрасываем #path
+        self._opsyn_aliases = {}  # ← Сбрасываем .OPSYN-алиасы
         lines = source.split('\n')
         # Расширить REPT/ENDM блоки
         lines = self._expand_rept(lines, filename)
@@ -11728,10 +11412,50 @@ class Preprocessor:
                     elif_accepted.pop()
                 i += 1
                 continue
+            # === Скобочный условный блок IF/IFNOT/.IFE cond, [ .. ] [ .. ] (TDL/M80) ===
+            # Утверждение может занимать несколько строк; ветви — верхнеуровневые [ .. ].
+            # Ветвь выбирается по условию и обрабатывается рекурсивно (вложенность допустима).
+            m_braf = re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE)
+            if m_braf and skip_depth == 0 and re.search(r',\s*\[', stripped):
+                stmt = [stripped]
+                j = i + 1
+                _bdepth = self._bracket_balance(stripped)
+                while _bdepth > 0 and j < len(lines):
+                    _nxt = lines[j].strip()
+                    stmt.append(_nxt)
+                    _bdepth += self._bracket_balance(_nxt)
+                    j += 1
+                _full = ' '.join(stmt)
+                m2 = re.match(r'^\.?(IF|IFNOT|IFE)\s+(.+?)\s*,\s*\[(.*)$',
+                              _full, re.IGNORECASE | re.DOTALL)
+                if m2:
+                    _kind = m2.group(1).upper()
+                    _cond = m2.group(2).strip()
+                    if ';' in _cond:
+                        _cond = _cond.split(';')[0].strip()
+                    _branches = self._split_bracket_branches(m2.group(3))
+                    try:
+                        _value = self._eval_condition(_cond) if _cond else False
+                    except PreprocessorError:
+                        _value = False
+                    if _kind == 'IFNOT':
+                        _value = not _value
+                    _chosen = _branches[0] if _value else (
+                        _branches[1] if len(_branches) > 1 else '')
+                    if _chosen:
+                        _saved_ln = self._line_num
+                        self._line_num = 0
+                        _sub = []
+                        self._process_lines(_chosen.split('\n'), filename, _sub, depth + 1)
+                        self._line_num = _saved_ln
+                        result.extend(_sub)
+                i = j
+                continue
             # === IF / ENDIF / ELSE без # (условная сборка) ===
             # ВАЖНО: до проверки skip_depth, чтобы вложенные IF/ENDIF работали
-            if re.match(r'^\.?IF\b', stripped, re.IGNORECASE):
-                condition = re.sub(r'^\.?IF\b\.?\s*', '', stripped, flags=re.IGNORECASE).strip()
+            if re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE):
+                _if_kind = re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE).group(1).upper()
+                condition = re.sub(r'^\.?(?:IF|IFNOT|IFE)\b\.?\s*', '', stripped, flags=re.IGNORECASE).strip()
                 if ';' in condition:
                     condition = condition.split(';')[0].strip()
                 if skip_depth > 0:
@@ -11739,6 +11463,8 @@ class Preprocessor:
                     if_stack.append(False)
                 else:
                     value = self._eval_condition(condition)
+                    if _if_kind == 'IFNOT':
+                        value = not value
                     if_stack.append(value)
                     if not value:
                         skip_depth = 1
@@ -11766,6 +11492,34 @@ class Preprocessor:
                 continue
             # Пропускаем строки внутри ложных #if
             if skip_depth > 0:
+                i += 1
+                continue
+            # === .OPSYN a,b — регистрация алиаса директивы/мнемоники (TDL) ===
+            m_opsyn = re.match(
+                r'^\.?OPSYN\s+(\.?[A-Za-z_][\w$%]*)\s*,\s*(\.?[A-Za-z_][\w$%]*)\s*(?:;.*)?$',
+                stripped, re.IGNORECASE)
+            if m_opsyn:
+                self._opsyn_aliases[m_opsyn.group(1).lstrip('.').upper()] = \
+                    m_opsyn.group(2).lstrip('.')
+                i += 1
+                continue
+            # === Применение .OPSYN-алиасов к первому токену строки ===
+            if self._opsyn_aliases:
+                m_tok = re.match(r'^(\.?[A-Za-z_][\w$%]*)(?![\w$%:])', stripped)
+                if m_tok:
+                    _tok_key = m_tok.group(1).lstrip('.').upper()
+                    if _tok_key in self._opsyn_aliases:
+                        _indent = line[:len(line) - len(line.lstrip())]
+                        line = _indent + self._opsyn_aliases[_tok_key] + \
+                            stripped[len(m_tok.group(1)):]
+                        stripped = line.strip()
+            # === Промпт-присваивание SYM =\ 'текст вопроса' (MACRO-80 interactive) ===
+            # Best-effort: конфигурационные флаги могут быть не определены → 0.
+            m_prompt = re.match(
+                r'^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\\?\s*[\'"].+[\'"]\s*(?:;.*)?$', stripped)
+            if m_prompt:
+                self.defines[m_prompt.group(1).upper()] = '0'
+                result.append((m_prompt.group(1) + ' EQU 0', self._line_num, filename))
                 i += 1
                 continue
             # === SET NAME=expr — присваивание символа (M80), строка не попадает в вывод ===
@@ -11823,7 +11577,9 @@ class Preprocessor:
             # === XDEF / XREF / SECTION — no-op (экспорт/импорт/секция) ===
             # Примечание: CPU / .8080 / .8085 / .asm8080 / .asm8085 НЕ удаляются —
             # их обрабатывает ассемблер (установка cpu_type).
-            if re.match(r'^(XDEF|XREF|SECTION|ASEG|TITLE|\.TITLE|PUBLIC|EXTERN|MODULE)\b', stripped, re.IGNORECASE):
+            # PUBLIC / EXTERN / EXTRN тоже НЕ удаляются — их обрабатывает ассемблер
+            # (exports/imports); M80: EXTRN sym[:type] — суффикс :type срезает ассемблер.
+            if re.match(r'^(XDEF|XREF|SECTION|ASEG|TITLE|\.TITLE|MODULE)\b', stripped, re.IGNORECASE):
                 i += 1
                 continue
             # === Обработка M80 include (без #), включая .include ===
@@ -11850,6 +11606,48 @@ class Preprocessor:
                 self._parse_define(stripped)
                 i += 1
                 continue
+            # === .DEFINE NAME[арг] = тело — TDL-макрос (регистрация в self.macros) ===
+            # Тело может быть однострочным ([JMP X]) или многострочным — до строки,
+            # заканчивающейся ']'. Имена могут содержать % и $ (CPI%M, MVIW$).
+            m_def = re.match(r'^\.?DEFINE\s+([A-Za-z_][\w$%]*)(\[[^\]]*\])?\s*=(.*)$',
+                             stripped, re.IGNORECASE)
+            if m_def:
+                _dname = m_def.group(1)
+                _dparams = []
+                if m_def.group(2):
+                    _dparams = [p.strip() for p in m_def.group(2)[1:-1].split(',') if p.strip()]
+                _dbody = []
+                _drest = m_def.group(3).strip()
+                _dj = i + 1
+                if _drest.endswith(']'):
+                    _dbody.append(_drest)
+                else:
+                    if _drest:
+                        _dbody.append(_drest)
+                    while _dj < len(lines):
+                        _b = lines[_dj].strip()
+                        _dbody.append(_b)
+                        if _b.endswith(']'):
+                            _dj += 1
+                            break
+                        _dj += 1
+                    else:
+                        raise PreprocessorError(
+                            f".DEFINE {_dname}: нет закрывающей ]", self._line_num)
+                    i = _dj - 1
+                # Снять внешние скобки [ .. ] с каждого тела
+                _clean = []
+                for _b in _dbody:
+                    _b = _b.strip()
+                    if _b.startswith('['):
+                        _b = _b[1:]
+                    if _b.endswith(']'):
+                        _b = _b[:-1]
+                    _clean.append(_b)
+                self.macros[_dname] = (_dparams, _clean)
+                i += 1
+                continue
+
             # === Обработка макросов MACRO / ENDM ===
             if self._is_macro_definition(stripped):
                 i = self._parse_macro_definition(lines, i, filename)
@@ -11980,10 +11778,10 @@ class Preprocessor:
                         pattern = r'\b' + re.escape(name) + r'\b'
                         _parts[_pi] = re.sub(pattern, _val, _parts[_pi])
                 result = ''.join(_parts)
-            # Подстановка макросов
+            # Подстановка макросов (имена могут содержать $ и %)
             expanded = False
             for name, (params, body) in self.macros.items():
-                pattern = r'\b' + re.escape(name) + r'\b'
+                pattern = r'(?<![\w$%])' + re.escape(name) + r'(?![\w$%])'
                 if re.search(pattern, result, re.IGNORECASE):
                     result = self._expand_macro(result, name, params, body)
                     expanded = True
@@ -11998,15 +11796,15 @@ class Preprocessor:
 
     def _is_macro_definition(self, line):
         # Format: NAME MACRO [params] / NAME: MACRO [params]
-        m = re.match(r'(\w+):?\s+MACRO\b', line, re.IGNORECASE)
+        m = re.match(r'([\w$%]+):?\s+MACRO\b', line, re.IGNORECASE)
         if m:
             return m is not None
         # Format: NAME .macro [params] / NAME: .macro [params]
-        m = re.match(r'(\w+):?\s+\.macro\b', line, re.IGNORECASE)
+        m = re.match(r'([\w$%]+):?\s+\.macro\b', line, re.IGNORECASE)
         if m:
             return m is not None
         # Format: .macro NAME [params] / macro NAME [params]
-        m = re.match(r'\.?macro\s+(\w+)', line, re.IGNORECASE)
+        m = re.match(r'\.?macro\s+([\w$%]+)', line, re.IGNORECASE)
         if m:
             return m is not None
         return None
@@ -12014,11 +11812,11 @@ class Preprocessor:
     def _parse_macro_definition(self, lines, start_i, filename):
         """Разобрать определение макроса, вернуть индекс следующей строки"""
         line = lines[start_i].strip()
-        m = re.match(r'(\w+):?\s+MACRO\s*(.*)', line, re.IGNORECASE)
+        m = re.match(r'([\w$%]+):?\s+MACRO\s*(.*)', line, re.IGNORECASE)
         if not m:
-            m = re.match(r'(\w+):?\s+\.macro\s*(.*)', line, re.IGNORECASE)
+            m = re.match(r'([\w$%]+):?\s+\.macro\s*(.*)', line, re.IGNORECASE)
         if not m:
-            m = re.match(r'\.?macro\s+(\w+)\s*(.*)', line, re.IGNORECASE)
+            m = re.match(r'\.?macro\s+([\w$%]+)\s*(.*)', line, re.IGNORECASE)
         if not m:
             return start_i + 1
 
@@ -12045,13 +11843,28 @@ class Preprocessor:
 
     def _expand_macro(self, line, macro_name, params, body):
         r"""Развернуть макрос в строке. Поддерживает &PARAM, %PARAM, #PARAM, \PARAM (zasm)."""
-        # Ищем вызов макроса с параметрами
-        pattern = r'\b' + re.escape(macro_name) + r'\s*(.*)'
+        # Ищем вызов макроса с параметрами (имена могут содержать $ и %)
+        pattern = r'(?<![\w$%])' + re.escape(macro_name) + r'(?![\w$%])\s*(.*)'
         m = re.search(pattern, line, re.IGNORECASE)
         if not m:
             return line
 
         args_str = m.group(1).strip()
+        # Отбросить инлайн-комментарий в аргументах (с учётом кавычек)
+        _inq = False
+        _qc = None
+        _cut = len(args_str)
+        for _k, _ch in enumerate(args_str):
+            if _inq:
+                if _ch == _qc:
+                    _inq = False
+            elif _ch in ('"', "'"):
+                _inq = True
+                _qc = _ch
+            elif _ch == ';':
+                _cut = _k
+                break
+        args_str = args_str[:_cut].strip()
         args = self._split_macro_args(args_str)
 
         # Плейсхолдеры для защиты значений аргументов от повторной подстановки
@@ -12128,6 +11941,68 @@ class Preprocessor:
     # =============================================
     # НОРМАЛИЗАЦИЯ ПСЕВДОКОМАНД С ТОЧКОЙ
     # =============================================
+
+    @staticmethod
+    def _bracket_balance(s):
+        """Баланс [ ] вне кавычек — для скобочных IF-блоков (TDL/M80)."""
+        d = 0
+        in_q = False
+        q = None
+        for ch in s:
+            if in_q:
+                if ch == q:
+                    in_q = False
+            elif ch in ('"', "'"):
+                in_q = True
+                q = ch
+            elif ch == '[':
+                d += 1
+            elif ch == ']':
+                d -= 1
+        return d
+
+    @staticmethod
+    def _split_bracket_branches(rest):
+        """Разбить текст после первой '[' на верхнеуровневые ветви [ .. ].
+
+        rest — содержимое после открывающей '[' первой ветви. Вложенные
+        [ .. ] остаются внутри своей ветви; запятые/пробелы на уровне 0
+        между ветвями игнорируются.
+        """
+        branches = []
+        cur = []
+        depth = 1  # внутри первой ветви (её '[' уже съеден регуляркой)
+        in_q = False
+        q = None
+        for ch in rest:
+            if in_q:
+                cur.append(ch)
+                if ch == q:
+                    in_q = False
+                continue
+            if ch in ('"', "'"):
+                in_q = True
+                q = ch
+                cur.append(ch)
+            elif ch == '[':
+                if depth == 0:
+                    depth = 1
+                    cur = []
+                else:
+                    depth += 1
+                    cur.append(ch)
+            elif ch == ']':
+                if depth > 0:
+                    depth -= 1
+                    if depth == 0:
+                        branches.append(''.join(cur))
+                        cur = []
+                    else:
+                        cur.append(ch)
+                # depth < 0 — лишние закрывающие скобки: игнорируем
+            elif depth > 0:
+                cur.append(ch)
+        return branches
 
 
     # =============================================
@@ -12239,6 +12114,16 @@ class Preprocessor:
         if not t:
             return None
         safe = t
+        # Операторы M80/TDL: словесные операторы → C/Python (до обнуления неизвестных)
+        for _wpat, _wrep in (
+                (r'\bEQ\b', '=='), (r'\bNE\b', '!='), (r'\bLE\b', '<='),
+                (r'\bGE\b', '>='), (r'\bLT\b', '<'), (r'\bGT\b', '>'),
+                (r'\bAND\b', '&&'), (r'\bOR\b', '||'), (r'\bNOT\b', '!'),
+                (r'\bMOD\b', '%'), (r'\bSHL\b', '<<'), (r'\bSHR\b', '>>')):
+            safe = re.sub(_wpat, _wrep, safe, flags=re.IGNORECASE)
+        # Бинарный ! → OR (TDL); префиксный ! → not
+        safe = re.sub(r'(?<=[\w\)\]])\s*!\s*(?!=)', ' || ', safe)
+        safe = re.sub(r'!(?!=)', ' not ', safe)
         # C-операторы -> Python
         safe = safe.replace('&&', ' and ').replace('||', ' or ')
         safe = re.sub(r'(?<![=!<>])=(?!=)', ' == ', safe)
@@ -12310,6 +12195,16 @@ class Preprocessor:
         """Вычислить арифметическое/логическое выражение"""
         _all = self._symbol_values()
         expr = self._substitute_symbols(expr, _all)
+
+        # Операторы M80/TDL: словесные операторы → C/Python (границы слов, регистронезависимо)
+        for _wpat, _wrep in (
+                (r'\bEQ\b', '=='), (r'\bNE\b', '!='), (r'\bLE\b', '<='),
+                (r'\bGE\b', '>='), (r'\bLT\b', '<'), (r'\bGT\b', '>'),
+                (r'\bAND\b', '&&'), (r'\bOR\b', '||'), (r'\bNOT\b', '!'),
+                (r'\bMOD\b', '%'), (r'\bSHL\b', '<<'), (r'\bSHR\b', '>>')):
+            expr = re.sub(_wpat, _wrep, expr, flags=re.IGNORECASE)
+        # Бинарный ! (после операнда, не !=) → OR (TDL)
+        expr = re.sub(r'(?<=[\w\)\]])\s*!\s*(?!=)', ' || ', expr)
 
         # Замена операторов
         expr = expr.replace('&&', ' and ')
@@ -39234,10 +39129,56 @@ class TapeWidget(QWidget):
 
 ■ РАЗДЕЛ 4: ИЗМЕНЕНИЯ РЕФАКТОРИНГА
 
-Источник: `CHANGES.md` (3250 строк)
+Источник: `CHANGES.md` (3296 строк)
 
 ```markdown
 # Changelog / Журнал изменений
+
+## Unreleased (2026-12-21) — assemble8080: нативная поддержка MACRO-80 и TDL
+
+Нативная сборка реальных исходников CP/M двух диалектов БЕЗ внешнего конвертера
+(SEDIT — чистый MACRO-80; VEDIT — гибрид TDL/MACRO-80). Закрыты 11 пробелов:
+
+- **EXTRN sym[:type]** — как EXTERN, суффикс :type (BYTE/WORD/NEAR…) отбрасывается;
+  PUBLIC/EXTERN/EXTRN больше не отбрасываются препроцессором (exports/imports
+  populate → корректная линковка модулей).
+- **CSEG/DSEG/BSEG** — приняты как плоские сегменты (no-op, как ASEG).
+- **PAGE/.PAGE** — no-op (разрыв страницы).
+- **.PABS/.PHEX/.I8080/.LADDR/.SALL** — TDL-директивы: no-op, кроме .I8080 → CPU=i8080.
+- **.OPSYN a,b** — регистрация алиасов директив/мнемоник и применение к первым
+  токенам последующих строк (.LOC→ORG, .BYTE→DB, .BLKB→DS, .BLKW→DSW, .ASCII→DC и т.д.).
+- **.DEFINE NAME[арг] = тело** — TDL-макросы: однострочные и многострочные тела
+  в скобках, имена с % и $ (MVIW$, CPI%M, ADD%A); скобки [ ] снимаются.
+- **Скобочные условные блоки** — IF/IFNOT/.IFE cond, [ .. ] [ .. ] с вложенностью;
+  разбор сбалансированных скобок (с учётом кавычек), выбор ветви, рекурсивная
+  обработка; plain IF/ELSE/ENDIF работает как раньше.
+- **Операторы M80/TDL в IF** — EQ NE LE GE LT GT AND OR NOT MOD SHL SHR → C/Python;
+  бинарный ! (после операнда, не !=) → OR (TDL); префиксный ! → not (как было).
+- **Промпты-присваивания** — SYM =\ 'текст вопроса' (MACRO-80 interactive) → SYM EQU 0
+  (best-effort дефолт: конфигурационные флаги не определены → 0 → ветви по умолчанию).
+- **Скобочные литералы в данных** — [CR]/[LF]/[00]/[выражение] в DB/DW/DC; новые
+  директивы DSW (слова, 2 Б/элемент) и DC/DCS (смешанный список строк, [выражений],
+  чисел; разделители — пробелы и запятые, _split_data_list).
+- **Линковщик COM** — параметр trim / ключевое слово COMFILE в .lnk: образ =
+  origin + сумма данных модулей (без fill-хвоста до SIZE); default trim=False —
+  обратная совместимость.
+
+Файлы: assemble8080/preprocessor.py (.OPSYN/.DEFINE/скобочные IF/промпты/операторы/
+имена макросов [\\w$%]+/EXTRN-pass-through), assemble8080/assembler.py (диспетчер
+директив pass1/pass2: CSEG/DSEG/BSEG/PAGE/PABS/PHEX/LADDR/SALL/I8080/EXTRN/DSW/DC/DCS,
+скобочные литералы в _parse_db/_parse_dw, _split_data_list, _parse_label),
+assemble8080/linker.py (trim/COMFILE). Имена макросов расширены до [\w$%]+.
+
+Тесты: новый tests/test_assembler_m80_tdl.py — 50 проверок (позитив на каждый пункт
+1–11 + golden-байты plain-Intel регресс ORG/DB/DW/DS/EQU/MACRO/IF); добавлен в
+run_tests.py. Шлюз: 50/50 файлов, 1467 проверок, 0 провалов (было 49/1417).
+Standalone-скрипты ассемблера (assembler_test, assembler_test_full,
+test_assembler_include, test_assembler_linker) — exit 0.
+
+Смоук на реальных источниках: SEDIT.MAC (M80, с INCLUDE) — success, 0 ошибок;
+808macro.asm + vedit-cp.asm (TDL) — success, 0 ошибок (71 warning — межмодульные
+ссылки, норма для одно-модульной сборки). Побайтовая идентичность plain-Intel
+подтверждена golden-тестом. План: docs/superpowers/plans/2026-12-21-assemble8080-m80-tdl.md.
 
 ## Unreleased (2026-12-20) — CP/M: приёмка B3/B4/B5/B7 (tests/test_cpm_acceptance.py)
 
@@ -42492,7 +42433,7 @@ Menu title and items update on language switch.
 
 ■ РАЗДЕЛ 5: ТЕСТЫ
 
-Всего тестовых файлов: 93, строк: 15667
+Всего тестовых файлов: 94, строк: 16036
 
 ### `tests/PPI_3D_8x8x8_Flame.py` (224 строк)
 
@@ -47261,6 +47202,382 @@ if __name__ == '__main__':
     sys.exit(main())
 ```
 <!-- END FILE: tests/test_assembler_linker.py -->
+
+### `tests/test_assembler_m80_tdl.py` (369 строк)
+
+<!-- FILE: tests/test_assembler_m80_tdl.py -->
+```python
+# -*- coding: utf-8 -*-
+r"""
+Тесты нативной поддержки MACRO-80 (M80) и TDL в assemble8080 (2026-12-21).
+
+Покрывает 11 пробелов:
+  1. EXTRN sym[:type] как EXTERN (суффикс :type отбрасывается)
+  2. CSEG/DSEG/BSEG — плоские сегменты
+  3. PAGE/.PAGE — no-op
+  4. .PABS/.PHEX/.I8080/.LADDR/.SALL (TDL-директивы)
+  5. .OPSYN a,b — алиасы директив
+  6. .DEFINE NAME[арг] = тело — TDL-макросы (имена с % и $, многострочные тела)
+  7. Скобочные условные блоки IF/IFNOT/.IFE cond, [ .. ] [ .. ]
+  8. Операторы M80/TDL в IF (EQ NE LE GE LT GT AND OR NOT MOD SHL SHR, бинарный !)
+  9. Промпты-присваивания SYM =\ 'текст' → SYM EQU 0
+ 10. Скобочные литералы [expr]/[CR]/[LF] в DB/DW/DS/DC + DSW/DC/DCS
+ 11. Линковщик COM: trim fill-хвоста (COMFILE / trim=True)
+Плюс регресс plain-Intel (побайтовая идентичность: ORG/DB/DW/DS/EQU/MACRO/IF).
+
+Стиль — standalone (как tests/test_assembler_gaps.py): print/check, exit 1 при провале.
+"""
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from assemble8080 import (  # noqa: E402
+    assemble, obj_from_asm_result, save_obj, link, link_from_script,
+    parse_link_script,
+)
+
+_passed = 0
+_failed = 0
+
+
+def check(name, cond):
+    global _passed, _failed
+    if cond:
+        _passed += 1
+        print(f'  \u2705 PASS: {name}')
+    else:
+        _failed += 1
+        print(f'  \u274c FAIL: {name}')
+
+
+def section(title):
+    print(f'\n=== {title} ===')
+
+
+# ---------------------------------------------------------------------------
+# 1. EXTRN sym[:type]
+# ---------------------------------------------------------------------------
+def test_extrn():
+    section('1. EXTRN sym[:type] как EXTERN')
+    src = '''
+        ORG 0x100
+        EXTRN BMDATEND:BYTE, FILUSR:WORD   ; end-of-DSEG marker (SEHELP)
+        PUBLIC INSMODE
+START:  MVI A,0
+        LDA BMDATEND
+        LDA FILUSR
+        END
+'''
+    r = assemble(src)
+    check('EXTRN-модуль собирается без ошибок', r.success and not r.errors)
+    errs = [e.message for e in r.errors]
+    check('нет "Неизвестная мнемоника: BMDATEND"',
+          not any('BMDATEND' in m for m in errs))
+    check('символ BMDATEND существует', 'BMDATEND' in r.symbols)
+    check('символ FILUSR существует', 'FILUSR' in r.symbols)
+    check('imports содержит BMDATEND (без :type)', 'BMDATEND' in r.imports)
+    check('imports содержит FILUSR (без :type)', 'FILUSR' in r.imports)
+    check('exports содержит INSMODE', 'INSMODE' in r.exports)
+    check('origin == 0x100', r.origin == 0x100)
+
+
+# ---------------------------------------------------------------------------
+# 2. CSEG/DSEG/BSEG
+# ---------------------------------------------------------------------------
+def test_segments():
+    section('2. CSEG/DSEG/BSEG — плоские сегменты')
+    src = '''
+        ORG 0x100
+        CSEG
+        MVI A,5
+        DSEG
+        DB 11H
+        BSEG
+        DB 22H
+        END
+'''
+    r = assemble(src)
+    check('CSEG/DSEG/BSEG-модуль собирается', r.success and not r.errors)
+    check('байты плоские: 3E 05 11 22', bytes(r.binary) == b'\x3e\x05\x11\x22')
+    check('origin == 0x100', r.origin == 0x100)
+
+
+# ---------------------------------------------------------------------------
+# 3. PAGE/.PAGE
+# ---------------------------------------------------------------------------
+def test_page():
+    section('3. PAGE/.PAGE — no-op')
+    src = '''
+        ORG 0
+        PAGE
+        DB 1
+        .PAGE
+        DB 2
+        END
+'''
+    r = assemble(src)
+    check('PAGE-модуль собирается', r.success and not r.errors)
+    check('байты: 01 02 (PAGE не влияет)', bytes(r.binary) == b'\x01\x02')
+
+
+# ---------------------------------------------------------------------------
+# 4. .PABS/.PHEX/.I8080/.LADDR/.SALL
+# ---------------------------------------------------------------------------
+def test_tdl_noop():
+    section('4. .PABS/.PHEX/.I8080/.LADDR/.SALL')
+    src = '''
+        .PABS
+        .PHEX
+        .I8080
+        .LADDR
+        .SALL
+        ORG 0x100
+        MVI A,1
+        END
+'''
+    r = assemble(src)
+    check('TDL-директивы принимаются', r.success and not r.errors)
+    check('байты: 3E 01', bytes(r.binary) == b'\x3e\x01')
+    check('origin == 0x100', r.origin == 0x100)
+
+
+# ---------------------------------------------------------------------------
+# 5. .OPSYN
+# ---------------------------------------------------------------------------
+def test_opsyn():
+    section('5. .OPSYN a,b — алиасы директив')
+    src = '''
+        .OPSYN .LOC,ORG
+        .OPSYN .BYTE,DB
+        .OPSYN .BLKB,DS
+        .LOC 0x200
+        .BYTE 42
+        .BLKB 4
+        END
+'''
+    r = assemble(src)
+    check('.OPSYN-модуль собирается', r.success and not r.errors)
+    check('origin == 0x200 (.LOC → ORG)', r.origin == 0x200)
+    check('байты: 2A 00 00 00 00 (.BYTE→DB, .BLKB→DS)',
+          bytes(r.binary) == b'\x2a\x00\x00\x00\x00')
+
+
+# ---------------------------------------------------------------------------
+# 6. .DEFINE
+# ---------------------------------------------------------------------------
+def test_define():
+    section('6. .DEFINE NAME[арг] = тело (TDL-макросы)')
+    src = '''
+        .DEFINE JRZ[X] =
+        [JZ X]
+        .DEFINE MVIB$[N] = [MVI B,N]
+        .DEFINE ADD%A = [MVI A,3]
+        ORG 0x100
+        JRZ TARGET
+        MVIB$ 5
+        ADD%A
+TARGET: NOP
+        END
+'''
+    r = assemble(src)
+    check('.DEFINE-модуль собирается', r.success and not r.errors)
+    errs = [e.message for e in r.errors]
+    check('нет ошибок про неизвестные мнемоники',
+          not any('Неизвестная' in m for m in errs))
+    # JRZ TARGET → JZ TARGET = CA 07 01 (JZ=0xCA, TARGET = 0x107); MVIB$ 5 → 06 05; ADD%A → 3E 03; NOP → 00
+    expected = b'\xca\x07\x01\x06\x05\x3e\x03\x00'
+    check('раскрытие макросов: CA 07 01 06 05 3E 03 00',
+          bytes(r.binary) == expected)
+    check('origin == 0x100', r.origin == 0x100)
+
+
+# ---------------------------------------------------------------------------
+# 7. Скобочные условные блоки
+# ---------------------------------------------------------------------------
+def test_bracket_if():
+    section('7. Скобочные IF/IFNOT/.IFE cond, [ .. ] [ .. ]')
+    src = '''
+        ORG 0
+        FLAG EQU 1
+        IF FLAG, [ DB 11H ] [ DB 22H ]
+        IFNOT FLAG, [ DB 33H ] [ DB 44H ]
+        .IFE FLAG, [ DB 55H ] [ DB 66H ]
+        IF FLAG, [ IF FLAG, [ DB 77H ] [ DB 88H ] ] [ DB 99H ]
+        END
+'''
+    r = assemble(src)
+    check('скобочные IF-модуль собирается', r.success and not r.errors)
+    check('выбор ветвей: 11 44 55 77', bytes(r.binary) == b'\x11\x44\x55\x77')
+
+
+# ---------------------------------------------------------------------------
+# 8. Операторы M80/TDL в IF
+# ---------------------------------------------------------------------------
+def test_if_operators():
+    section('8. Операторы M80/TDL в IF-условиях')
+    src = '''
+        ORG 0
+        MODE EQU 2
+        IF MODE GT 1, [ DB 0AAH ] [ DB 0BBH ]
+        IF MODE AND 1, [ DB 0CCH ] [ DB 0DDH ]
+        IF NOT MODE, [ DB 0EEH ] [ DB 0FFH ]
+        IF MODE!1, [ DB 12H ] [ DB 34H ]
+        END
+'''
+    r = assemble(src)
+    check('модуль с операторами собирается', r.success and not r.errors)
+    # GT: 2>1 → AA; AND: 2&&1 (оба ненулевые → истина, C-семантика) → CC;
+    # NOT: !2 → ложь → FF; бинарный ! (OR): 2||1 → истина → 12
+    check('ветви операторов: AA CC FF 12', bytes(r.binary) == b'\xaa\xcc\xff\x12')
+
+
+# ---------------------------------------------------------------------------
+# 9. Промпты-присваивания
+# ---------------------------------------------------------------------------
+def test_prompt_assign():
+    section('9. Промпты SYM =\\ \'текст\' → SYM EQU 0')
+    src = '''
+        ORG 0
+        VERSION =\\ 'Enter version'
+        DB VERSION
+        IF VERSION, [ DB 99H ] [ DB 88H ]
+        END
+'''
+    r = assemble(src)
+    check('модуль с промптом собирается', r.success and not r.errors)
+    check('VERSION == 0', r.symbols.get('VERSION') == 0)
+    check('байты: 00 88 (промпт → 0, ветви по умолчанию)',
+          bytes(r.binary) == b'\x00\x88')
+
+
+# ---------------------------------------------------------------------------
+# 10. Скобочные литералы в данных + DSW/DC/DCS
+# ---------------------------------------------------------------------------
+def test_bracket_literals():
+    section('10. Скобочные литералы [expr] + DSW/DC/DCS')
+    src = '''
+        ORG 0
+        DB [00]
+        DW [12H]
+        DC 'Page #',[CR],[LF],[00]
+        DSW 3
+        END
+'''
+    r = assemble(src)
+    check('модуль со скобочными литералами собирается', r.success and not r.errors)
+    expected = (b'\x00'                      # DB [00]
+                + b'\x12\x00'                # DW [12H]
+                + b'Page #'                  # DC 'Page #'
+                + b'\x0d\x0a\x00'            # DC [CR],[LF],[00]
+                + b'\x00' * 6)               # DSW 3 → 6 байт
+    check('байты DB/DW/DC/DSW верны', bytes(r.binary) == expected)
+    check('размер == 18', len(r.binary) == 18)
+
+
+# ---------------------------------------------------------------------------
+# 11. Линковщик COM: trim fill-хвоста
+# ---------------------------------------------------------------------------
+def test_linker_com_trim():
+    section('11. Линковщик COM: trim fill-хвоста')
+    m1 = assemble('        ORG 0\nSTART:  DB 1,2,3\n        END\n')
+    m2 = assemble('        ORG 0\nDATA:   DW 0ABH\n        END\n')
+    o1 = obj_from_asm_result(m1, 'm1')
+    o2 = obj_from_asm_result(m2, 'm2')
+
+    # trim=True: размер = origin + сумма данных (без хвоста fill)
+    res_trim = link([o1, o2], origin=0x100, size=0x10000, fill=0xFF, trim=True)
+    check('trim-линковка успешна', res_trim.success)
+    check('размер == 0x105 (origin+3+2)', res_trim.size == 0x105)
+    check('данные на месте', res_trim.binary[0x100:0x105] == b'\x01\x02\x03\xab\x00')
+    check('нет fill-хвоста', len(res_trim.binary) == res_trim.size and res_trim.size < 0x10000)
+
+    # Регресс: default trim=False — старое поведение (раздувание до SIZE)
+    res_def = link([o1, o2], origin=0x100, fill=0xFF)
+    check('default: размер == SIZE (0x10000)', res_def.size == 0x10000)
+    check('default: хвост заполнен fill', res_def.binary[-1] == 0xFF)
+
+    # parse_link_script: COMFILE → trim
+    cfg = parse_link_script('INPUT a.obj b.obj\nOUTPUT out.com\nORIGIN 0x100\nCOMFILE\n')
+    check('parse_link_script: COMFILE → trim=True', cfg.get('trim') is True)
+    cfg2 = parse_link_script('INPUT a.obj\nOUTPUT out.bin\n')
+    check('parse_link_script: без COMFILE → trim=False', cfg2.get('trim') is False)
+
+    # End-to-end: .lnk с COMFILE → файл без хвоста + MAP
+    with tempfile.TemporaryDirectory() as td:
+        save_obj(os.path.join(td, 'm1.obj'), o1)
+        save_obj(os.path.join(td, 'm2.obj'), o2)
+        lnk_path = os.path.join(td, 'test.lnk')
+        with open(lnk_path, 'w', encoding='utf-8') as f:
+            f.write('INPUT m1.obj m2.obj\nOUTPUT out.com\nMAP out.map\n'
+                    'ORIGIN 0x100\nSIZE 0x10000\nFILL 0x00\nCOMFILE\n')
+        res = link_from_script(lnk_path)
+        check('link_from_script COMFILE успешен', res.success)
+        check('выходной .COM == 0x105 байт', len(res.binary) == 0x105)
+        out_path = os.path.join(td, 'out.com')
+        map_path = os.path.join(td, 'out.map')
+        check('.COM записан', os.path.exists(out_path))
+        check('.COM на диске == 0x105 байт',
+              os.path.exists(out_path) and os.path.getsize(out_path) == 0x105)
+        check('MAP записан и непустой',
+              os.path.exists(map_path) and os.path.getsize(map_path) > 0)
+
+
+# ---------------------------------------------------------------------------
+# Регресс plain-Intel (побайтовая идентичность)
+# ---------------------------------------------------------------------------
+def test_plain_intel_regression():
+    section('Регресс: plain-Intel (ORG/DB/DW/DS/EQU/MACRO/IF) — golden-байты')
+    src = '''        ORG 0x100
+TESTM   MACRO
+        MVI B,1
+        ENDM
+        TESTM
+        MVI A,5
+        ADD B
+VAL     EQU 10
+        DB VAL
+        DW 1234H
+        DS 3
+        FLAG EQU 1
+        IF FLAG
+        DB 0FFH
+        ELSE
+        DB 0EEH
+        ENDIF
+        END
+'''
+    r = assemble(src)
+    check('plain-модуль собирается', r.success and not r.errors)
+    expected = b'\x06\x01\x3e\x05\x80\x0a\x34\x12\x00\x00\x00\xff'
+    check('golden-байты идентичны', bytes(r.binary) == expected)
+    check('origin == 0x100', r.origin == 0x100)
+    check('VAL == 10', r.symbols.get('VAL') == 10)
+
+
+def main():
+    test_extrn()
+    test_segments()
+    test_page()
+    test_tdl_noop()
+    test_opsyn()
+    test_define()
+    test_bracket_if()
+    test_if_operators()
+    test_prompt_assign()
+    test_bracket_literals()
+    test_linker_com_trim()
+    test_plain_intel_regression()
+    total = _passed + _failed
+    print(f'\nИТОГО: {total} проверок, { _passed } passed, { _failed } failed')
+    return 1 if _failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+<!-- END FILE: tests/test_assembler_m80_tdl.py -->
 
 ### `tests/test_banked.py` (57 строк)
 
@@ -60018,6 +60335,117 @@ end = 0xFFFF
 
 ■ РАЗДЕЛ 8: ИТЕРАЦИИ И ПЛАНЫ
 
+### `docs/superpowers/plans/2026-12-21-assemble8080-m80-tdl.md` (106 строк)
+
+```markdown
+# План: assemble8080 — нативная поддержка MACRO-80 и TDL
+
+**Дата:** 2026-12-21
+**Навыки:** writing-plans (план), test-driven-development (реализация)
+
+## Goal
+Нативная сборка реальных исходников CP/M-программ двух диалектов (SEDIT — чистый
+MACRO-80; VEDIT — гибрид TDL/MACRO-80) пакетом `assemble8080` БЕЗ внешнего слоя
+конвертации. Эталон мнемоник — `OPCODE_REFERENCE.md` (не выдумывать опкоды).
+
+## Architecture / Tech Stack
+- `assemble8080/preprocessor.py` — структурный синтаксис (скобочные IF-блоки,
+  .DEFINE/.OPSYN, промпты `SYM =\`, нормализация операторов M80/TDL в условиях).
+- `assemble8080/assembler.py` — диспетчер директив (EXTRN/CSEG/DSEG/BSEG/PAGE/
+  .PABS/.PHEX/.I8080/.LADDR/.SALL/DSW/DC/DCS), скобочные литералы в данных.
+- `assemble8080/linker.py` — COM-трим fill-хвоста (параметр `trim` / ключ `COMFILE`).
+- Python 3.12, standalone-тесты в стиле `tests/test_assembler_gaps.py`.
+
+## Global Constraints
+- Обратная совместимость: весь шлюз `run_tests.py` (49 файлов / ~1417 проверок)
+  остаётся зелёным; 4 standalone-скрипта ассемблера прогоняются отдельно.
+- Побайтовая идентичность plain-Intel сборок (ORG/DB/DW/DS/EQU/MACRO без TDL).
+- Регистронезависимость символов и директив сохраняется.
+- Не ломать REPT/LOCAL/ENDLOCAL/ERROR/XDEF/XREF/SECTION и предскан EQU.
+- Мнемоники — только из OPCODE_REFERENCE.md.
+- CRLF-безопасные правки через Python-патчи с assert; временные `_*.py` удалять.
+- Коммит с кириллицей через `git commit -F` UTF-8 файл.
+
+## Review Focus
+- Каждый пункт 1–11 имеет позитивный тест + регресс plain-Intel.
+- `default trim=False` в `link()` — обратная совместимость.
+- Алиасы .OPSYN применяются только к первым токенам строк.
+- Скобочные IF-блоки: сбалансированный учёт `[`/`]` с учётом вложенности и кавычек.
+
+## Задачи (TDD: failing test → implement → green)
+
+### 1. EXTRN sym[:type] как EXTERN
+- **Test:** `EXTRN FOO:BYTE, BAR:WORD ; comment` + ссылка на FOO → success,
+  symbol FOO существует (0), imports содержит FOO/BAR (суффикс :type срезан).
+- **Implement:** preprocessor DISCARD-список: добавить `EXTRN`; assembler: ветка
+  IMPORT/EXTERN — срезать `:type` по запятым, `_imports`, symbol=0 если нет.
+
+### 2. CSEG/DSEG/BSEG — плоские сегменты
+- **Test:** модуль с CSEG…DSEG…BSEG ассемблируется, байты плоские (как ASEG).
+- **Implement:** no-op список pass1/pass2 (рядом с ASEG).
+
+### 3. PAGE/.PAGE — no-op
+- **Test:** `PAGE` и `.PAGE` в модуле → success, на байты не влияют.
+- **Implement:** no-op список.
+
+### 4. .PABS/.PHEX/.I8080/.LADDR/.SALL
+- **Test:** все пять в модуле → success; `.I8080` → cpu i8080 (как CPU-директива).
+- **Implement:** no-op список; `.I8080` → ветка CPU (cpu_type='i8080').
+
+### 5. .OPSYN a,b — алиасы директив/мнемоник
+- **Test:** `.OPSYN .LOC,ORG` + `.LOC 0x100` → location=0x100; `.OPSYN .BYTE,DB`.
+- **Implement:** `self._opsyn_aliases` dict; в `_process_lines` замена первого
+  токена строки по алиасу (UPPER, опциональный ведущий punto) до прочих обработок.
+
+### 6. .DEFINE NAME[арг] = тело (макросы TDL)
+- **Test:** `.DEFINE JRZ[X] =` / `[JZ X]` (многострочное тело) + вызов `JRZ LBL`
+  → JZ LBL; имена с `%`/`$` (MVIW$, CPI%M) принимаются.
+- **Implement:** regex `.DEFINE ([\w$%]+)(\[[^\]]*\])?\s*=`; тело до строки,
+  заканчивающейся `]` (или однострочное); регистрация в `self.macros`; regex
+  имён макросов расширить до `[\w$%]+`, вызовы `(?![A-Za-z0-9_])`.
+
+### 7. Скобочные условные блоки IF/IFNOT/.IFE
+- **Test:** `IF cond, [ true ] [ false ]` (обе ветви, вложенность) → выбирается
+  верная; `IFNOT`, `.IFE` — аналогично; plain IF/ELSE/ENDIF работает как раньше.
+- **Implement:** в `_process_lines`: если IF-строка содержит `,` и `[` — найти
+  баланс `[`/`]` (с кавычками), разбить на ветви, рекурсивно `_process_lines`
+  для выбранной; IFNOT инвертирует, .IFE = IF.
+
+### 8. Операторы M80/TDL в IF-условиях
+- **Test:** `IF FOO EQ 1`, `IF A AND B`, `IF X!Y` (TDL OR), `IF NOT FOO` → верные ветви.
+- **Implement:** `_eval_expression`/`_parse_literal`: EQ→==, NE→!=, LE→<=, GE→>=,
+  LT→<, GT→>, AND→&&, OR→||, NOT→!, MOD→%, SHL→<<, SHR→>> (границы слов, re.I);
+  бинарный `!` (после операнда, не `!=`) → `||`; префиксный `!` → not (как есть).
+
+### 9. Промпты-присваивания `SYM =\ 'текст'`
+- **Test:** `VERSION =\ 'Enter version'` → success, VERSION=0, ветви по умолчанию.
+- **Implement:** regex `^([A-Za-z_]\w*)\s*=\s*\\?\s*['\"].*['\"]\s*$` → `SYM = 0`.
+
+### 10. Скобочные литералы в данных
+- **Test:** `DC 'Page #', [CR], [LF], [00]`, `DB [00]`, `[expr]` в DB/DW/DS/DC →
+  CR=0x0D, LF=0x0A, [00]=0; DSW 3 → 6 байт fill.
+- **Implement:** `_parse_db`/`_parse_dw` + pass-1 sizing: part `\[...\]` → expr&0xFF
+  (1 Б) / 2 Б LE; ветки DSW (2*n) и DC/DCS (смешанный список: строки+[выр]+числа,
+  разделители — пробелы и запятые).
+
+### 11. COM-трим fill-хвоста в линковщике
+- **Test:** link() с trim=True при ORIGIN 0x100 → размер = origin+Σ len(data),
+  без хвоста fill; `COMFILE` в .lnk → trim; default — старое поведение.
+- **Implement:** `link(..., trim=False)`; `output_size = cursor` при trim;
+  `parse_link_script`: ключевое слово `COMFILE` → trim=True.
+
+### Финал
+- Новый `tests/test_assembler_m80_tdl.py` (позитив на каждый пункт + регресс
+  plain-Intel с golden-байтами); добавить в список `run_tests.py`.
+- Полный шлюз (50 файлов) + 4 standalone-скрипта ассемблера отдельно.
+- Проверка побайтовой идентичности plain-Intel (golden fixture до/после).
+- Валидация на реальном M80-фрагменте (стиль SEDIT.MAC) и TDL-фрагменте
+  (стиль 808macro.asm/vedit-cp.asm) без конвертера; линковка в COM@0x0100.
+- CHANGES.md (Unreleased 2026-12-21); PROJECT_SNAPSHOT.md пересобрать.
+- Очистка временных файлов; коммит в master; `xerj autoindex --prefix i8080ci`
+  + field report.
+```
+
 ### `Addendum.txt` (81 строк)
 
 ```markdown
@@ -61495,13 +61923,7 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 - `.mcp.json` (13 строк)
 - `Addendum.txt` (81 строк)
 - `FINAL_OUTPUT.json` (3 строк)
-- `_t_acc.txt` (36 строк)
-- `_t_diag.txt` (63 строк)
-- `_t_gate.txt` (60 строк)
-- `_t_probe.txt` (61 строк)
-- `_t_snap.txt` (0 строк)
-- `_x1.txt` (95 строк)
-- `_x2.txt` (76 строк)
+- `_view.txt` (46 строк)
 - `claude_desktop_config.json` (7 строк)
 - `config.json` (10 строк)
 - `micro-80_bp_preset.json` (77 строк)
@@ -61811,4 +62233,4 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 
 ---
 
-*Конец среза. Сгенерировано 2026-12-20 12:55:38.*
+*Конец среза. Сгенерировано 2026-12-21 17:27:21.*

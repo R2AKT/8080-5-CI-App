@@ -649,7 +649,7 @@ class Assembler:
         if m:
             candidate = m.group(1).upper()
             # Проверяем, что это не мнемоника
-            if candidate not in ALL_MNEMONICS and candidate not in ('ORG', 'DB', 'DW', 'DS', 'EQU', 'END', 'DM', 'BYTE', 'WORD', 'DEFL', 'REPT', 'ENDM', 'XDEF', 'XREF', 'SECTION', 'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR', 'MACRO', 'ENDM', 'CPU', 'ASEG', 'TITLE', 'DEF', 'EXPORT', 'IMPORT', 'EXTERN', 'PUBLIC', 'ASM8080', 'ASM8085', 'INCBIN', '.INCBIN'):
+            if candidate not in ALL_MNEMONICS and candidate not in ('ORG', 'DB', 'DW', 'DS', 'EQU', 'END', 'DM', 'BYTE', 'WORD', 'DEFL', 'REPT', 'ENDM', 'XDEF', 'XREF', 'SECTION', 'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR', 'MACRO', 'ENDM', 'CPU', 'ASEG', 'TITLE', 'DEF', 'EXPORT', 'IMPORT', 'EXTERN', 'PUBLIC', 'ASM8080', 'ASM8085', 'INCBIN', '.INCBIN', 'EXTRN', 'DC', 'DCS', 'DSW', 'CSEG', 'DSEG', 'BSEG', 'PAGE', 'PABS', 'PHEX', 'LADDR', 'SALL', 'I8080', 'GLOBL', 'AREA', 'MODULE', 'LIST', 'NLIST'):
                 return m.group(1), False, m.group(2)
         # Метки нет
         return None, False, line
@@ -742,6 +742,11 @@ class Assembler:
                 self.cpu_type = "i8085" if _cpu_arg == '8085' else "i8080"
                 self.cpu_set_by_directive = True
                 continue
+            # .I8080 — TDL-директива процессора (аналог CPU i8080)
+            if mnemonic == 'I8080':
+                self.cpu_type = "i8080"
+                self.cpu_set_by_directive = True
+                continue
             # XDEF/XREF/SECTION/IF/ENDIF/ELSE/LOCAL/ENDLOCAL/ERROR — no-op
             # ASxxxx directives: .area, .module, .list, .nlist, .globl
             if mnemonic in ('AREA', 'MODULE', 'LIST', 'NLIST'):
@@ -757,7 +762,8 @@ class Assembler:
             if mnemonic in ('XDEF', 'XREF', 'SECTION', '.XDEF', '.XREF', '.SECTION',
                            'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR',
                            '.IF', '.ENDIF', '.ELSE', '.LOCAL', '.ENDLOCAL', '.ERROR',
-                           'CPU', 'ASEG', 'TITLE', '.TITLE',
+                           'CPU', 'ASEG', 'CSEG', 'DSEG', 'BSEG', 'PAGE',
+                           'PABS', 'PHEX', 'LADDR', 'SALL', 'TITLE', '.TITLE',
                            'ENDR', 'DATA', 'BLKB', 'DISKDEF', 'IRP', 'ASSERT',
                            'DEFW', '.DATA', '.BLKB', '.DISKDEF', '.IRP', '.ASSERT',
                            '.DEFW', '#DATA', '#ASSERT', 'ASMPC', 'MACRO', 'ALIGN', '.ALIGN',
@@ -788,11 +794,12 @@ class Assembler:
                             self._exports.add(name.upper())
                 continue
 
-            # IMPORT / EXTERN — declare external symbols
-            if mnemonic in ('IMPORT', 'EXTERN', '.IMPORT', '.EXTERN'):
+            # IMPORT / EXTERN / EXTRN — declare external symbols
+            # M80/TDL: EXTRN sym[:type] — суффикс :type (BYTE/WORD/NEAR и др.) отбрасывается
+            if mnemonic in ('IMPORT', 'EXTERN', 'EXTRN', '.IMPORT', '.EXTERN', '.EXTRN'):
                 if operand:
                     for name in self._split_operands(operand):
-                        name = name.strip()
+                        name = re.sub(r':\s*\w+\s*$', '', name.strip())
                         if name:
                             _imp_key = self._sym_key(name)
                             self._imports.add(_imp_key)
@@ -891,12 +898,28 @@ class Assembler:
             # REPT/ENDM — no-op (уже расширены препроцессором)
             if mnemonic in ('REPT', 'ENDM', '.REPT', '.ENDM'):
                 continue
-            # DS — резервирование
-            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE'):
+            # DS / DSW — резервирование (DSW — слова: 2 байта на элемент, TDL)
+            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE', 'DSW', '.DSW'):
                 self.expr_parser.pc = location
                 ds_parts = self._split_operands(operand)
                 count = self.expr_parser.parse(ds_parts[0], line_num)
+                if mnemonic == 'DSW':
+                    count *= 2
                 location += count
+                self.pc = location
+                continue
+
+            # DC/DCS — TDL-директивы данных: смешанный список строк, [выражений], чисел
+            if mnemonic in ('DC', 'DCS'):
+                _dc_total = 0
+                for _dc_part in self._split_data_list(operand):
+                    if _dc_part.startswith("'") or _dc_part.startswith('"'):
+                        _qch = _dc_part[0]
+                        _eq = _dc_part.find(_qch, 1)
+                        _dc_total += len(self._decode_string_escapes(_dc_part[1:_eq])) if _eq > 0 else 1
+                    else:
+                        _dc_total += 1
+                location += _dc_total
                 self.pc = location
                 continue
 
@@ -1104,8 +1127,8 @@ class Assembler:
             if mnemonic in ('EXPORT', 'PUBLIC', '.EXPORT', '.PUBLIC'):
                 continue
 
-            # IMPORT / EXTERN (pass 2: no-op)
-            if mnemonic in ('IMPORT', 'EXTERN', '.IMPORT', '.EXTERN'):
+            # IMPORT / EXTERN / EXTRN (pass 2: no-op)
+            if mnemonic in ('IMPORT', 'EXTERN', 'EXTRN', '.IMPORT', '.EXTERN', '.EXTRN'):
                 continue
 
             # #code SECTION, ADDRESS, SIZE - section (zasm)
@@ -1189,17 +1212,52 @@ class Assembler:
             # REPT/ENDM — no-op
             if mnemonic in ('REPT', 'ENDM', '.REPT', '.ENDM'):
                 continue
-            # DS (optional: DS N,fill)
-            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE'):
+            # DS / DSW (optional: DS N,fill); DSW — слова: 2 байта на элемент (TDL)
+            if mnemonic in ('DS', '.DS', 'SPACE', '.SPACE', 'DSW', '.DSW'):
                 self.expr_parser.pc = location
                 ds_parts = self._split_operands(operand)
                 count = self.expr_parser.parse(ds_parts[0], line_num)
+                if mnemonic == 'DSW':
+                    count *= 2
                 fill = self._ds_fill
                 if len(ds_parts) > 1:
                     fill = self.expr_parser.parse(ds_parts[1], line_num) & 0xFF
                 self._write(bytearray([fill] * count))
                 self.listing.append((location, bytes([fill] * count), text.strip()))
                 location += count
+                self.pc = location
+                continue
+
+            # DC/DCS — TDL-директивы данных: смешанный список (pass 2)
+            if mnemonic in ('DC', 'DCS'):
+                _dc_data = bytearray()
+                for _dc_part in self._split_data_list(operand):
+                    if _dc_part.startswith('[') and _dc_part.endswith(']'):
+                        _dc_inner = _dc_part[1:-1].strip()
+                        if _dc_inner.upper() == 'CR':
+                            _dc_data.append(0x0D)
+                        elif _dc_inner.upper() == 'LF':
+                            _dc_data.append(0x0A)
+                        else:
+                            try:
+                                _dc_data.append(self.expr_parser.parse(_dc_inner, line_num) & 0xFF)
+                            except Exception:
+                                _dc_data.append(0)
+                    elif _dc_part.startswith("'") or _dc_part.startswith('"'):
+                        _qch = _dc_part[0]
+                        _eq = _dc_part.find(_qch, 1)
+                        if _eq > 0:
+                            _dc_data.extend(self._decode_string_escapes(_dc_part[1:_eq]))
+                        else:
+                            _dc_data.extend(self._decode_string_escapes(_dc_part.lstrip("'\"")))
+                    else:
+                        try:
+                            _dc_data.append(self.expr_parser.parse(_dc_part, line_num) & 0xFF)
+                        except Exception:
+                            _dc_data.append(0)
+                self._write(_dc_data)
+                self.listing.append((location, bytes(_dc_data), text.strip()))
+                location += len(_dc_data)
                 self.pc = location
                 continue
 
@@ -1258,10 +1316,16 @@ class Assembler:
                 self.cpu_type = "i8085" if _cpu_arg == '8085' else "i8080"
                 self.cpu_set_by_directive = True
                 continue
+            # .I8080 — TDL-директива процессора (аналог CPU i8080, pass 2)
+            if mnemonic == 'I8080':
+                self.cpu_type = "i8080"
+                self.cpu_set_by_directive = True
+                continue
             if mnemonic in ('XDEF', 'XREF', 'SECTION', '.XDEF', '.XREF', '.SECTION',
                            'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR',
                            '.IF', '.ENDIF', '.ELSE', '.LOCAL', '.ENDLOCAL', '.ERROR',
-                           'CPU', 'ASEG', 'TITLE', '.TITLE',
+                           'CPU', 'ASEG', 'CSEG', 'DSEG', 'BSEG', 'PAGE',
+                           'PABS', 'PHEX', 'LADDR', 'SALL', 'TITLE', '.TITLE',
                            'ENDR', 'DATA', 'BLKB', 'DISKDEF', 'IRP', 'ASSERT',
                            'DEFW', '.DATA', '.BLKB', '.DISKDEF', '.IRP', '.ASSERT',
                            '.DEFW', '#DATA', '#ASSERT', 'ASMPC', 'MACRO', 'ALIGN', '.ALIGN',
@@ -1765,6 +1829,20 @@ class Assembler:
                 if end_quote > 0:
                     result.extend(self._decode_string_escapes(part[1:end_quote]))
                     continue
+            # Скобочный литерал [expr] (TDL): [00], [CR], [LF], [SYM]
+            if part.startswith('[') and part.endswith(']'):
+                _inner = part[1:-1].strip()
+                if _inner.upper() == 'CR':
+                    result.append(0x0D)
+                elif _inner.upper() == 'LF':
+                    result.append(0x0A)
+                else:
+                    try:
+                        result.append(self.expr_parser.parse(_inner, line_num) & 0xFF)
+                    except Exception:
+                        result.append(0)
+                continue
+
             # Числовое выражение
             if part.upper() == 'CR':
                 result.append(0x0D)
@@ -1784,14 +1862,18 @@ class Assembler:
         result = bytearray()
         parts = self._split_operands(operand)
         for part in parts:
-            value = self.expr_parser.parse(part.strip(), line_num)
+            _p = part.strip()
+            # Скобочный литерал [expr] (TDL) в DW
+            if _p.startswith('[') and _p.endswith(']'):
+                _p = _p[1:-1].strip()
+            value = self.expr_parser.parse(_p, line_num)
             result.append(value & 0xFF)
             result.append((value >> 8) & 0xFF)
-            sym = self._is_import_symbol(part)
+            sym = self._is_import_symbol(_p)
             if sym is not None:
                 self._track_relocation(self._write_pos + len(result) - 2, 2, sym)
             else:
-                parsed = self._parse_label_addend(part)
+                parsed = self._parse_label_addend(_p)
                 if parsed is not None:
                     upper, addend = parsed
                     if upper not in self.symbols:
@@ -1898,6 +1980,41 @@ class Assembler:
         if current:
             parts.append(current)
 
+        return parts
+
+    def _split_data_list(self, operand):
+        """Разбить операнды директивы данных (DC/DCS) по запятым И пробелам,
+        с учётом кавычек, <...> и [...] (TDL-списки данных)."""
+        parts = []
+        cur = ''
+        in_quotes = False
+        quote_char = None
+        bracket_depth = 0
+        for ch in operand:
+            if bracket_depth > 0:
+                cur += ch
+                if ch in '[<':
+                    bracket_depth += 1
+                elif ch in ']>':
+                    bracket_depth -= 1
+            elif ch in ('"', "'") and not in_quotes:
+                in_quotes = True
+                quote_char = ch
+                cur += ch
+            elif ch == quote_char and in_quotes:
+                in_quotes = False
+                cur += ch
+            elif ch in '[<':
+                bracket_depth = 1
+                cur += ch
+            elif ch in (',', ' ', '\t') and not in_quotes:
+                if cur.strip():
+                    parts.append(cur.strip())
+                cur = ''
+            else:
+                cur += ch
+        if cur.strip():
+            parts.append(cur.strip())
         return parts
 
 

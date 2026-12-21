@@ -1,5 +1,51 @@
 # Changelog / Журнал изменений
 
+## Unreleased (2026-12-21) — assemble8080: нативная поддержка MACRO-80 и TDL
+
+Нативная сборка реальных исходников CP/M двух диалектов БЕЗ внешнего конвертера
+(SEDIT — чистый MACRO-80; VEDIT — гибрид TDL/MACRO-80). Закрыты 11 пробелов:
+
+- **EXTRN sym[:type]** — как EXTERN, суффикс :type (BYTE/WORD/NEAR…) отбрасывается;
+  PUBLIC/EXTERN/EXTRN больше не отбрасываются препроцессором (exports/imports
+  populate → корректная линковка модулей).
+- **CSEG/DSEG/BSEG** — приняты как плоские сегменты (no-op, как ASEG).
+- **PAGE/.PAGE** — no-op (разрыв страницы).
+- **.PABS/.PHEX/.I8080/.LADDR/.SALL** — TDL-директивы: no-op, кроме .I8080 → CPU=i8080.
+- **.OPSYN a,b** — регистрация алиасов директив/мнемоник и применение к первым
+  токенам последующих строк (.LOC→ORG, .BYTE→DB, .BLKB→DS, .BLKW→DSW, .ASCII→DC и т.д.).
+- **.DEFINE NAME[арг] = тело** — TDL-макросы: однострочные и многострочные тела
+  в скобках, имена с % и $ (MVIW$, CPI%M, ADD%A); скобки [ ] снимаются.
+- **Скобочные условные блоки** — IF/IFNOT/.IFE cond, [ .. ] [ .. ] с вложенностью;
+  разбор сбалансированных скобок (с учётом кавычек), выбор ветви, рекурсивная
+  обработка; plain IF/ELSE/ENDIF работает как раньше.
+- **Операторы M80/TDL в IF** — EQ NE LE GE LT GT AND OR NOT MOD SHL SHR → C/Python;
+  бинарный ! (после операнда, не !=) → OR (TDL); префиксный ! → not (как было).
+- **Промпты-присваивания** — SYM =\ 'текст вопроса' (MACRO-80 interactive) → SYM EQU 0
+  (best-effort дефолт: конфигурационные флаги не определены → 0 → ветви по умолчанию).
+- **Скобочные литералы в данных** — [CR]/[LF]/[00]/[выражение] в DB/DW/DC; новые
+  директивы DSW (слова, 2 Б/элемент) и DC/DCS (смешанный список строк, [выражений],
+  чисел; разделители — пробелы и запятые, _split_data_list).
+- **Линковщик COM** — параметр trim / ключевое слово COMFILE в .lnk: образ =
+  origin + сумма данных модулей (без fill-хвоста до SIZE); default trim=False —
+  обратная совместимость.
+
+Файлы: assemble8080/preprocessor.py (.OPSYN/.DEFINE/скобочные IF/промпты/операторы/
+имена макросов [\\w$%]+/EXTRN-pass-through), assemble8080/assembler.py (диспетчер
+директив pass1/pass2: CSEG/DSEG/BSEG/PAGE/PABS/PHEX/LADDR/SALL/I8080/EXTRN/DSW/DC/DCS,
+скобочные литералы в _parse_db/_parse_dw, _split_data_list, _parse_label),
+assemble8080/linker.py (trim/COMFILE). Имена макросов расширены до [\w$%]+.
+
+Тесты: новый tests/test_assembler_m80_tdl.py — 50 проверок (позитив на каждый пункт
+1–11 + golden-байты plain-Intel регресс ORG/DB/DW/DS/EQU/MACRO/IF); добавлен в
+run_tests.py. Шлюз: 50/50 файлов, 1467 проверок, 0 провалов (было 49/1417).
+Standalone-скрипты ассемблера (assembler_test, assembler_test_full,
+test_assembler_include, test_assembler_linker) — exit 0.
+
+Смоук на реальных источниках: SEDIT.MAC (M80, с INCLUDE) — success, 0 ошибок;
+808macro.asm + vedit-cp.asm (TDL) — success, 0 ошибок (71 warning — межмодульные
+ссылки, норма для одно-модульной сборки). Побайтовая идентичность plain-Intel
+подтверждена golden-тестом. План: docs/superpowers/plans/2026-12-21-assemble8080-m80-tdl.md.
+
 ## Unreleased (2026-12-20) — CP/M: приёмка B3/B4/B5/B7 (tests/test_cpm_acceptance.py)
 
 Новый приёмочный тест пунктов B3/B4/B5/B7 чек-листа (CPM_REVIEW_CHECKLIST.md, раздел B) —

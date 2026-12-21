@@ -32,6 +32,7 @@ class Preprocessor:
         self._line_num = 0
         self.target = "bin"  # #target: rom or bin
         self._equ_vals = {}     # EQU/DEF-литералы предскана (для условий IF)
+        self._opsyn_aliases = {}  # .OPSYN: {ИМЯ: цель} — алиасы директив/мнемоник (TDL)
 
     # =============================================
     # ГЛАВНЫЙ ВХОД
@@ -46,6 +47,7 @@ class Preprocessor:
         self.defines = {}  # ← Сбрасываем #define
         self.macros = {}   # ← Сбрасываем макросы
         self.path_dirs = []  # ← Сбрасываем #path
+        self._opsyn_aliases = {}  # ← Сбрасываем .OPSYN-алиасы
         lines = source.split('\n')
         # Расширить REPT/ENDM блоки
         lines = self._expand_rept(lines, filename)
@@ -163,10 +165,50 @@ class Preprocessor:
                     elif_accepted.pop()
                 i += 1
                 continue
+            # === Скобочный условный блок IF/IFNOT/.IFE cond, [ .. ] [ .. ] (TDL/M80) ===
+            # Утверждение может занимать несколько строк; ветви — верхнеуровневые [ .. ].
+            # Ветвь выбирается по условию и обрабатывается рекурсивно (вложенность допустима).
+            m_braf = re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE)
+            if m_braf and skip_depth == 0 and re.search(r',\s*\[', stripped):
+                stmt = [stripped]
+                j = i + 1
+                _bdepth = self._bracket_balance(stripped)
+                while _bdepth > 0 and j < len(lines):
+                    _nxt = lines[j].strip()
+                    stmt.append(_nxt)
+                    _bdepth += self._bracket_balance(_nxt)
+                    j += 1
+                _full = ' '.join(stmt)
+                m2 = re.match(r'^\.?(IF|IFNOT|IFE)\s+(.+?)\s*,\s*\[(.*)$',
+                              _full, re.IGNORECASE | re.DOTALL)
+                if m2:
+                    _kind = m2.group(1).upper()
+                    _cond = m2.group(2).strip()
+                    if ';' in _cond:
+                        _cond = _cond.split(';')[0].strip()
+                    _branches = self._split_bracket_branches(m2.group(3))
+                    try:
+                        _value = self._eval_condition(_cond) if _cond else False
+                    except PreprocessorError:
+                        _value = False
+                    if _kind == 'IFNOT':
+                        _value = not _value
+                    _chosen = _branches[0] if _value else (
+                        _branches[1] if len(_branches) > 1 else '')
+                    if _chosen:
+                        _saved_ln = self._line_num
+                        self._line_num = 0
+                        _sub = []
+                        self._process_lines(_chosen.split('\n'), filename, _sub, depth + 1)
+                        self._line_num = _saved_ln
+                        result.extend(_sub)
+                i = j
+                continue
             # === IF / ENDIF / ELSE без # (условная сборка) ===
             # ВАЖНО: до проверки skip_depth, чтобы вложенные IF/ENDIF работали
-            if re.match(r'^\.?IF\b', stripped, re.IGNORECASE):
-                condition = re.sub(r'^\.?IF\b\.?\s*', '', stripped, flags=re.IGNORECASE).strip()
+            if re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE):
+                _if_kind = re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE).group(1).upper()
+                condition = re.sub(r'^\.?(?:IF|IFNOT|IFE)\b\.?\s*', '', stripped, flags=re.IGNORECASE).strip()
                 if ';' in condition:
                     condition = condition.split(';')[0].strip()
                 if skip_depth > 0:
@@ -174,6 +216,8 @@ class Preprocessor:
                     if_stack.append(False)
                 else:
                     value = self._eval_condition(condition)
+                    if _if_kind == 'IFNOT':
+                        value = not value
                     if_stack.append(value)
                     if not value:
                         skip_depth = 1
@@ -201,6 +245,34 @@ class Preprocessor:
                 continue
             # Пропускаем строки внутри ложных #if
             if skip_depth > 0:
+                i += 1
+                continue
+            # === .OPSYN a,b — регистрация алиаса директивы/мнемоники (TDL) ===
+            m_opsyn = re.match(
+                r'^\.?OPSYN\s+(\.?[A-Za-z_][\w$%]*)\s*,\s*(\.?[A-Za-z_][\w$%]*)\s*(?:;.*)?$',
+                stripped, re.IGNORECASE)
+            if m_opsyn:
+                self._opsyn_aliases[m_opsyn.group(1).lstrip('.').upper()] = \
+                    m_opsyn.group(2).lstrip('.')
+                i += 1
+                continue
+            # === Применение .OPSYN-алиасов к первому токену строки ===
+            if self._opsyn_aliases:
+                m_tok = re.match(r'^(\.?[A-Za-z_][\w$%]*)(?![\w$%:])', stripped)
+                if m_tok:
+                    _tok_key = m_tok.group(1).lstrip('.').upper()
+                    if _tok_key in self._opsyn_aliases:
+                        _indent = line[:len(line) - len(line.lstrip())]
+                        line = _indent + self._opsyn_aliases[_tok_key] + \
+                            stripped[len(m_tok.group(1)):]
+                        stripped = line.strip()
+            # === Промпт-присваивание SYM =\ 'текст вопроса' (MACRO-80 interactive) ===
+            # Best-effort: конфигурационные флаги могут быть не определены → 0.
+            m_prompt = re.match(
+                r'^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\\?\s*[\'"].+[\'"]\s*(?:;.*)?$', stripped)
+            if m_prompt:
+                self.defines[m_prompt.group(1).upper()] = '0'
+                result.append((m_prompt.group(1) + ' EQU 0', self._line_num, filename))
                 i += 1
                 continue
             # === SET NAME=expr — присваивание символа (M80), строка не попадает в вывод ===
@@ -258,7 +330,9 @@ class Preprocessor:
             # === XDEF / XREF / SECTION — no-op (экспорт/импорт/секция) ===
             # Примечание: CPU / .8080 / .8085 / .asm8080 / .asm8085 НЕ удаляются —
             # их обрабатывает ассемблер (установка cpu_type).
-            if re.match(r'^(XDEF|XREF|SECTION|ASEG|TITLE|\.TITLE|PUBLIC|EXTERN|MODULE)\b', stripped, re.IGNORECASE):
+            # PUBLIC / EXTERN / EXTRN тоже НЕ удаляются — их обрабатывает ассемблер
+            # (exports/imports); M80: EXTRN sym[:type] — суффикс :type срезает ассемблер.
+            if re.match(r'^(XDEF|XREF|SECTION|ASEG|TITLE|\.TITLE|MODULE)\b', stripped, re.IGNORECASE):
                 i += 1
                 continue
             # === Обработка M80 include (без #), включая .include ===
@@ -285,6 +359,48 @@ class Preprocessor:
                 self._parse_define(stripped)
                 i += 1
                 continue
+            # === .DEFINE NAME[арг] = тело — TDL-макрос (регистрация в self.macros) ===
+            # Тело может быть однострочным ([JMP X]) или многострочным — до строки,
+            # заканчивающейся ']'. Имена могут содержать % и $ (CPI%M, MVIW$).
+            m_def = re.match(r'^\.?DEFINE\s+([A-Za-z_][\w$%]*)(\[[^\]]*\])?\s*=(.*)$',
+                             stripped, re.IGNORECASE)
+            if m_def:
+                _dname = m_def.group(1)
+                _dparams = []
+                if m_def.group(2):
+                    _dparams = [p.strip() for p in m_def.group(2)[1:-1].split(',') if p.strip()]
+                _dbody = []
+                _drest = m_def.group(3).strip()
+                _dj = i + 1
+                if _drest.endswith(']'):
+                    _dbody.append(_drest)
+                else:
+                    if _drest:
+                        _dbody.append(_drest)
+                    while _dj < len(lines):
+                        _b = lines[_dj].strip()
+                        _dbody.append(_b)
+                        if _b.endswith(']'):
+                            _dj += 1
+                            break
+                        _dj += 1
+                    else:
+                        raise PreprocessorError(
+                            f".DEFINE {_dname}: нет закрывающей ]", self._line_num)
+                    i = _dj - 1
+                # Снять внешние скобки [ .. ] с каждого тела
+                _clean = []
+                for _b in _dbody:
+                    _b = _b.strip()
+                    if _b.startswith('['):
+                        _b = _b[1:]
+                    if _b.endswith(']'):
+                        _b = _b[:-1]
+                    _clean.append(_b)
+                self.macros[_dname] = (_dparams, _clean)
+                i += 1
+                continue
+
             # === Обработка макросов MACRO / ENDM ===
             if self._is_macro_definition(stripped):
                 i = self._parse_macro_definition(lines, i, filename)
@@ -415,10 +531,10 @@ class Preprocessor:
                         pattern = r'\b' + re.escape(name) + r'\b'
                         _parts[_pi] = re.sub(pattern, _val, _parts[_pi])
                 result = ''.join(_parts)
-            # Подстановка макросов
+            # Подстановка макросов (имена могут содержать $ и %)
             expanded = False
             for name, (params, body) in self.macros.items():
-                pattern = r'\b' + re.escape(name) + r'\b'
+                pattern = r'(?<![\w$%])' + re.escape(name) + r'(?![\w$%])'
                 if re.search(pattern, result, re.IGNORECASE):
                     result = self._expand_macro(result, name, params, body)
                     expanded = True
@@ -433,15 +549,15 @@ class Preprocessor:
 
     def _is_macro_definition(self, line):
         # Format: NAME MACRO [params] / NAME: MACRO [params]
-        m = re.match(r'(\w+):?\s+MACRO\b', line, re.IGNORECASE)
+        m = re.match(r'([\w$%]+):?\s+MACRO\b', line, re.IGNORECASE)
         if m:
             return m is not None
         # Format: NAME .macro [params] / NAME: .macro [params]
-        m = re.match(r'(\w+):?\s+\.macro\b', line, re.IGNORECASE)
+        m = re.match(r'([\w$%]+):?\s+\.macro\b', line, re.IGNORECASE)
         if m:
             return m is not None
         # Format: .macro NAME [params] / macro NAME [params]
-        m = re.match(r'\.?macro\s+(\w+)', line, re.IGNORECASE)
+        m = re.match(r'\.?macro\s+([\w$%]+)', line, re.IGNORECASE)
         if m:
             return m is not None
         return None
@@ -449,11 +565,11 @@ class Preprocessor:
     def _parse_macro_definition(self, lines, start_i, filename):
         """Разобрать определение макроса, вернуть индекс следующей строки"""
         line = lines[start_i].strip()
-        m = re.match(r'(\w+):?\s+MACRO\s*(.*)', line, re.IGNORECASE)
+        m = re.match(r'([\w$%]+):?\s+MACRO\s*(.*)', line, re.IGNORECASE)
         if not m:
-            m = re.match(r'(\w+):?\s+\.macro\s*(.*)', line, re.IGNORECASE)
+            m = re.match(r'([\w$%]+):?\s+\.macro\s*(.*)', line, re.IGNORECASE)
         if not m:
-            m = re.match(r'\.?macro\s+(\w+)\s*(.*)', line, re.IGNORECASE)
+            m = re.match(r'\.?macro\s+([\w$%]+)\s*(.*)', line, re.IGNORECASE)
         if not m:
             return start_i + 1
 
@@ -480,13 +596,28 @@ class Preprocessor:
 
     def _expand_macro(self, line, macro_name, params, body):
         r"""Развернуть макрос в строке. Поддерживает &PARAM, %PARAM, #PARAM, \PARAM (zasm)."""
-        # Ищем вызов макроса с параметрами
-        pattern = r'\b' + re.escape(macro_name) + r'\s*(.*)'
+        # Ищем вызов макроса с параметрами (имена могут содержать $ и %)
+        pattern = r'(?<![\w$%])' + re.escape(macro_name) + r'(?![\w$%])\s*(.*)'
         m = re.search(pattern, line, re.IGNORECASE)
         if not m:
             return line
 
         args_str = m.group(1).strip()
+        # Отбросить инлайн-комментарий в аргументах (с учётом кавычек)
+        _inq = False
+        _qc = None
+        _cut = len(args_str)
+        for _k, _ch in enumerate(args_str):
+            if _inq:
+                if _ch == _qc:
+                    _inq = False
+            elif _ch in ('"', "'"):
+                _inq = True
+                _qc = _ch
+            elif _ch == ';':
+                _cut = _k
+                break
+        args_str = args_str[:_cut].strip()
         args = self._split_macro_args(args_str)
 
         # Плейсхолдеры для защиты значений аргументов от повторной подстановки
@@ -563,6 +694,68 @@ class Preprocessor:
     # =============================================
     # НОРМАЛИЗАЦИЯ ПСЕВДОКОМАНД С ТОЧКОЙ
     # =============================================
+
+    @staticmethod
+    def _bracket_balance(s):
+        """Баланс [ ] вне кавычек — для скобочных IF-блоков (TDL/M80)."""
+        d = 0
+        in_q = False
+        q = None
+        for ch in s:
+            if in_q:
+                if ch == q:
+                    in_q = False
+            elif ch in ('"', "'"):
+                in_q = True
+                q = ch
+            elif ch == '[':
+                d += 1
+            elif ch == ']':
+                d -= 1
+        return d
+
+    @staticmethod
+    def _split_bracket_branches(rest):
+        """Разбить текст после первой '[' на верхнеуровневые ветви [ .. ].
+
+        rest — содержимое после открывающей '[' первой ветви. Вложенные
+        [ .. ] остаются внутри своей ветви; запятые/пробелы на уровне 0
+        между ветвями игнорируются.
+        """
+        branches = []
+        cur = []
+        depth = 1  # внутри первой ветви (её '[' уже съеден регуляркой)
+        in_q = False
+        q = None
+        for ch in rest:
+            if in_q:
+                cur.append(ch)
+                if ch == q:
+                    in_q = False
+                continue
+            if ch in ('"', "'"):
+                in_q = True
+                q = ch
+                cur.append(ch)
+            elif ch == '[':
+                if depth == 0:
+                    depth = 1
+                    cur = []
+                else:
+                    depth += 1
+                    cur.append(ch)
+            elif ch == ']':
+                if depth > 0:
+                    depth -= 1
+                    if depth == 0:
+                        branches.append(''.join(cur))
+                        cur = []
+                    else:
+                        cur.append(ch)
+                # depth < 0 — лишние закрывающие скобки: игнорируем
+            elif depth > 0:
+                cur.append(ch)
+        return branches
 
 
     # =============================================
@@ -674,6 +867,16 @@ class Preprocessor:
         if not t:
             return None
         safe = t
+        # Операторы M80/TDL: словесные операторы → C/Python (до обнуления неизвестных)
+        for _wpat, _wrep in (
+                (r'\bEQ\b', '=='), (r'\bNE\b', '!='), (r'\bLE\b', '<='),
+                (r'\bGE\b', '>='), (r'\bLT\b', '<'), (r'\bGT\b', '>'),
+                (r'\bAND\b', '&&'), (r'\bOR\b', '||'), (r'\bNOT\b', '!'),
+                (r'\bMOD\b', '%'), (r'\bSHL\b', '<<'), (r'\bSHR\b', '>>')):
+            safe = re.sub(_wpat, _wrep, safe, flags=re.IGNORECASE)
+        # Бинарный ! → OR (TDL); префиксный ! → not
+        safe = re.sub(r'(?<=[\w\)\]])\s*!\s*(?!=)', ' || ', safe)
+        safe = re.sub(r'!(?!=)', ' not ', safe)
         # C-операторы -> Python
         safe = safe.replace('&&', ' and ').replace('||', ' or ')
         safe = re.sub(r'(?<![=!<>])=(?!=)', ' == ', safe)
@@ -745,6 +948,16 @@ class Preprocessor:
         """Вычислить арифметическое/логическое выражение"""
         _all = self._symbol_values()
         expr = self._substitute_symbols(expr, _all)
+
+        # Операторы M80/TDL: словесные операторы → C/Python (границы слов, регистронезависимо)
+        for _wpat, _wrep in (
+                (r'\bEQ\b', '=='), (r'\bNE\b', '!='), (r'\bLE\b', '<='),
+                (r'\bGE\b', '>='), (r'\bLT\b', '<'), (r'\bGT\b', '>'),
+                (r'\bAND\b', '&&'), (r'\bOR\b', '||'), (r'\bNOT\b', '!'),
+                (r'\bMOD\b', '%'), (r'\bSHL\b', '<<'), (r'\bSHR\b', '>>')):
+            expr = re.sub(_wpat, _wrep, expr, flags=re.IGNORECASE)
+        # Бинарный ! (после операнда, не !=) → OR (TDL)
+        expr = re.sub(r'(?<=[\w\)\]])\s*!\s*(?!=)', ' || ', expr)
 
         # Замена операторов
         expr = expr.replace('&&', ' and ')

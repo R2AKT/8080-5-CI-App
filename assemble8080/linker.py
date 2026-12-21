@@ -52,6 +52,7 @@ def parse_link_script(text: str) -> dict:
         "origin": 0,
         "size": 0x10000,
         "fill": 0xFF,
+        "trim": False,
     }
     
     for line in text.split('\n'):
@@ -78,11 +79,15 @@ def parse_link_script(text: str) -> dict:
         elif upper.startswith('FILL'):
             val = line[4:].strip()
             config["fill"] = int(val, 0) if val.startswith('0x') or val.startswith('0X') else int(val)
+        elif upper.startswith('COMFILE'):
+            # COM-режим: образ без fill-хвоста (трим до последнего байта данных)
+            config["trim"] = True
     
     return config
 
 
-def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF) -> LinkResult:
+def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF,
+         trim: bool = False) -> LinkResult:
     """Link multiple object files into a single binary.
     
     Args:
@@ -90,6 +95,8 @@ def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF) 
         origin: base address for output
         size: total output size
         fill: fill value for gaps
+        trim: COM-режим — образ = origin + сумма данных модулей
+            (без fill-хвоста до SIZE); используется для .COM-файлов
     
     Returns:
         LinkResult
@@ -149,7 +156,11 @@ def link(objects: list, origin: int = 0, size: int = 0x10000, fill: int = 0xFF) 
         return LinkResult(success=False, errors=errors)
     
     # Step 4: Allocate output buffer
-    output_size = max(size, origin + max((o.org + o.size for o in objects), default=0))
+    # trim=True (COMFILE): образ = origin + сумма данных модулей, без fill-хвоста до SIZE
+    if trim:
+        output_size = max(cursor, origin)
+    else:
+        output_size = max(size, origin + max((o.org + o.size for o in objects), default=0))
     output = bytearray([fill] * output_size)
     
     # Step 5: Place object data at its assigned base
@@ -344,6 +355,7 @@ def link_from_script(script_path: str) -> LinkResult:
         origin=config["origin"],
         size=config["size"],
         fill=config["fill"],
+        trim=config.get("trim", False),
     )
     
     if not result.success:
