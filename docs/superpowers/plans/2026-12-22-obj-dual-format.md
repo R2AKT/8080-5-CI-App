@@ -30,33 +30,45 @@
 ## Задачи
 
 ### 1. Тест (RED)
-- [ ] `tests/test_obj_dual_format.py`: JSON-канон (round-trip всех полей),
+- [x] `tests/test_obj_dual_format.py`: JSON-канон (round-trip всех полей),
       структура классики (':'-префикс, LL, checksum, конкатенация type-00 == data,
       EOF, символы/экстёрны), round-trip классики (org/data/symbols/imports,
       идемпотентность повторной записи), end-to-end линковка классических
       объектов (link + link_from_script с .lnk/COMFILE), ошибки (мусор →
       ValueError, неверная версия JSON → ValueError, неизвестный fmt → ValueError).
-- [ ] Прогон: падает (save_obj не принимает fmt; классика не парсится).
+- [x] Прогон: падает (save_obj не принимает fmt; классика не парсится).
 
 ### 2. Реализация (GREEN)
-- [ ] `assemble8080/objfile.py`: `_classic_line` (сборка записи + checksum),
+- [x] `assemble8080/objfile.py`: `_classic_line` (сборка записи + checksum),
       ветка `fmt='classic'` в `save_obj`, `_load_obj_classic` (парсер сегментов/
       символов/экстёрнов/EOF с проверками), `_load_obj_json` (существующий код),
       автоопределение в `load_obj`. `ObjectFile`/`OBJ_FORMAT_VERSION` без изменений.
-- [ ] Прогон теста: green.
+- [x] Прогон теста: green.
 
 ### 3. Проверка и документация
-- [ ] Полный шлюз `run_tests.py` (51 файл, 1467+ новых проверок, 0 провалов).
-- [ ] 4 standalone-скрипта ассемблера — exit 0.
-- [ ] ASSEMBLER_GUIDE.md §7.2: таблица форматов + спецификация классики.
-- [ ] CHANGES.md (Unreleased 2026-12-22), PROJECT_SNAPSHOT.md (build_snapshot.py).
+- [x] Полный шлюз `run_tests.py` (51 файл, 1467+ новых проверок, 0 провалов).
+- [x] 4 standalone-скрипта ассемблера — exit 0.
+- [x] ASSEMBLER_GUIDE.md §7.2: таблица форматов + спецификация классики.
+- [x] CHANGES.md (Unreleased 2026-12-22), PROJECT_SNAPSHOT.md (build_snapshot.py).
 
 ### 4. Финализация
-- [ ] Удалить временные _*.py/_*.txt; коммит в master (git commit -F UTF-8).
-- [ ] `xerj autoindex --prefix i8080ci` + field report.
+- [x] Удалить временные _*.py/_*.txt; коммит в master (git commit -F UTF-8).
+- [x] `xerj autoindex --prefix i8080ci` + field report.
 
 ## Review Focus
 - Обратная совместимость: старые JSON-.obj (примеры 04_multifile) грузятся без изменений.
 - Идемпотентность классической записи (save→load→save == исходный текст).
 - Checksum/LL-арифметика совпадает между writer и parser и тестом.
 - Линковка классических объектов даёт те же байты, что и JSON-путь.
+
+
+## Результат (2026-12-22) — ВЫПОЛНЕНО
+
+- Коммит `5e2fb46` (7 файлов, +883/−79); tests/test_obj_dual_format.py — 34 проверки;
+  шлюз: 51/51 файлов, 1501 проверка, 0 провалов.
+- Отклонения/уточнения: публичный API не расширен — `save_obj(path, obj, fmt=...)`
+  + автоопределение в `load_obj`; org классики = минимальный адрес записей 00;
+  exports при чтении = все имена символов; COM-образ содержит fill-префикс до ORIGIN
+  (данные с адреса origin); в .lnk числа без `0x` — десятичные (в тесте исправлено).
+- Опционально и НЕ сделано (кандидат на следующий раунд): приём реальных M80/L80-.obj
+  (типизированные записи OMF-80) — спецификация записей готова к расширению.

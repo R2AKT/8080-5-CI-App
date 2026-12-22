@@ -1,6 +1,6 @@
 # СРЕЗ ПРОЕКТА (PROJECT SNAPSHOT)
 
-> Сгенерировано: 2026-12-22 10:52:14
+> Сгенерировано: 2026-12-22 12:08:19
 > Корень проекта: `c:\Мега-80\8080-5 CI\i8080-5_CI-AI-analysis`
 > Код: 126 файлов, 35538 строк
 > Тесты: 95 файлов, 16219 строк
@@ -283,8 +283,8 @@
 │   │   └── SUMMARY.md  [39 строк]
 │   ├── superpowers/
 │   │   └── plans/
-│   │       ├── 2026-12-21-assemble8080-m80-tdl.md  [106 строк]
-│   │       └── 2026-12-22-obj-dual-format.md  [62 строк]
+│   │       ├── 2026-12-21-assemble8080-m80-tdl.md  [123 строк]
+│   │       └── 2026-12-22-obj-dual-format.md  [74 строк]
 │   ├── CPM_ACCEPTANCE_TASKS.md  [64 строк]
 │   ├── CPM_COM_LAUNCH_CROSSCHECK_20261214.md  [52 строк]
 │   ├── CPM_DEEP_AUDIT_20261215.md  [288 строк]
@@ -652,7 +652,7 @@
 ├── micro-80_bp_preset.json  [77 строк]
 ├── NOTES.md  [597 строк]
 ├── OPCODE_REFERENCE.md  [781 строк]
-├── PROJECT_SNAPSHOT.md  [62236 строк]
+├── PROJECT_SNAPSHOT.md  [62603 строк]
 ├── pyproject.toml  [61 строк]
 ├── README.md  [408 строк]
 ├── RELEASE_AUDIT_REPORT.md  [78 строк]
@@ -60702,7 +60702,7 @@ end = 0xFFFF
 
 ■ РАЗДЕЛ 8: ИТЕРАЦИИ И ПЛАНЫ
 
-### `docs/superpowers/plans/2026-12-21-assemble8080-m80-tdl.md` (106 строк)
+### `docs/superpowers/plans/2026-12-21-assemble8080-m80-tdl.md` (123 строк)
 
 ```markdown
 # План: assemble8080 — нативная поддержка MACRO-80 и TDL
@@ -60811,6 +60811,23 @@ MACRO-80; VEDIT — гибрид TDL/MACRO-80) пакетом `assemble8080` Б�
 - CHANGES.md (Unreleased 2026-12-21); PROJECT_SNAPSHOT.md пересобрать.
 - Очистка временных файлов; коммит в master; `xerj autoindex --prefix i8080ci`
   + field report.
+
+
+## Результат (2026-12-21) — ВЫПОЛНЕНО
+
+- Коммит `830e6ed` (8 файлов, +1831/−545); шлюз: 50/50 файлов, 1467 проверок, 0 провалов.
+- Отклонения от исходного плана (уточнены по ходу TDD):
+  - PUBLIC/EXTERN/EXTRN больше не отбрасываются DISCARD-списком препроцессора —
+    доходят до ассемблера (populate exports/imports/relocations);
+  - добавлен `_split_data_list` (разделение DC/DCS по запятым И пробелам);
+  - имена макросов расширены до `[\w$%]+` (CPI%M, MVIW$ и т.п.);
+  - в тестах исправлены ожидания: JZ=0xCA (C2 — JNZ), `2 AND 1` = true
+    (C-семантика AND), T10 — 18 байт из-за DSW 3 (6 байт).
+- Реальные источники (smoke, временный скрипт удалён): SEDIT.MAC (M80) — 0 ошибок,
+  1835 Б, 327 символов; 808macro.asm+vedit-cp.asm (TDL) — 0 ошибок, 71 warning
+  (межмодульные ссылки), 941 Б, 85 символов.
+- Опционально и НЕ сделано (кандидат на следующий раунд): полная линковка
+  12 модулей SEDIT / 35 модулей VEDIT в COM (COMFILE trim + проверка MAP).
 ```
 
 ### `Addendum.txt` (81 строк)
@@ -62600,4 +62617,4 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 
 ---
 
-*Конец среза. Сгенерировано 2026-12-22 10:52:14.*
+*Конец среза. Сгенерировано 2026-12-22 12:08:19.*
