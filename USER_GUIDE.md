@@ -66,6 +66,7 @@
 - **Comparison** — compare current memory image with a file
 - **Scripts** — automation via Python scripts
 - **MCP Server** — integration with AI assistants
+- **Device Windows** — per-device panels; the tape device opens the «Cassette Recorder» widget (folder ⇄ tape, Микро-80 / Радио-86РК formats)
 
 The program supports **Russian and English** interface languages and **Light/Dark** themes.
 
@@ -83,6 +84,7 @@ The program supports **Russian and English** interface languages and **Light/Dar
 - **Сравнение** — сравнение текущего образа памяти с файлом
 - **Скрипты** — автоматизация через Python-скрипты
 - **MCP-сервер** — интеграция с AI-ассистентами
+- **Окна устройств** — панели устройств; лента открывает виджет «магнитофон» (обмен между папкой и лентой, форматы Микро-80 / Радио-86РК)
 
 Программа поддерживает **русский и английский** языки интерфейса и **светлую/тёмную** темы.
 
@@ -492,7 +494,7 @@ DATA:   DB 42H, 'A'
 
 ### 8.14. Object Files and Linking / Объектные файлы и линковка
 
-The assembler can produce **object files** (`.obj`, JSON format `i8080-obj-v1`) and a **linker** combines several objects into a single binary.
+The assembler can produce **object files** (`.obj`: canonical JSON `i8080-obj-v1`, classic ASCII, OMF-80 lite) and a **linker** combines several objects into a single binary.
 
 **Workflow:**
 1. Write each module with `ORG` (its assembly base), `EXPORT` for public symbols, and `IMPORT` for symbols defined elsewhere.
@@ -690,7 +692,7 @@ DATA:   DB 42H, 'A'
 
 ### 8.14. Объектные файлы и линковка
 
-Ассемблер может создавать **объектные файлы** (`.obj`, JSON-формат `i8080-obj-v1`), а **линковщик** объединяет несколько объектов в единый бинарник.
+Ассемблер может создавать **объектные файлы** (`.obj`: канонический JSON `i8080-obj-v1`, классический ASCII, OMF-80 lite), а **линковщик** объединяет несколько объектов в единый бинарник.
 
 **Порядок работы:**
 1. Напишите каждый модуль с `ORG` (базовый адрес сборки), `EXPORT` для публичных символов и `IMPORT` для символов, определённых в других модулях.

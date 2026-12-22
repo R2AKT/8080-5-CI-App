@@ -8,7 +8,7 @@
 #       Fedora:        mesa-libGL libxkbcommon dbus-libs fontconfig glib2
 #
 # Результат: i8080-5_CI_v<версия>_linux_x86_64.tar.gz
-#   (бинарник + внешние каталоги profiles/ и roms/ + документация)
+#   (бинарник + внешние каталоги profiles/, roms/, images/ и layouts/ + документация)
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -29,7 +29,7 @@ rm -rf release-linux
 mkdir -p release-linux
 cp dist/i8080_CI release-linux/i8080_CI
 chmod +x release-linux/i8080_CI
-cp -r profiles roms release-linux/
+cp -r profiles roms images layouts release-linux/
 for f in README.md LICENSE CHANGES.md INSTALL.md USER_GUIDE.md \
          ASSEMBLER_GUIDE.md OPCODE_REFERENCE.md MCP_GUIDE.md \
          SCRIPTS_GUIDE.md logo.png; do

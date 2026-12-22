@@ -121,25 +121,25 @@ kbd.connect_to_ppi(ppi2, output_port=0, input_port=1)
 bus.io_write(0x04, 0x81)
 check("Control word: 0x81 (A=out, B=in)", ppi2.control, 0x81)
 
-# Press key at row=2, col=5
+# Press key at row=2, col=5 — попадает в очередь доставки (FIFO).
 kbd.press_key(2, 5)
 
-# CPU selects row 2: writes to physical port 0x07 → device Port A
-bus.io_write(0x07, 0x02)  # Row 2
-check("current_row = 2", kbd.current_row, 2)
+# До выбора строки выбраны все строки (по умолчанию): ожидающая клавиша (2,5)
+# обнуляет бит столбца 5 на входном порте (Port B через инвертированный 0x06).
+col_pending = bus.io_read(0x06)
+check("Pending key: column bit 5 = 0 (key in column 5)", col_pending & (1 << 5), 0)
+check("Pending key: other column bits = 1", (col_pending | (1 << 5)) & 0xFF, 0xFF)
 
-# CPU reads columns: reads physical port 0x06 → device Port B
-col_data = bus.io_read(0x06)
-expected_col = kbd.scan_row(2)
-check("Column data через инверсию", col_data, expected_col)
-check("Bit 5 = 0 (key pressed)", col_data & (1 << 5), 0)
-check("Other bits = 1 (key released)", (col_data | (1 << 5)) & 0xFF, 0xFF)
+# Выбор строки 2 (active-low one-hot: бит 2 = 0 -> 0xFB) через инвертированный
+# Port A (physical 0x07 -> device Port A): current_row становится 2, а совпадающая
+# ожидающая клавиша (2,5) доставляется (consumed из очереди -> столбец 0xFF).
+bus.io_write(0x07, 0xFB)  # one-hot row 2: delivers the pending key (2,5)
+check("current_row = 2 (active-low one-hot row select)", kbd.current_row, 2)
 
-# Release key
-kbd.release_key(2, 5)
-bus.io_write(0x07, 0x02)  # Re-select row 2
-col_data2 = bus.io_read(0x06)
-check("After release: all bits = 1", col_data2, 0xFF)
+# Key delivered once (consumed from the queue): a further one-hot select of
+# another row now has no pending key — column = 0xFF (all bits released).
+bus.io_write(0x07, 0xFD)  # one-hot row 1
+check("After delivery, idle row shows column = 0xFF", bus.io_read(0x06), 0xFF)
 
 # =============================================
 # ТЕСТ 5: Reset (MemoryBus.reset_all через новый bus)

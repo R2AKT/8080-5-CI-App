@@ -2917,7 +2917,7 @@ class MainWindow(QMainWindow):
         self._save_reg_prev_values()
 
         # === ВЫПОЛНЯЕМ ПАКЕТ ИНСТРУКЦИЙ ===
-        INSTRUCTIONS_PER_TICK = MAX_SPEED_INSTRUCTIONS_PER_TICK if max_speed else 300
+        INSTRUCTIONS_PER_TICK = MAX_SPEED_INSTRUCTIONS_PER_TICK if max_speed else 1500
         executed = 0
         stopped = False
         for _ in range(INSTRUCTIONS_PER_TICK):
@@ -4078,8 +4078,16 @@ class MainWindow(QMainWindow):
             # Обновляем ссылку на шину в MainWindow
             self.memory_bus = self.system.bus
 
-            # Заменяем RAM из TOML на RAM с mem_data
+            # Заменяем RAM из TOML на RAM с mem_data. Сначала переносим в mem_data
+            # содержимое ВСЕХ регионов профиля (RAM с загрузчиком из file= и ROM с
+            # монитором), иначе при замене профильный RAMfile= теряется и старт
+            # уходит сразу на монитор (PC=F800) вместо загрузчика (PC=0000).
             from modules.memory import RAMRegion
+            self.mem_data.clear()
+            for region in self.memory_bus.memory_regions:
+                if hasattr(region, 'data'):
+                    for addr, byte in region.data.items():
+                        self.mem_data[addr] = byte
             self.memory_bus.memory_regions = [
                 r for r in self.memory_bus.memory_regions
                 if not isinstance(r, RAMRegion)
@@ -4172,7 +4180,7 @@ class MainWindow(QMainWindow):
 
     def _show_about(self):
         """Show About dialog."""
-        QMessageBox.about(self, self.tr("help_about"), self.tr("help_about_text")+"\n\n"+get_version_string()+self.tr("help_author"))
+        QMessageBox.about(self, self.tr("help_about"), self.tr("help_about_text")+"\n\n"+get_version_string()+self.tr("help_author")+"\n\n"+self.tr("help_acknowledgments"))
 
     @staticmethod
     def _md_to_html(md_text: str) -> str:

@@ -91,7 +91,7 @@ base_port = 0x60
 type = "cf_ide"
 name = "IDE8"
 base_port = 0x70
-#image_file = "images/cf_ide.bin"
+image_file = "images/cf_ide.bin"
 
 [[profiles.full_system.devices]]
 type = "cube3d"

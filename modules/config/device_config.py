@@ -197,6 +197,8 @@ class DeviceFactory:
         "i16550": 8,            # UART: 8 регистров
         "ch376s": 2,            # USB: Data + Command
         "cf_ide": 8,            # CF IDE: 8 портов
+        "quasi_disk": 1,         # Квазидиск Микро-80: 1 порт маски (40H)
+        "tape": 1,              # Ленточный интерфейс Микро-80: 1 порт ленты (01H)
         "lcd1602": 2,           # LCD: Data + Control
         "lcd2004": 2,           # LCD: Data + Control
         "tft8080": 2,           # TFT: 2 порта
@@ -243,6 +245,13 @@ class DeviceFactory:
                 device.video_addr = dev_config["video_addr"]
             cls._apply_optional_params(device, dev_config,
                                        ("width", "height", "planes", "bit0_left"))
+
+        # === Параметры квазидиска Микро-80: предзагрузка образа CP/M в банк ===
+        if device is not None and dev_type == "quasi_disk":
+            if "file" in dev_config:
+                # Образ раскладывается по банкам: малый (<= банка) — банки 0+1,
+                # крупный (например полная сборка 512 КиБ) — все банки квазидиска.
+                device.load_image_file(dev_config["file"])
 
         # === ОБЩИЙ блок загрузки знакогенератора ===
         # Теперь охватывает и 8275/8276, и discrete_video
@@ -317,6 +326,12 @@ class DeviceFactory:
             elif dev_type == "cf_ide":
                 from modules.io.cf_ide import CFIDE
                 return CFIDE(base_port=base_port, name=name)
+            elif dev_type == "quasi_disk":
+                from modules.io.quasi_disk import QuasiDisk
+                return QuasiDisk(base_port=base_port, name=name)
+            elif dev_type == "tape":
+                from modules.io.tape import TapePort
+                return TapePort(base_port=base_port, name=name)
             elif dev_type == "ch376s":
                 from modules.io.ch376s import CH376S
                 return CH376S(base_port=base_port, name=name)
@@ -370,7 +385,10 @@ class DeviceFactory:
 
         if mem_type == "ram":
             from modules.memory.memory_bus import RAMRegion
-            return RAMRegion(start, end, name=name)
+            data = None
+            if file_path:
+                data = cls._load_ram_file(file_path, start, end)
+            return RAMRegion(start, end, data=data, name=name)
         elif mem_type == "rom":
             from modules.memory.memory_bus import ROMRegion
             data = {}
@@ -464,6 +482,27 @@ class DeviceFactory:
                 rom_data = f.read()
             for i, byte in enumerate(rom_data):
                 data[start_addr + i] = byte
+        except OSError:
+            pass
+        return data
+
+    @staticmethod
+    def _load_ram_file(path: str, start_addr: int, end_addr: int) -> dict:
+        """Загрузить бинарный образ в начальное содержимое RAM-региона.
+
+        Байты размещаются по адресам start_addr+i; байты за пределами
+        региона (start_addr..end_addr) пропускаются. При ошибке чтения
+        возвращается пустой dict (RAM без начального образа).
+        """
+        data = {}
+        try:
+            with open(path, 'rb') as f:
+                blob = f.read()
+            for i, byte in enumerate(blob):
+                addr = start_addr + i
+                if addr > end_addr:
+                    break
+                data[addr] = byte
         except OSError:
             pass
         return data

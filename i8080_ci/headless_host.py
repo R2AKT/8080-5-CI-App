@@ -196,7 +196,15 @@ class HeadlessHost:
         self.system.connect_cpu(self.emulator)
         self.memory_bus = self.system.bus
 
-        # Заменяем RAM из TOML на RAM с mem_data
+        # Заменяем RAM из TOML на RAM с mem_data. Сначала переносим в mem_data
+        # содержимое ВСЕХ регионов профиля (RAM с загрузчиком из file= и ROM с
+        # монитором), иначе профильный RAMfile= теряется при замене и старт уходит
+        # сразу на монитор (PC=F800) вместо загрузчика (PC=0000).
+        self.mem_data.clear()
+        for region in self.memory_bus.memory_regions:
+            if hasattr(region, 'data'):
+                for addr, byte in region.data.items():
+                    self.mem_data[addr] = byte
         self.memory_bus.memory_regions = [
             r for r in self.memory_bus.memory_regions
             if not isinstance(r, RAMRegion)

@@ -149,11 +149,63 @@ emu.run(10)
 check("8085: SIM: irq_enabled_85", emu.irq_enabled_85, True)
 check("8085: SIM: irq_mask", emu.irq_mask, 0x07)
 
-# 8085: RIM (0x20)
+# 8085: RIM (0x20) — новая раскладка: SID=бит7, pending=биты6-2, MSE=бит1, IFF1=бит0
 emu = make_emu([0x3E, 0x0F, 0x30, 0x20], "i8085")
 emu.run(10)
-check("8085: RIM: MSE bit", emu.a & 0x08, 0x08)
-check("8085: RIM: mask bits", emu.a & 0x07, 0x07)
+check("8085: RIM: MSE bit (bit1)", emu.a & 0x02, 0x02)
+check("8085: RIM: no pending (bit6=0)", emu.a & 0x40, 0x00)
+check("8085: RIM: IFF1=0 (bit0)", emu.a & 0x01, 0x00)
+
+# 8085: RIM при ожидающем RST 7.5 (отличимо от TRAP)
+emu = make_emu([], "i8085")
+emu.irq_enabled_85 = True
+emu.request_interrupt(0x3C)  # RST 7.5
+emu._execute_rim()
+check("8085: RIM: RST7.5 pending (bit4)", emu.a & 0x10, 0x10)
+check("8085: RIM: any pending (bit6)", emu.a & 0x40, 0x40)
+check("8085: RIM: TRAP not set (bit5=0)", emu.a & 0x20, 0x00)
+
+# 8085: RIM при ожидающем TRAP
+emu = make_emu([], "i8085")
+emu.request_interrupt(0x24)  # TRAP
+emu._execute_rim()
+check("8085: RIM: TRAP pending (bit5)", emu.a & 0x20, 0x20)
+check("8085: RIM: RST7.5 not set (bit4=0)", emu.a & 0x10, 0x00)
+
+# 8085: приоритет прерываний — TRAP важнее RST 7.5 при любом порядке запроса
+emu = make_emu([], "i8085")
+emu.irq_enabled_85 = True  # MSE вкл — RST 7.5 запрашиваем
+emu.request_interrupt(0x3C)  # сначала RST 7.5
+emu.request_interrupt(0x24)  # затем TRAP
+emu.interrupts_enabled = True
+emu._handle_interrupt()
+check("8085: priority: TRAP обработан первым (pc=0x0024)", emu.pc, 0x0024)
+
+# 8085: сброс защёлки после обработки
+emu = make_emu([], "i8085")
+emu.irq_enabled_85 = True  # MSE вкл — RST 7.5 запрашиваем
+emu.request_interrupt(0x3C)  # RST 7.5
+emu.interrupts_enabled = True
+emu._handle_interrupt()
+check("8085: latch cleared after service (irq_pending=0)", emu.irq_pending, 0x00)
+check("8085: RST7.5 -> pc=0x003C", emu.pc, 0x003C)
+
+# 8085: DI — маскируемые прерывания не обрабатываются, остаются в очереди
+emu = make_emu([], "i8085")
+emu.irq_enabled_85 = True  # MSE вкл — RST 7.5 может запрашиваться
+emu.interrupts_enabled = False  # DI
+emu.request_interrupt(0x3C)  # RST 7.5
+result = emu._handle_interrupt()
+check("8085: DI: прерывание не обработано", result, False)
+check("8085: DI: всё ещё в очереди", emu.has_pending_interrupt(), True)
+
+# 8085: TRAP обрабатывается даже при DI
+emu = make_emu([], "i8085")
+emu.interrupts_enabled = False  # DI
+emu.request_interrupt(0x24)  # TRAP
+result = emu._handle_interrupt()
+check("8085: DI: TRAP всё равно обработан", result, True)
+check("8085: DI: TRAP -> pc=0x0024", emu.pc, 0x0024)
 
 # 8085: DSUB (HL = HL - BC)
 emu = make_emu([0x21, 0x00, 0x01, 0x01, 0x50, 0x00, 0x08, 0x76], "i8085")

@@ -1,5 +1,10 @@
 """Тест конфигурации устройств и профилей систем (итерации 9.1 + 9.2)"""
-import sys
+import os, sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from modules.config.device_config import DeviceConfig, DeviceFactory
 from modules.config.system_profiles import get_profile, get_profile_names
 from modules.memory.memory_bus import MemoryBus
@@ -196,7 +201,11 @@ config6.load_from_dict(profile6["config"])
 check("Имя системы", config6.system_name, "Микро-80")
 check("Частота 1.78 МГц", config6.clock_mhz, 1.78)
 check("Регионов памяти: 3", len(config6.memory_regions), 3)
-check("Устройств: 3", len(config6.devices), 3)
+check("Устройств: 4", len(config6.devices), 4)
+check("Устройство 1: i8255", config6.devices[0]["type"], "i8255")
+check("Устройство 2: keyboard8x8", config6.devices[1]["type"], "keyboard8x8")
+check("Устройство 3: discrete_video", config6.devices[2]["type"], "discrete_video")
+check("Устройство 4: tape", config6.devices[3]["type"], "tape")
 check("RAM: 0x0000-0x3FFF", (config6.memory_regions[0]["start"], config6.memory_regions[0]["end"]), (0x0000, 0x3FFF))
 check("ROM: 0xF800-0xFFFF", (config6.memory_regions[1]["start"], config6.memory_regions[1]["end"]), (0xF800, 0xFFFF))
 check("Конфликтов нет", len(config6.validate()), 0)

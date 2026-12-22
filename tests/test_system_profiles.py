@@ -1,4 +1,10 @@
 """Тест профилей систем (итерация 9.2)"""
+import os, sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from modules.config.system_profiles import get_profile, get_profile_names
 from modules.config.device_config import DeviceConfig, DeviceFactory
 
@@ -82,7 +88,8 @@ config.load_from_dict(profile["config"])
 check("Имя системы", config.system_name, "Микро-80")
 check("Частота", config.clock_mhz, 1.78)
 check("Количество регионов памяти", len(config.memory_regions), 3)
-check("Количество устройств", len(config.devices), 3)
+# Микро-80: PPI + клавиатура + дискретное видео + ленточный интерфейс (tape) = 4 устройства.
+check("Количество устройств", len(config.devices), 4)
 
 # Проверка регионов памяти
 ram_region = config.memory_regions[0]
@@ -107,6 +114,11 @@ check("Тип устройства 2", kbd_dev["type"], "keyboard8x8")
 
 vid_dev = config.devices[2]
 check("Тип устройства 3", vid_dev["type"], "discrete_video")
+
+tape_dev = config.devices[3]
+check("Тип устройства 4", tape_dev["type"], "tape")
+check("Лента подключена к PPI", tape_dev["ppi_device"], "PPI")
+check("Порт ленты", tape_dev["base_port"], 0x01)
 
 # ТЕСТ 4: Загрузка профиля Вектор-06Ц
 # =============================================
