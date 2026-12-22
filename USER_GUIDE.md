@@ -494,7 +494,7 @@ DATA:   DB 42H, 'A'
 
 ### 8.14. Object Files and Linking / Объектные файлы и линковка
 
-The assembler can produce **object files** (`.obj`, JSON format `i8080-obj-v1`) and a **linker** combines several objects into a single binary.
+The assembler can produce **object files** (`.obj`: canonical JSON `i8080-obj-v1`, classic ASCII, OMF-80 lite) and a **linker** combines several objects into a single binary.
 
 **Workflow:**
 1. Write each module with `ORG` (its assembly base), `EXPORT` for public symbols, and `IMPORT` for symbols defined elsewhere.
@@ -692,7 +692,7 @@ DATA:   DB 42H, 'A'
 
 ### 8.14. Объектные файлы и линковка
 
-Ассемблер может создавать **объектные файлы** (`.obj`, JSON-формат `i8080-obj-v1`), а **линковщик** объединяет несколько объектов в единый бинарник.
+Ассемблер может создавать **объектные файлы** (`.obj`: канонический JSON `i8080-obj-v1`, классический ASCII, OMF-80 lite), а **линковщик** объединяет несколько объектов в единый бинарник.
 
 **Порядок работы:**
 1. Напишите каждый модуль с `ORG` (базовый адрес сборки), `EXPORT` для публичных символов и `IMPORT` для символов, определённых в других модулях.

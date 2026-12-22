@@ -1,8 +1,8 @@
 # СРЕЗ ПРОЕКТА (PROJECT SNAPSHOT)
 
-> Сгенерировано: 2026-12-22 12:22:13
+> Сгенерировано: 2026-12-22 12:45:57
 > Корень проекта: `c:\Мега-80\8080-5 CI\i8080-5_CI-AI-analysis`
-> Код: 126 файлов, 35657 строк
+> Код: 127 файлов, 35765 строк
 > Тесты: 97 файлов, 16558 строк
 > Профили: 23 файлов, 987 строк
 
@@ -285,7 +285,7 @@
 │   │   └── plans/
 │   │       ├── 2026-12-21-assemble8080-m80-tdl.md  [123 строк]
 │   │       ├── 2026-12-22-obj-dual-format.md  [74 строк]
-│   │       └── 2026-12-22-omf80-ingestion-and-cpm-surface.md  [68 строк]
+│   │       └── 2026-12-22-omf80-ingestion-and-cpm-surface.md  [83 строк]
 │   ├── CPM_ACCEPTANCE_TASKS.md  [64 строк]
 │   ├── CPM_COM_LAUNCH_CROSSCHECK_20261214.md  [52 строк]
 │   ├── CPM_DEEP_AUDIT_20261215.md  [288 строк]
@@ -612,18 +612,15 @@
 ├── 8080-5 CI_app_Micro-80.png  [530 строк]
 ├── 8080-5 CI_app_Specialist.png  [305 строк]
 ├── 8080-5 CI_app_trace.png  [331 строк]
-├── _omf51.txt  [4281 строк]
-├── _t2.txt  [36 строк]
-├── _t3.txt  [22 строк]
-├── _view.txt  [46 строк]
-├── _xerj_node.log  [1132 строк]
+├── _commit_msg.txt  [17 строк]
+├── _patch_docs4.py  [108 строк]
 ├── Addendum.txt  [81 строк]
 ├── AGENTS.md  [79 строк]
 ├── ANALYSIS.md  [536 строк]
 ├── ANALYSIS_ASSEMBLER.md  [341 строк]
 ├── ANALYSIS_REPORT_2026-11-11.md  [95 строк]
 ├── ASSEMBLER_AUDIT_REPORT.md  [177 строк]
-├── ASSEMBLER_GUIDE.md  [1453 строк]
+├── ASSEMBLER_GUIDE.md  [1455 строк]
 ├── audit_cycle1.py  [135 строк]
 ├── audit_cycle1b.py  [123 строк]
 ├── audit_cycle1c.py  [117 строк]
@@ -656,9 +653,9 @@
 ├── mcp_server.py  [1213 строк]
 ├── md2html.py  [372 строк]
 ├── micro-80_bp_preset.json  [77 строк]
-├── NOTES.md  [597 строк]
+├── NOTES.md  [620 строк]
 ├── OPCODE_REFERENCE.md  [781 строк]
-├── PROJECT_SNAPSHOT.md  [62620 строк]
+├── PROJECT_SNAPSHOT.md  [63256 строк]
 ├── pyproject.toml  [61 строк]
 ├── README.md  [408 строк]
 ├── RELEASE_AUDIT_REPORT.md  [78 строк]
@@ -675,6 +672,23 @@
 ---
 
 ■ РАЗДЕЛ 2: ОПИСАНИЕ МОДУЛЕЙ
+
+### `_patch_docs4.py` (108 строк)
+
+> Очистка мусора + обновление markdown (2026-12-22, раунд документации).
+
+**Импорты (4):**
+- `glob`
+- `io`
+- `os`
+- `shutil`
+
+**Функции (1):**
+- `patch(path, pairs)`
+
+**Константы:** P
+
+---
 
 ### `audit_cycle1.py` (135 строк)
 
@@ -2881,6 +2895,121 @@
 ---
 
 ■ РАЗДЕЛ 3: ПОЛНЫЙ КОД КЛЮЧЕВЫХ ФАЙЛОВ
+
+### `_patch_docs4.py` (108 строк)
+
+<!-- FILE: _patch_docs4.py -->
+```python
+# -*- coding: utf-8 -*-
+"""Очистка мусора + обновление markdown (2026-12-22, раунд документации)."""
+import glob
+import io
+import os
+import shutil
+
+# --- 1. Очистка: __pycache__, временные txt, лог xerj ---
+removed = []
+for d in glob.glob('**/__pycache__', recursive=True):
+    shutil.rmtree(d)
+    removed.append(d + '/')
+for f in ('_omf51.txt', '_view.txt', '_xerj_node.log'):
+    if os.path.exists(f):
+        os.remove(f)
+        removed.append(f)
+print('REMOVED:', len(removed))
+for r in removed:
+    print('  -', r)
+print('artifacts/ содержимое:', os.listdir('artifacts') if os.path.isdir('artifacts') else '—')
+
+
+def patch(path, pairs):
+    s = io.open(path, encoding='utf-8', newline='').read()
+    nl = '\r\n' if '\r\n' in s else '\n'
+    for old, new, cnt in pairs:
+        o = old.replace('\n', nl)
+        n = new.replace('\n', nl)
+        assert s.count(o) == cnt, f'{path}: anchor {s.count(o)}x (нужно {cnt}): {old[:60]!r}'
+        s = s.replace(o, n)
+    io.open(path, 'w', encoding='utf-8', newline='').write(s)
+    print(f'{path}: PATCH OK')
+
+
+# --- 2. ASSEMBLER_GUIDE.md: intro §7.2 — три формата ---
+patch('ASSEMBLER_GUIDE.md', [
+    ('Формат — JSON (`i8080-obj-v1`). Содержит:',
+     'Форматы — три: JSON `i8080-obj-v1` (канонический рабочий), классический ASCII\n'
+     '(Intel HEX-style) и OMF-80 lite (бинарный типизированные записи; таблицы ниже).\n'
+     'JSON содержит:', 1),
+])
+
+# --- 3. USER_GUIDE.md: упоминание формата .obj (EN + RU) ---
+patch('USER_GUIDE.md', [
+    ('(.obj, JSON format `i8080-obj-v1`)',
+     '(.obj: canonical JSON `i8080-obj-v1`, classic ASCII, OMF-80 lite)', 1),
+    ('(.obj, JSON-формат `i8080-obj-v1`)',
+     '(.obj: канонический JSON `i8080-obj-v1`, классический ASCII, OMF-80 lite)', 1),
+])
+
+# --- 4. NOTES.md: секция 17 ---
+notes_add = r'''
+## 17. assemble8080: MACRO-80/TDL и форматы .obj (2026-12-21…22)
+
+- Коммит 830e6ed — нативная поддержка MACRO-80 (M80) и TDL: EXTRN sym:type,
+  CSEG/DSEG/BSEG, PAGE, .PABS/.PHEX/.I8080/.LADDR/.SALL, .OPSYN-алиасы, .DEFINE
+  с [ ]-telами макросов (имена с % и $), скобочные IF/IFNOT/.IFE блоки, M80/TDL
+  операторы в IF, промпты SYM =\, скобочные литералы [expr]/[CR]/[LF] в данных,
+  DSW/DC/DCS; линковщик: COMFILE/trim (COM без fill-хвоста). Smoke на реальных
+  источниках: SEDIT.MAC (0 ошибок, 1835 Б, 327 символов), 808macro+vedit-cp
+  (0 ошибок, 71 warnings — межмодульные ссылки, норма для одно-модульной сборки).
+- Коммит 5e2fb46 — dual-format .obj: JSON i8080-obj-v1 (канонический, 12 потребителей
+  API не тронуты) + классический ASCII (Intel HEX-style: записи :LLTTAAAA<data><CC>,
+  типы 00=данные, 01=EOF, 10=символ, 11=внешний). load_obj — автоопределение по
+  первым байтам; потери классики: relocations/data_lines/case_sensitive/source.
+- Коммит 3834d42 — OMF-80 lite (бинарный: [type 1B][len 2B LE][data][chk 1B];
+  LEDATA A0/A1, PUBDEF 90/91, EXTDEF 8C, MODEND 8A/8B; неизвестные типы пропускаются)
+  + поверхностный тест B1/B2/B6 (tests/test_cpm_surface.py, 16 проверок: каталог
+  19 слотов C1 / 0xE5-хвост, EX@12/RC@15/map[16] для CH и PIP, сессия boot → CH →
+  «CHANGER»). Полная приёмка CP/M передана внешнему проекту.
+- Шлюз: 53/53 файлов, 1543 проверки, 0 провалов. Спецификации форматов —
+  ASSEMBLER_GUIDE.md §7.2; планы — docs/superpowers/plans/2026-12-2{1,2}-*.md.
+- Кандидат на будущее: байтовая сверка OMF-80 lite с реальным Intel M80/L80 .obj
+  (при появлении образца; парсер терпим, спека задокументирована).
+'''
+s = io.open('NOTES.md', encoding='utf-8', newline='').read()
+nl = '\r\n' if '\r\n' in s else '\n'
+if not s.endswith('\n'):
+    s += nl
+s += notes_add.replace('\n', nl)
+io.open('NOTES.md', 'w', encoding='utf-8', newline='').write(s)
+print('NOTES.md: SECTION 17 OK')
+
+# --- 5. План OMF-80: чекбоксы → [x] + секция Результат ---
+P = 'docs/superpowers/plans/2026-12-22-omf80-ingestion-and-cpm-surface.md'
+s = io.open(P, encoding='utf-8', newline='').read()
+nl = '\r\n' if '\r\n' in s else '\n'
+n = s.count('- [ ]')
+assert n == 10, f'чекбоксов {n}, ожидалось 10'
+s = s.replace('- [ ]', '- [x]')
+s = s.rstrip('\r\n') + nl + nl + r'''## Результат (2026-12-22) — ВЫПОЛНЕНО
+
+- Коммит `3834d42` (9 файлов, +1135/−42): OMF-80 lite в `objfile.py`
+  (`save_obj(fmt='omf80')`, байтовое автоопределение в `load_obj`, терпимость к
+  неизвестным типам записей), `tests/test_omf80_obj.py` (26 проверок),
+  `tests/test_cpm_surface.py` (16 проверок B1/B2/B6 — прошли с первого прогона:
+  образ соответствует ожиданиям: 19 слотов, PIP RC=58, map0=8, баннер CHANGER).
+- Шлюз: 53/53 файлов, 1543 проверки, 0 провалов (было 51/1501).
+- Отклонения: пойман off-by-one framing при RED→GREEN (запись = ln+4 байт,
+  парсер шагал на ln+5); ветка MODEND использует (8B, 8B−1=8A) во избежание
+  коллизии с EXTDEF 8C; surface-тест дублирует минимальные хелперы
+  (test_cpm_acceptance без __main__-гарда, импорт выполнял бы всю сессию).
+- Не сделано (кандидат): байтовая сверка с реальным Intel M80/L80 .obj — при
+  появлении образца (парсер терпим, спека в ASSEMBLER_GUIDE.md §7.2).
+'''.replace('\n', nl)
+io.open(P, 'w', encoding='utf-8', newline='').write(s)
+print('PLAN OMF80: CHECKBOXES + РЕЗУЛЬТАТ OK')
+print('ALL DOCS OK')
+```
+<!-- END FILE: _patch_docs4.py -->
 
 ### `audit_cycle1.py` (135 строк)
 
@@ -12384,7 +12513,7 @@ class Preprocessor:
         """Числовой литерал с суффиксами (0FFH/101B/177Q/255D/0x1F) или выражение.
 
         Поддерживает C-операторы сравнения/логики (`!=`, `<=`, `>=`, `==`,
-        `&&`, `||`),十六进制/двоичные/восьмеричные/десятичные суффиксы и
+        `&&`, `||`), шестнадцатеричные/двоичные/восьмеричные/десятичные суффиксы и
         неизвестные идентификаторы как 0 — так `mode EQU 1` отвечает на
         `IF mode`. Возвращает None, если выражение не удаётся вычислить.
         """
@@ -62817,10 +62946,7 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 - `.mcp.json` (13 строк)
 - `Addendum.txt` (81 строк)
 - `FINAL_OUTPUT.json` (3 строк)
-- `_omf51.txt` (4281 строк)
-- `_t2.txt` (36 строк)
-- `_t3.txt` (22 строк)
-- `_view.txt` (46 строк)
+- `_commit_msg.txt` (17 строк)
 - `claude_desktop_config.json` (7 строк)
 - `config.json` (10 строк)
 - `micro-80_bp_preset.json` (77 строк)
@@ -62922,7 +63048,6 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 - `.goosehints` (, 8 строк)
 - `Doxyfile` (, 2970 строк)
 - `LICENSE` (, 21 строк)
-- `_xerj_node.log` (.log, 1132 строк)
 - `build_linux.sh` (.sh, 42 строк)
 - `i8080_CI.spec` (.spec, 38 строк)
 - `make.cmd` (.cmd, 1 строк)
@@ -63130,4 +63255,4 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 
 ---
 
-*Конец среза. Сгенерировано 2026-12-22 12:22:13.*
+*Конец среза. Сгенерировано 2026-12-22 12:45:57.*

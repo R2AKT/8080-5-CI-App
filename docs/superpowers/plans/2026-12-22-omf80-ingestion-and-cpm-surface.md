@@ -32,33 +32,33 @@ B1/B2/B6 из CPM_REVIEW_CHECKLIST.md (полная приёмка — на ст
 ## Задачи
 
 ### 1. Тесты (RED)
-- [ ] `tests/test_omf80_obj.py`: структура записей (chk/len/MODEND-терминатор),
+- [x] `tests/test_omf80_obj.py`: структура записей (chk/len/MODEND-терминатор),
       LEDATA-конкатенация == data, адреса от org, PUBDEF-символы, EXTDEF-импорты,
       round-trip + идемпотентность, терпимый пропуск неизвестного типа,
       end-to-end линковка (link trim + символы), ошибки (нет MODEND / битый chk /
       пустой файл → ValueError), неизвестный fmt → ValueError.
-- [ ] `tests/test_cpm_surface.py`: B1 — каталог RAM-образа: 19 занятых слотов,
+- [x] `tests/test_cpm_surface.py`: B1 — каталог RAM-образа: 19 занятых слотов,
       слот 19+ = 0xE5; B2 — CH: EX@12=0, RC@15 ∈ 1..16, map[0]=1, FT='COM';
       PIP: EX=0, RC@15=58, map[0]=8; имена == FULL_SET; B6 — сессия: boot → CH →
       «CHANGER» на экране. Хелперы дублируются минимально (make_system/video_text/
       run_until/type_string/type_key + константы).
-- [ ] Прогон: omf80 падает (fmt unknown), surface — по факту (контрольные проверки).
+- [x] Прогон: omf80 падает (fmt unknown), surface — по факту (контрольные проверки).
 
 ### 2. Реализация (GREEN)
-- [ ] `objfile.py`: константы типов, `_omf80_rec` (сборка), `_omf80_encode`,
+- [x] `objfile.py`: константы типов, `_omf80_rec` (сборка), `_omf80_encode`,
       `_load_obj_omf80` (парсер байтов), байтовое автоопределение в `load_obj`,
       ветка `fmt='omf80'` в `save_obj`.
-- [ ] Прогон обоих тестов: green.
+- [x] Прогон обоих тестов: green.
 
 ### 3. Проверка и документация
-- [ ] Шлюз run_tests.py: 53 файла (51 + 2), 1501 + новые проверки, 0 провалов.
-- [ ] ASSEMBLER_GUIDE.md §7.2: таблица OMF-80 lite + правило автоопределения.
-- [ ] CPM_REVIEW_CHECKLIST.md: B1/B2/B6 → ✅ (поверхностно, tests/test_cpm_surface.py);
+- [x] Шлюз run_tests.py: 53 файла (51 + 2), 1501 + новые проверки, 0 провалов.
+- [x] ASSEMBLER_GUIDE.md §7.2: таблица OMF-80 lite + правило автоопределения.
+- [x] CPM_REVIEW_CHECKLIST.md: B1/B2/B6 → ✅ (поверхностно, tests/test_cpm_surface.py);
       полная приёмка — за CP/M-проектом.
-- [ ] CHANGES.md (Unreleased 2026-12-22, вторая запись), PROJECT_SNAPSHOT.md.
+- [x] CHANGES.md (Unreleased 2026-12-22, вторая запись), PROJECT_SNAPSHOT.md.
 
 ### 4. Финализация
-- [ ] Удалить временные файлы; коммит (git commit -F UTF-8); xerj autoindex + feedback.
+- [x] Удалить временные файлы; коммит (git commit -F UTF-8); xerj autoindex + feedback.
 
 ## Review Focus
 - Автоопределение не ломает JSON/классику (регресс 34 проверок dual-format).
@@ -66,3 +66,18 @@ B1/B2/B6 из CPM_REVIEW_CHECKLIST.md (полная приёмка — на ст
 - Терпимость к неизвестным типам записей без потери MODEND-термина.
 - Поверхностный тест: ожидаемые RC/map согласованы с фактическим образом
   (проверить прогоном; при расхождении — investigate, не подгонка вслепую).
+
+## Результат (2026-12-22) — ВЫПОЛНЕНО
+
+- Коммит `3834d42` (9 файлов, +1135/−42): OMF-80 lite в `objfile.py`
+  (`save_obj(fmt='omf80')`, байтовое автоопределение в `load_obj`, терпимость к
+  неизвестным типам записей), `tests/test_omf80_obj.py` (26 проверок),
+  `tests/test_cpm_surface.py` (16 проверок B1/B2/B6 — прошли с первого прогона:
+  образ соответствует ожиданиям: 19 слотов, PIP RC=58, map0=8, баннер CHANGER).
+- Шлюз: 53/53 файлов, 1543 проверки, 0 провалов (было 51/1501).
+- Отклонения: пойман off-by-one framing при RED→GREEN (запись = ln+4 байт,
+  парсер шагал на ln+5); ветка MODEND использует (8B, 8A) во избежание коллизии
+  с EXTDEF 8C; surface-тест дублирует минимальные хелперы (test_cpm_acceptance
+  без __main__-гарда, импорт выполнял бы всю сессию).
+- Не сделано (кандидат): байтовая сверка с реальным Intel M80/L80 .obj — при
+  появлении образца (парсер терпим, спека в ASSEMBLER_GUIDE.md §7.2).
