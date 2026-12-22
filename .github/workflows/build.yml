@@ -3,12 +3,16 @@ name: build
 # Сборка портативных бинарников для Linux, Windows, macOS (PyInstaller one-file)
 # Запуск: автоматически при теге v* или вручную (Actions → Run workflow).
 # Результат: артефакты i8080-5_CI_{linux_x86_64|win64|macos_universal2}
+# При теге v* архивы также прикрепляются к GitHub-релизу (gh release upload).
 
 on:
   workflow_dispatch:
   push:
     tags:
       - 'v*'
+
+permissions:
+  contents: write
 
 jobs:
   build-linux:
@@ -31,7 +35,7 @@ jobs:
           mkdir -p release-linux
           cp dist/i8080_CI release-linux/i8080_CI
           chmod +x release-linux/i8080_CI
-          cp -r profiles roms release-linux/
+          cp -r profiles roms images layouts release-linux/
           for f in README.md LICENSE CHANGES.md INSTALL.md USER_GUIDE.md \
                    ASSEMBLER_GUIDE.md OPCODE_REFERENCE.md MCP_GUIDE.md \
                    SCRIPTS_GUIDE.md logo.png; do
@@ -43,6 +47,12 @@ jobs:
         with:
           name: i8080-5_CI_linux_x86_64
           path: i8080-5_CI_v*_linux_x86_64.tar.gz
+
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: gh release upload "${GITHUB_REF_NAME}" i8080-5_CI_v*_linux_x86_64.tar.gz --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   build-windows:
     runs-on: windows-latest
@@ -62,7 +72,7 @@ jobs:
           $VERSION = python -c "import version; print(version.__version__)"
           New-Item -ItemType Directory -Force -Path release-win
           Copy-Item dist/i8080_CI.exe release-win/
-          Copy-Item -Recurse profiles roms release-win/
+          Copy-Item -Recurse -Path profiles,roms,images,layouts -Destination release-win/
           $docs = @('README.md','LICENSE','CHANGES.md','INSTALL.md','USER_GUIDE.md','ASSEMBLER_GUIDE.md','OPCODE_REFERENCE.md','MCP_GUIDE.md','SCRIPTS_GUIDE.md','logo.png')
           foreach ($f in $docs) { if (Test-Path $f) { Copy-Item $f release-win/ } }
           Compress-Archive -Path release-win/* -DestinationPath "i8080-5_CI_v${VERSION}_win64.zip" -Force
@@ -72,6 +82,12 @@ jobs:
         with:
           name: i8080-5_CI_win64
           path: i8080-5_CI_v*_win64.zip
+
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: gh release upload "${GITHUB_REF_NAME}" i8080-5_CI_v*_win64.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   build-macos:
     runs-on: macos-latest
@@ -93,7 +109,7 @@ jobs:
           mkdir -p release-mac
           cp dist/i8080_CI release-mac/i8080_CI
           chmod +x release-mac/i8080_CI
-          cp -r profiles roms release-mac/
+          cp -r profiles roms images layouts release-mac/
           for f in README.md LICENSE CHANGES.md INSTALL.md USER_GUIDE.md \
                    ASSEMBLER_GUIDE.md OPCODE_REFERENCE.md MCP_GUIDE.md \
                    SCRIPTS_GUIDE.md logo.png; do
@@ -105,3 +121,9 @@ jobs:
         with:
           name: i8080-5_CI_macos_universal2
           path: i8080-5_CI_v*_macos_universal2.tar.gz
+
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: gh release upload "${GITHUB_REF_NAME}" i8080-5_CI_v*_macos_universal2.tar.gz --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

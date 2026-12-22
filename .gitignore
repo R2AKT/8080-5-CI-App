@@ -10,9 +10,24 @@ dist/
 build/
 
 # AI analysis temp scripts (regeneratable)
+# Personal/local docs (not uploaded to GitHub)
+AGENTS.md
+PROJECT_SNAPSHOT.md
+
+
 _*.py
 _*.txt
 _ref_page.html
 
 # Release package (regeneratable, attached to GitHub release)
 Release/
+
+# Tool artifacts and local analysis temp (regeneratable)
+artifacts/
+.xerj-data/
+.xerj*.log
+_xerj_node.log
+.mcp.json
+release-win/
+_baseline_*.json
+_ccp_src.asm
