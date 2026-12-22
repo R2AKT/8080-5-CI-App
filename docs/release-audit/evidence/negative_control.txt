@@ -1,9 +1,0 @@
-1. Расходная копия images/_scratch_oldbyte.img: байт @0xc645 = 0x32 (STA, баг)
-2. Временный профиль profiles/_scratch_oldbyte.toml -> images/_scratch_oldbyte.img
-3. Sign-on достигнут: шагов=360000
-4. На расходном образе СО СТАРЫМ байтом: «FOOBAR?» в видеопамяти = False
-   строка 0: *MikrO/80* CP/M 2.2
-   строка 1: Recompiled in 8080-5 CI project (c) R2AKT
-   строка 3: A>
-ВЫВОД: ОК — без фикса «FOOBAR?» отсутствует (мусор), тест ловит дефект
-5. Очистка: расходные файлы удалены
