@@ -32,6 +32,8 @@ unit_tests = [
     'tests/test_cpm_acceptance.py', 'tests/test_assembler_gaps.py',
     'tests/test_assembler_m80_tdl.py',
     'tests/test_obj_dual_format.py',
+    'tests/test_omf80_obj.py',
+    'tests/test_cpm_surface.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',

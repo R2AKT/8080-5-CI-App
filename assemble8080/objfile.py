@@ -1,7 +1,8 @@
 """
 Object file format for i8080-5 CI linker.
 
-Format: JSON-based, version 1.
+Formats: JSON i8080-obj-v1 (canonical), classic ASCII (Intel HEX-style),
+OMF-80 lite (binary typed records). load_obj auto-detects by first bytes.
 Each object file contains:
 - Binary data (hex string)
 - Origin address
@@ -83,6 +84,10 @@ def save_obj(path: str, obj: ObjectFile, fmt: str = 'json'):
         text = _classic_encode(obj)
         with open(path, 'w', encoding='ascii', newline='') as f:
             f.write(text)
+    elif fmt == 'omf80':
+        blob = _omf80_encode(obj)
+        with open(path, 'wb') as f:
+            f.write(blob)
     else:
         raise ValueError(f'Unknown object format: {fmt}')
 
@@ -233,20 +238,132 @@ def _load_obj_classic(text: str, name: str = "") -> ObjectFile:
     )
 
 
-def load_obj(path: str) -> ObjectFile:
-    """Load object file from disk (JSON i8080-obj-v1 или классический ASCII).
+# ---------------------------------------------------------------------------
+# OMF-80 lite: бинарный формат типизированных записей (семейство Intel OMF).
+#   Запись: [type 1B][len 2B LE][data len байт][chk 1B],
+#   chk = (-(type + len_lo + len_hi + sum(data))) & 0xFF.
+#   Типы: A0/A1 LEDATA (data = [offset 2B LE][payload]), 90/91 PUBDEF
+#   (data = [offset 2B LE][ASCII-имя]), 8C EXTDEF (data = ASCII-имя),
+#   8A/8B MODEND (терминатор, пустые данные). COMENT 88, SEGDEF 98/99,
+#   GRPDEF 9A, FIXUPP 9C/9D, COMDEF B0, COMDAT C2/C3 и неизвестные типы
+#   при чтении пропускаются (терпимый приём).
+#   org = минимальный LEDATA-offset; разрывы сегментов → 0x00; exports =
+#   sorted(symbols); relocations/data_lines/case_sensitive/source — пустые.
+# ---------------------------------------------------------------------------
 
-    Формат определяется автоматически: файл, начинающийся с '{', — JSON;
-    иначе — классический ASCII OBJ.
+OMF_LEDATA = 0xA0
+OMF_PUBDEF = 0x90
+OMF_EXTDEF = 0x8C
+OMF_MODEND = 0x8B
+OMF_MAX_DATA = 240  # байт payload на запись LEDATA
+
+
+def _omf_rec(rtype: int, data: bytes) -> bytes:
+    """Собрать одну запись OMF-80 lite: [type][len LE][data][chk]."""
+    body = bytes([rtype]) + len(data).to_bytes(2, 'little') + data
+    chk = (-sum(body)) & 0xFF
+    return body + bytes([chk])
+
+
+def _omf80_encode(obj: ObjectFile) -> bytes:
+    """ObjectFile → байты OMF-80 lite."""
+    recs = []
+    for i in range(0, len(obj.data), OMF_MAX_DATA):
+        chunk = obj.data[i:i + OMF_MAX_DATA]
+        payload = ((obj.org + i) & 0xFFFF).to_bytes(2, 'little') + chunk
+        recs.append(_omf_rec(OMF_LEDATA, payload))
+    for name in sorted(obj.symbols):
+        payload = (((obj.org + obj.symbols[name]) & 0xFFFF).to_bytes(2, 'little')
+                   + name.encode('ascii', 'replace'))
+        recs.append(_omf_rec(OMF_PUBDEF, payload))
+    for name in obj.imports:
+        recs.append(_omf_rec(OMF_EXTDEF, name.encode('ascii', 'replace')))
+    recs.append(_omf_rec(OMF_MODEND, b''))
+    return b''.join(recs)
+
+
+def _load_obj_omf80(raw: bytes, name: str = '') -> ObjectFile:
+    """Разбор бинарного OMF-80 lite (терпимый к неизвестным типам)."""
+    segments = []    # (offset, payload)
+    sym_addrs = []   # (имя, абсолютный offset)
+    imports = []
+    seen_end = False
+
+    i = 0
+    while i < len(raw):
+        if i + 4 > len(raw):
+            raise ValueError(f'OMF-80: обрезан заголовок записи на {i}')
+        rtype = raw[i]
+        ln = raw[i + 1] | (raw[i + 2] << 8)
+        if i + 3 + ln + 1 > len(raw):
+            raise ValueError(
+                f'OMF-80: обрезанные данные записи type {rtype:02X} на {i}')
+        data = raw[i + 3:i + 3 + ln]
+        chk = raw[i + 3 + ln]
+        if (rtype + (ln & 0xFF) + (ln >> 8) + sum(data) + chk) & 0xFF != 0:
+            raise ValueError(
+                f'OMF-80: битая контрольная сумма записи type {rtype:02X} на {i}')
+        if rtype in (OMF_LEDATA, OMF_LEDATA + 1):
+            if ln >= 3:
+                segments.append((data[0] | (data[1] << 8), data[2:]))
+        elif rtype in (OMF_PUBDEF, OMF_PUBDEF + 1):
+            if ln >= 3:
+                sym_addrs.append((data[2:].decode('ascii', 'replace'),
+                                  data[0] | (data[1] << 8)))
+        elif rtype == OMF_EXTDEF:
+            imports.append(data.decode('ascii', 'replace'))
+        elif rtype in (OMF_MODEND, OMF_MODEND - 1):
+            seen_end = True
+        # COMENT/SEGDEF/GRPDEF/FIXUPP/COMDEF/COMDAT и неизвестные типы — пропуск
+        i += 3 + ln + 1
+
+    if not seen_end:
+        raise ValueError('OMF-80: отсутствует запись MODEND (8A/8B)')
+
+    if segments:
+        org = min(a for a, _ in segments)
+        end = max(a + len(d) for a, d in segments)
+        buf = bytearray(end - org)
+        for a, d in sorted(segments):
+            buf[a - org: a - org + len(d)] = d
+        data_out = bytes(buf)
+    else:
+        org = 0
+        data_out = b''
+
+    symbols = {n: a - org for n, a in sym_addrs}
+    return ObjectFile(
+        name=name,
+        source='',
+        org=org,
+        size=len(data_out),
+        data=data_out,
+        symbols=symbols,
+        exports=sorted(symbols),
+        imports=imports,
+        relocations=[],
+        data_lines=[],
+        case_sensitive=False,
+    )
+
+
+def load_obj(path: str) -> ObjectFile:
+    """Load object file from disk (JSON / классический ASCII / OMF-80 lite).
+
+    Формат определяется автоматически по первым байтам: '{' — JSON,
+    ':' — классический ASCII OBJ, иначе — бинарный OMF-80 lite.
     """
-    with open(path, 'r', encoding='utf-8') as f:
-        text = f.read()
-    stripped = text.lstrip()
+    with open(path, 'rb') as f:
+        raw = f.read()
+    stripped = raw.lstrip()
     if not stripped:
         raise ValueError(f'Empty object file: {path}')
-    if stripped.startswith('{'):
-        return _load_obj_json(text)
-    return _load_obj_classic(text, os.path.splitext(os.path.basename(path))[0])
+    base = os.path.splitext(os.path.basename(path))[0]
+    if stripped.startswith(b'{'):
+        return _load_obj_json(stripped.decode('utf-8', 'replace'))
+    if stripped.startswith(b':'):
+        return _load_obj_classic(stripped.decode('utf-8', 'replace'), base)
+    return _load_obj_omf80(raw, base)
 
 
 def obj_from_asm_result(result, source_name: str = "") -> ObjectFile:

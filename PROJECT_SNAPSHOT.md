@@ -1,9 +1,9 @@
 # СРЕЗ ПРОЕКТА (PROJECT SNAPSHOT)
 
-> Сгенерировано: 2026-12-22 12:08:19
+> Сгенерировано: 2026-12-22 12:22:13
 > Корень проекта: `c:\Мега-80\8080-5 CI\i8080-5_CI-AI-analysis`
-> Код: 126 файлов, 35538 строк
-> Тесты: 95 файлов, 16219 строк
+> Код: 126 файлов, 35657 строк
+> Тесты: 97 файлов, 16558 строк
 > Профили: 23 файлов, 987 строк
 
 ---
@@ -227,7 +227,7 @@
 │   ├── linker.py  [379 строк]
 │   ├── mapfile.py  [165 строк]
 │   ├── numbers.py  [84 строк]
-│   ├── objfile.py  [303 строк]
+│   ├── objfile.py  [420 строк]
 │   ├── preprocessor.py  [1002 строк]
 │   └── symbols.py  [77 строк]
 ├── assembler_example/
@@ -284,7 +284,8 @@
 │   ├── superpowers/
 │   │   └── plans/
 │   │       ├── 2026-12-21-assemble8080-m80-tdl.md  [123 строк]
-│   │       └── 2026-12-22-obj-dual-format.md  [74 строк]
+│   │       ├── 2026-12-22-obj-dual-format.md  [74 строк]
+│   │       └── 2026-12-22-omf80-ingestion-and-cpm-surface.md  [68 строк]
 │   ├── CPM_ACCEPTANCE_TASKS.md  [64 строк]
 │   ├── CPM_COM_LAUNCH_CROSSCHECK_20261214.md  [52 строк]
 │   ├── CPM_DEEP_AUDIT_20261215.md  [288 строк]
@@ -509,6 +510,7 @@
 │   ├── test_cpm_dump_ch.py  [187 строк]
 │   ├── test_cpm_full_image.py  [232 строк]
 │   ├── test_cpm_interactive.py  [198 строк]
+│   ├── test_cpm_surface.py  [161 строк]
 │   ├── test_cpm_unknown_cmd.py  [154 строк]
 │   ├── test_disasm_layout.py  [101 строк]
 │   ├── test_disasm_range_autoload.py  [82 строк]
@@ -543,6 +545,7 @@
 │   ├── test_memory_bus.py  [28 строк]
 │   ├── test_memory_models.py  [153 строк]
 │   ├── test_obj_dual_format.py  [183 строк]
+│   ├── test_omf80_obj.py  [178 строк]
 │   ├── test_ori_equ.py  [86 строк]
 │   ├── test_port_invert.py  [201 строк]
 │   ├── test_quasi_disk.py  [419 строк]
@@ -609,6 +612,9 @@
 ├── 8080-5 CI_app_Micro-80.png  [530 строк]
 ├── 8080-5 CI_app_Specialist.png  [305 строк]
 ├── 8080-5 CI_app_trace.png  [331 строк]
+├── _omf51.txt  [4281 строк]
+├── _t2.txt  [36 строк]
+├── _t3.txt  [22 строк]
 ├── _view.txt  [46 строк]
 ├── _xerj_node.log  [1132 строк]
 ├── Addendum.txt  [81 строк]
@@ -617,7 +623,7 @@
 ├── ANALYSIS_ASSEMBLER.md  [341 строк]
 ├── ANALYSIS_REPORT_2026-11-11.md  [95 строк]
 ├── ASSEMBLER_AUDIT_REPORT.md  [177 строк]
-├── ASSEMBLER_GUIDE.md  [1434 строк]
+├── ASSEMBLER_GUIDE.md  [1453 строк]
 ├── audit_cycle1.py  [135 строк]
 ├── audit_cycle1b.py  [123 строк]
 ├── audit_cycle1c.py  [117 строк]
@@ -625,11 +631,11 @@
 ├── audit_cycle3.py  [206 строк]
 ├── audit_cycle4.py  [153 строк]
 ├── build_linux.sh  [42 строк]
-├── CHANGES.md  [3323 строк]
+├── CHANGES.md  [3352 строк]
 ├── claude_desktop_config.json  [7 строк]
 ├── clean_pycache.py  [87 строк]
 ├── config.json  [10 строк]
-├── CPM_REVIEW_CHECKLIST.md  [199 строк]
+├── CPM_REVIEW_CHECKLIST.md  [205 строк]
 ├── DOCS_AUDIT_REPORT.md  [41 строк]
 ├── Doxyfile  [2970 строк]
 ├── FINAL_OUTPUT.json  [3 строк]
@@ -652,14 +658,14 @@
 ├── micro-80_bp_preset.json  [77 строк]
 ├── NOTES.md  [597 строк]
 ├── OPCODE_REFERENCE.md  [781 строк]
-├── PROJECT_SNAPSHOT.md  [62603 строк]
+├── PROJECT_SNAPSHOT.md  [62620 строк]
 ├── pyproject.toml  [61 строк]
 ├── README.md  [408 строк]
 ├── RELEASE_AUDIT_REPORT.md  [78 строк]
 ├── RELEASE_AUDIT_TASKS.md  [80 строк]
 ├── RELEASE_REMEDIATION_TASKS.md  [9 строк]
 ├── requirements.txt  [22 строк]
-├── run_tests.py  [122 строк]
+├── run_tests.py  [124 строк]
 ├── SCRIPTS_GUIDE.md  [551 строк]
 ├── USER_GUIDE.html  [1475 строк]
 ├── USER_GUIDE.md  [1453 строк]
@@ -902,7 +908,7 @@
 
 ---
 
-### `run_tests.py` (122 строк)
+### `run_tests.py` (124 строк)
 
 > Run all unit tests as scripts and collect results.
 
@@ -1079,7 +1085,7 @@
 
 ---
 
-### `assemble8080/objfile.py` (303 строк)
+### `assemble8080/objfile.py` (420 строк)
 
 > Object file format for i8080-5 CI linker.
 
@@ -1096,16 +1102,19 @@
   - Parsed object file.
   - Методы (1): symbol_address(self, name)
 
-**Функции (7):**
+**Функции (10):**
 - `save_obj(path, obj, fmt)`
 - `_classic_line(rtype, addr, payload)`
 - `_classic_encode(obj)`
 - `_load_obj_json(text)`
 - `_load_obj_classic(text, name)`
+- `_omf_rec(rtype, data)`
+- `_omf80_encode(obj)`
+- `_load_obj_omf80(raw, name)`
 - `load_obj(path)`
 - `obj_from_asm_result(result, source_name)`
 
-**Константы:** OBJ_FORMAT_VERSION, CLASSIC_DATA_REC, CLASSIC_EOF_REC, CLASSIC_SYMBOL_REC, CLASSIC_EXTERN_REC, CLASSIC_MAX_DATA
+**Константы:** OBJ_FORMAT_VERSION, CLASSIC_DATA_REC, CLASSIC_EOF_REC, CLASSIC_SYMBOL_REC, CLASSIC_EXTERN_REC, CLASSIC_MAX_DATA, OMF_LEDATA, OMF_PUBDEF, OMF_EXTDEF, OMF_MODEND, OMF_MAX_DATA
 
 ---
 
@@ -7822,7 +7831,7 @@ print(f"Tables: {body_html.count('<table>')}")
 ```
 <!-- END FILE: md2html.py -->
 
-### `run_tests.py` (122 строк)
+### `run_tests.py` (124 строк)
 
 <!-- FILE: run_tests.py -->
 ```python
@@ -7860,6 +7869,8 @@ unit_tests = [
     'tests/test_cpm_acceptance.py', 'tests/test_assembler_gaps.py',
     'tests/test_assembler_m80_tdl.py',
     'tests/test_obj_dual_format.py',
+    'tests/test_omf80_obj.py',
+    'tests/test_cpm_surface.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
@@ -11081,14 +11092,15 @@ class NumberParser:
 ```
 <!-- END FILE: assemble8080/numbers.py -->
 
-### `assemble8080/objfile.py` (303 строк)
+### `assemble8080/objfile.py` (420 строк)
 
 <!-- FILE: assemble8080/objfile.py -->
 ```python
 """
 Object file format for i8080-5 CI linker.
 
-Format: JSON-based, version 1.
+Formats: JSON i8080-obj-v1 (canonical), classic ASCII (Intel HEX-style),
+OMF-80 lite (binary typed records). load_obj auto-detects by first bytes.
 Each object file contains:
 - Binary data (hex string)
 - Origin address
@@ -11170,6 +11182,10 @@ def save_obj(path: str, obj: ObjectFile, fmt: str = 'json'):
         text = _classic_encode(obj)
         with open(path, 'w', encoding='ascii', newline='') as f:
             f.write(text)
+    elif fmt == 'omf80':
+        blob = _omf80_encode(obj)
+        with open(path, 'wb') as f:
+            f.write(blob)
     else:
         raise ValueError(f'Unknown object format: {fmt}')
 
@@ -11320,20 +11336,132 @@ def _load_obj_classic(text: str, name: str = "") -> ObjectFile:
     )
 
 
-def load_obj(path: str) -> ObjectFile:
-    """Load object file from disk (JSON i8080-obj-v1 или классический ASCII).
+# ---------------------------------------------------------------------------
+# OMF-80 lite: бинарный формат типизированных записей (семейство Intel OMF).
+#   Запись: [type 1B][len 2B LE][data len байт][chk 1B],
+#   chk = (-(type + len_lo + len_hi + sum(data))) & 0xFF.
+#   Типы: A0/A1 LEDATA (data = [offset 2B LE][payload]), 90/91 PUBDEF
+#   (data = [offset 2B LE][ASCII-имя]), 8C EXTDEF (data = ASCII-имя),
+#   8A/8B MODEND (терминатор, пустые данные). COMENT 88, SEGDEF 98/99,
+#   GRPDEF 9A, FIXUPP 9C/9D, COMDEF B0, COMDAT C2/C3 и неизвестные типы
+#   при чтении пропускаются (терпимый приём).
+#   org = минимальный LEDATA-offset; разрывы сегментов → 0x00; exports =
+#   sorted(symbols); relocations/data_lines/case_sensitive/source — пустые.
+# ---------------------------------------------------------------------------
 
-    Формат определяется автоматически: файл, начинающийся с '{', — JSON;
-    иначе — классический ASCII OBJ.
+OMF_LEDATA = 0xA0
+OMF_PUBDEF = 0x90
+OMF_EXTDEF = 0x8C
+OMF_MODEND = 0x8B
+OMF_MAX_DATA = 240  # байт payload на запись LEDATA
+
+
+def _omf_rec(rtype: int, data: bytes) -> bytes:
+    """Собрать одну запись OMF-80 lite: [type][len LE][data][chk]."""
+    body = bytes([rtype]) + len(data).to_bytes(2, 'little') + data
+    chk = (-sum(body)) & 0xFF
+    return body + bytes([chk])
+
+
+def _omf80_encode(obj: ObjectFile) -> bytes:
+    """ObjectFile → байты OMF-80 lite."""
+    recs = []
+    for i in range(0, len(obj.data), OMF_MAX_DATA):
+        chunk = obj.data[i:i + OMF_MAX_DATA]
+        payload = ((obj.org + i) & 0xFFFF).to_bytes(2, 'little') + chunk
+        recs.append(_omf_rec(OMF_LEDATA, payload))
+    for name in sorted(obj.symbols):
+        payload = (((obj.org + obj.symbols[name]) & 0xFFFF).to_bytes(2, 'little')
+                   + name.encode('ascii', 'replace'))
+        recs.append(_omf_rec(OMF_PUBDEF, payload))
+    for name in obj.imports:
+        recs.append(_omf_rec(OMF_EXTDEF, name.encode('ascii', 'replace')))
+    recs.append(_omf_rec(OMF_MODEND, b''))
+    return b''.join(recs)
+
+
+def _load_obj_omf80(raw: bytes, name: str = '') -> ObjectFile:
+    """Разбор бинарного OMF-80 lite (терпимый к неизвестным типам)."""
+    segments = []    # (offset, payload)
+    sym_addrs = []   # (имя, абсолютный offset)
+    imports = []
+    seen_end = False
+
+    i = 0
+    while i < len(raw):
+        if i + 4 > len(raw):
+            raise ValueError(f'OMF-80: обрезан заголовок записи на {i}')
+        rtype = raw[i]
+        ln = raw[i + 1] | (raw[i + 2] << 8)
+        if i + 3 + ln + 1 > len(raw):
+            raise ValueError(
+                f'OMF-80: обрезанные данные записи type {rtype:02X} на {i}')
+        data = raw[i + 3:i + 3 + ln]
+        chk = raw[i + 3 + ln]
+        if (rtype + (ln & 0xFF) + (ln >> 8) + sum(data) + chk) & 0xFF != 0:
+            raise ValueError(
+                f'OMF-80: битая контрольная сумма записи type {rtype:02X} на {i}')
+        if rtype in (OMF_LEDATA, OMF_LEDATA + 1):
+            if ln >= 3:
+                segments.append((data[0] | (data[1] << 8), data[2:]))
+        elif rtype in (OMF_PUBDEF, OMF_PUBDEF + 1):
+            if ln >= 3:
+                sym_addrs.append((data[2:].decode('ascii', 'replace'),
+                                  data[0] | (data[1] << 8)))
+        elif rtype == OMF_EXTDEF:
+            imports.append(data.decode('ascii', 'replace'))
+        elif rtype in (OMF_MODEND, OMF_MODEND - 1):
+            seen_end = True
+        # COMENT/SEGDEF/GRPDEF/FIXUPP/COMDEF/COMDAT и неизвестные типы — пропуск
+        i += 3 + ln + 1
+
+    if not seen_end:
+        raise ValueError('OMF-80: отсутствует запись MODEND (8A/8B)')
+
+    if segments:
+        org = min(a for a, _ in segments)
+        end = max(a + len(d) for a, d in segments)
+        buf = bytearray(end - org)
+        for a, d in sorted(segments):
+            buf[a - org: a - org + len(d)] = d
+        data_out = bytes(buf)
+    else:
+        org = 0
+        data_out = b''
+
+    symbols = {n: a - org for n, a in sym_addrs}
+    return ObjectFile(
+        name=name,
+        source='',
+        org=org,
+        size=len(data_out),
+        data=data_out,
+        symbols=symbols,
+        exports=sorted(symbols),
+        imports=imports,
+        relocations=[],
+        data_lines=[],
+        case_sensitive=False,
+    )
+
+
+def load_obj(path: str) -> ObjectFile:
+    """Load object file from disk (JSON / классический ASCII / OMF-80 lite).
+
+    Формат определяется автоматически по первым байтам: '{' — JSON,
+    ':' — классический ASCII OBJ, иначе — бинарный OMF-80 lite.
     """
-    with open(path, 'r', encoding='utf-8') as f:
-        text = f.read()
-    stripped = text.lstrip()
+    with open(path, 'rb') as f:
+        raw = f.read()
+    stripped = raw.lstrip()
     if not stripped:
         raise ValueError(f'Empty object file: {path}')
-    if stripped.startswith('{'):
-        return _load_obj_json(text)
-    return _load_obj_classic(text, os.path.splitext(os.path.basename(path))[0])
+    base = os.path.splitext(os.path.basename(path))[0]
+    if stripped.startswith(b'{'):
+        return _load_obj_json(stripped.decode('utf-8', 'replace'))
+    if stripped.startswith(b':'):
+        return _load_obj_classic(stripped.decode('utf-8', 'replace'), base)
+    return _load_obj_omf80(raw, base)
 
 
 def obj_from_asm_result(result, source_name: str = "") -> ObjectFile:
@@ -39279,10 +39407,39 @@ class TapeWidget(QWidget):
 
 ■ РАЗДЕЛ 4: ИЗМЕНЕНИЯ РЕФАКТОРИНГА
 
-Источник: `CHANGES.md` (3323 строк)
+Источник: `CHANGES.md` (3352 строк)
 
 ```markdown
 # Changelog / Журнал изменений
+
+## Unreleased (2026-12-22) — assemble8080: OMF-80 lite приём .obj + поверхностный CP/M-тест B1/B2/B6
+
+Третий формат .obj — бинарный OMF-80 lite (типизированные записи, семейство Intel
+OMF; источник структуры: Wikipedia «Object Module Format (Intel)», OMF-51/86 specs):
+
+- Запись `[type 1B][len 2B LE][data][chk 1B]`, chk = (-(type+len+sum(data))) & 0xFF;
+  типы: A0/A1 LEDATA ([offset 2B LE][payload]), 90/91 PUBDEF ([offset 2B LE][имя]),
+  8C EXTDEF (имя), 8A/8B MODEND (терминатор); COMENT/SEGDEF/GRPDEF/FIXUPP/COMDEF/
+  COMDAT и неизвестные типы при чтении пропускаются (терпимый приём).
+- `save_obj(..., fmt='omf80')`: LEDATA чанками ≤240 Б, PUBDEF sorted, EXTDEF, MODEND.
+- `load_obj` — байтовое автоопределение: '{' → JSON, ':' → классика, иначе OMF-80 lite;
+  org = минимальный LEDATA-offset, разрывы → 0x00, exports = sorted(symbols);
+  ошибки (нет MODEND / битый chk / пустой файл) → ValueError.
+- Ограничение задокументировано: точная байтовая сверка с реальными Intel M80/L80 —
+  при появлении образца (парсер терпим, спецификация в ASSEMBLER_GUIDE.md §7.2).
+
+Поверхностный контроль CP/M-образа (B1/B2/B6 из CPM_REVIEW_CHECKLIST.md — полная
+приёмка передана CP/M-проекту): tests/test_cpm_surface.py — 16 проверок: каталог
+RAM-образа (19 слотов C1, 0xE5-хвост, имена == FULL_SET), EX/RC/map для CH и PIP,
+сессия: boot → A> → CH → баннер «CHANGER». Минимальные хелперы дублируются (test_cpm_acceptance
+без __main__-гарда).
+
+Тесты: tests/test_omf80_obj.py — 26 проверок (структура записей, round-trip +
+идемпотентность, терпимость к неизвестным типам, end-to-end линковка, ошибки);
+оба файла добавлены в run_tests.py. Планы: docs/superpowers/plans/2026-12-22-omf80-
+ingestion-and-cpm-surface.md. Документация: ASSEMBLER_GUIDE.md §7.2 (таблица OMF-80
+lite), CPM_REVIEW_CHECKLIST.md (B1/B2/B6 → ✅ поверхностно).
+
 
 ## Unreleased (2026-12-22) — assemble8080: dual-format .obj (JSON + классический ASCII)
 
@@ -42610,7 +42767,7 @@ Menu title and items update on language switch.
 
 ■ РАЗДЕЛ 5: ТЕСТЫ
 
-Всего тестовых файлов: 95, строк: 16219
+Всего тестовых файлов: 97, строк: 16558
 
 ### `tests/PPI_3D_8x8x8_Flame.py` (224 строк)
 
@@ -50531,6 +50688,174 @@ sys.exit(1 if failed else 0)
 ```
 <!-- END FILE: tests/test_cpm_interactive.py -->
 
+### `tests/test_cpm_surface.py` (161 строк)
+
+<!-- FILE: tests/test_cpm_surface.py -->
+```python
+# -*- coding: utf-8 -*-
+r"""Контрольный поверхностный тест CP/M-образа: B1/B2/B6 (2026-12-22).
+
+Лёгкая проверка пунктов CPM_REVIEW_CHECKLIST.md (полная приёмка — на стороне
+CP/M-проекта; здесь — контрольный поверхностный уровень):
+  B1. Каталог: 19 занятых слотов (C1), свободные записи с 0xE5 после последнего.
+  B2. Формат каталога BDOS prokushev: EX@12=0, RC@15 = ceil(size/128),
+      карта @16-31 (блок n -> 0x1800+n*2048); запись 32 Б: статус@0, FN[1:9],
+      FT[9:12], EX@12, RC@15.
+  B6. Запуск .COM из образа: CH печатает баннер «CHANGER …» на экране.
+
+Статическая часть читает images/micro80_cpm_ram.img (каталог @1800);
+сессия — headless-профиль micro80_cpm_full (минимальные хелперы дублируются,
+т.к. test_cpm_acceptance не имеет __main__-гарда и не импортируется).
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from modules.system import ComputerSystem
+from i8080_emulator import I8080Emulator
+
+CHUNK = 20000
+BOOT_CAP = 600000       # предел шагов до приглашения «A>»
+CH_CAP = 1500000        # предел шагов до баннера CH
+SETTLE = 3000           # выдержка между клавишами
+VIDEO_BASE = 0xE800
+VIDEO_SIZE = 2048
+VIDEO_COLS = 64
+IMG_RAM = os.path.join('images', 'micro80_cpm_ram.img')
+CATALOG_ADDR = 0x1800
+CATALOG_ENTRIES = 64
+ENTRY_SIZE = 32
+FULL_SET = ["CH", "DUMP", "ROMDISK", "PWRETOOL", "STAT", "PIP", "ED",
+            "SUBMIT", "LOAD", "ASM", "POWER", "SYSGEN", "BASIC", "DDT",
+            "M80", "L80", "LIB80", "F80", "FORLIB"]
+
+_passed = 0
+_failed = 0
+
+
+def check(name, cond):
+    global _passed, _failed
+    if cond:
+        _passed += 1
+        print(f'  \u2705 PASS: {name}')
+    else:
+        _failed += 1
+        print(f'  \u274c FAIL: {name}')
+
+
+def section(title):
+    print(f'\n== {title} ==')
+
+
+def make_system(profile):
+    system = ComputerSystem()
+    system.load_profile(profile)
+    emu = I8080Emulator({})
+    system.connect_cpu(emu)
+    return system, emu
+
+
+def video_text(bus):
+    return bytes(bus.read((VIDEO_BASE + i) & 0xFFFF) for i in range(VIDEO_SIZE))
+
+
+def run_until(bus, emu, done, cap):
+    steps = 0
+    while steps < cap:
+        emu.run(CHUNK)
+        steps += CHUNK
+        if done(video_text(bus)):
+            break
+    return video_text(bus), steps
+
+
+def type_key(kb, row, col, emu, press=150, release=250):
+    kb.press_key(row, col)
+    emu.run(press)
+    kb.release_key(row, col)
+    emu.run(release)
+
+
+def type_string(kb, s, emu, settle=SETTLE):
+    rev = {}
+    for (r, c), (a, b) in kb.keymap.items():
+        rev.setdefault(a, (r, c))
+        rev.setdefault(b, (r, c))
+    for ch in s:
+        if ch in rev:
+            type_key(kb, *rev[ch], emu)
+            emu.run(settle)
+
+
+def catalog_entries(img):
+    """64 записи каталога @1800 как списки байтов."""
+    return [list(img[CATALOG_ADDR + i * ENTRY_SIZE:
+                     CATALOG_ADDR + (i + 1) * ENTRY_SIZE])
+            for i in range(CATALOG_ENTRIES)]
+
+
+def main():
+    # ── Статическая часть: B1/B2 по RAM-образу ──────────────────────────────
+    section('B1/B2. Каталог RAM-образа (статически)')
+    check('образ существует: ' + IMG_RAM, os.path.exists(IMG_RAM))
+    if not os.path.exists(IMG_RAM):
+        print('ИТОГО: пропуск — образ не найден')
+        return 1
+    img = open(IMG_RAM, 'rb').read()
+    check('размер RAM-образа == 65536', len(img) == 65536)
+
+    ents = catalog_entries(img)
+    used = [i for i, e in enumerate(ents)
+            if e[0] == 0x00 and bytes(e[1:9]).strip()]
+    check('B1: занято 19 слотов (C1)', len(used) == 19)
+    check('B1: имена занятых слотов == FULL_SET (19 программ)',
+          sorted(bytes(e[1:9]).decode('ascii').strip() for e in
+                 (ents[i] for i in used)) == sorted(FULL_SET))
+    first_free = used[-1] + 1 if used else 0
+    check('B1: первый свободный слот = 19, статус 0xE5',
+          first_free == 19 and ents[first_free][0] == 0xE5)
+    check('B1: все слоты после последнего занятого = 0xE5',
+          all(ents[i][0] == 0xE5 for i in range(first_free, CATALOG_ENTRIES)))
+
+    by_name = {bytes(e[1:9]).decode('ascii').strip(): i for i, e in enumerate(ents)}
+    ch_i = by_name.get('CH')
+    pip_i = by_name.get('PIP')
+    check('каталог содержит CH и PIP', ch_i is not None and pip_i is not None)
+    if ch_i is not None:
+        ch = ents[ch_i]
+        check('B2: CH FT[9:12] == COM', bytes(ch[9:12]) == b'COM')
+        check('B2: CH EX@12 == 0', ch[12] == 0)
+        check('B2: CH RC@15 в диапазоне 1..16 (файл ≤ 2 КиБ, 1 блок)',
+              1 <= ch[15] <= 16)
+        check('B2: CH map[16] == 1 (данные с блока 1 @2000)', ch[16] == 1)
+    if pip_i is not None:
+        pip = ents[pip_i]
+        check('B2: PIP EX@12 == 0', pip[12] == 0)
+        check('B2: PIP RC@15 == 58 (7424 Б = 58×128)', pip[15] == 58)
+        check('B2: PIP map[16] == 8 (блоки 8-11)', pip[16] == 8)
+
+    # ── Сессия: B6. Запуск CH из образа ─────────────────────────────────────
+    section('B6. Сессия: запуск CH.COM из образа')
+    system, emu = make_system('micro80_cpm_full')
+    bus = system.bus
+    kb = system.devices['Keyboard']
+    vid, steps = run_until(bus, emu, lambda v: b'A>' in v, BOOT_CAP)
+    check('B6: загрузка до приглашения A> (шагов=%d)' % steps, b'A>' in vid)
+    type_string(kb, 'CH', emu)
+    type_key(kb, 7, 4, emu)  # Enter (CR в раскладке Micro-80 = (7,4))
+    vid, steps = run_until(bus, emu, lambda v: b'CHANGER' in v, CH_CAP)
+    check('B6: CH печатает баннер CHANGER (шагов=%d)' % steps, b'CHANGER' in vid)
+
+    print(f'\nИТОГО: {_passed + _failed} проверок, {_passed} passed, {_failed} failed')
+    return 1 if _failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+<!-- END FILE: tests/test_cpm_surface.py -->
+
 ### `tests/test_cpm_unknown_cmd.py` (154 строк)
 
 <!-- FILE: tests/test_cpm_unknown_cmd.py -->
@@ -55615,6 +55940,191 @@ if __name__ == '__main__':
     sys.exit(main())
 ```
 <!-- END FILE: tests/test_obj_dual_format.py -->
+
+### `tests/test_omf80_obj.py` (178 строк)
+
+<!-- FILE: tests/test_omf80_obj.py -->
+```python
+# -*- coding: utf-8 -*-
+r"""Тесты приёма OMF-80 lite .obj в assemble8080 (2026-12-22).
+
+Формат (наша подмножество-спека, семейство Intel OMF-80):
+  запись = [type 1B][len 2B LE][data len байт][chk 1B],
+  chk = (-(type + len_lo + len_hi + sum(data))) & 0xFF.
+  Типы: A0/A1 LEDATA (data = [offset 2B LE][payload]), 90/91 PUBDEF
+  (data = [offset 2B LE][ASCII-имя]), 8C EXTDEF (data = ASCII-имя),
+  8A/8B MODEND (терминатор, пустые данные); COMENT/SEGDEF/GRPDEF/FIXUPP/
+  COMDEF/COMDAT при чтении пропускаются; неизвестный тип — пропускается.
+"""
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from assemble8080 import assemble, obj_from_asm_result, save_obj, load_obj, link
+
+_passed = 0
+_failed = 0
+
+
+def check(name, cond):
+    global _passed, _failed
+    if cond:
+        _passed += 1
+        print(f'  \u2705 PASS: {name}')
+    else:
+        _failed += 1
+        print(f'  \u274c FAIL: {name}')
+
+
+def section(title):
+    print(f'\n== {title} ==')
+
+
+def omf_rec(rtype, data):
+    """Собрать запись OMF: [type][len LE][data][chk]."""
+    body = bytes([rtype]) + len(data).to_bytes(2, 'little') + data
+    chk = (-sum(body)) & 0xFF
+    return body + bytes([chk])
+
+
+def parse_omf(raw):
+    """Разобрать файл OMF на список (type, data); бросает ValueError при ошибке."""
+    recs = []
+    i = 0
+    while i < len(raw):
+        if i + 4 > len(raw):
+            raise ValueError(f'OMF: обрезан заголовок записи на {i}')
+        rtype = raw[i]
+        ln = raw[i + 1] | (raw[i + 2] << 8)
+        if i + 3 + ln + 1 > len(raw):
+            raise ValueError(f'OMF: обрезан datos записи type {rtype:02X} на {i}')
+        data = raw[i + 3:i + 3 + ln]
+        chk = raw[i + 3 + ln]
+        if (rtype + (ln & 0xFF) + (ln >> 8) + sum(data) + chk) & 0xFF != 0:
+            raise ValueError(f'OMF: битая контрольная сумма записи type {rtype:02X}')
+        recs.append((rtype, data))
+        i += 3 + ln + 1
+    return recs
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix='omf80_')
+
+    # --- Фикстуры: два модуля через реальный ассемблер ---
+    src1 = '        ORG 0\nSTART:  DB 1,2,3\n        PUBLIC START\n        END\n'
+    src2 = '        ORG 0\nDATA:   DW 0ABH\n        EXTRN START\n        END\n'
+    r1 = assemble(src1)
+    r2 = assemble(src2)
+    check('фикстуры: оба модуля ассемблируются', r1.success and r2.success)
+    o1 = obj_from_asm_result(r1, 'm1.asm')
+    o2 = obj_from_asm_result(r2, 'm2.asm')
+
+    section('1. Структура записей OMF-80 lite')
+    p_omf = os.path.join(tmp, 'm1.omf')
+    save_obj(p_omf, o1, fmt='omf80')
+    raw = open(p_omf, 'rb').read()
+    check('OMF: файл бинарный (не начинается с { или :)',
+          raw[:1] not in (b'{', b':'))
+    recs = parse_omf(raw)  # бросит ValueError при битом chk/len
+    check('OMF: все записи разобрались (chk/len валидны)', len(recs) > 0)
+    check('OMF: последняя запись — MODEND (8A/8B)',
+          recs and recs[-1][0] in (0x8A, 0x8B))
+    check('OMF: MODEND с пустыми данными', recs and recs[-1][1] == b'')
+    led = [(d[0] | (d[1] << 8), d[2:]) for t, d in recs if t in (0xA0, 0xA1)]
+    check('OMF: LEDATA-конкатенация == data модуля',
+          b''.join(p for _, p in sorted(led)) == o1.data)
+    check('OMF: адреса LEDATA начинаются с org',
+          led and sorted(a for a, _ in led)[0] == o1.org)
+    pubs = [(d[0] | (d[1] << 8), d[2:].decode('ascii')) for t, d in recs
+            if t in (0x90, 0x91)]
+    check('OMF: символ START записан в PUBDEF', any(n == 'START' for _, n in pubs))
+    check('OMF: адрес PUBDEF START == org+offset',
+          any(a == o1.org + o1.symbols['START'] and n == 'START' for a, n in pubs))
+    exts = [d.decode('ascii') for t, d in recs if t == 0x8C]
+    check('OMF: у модуля без EXTRN нет EXTDEF', exts == [])
+
+    section('2. Round-trip и идемпотентность')
+    p2 = os.path.join(tmp, 'm2.omf')
+    save_obj(p2, o2, fmt='omf80')
+    o2b = load_obj(p2)
+    check('OMF round-trip: org', o2b.org == o2.org)
+    check('OMF round-trip: data', o2b.data == o2.data)
+    check('OMF round-trip: symbols', o2b.symbols == o2.symbols)
+    check('OMF round-trip: imports', sorted(o2b.imports) == sorted(o2.imports))
+    check('OMF round-trip: DATA в exports', 'DATA' in o2b.exports)
+    p2b = os.path.join(tmp, 'm2b.omf')
+    save_obj(p2b, o2b, fmt='omf80')
+    check('OMF: повторная запись идемпотентна',
+          open(p2b, 'rb').read() == open(p2, 'rb').read())
+    p1b = os.path.join(tmp, 'm1b.omf')
+    save_obj(p1b, load_obj(p_omf), fmt='omf80')
+    check('OMF: load→save идентичен исходному OMF',
+          open(p1b, 'rb').read() == raw)
+
+    section('3. Терпимость и линковка')
+    # Вставка неизвестного типа записи в середину не должна ломать загрузку
+    mixed = (omf_rec(0xA0, (0).to_bytes(2, 'little') + b'\x11\x22')
+             + omf_rec(0x55, b'\xde\xad')          # неизвестный тип — пропуск
+             + omf_rec(0x90, (0).to_bytes(2, 'little') + b'MIXED')
+             + omf_rec(0x8B, b''))
+    p_mix = os.path.join(tmp, 'mix.omf')
+    with open(p_mix, 'wb') as f:
+        f.write(mixed)
+    om = load_obj(p_mix)
+    check('OMF: неизвестный тип пропускается', om.data == b'\x11\x22')
+    check('OMF: символ из PUBDEF прочитан после пропуска', om.symbols.get('MIXED') == 0)
+
+    res = link([load_obj(p_omf), o2b], origin=0x100, size=0x1000, fill=0x00, trim=True)
+    check('Link из OMF: success без ошибок', res.success and not res.errors)
+    check('Link из OMF: COM-байты без хвоста',
+          len(res.binary) == 0x105 and bytes(res.binary)[0x100:0x105] == b'\x01\x02\x03\xab\x00')
+    check('Link из OMF: START=0x100, DATA=0x103',
+          res.symbols.get('START') == 0x100 and res.symbols.get('DATA') == 0x103)
+
+    section('4. Ошибки')
+    p_nomod = os.path.join(tmp, 'nomod.omf')
+    with open(p_nomod, 'wb') as f:
+        f.write(omf_rec(0xA0, (0).to_bytes(2, 'little') + b'\x01'))
+    try:
+        load_obj(p_nomod)
+        check('OMF без MODEND → ValueError', False)
+    except ValueError:
+        check('OMF без MODEND → ValueError', True)
+
+    p_bchk = os.path.join(tmp, 'bchk.omf')
+    with open(p_bchk, 'wb') as f:
+        f.write(omf_rec(0xA0, (0).to_bytes(2, 'little') + b'\x01')[:-1] + b'\x00'
+                + omf_rec(0x8B, b''))
+    try:
+        load_obj(p_bchk)
+        check('OMF с битым chk → ValueError', False)
+    except ValueError:
+        check('OMF с битым chk → ValueError', True)
+
+    p_empty = os.path.join(tmp, 'empty.omf')
+    open(p_empty, 'wb').close()
+    try:
+        load_obj(p_empty)
+        check('Пустой OMF-файл → ValueError', False)
+    except ValueError:
+        check('Пустой OMF-файл → ValueError', True)
+
+    try:
+        save_obj(os.path.join(tmp, 'x.omf'), o1, fmt='xml')
+        check('Неизвестный fmt → ValueError', False)
+    except ValueError:
+        check('Неизвестный fmt → ValueError', True)
+
+    print(f'\nИТОГО: {_passed + _failed} проверок, {_passed} passed, {_failed} failed')
+    return 1 if _failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+<!-- END FILE: tests/test_omf80_obj.py -->
 
 ### `tests/test_ori_equ.py` (86 строк)
 
@@ -62307,6 +62817,9 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 - `.mcp.json` (13 строк)
 - `Addendum.txt` (81 строк)
 - `FINAL_OUTPUT.json` (3 строк)
+- `_omf51.txt` (4281 строк)
+- `_t2.txt` (36 строк)
+- `_t3.txt` (22 строк)
 - `_view.txt` (46 строк)
 - `claude_desktop_config.json` (7 строк)
 - `config.json` (10 строк)
@@ -62617,4 +63130,4 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 
 ---
 
-*Конец среза. Сгенерировано 2026-12-22 12:08:19.*
+*Конец среза. Сгенерировано 2026-12-22 12:22:13.*

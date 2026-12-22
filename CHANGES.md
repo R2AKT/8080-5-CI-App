@@ -1,5 +1,34 @@
 # Changelog / Журнал изменений
 
+## Unreleased (2026-12-22) — assemble8080: OMF-80 lite приём .obj + поверхностный CP/M-тест B1/B2/B6
+
+Третий формат .obj — бинарный OMF-80 lite (типизированные записи, семейство Intel
+OMF; источник структуры: Wikipedia «Object Module Format (Intel)», OMF-51/86 specs):
+
+- Запись `[type 1B][len 2B LE][data][chk 1B]`, chk = (-(type+len+sum(data))) & 0xFF;
+  типы: A0/A1 LEDATA ([offset 2B LE][payload]), 90/91 PUBDEF ([offset 2B LE][имя]),
+  8C EXTDEF (имя), 8A/8B MODEND (терминатор); COMENT/SEGDEF/GRPDEF/FIXUPP/COMDEF/
+  COMDAT и неизвестные типы при чтении пропускаются (терпимый приём).
+- `save_obj(..., fmt='omf80')`: LEDATA чанками ≤240 Б, PUBDEF sorted, EXTDEF, MODEND.
+- `load_obj` — байтовое автоопределение: '{' → JSON, ':' → классика, иначе OMF-80 lite;
+  org = минимальный LEDATA-offset, разрывы → 0x00, exports = sorted(symbols);
+  ошибки (нет MODEND / битый chk / пустой файл) → ValueError.
+- Ограничение задокументировано: точная байтовая сверка с реальными Intel M80/L80 —
+  при появлении образца (парсер терпим, спецификация в ASSEMBLER_GUIDE.md §7.2).
+
+Поверхностный контроль CP/M-образа (B1/B2/B6 из CPM_REVIEW_CHECKLIST.md — полная
+приёмка передана CP/M-проекту): tests/test_cpm_surface.py — 16 проверок: каталог
+RAM-образа (19 слотов C1, 0xE5-хвост, имена == FULL_SET), EX/RC/map для CH и PIP,
+сессия: boot → A> → CH → баннер «CHANGER». Минимальные хелперы дублируются (test_cpm_acceptance
+без __main__-гарда).
+
+Тесты: tests/test_omf80_obj.py — 26 проверок (структура записей, round-trip +
+идемпотентность, терпимость к неизвестным типам, end-to-end линковка, ошибки);
+оба файла добавлены в run_tests.py. Планы: docs/superpowers/plans/2026-12-22-omf80-
+ingestion-and-cpm-surface.md. Документация: ASSEMBLER_GUIDE.md §7.2 (таблица OMF-80
+lite), CPM_REVIEW_CHECKLIST.md (B1/B2/B6 → ✅ поверхностно).
+
+
 ## Unreleased (2026-12-22) — assemble8080: dual-format .obj (JSON + классический ASCII)
 
 Канонический формат .obj — JSON (`i8080-obj-v1`, без изменений, все потребители
