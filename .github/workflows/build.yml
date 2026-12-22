@@ -72,7 +72,7 @@ jobs:
           $VERSION = python -c "import version; print(version.__version__)"
           New-Item -ItemType Directory -Force -Path release-win
           Copy-Item dist/i8080_CI.exe release-win/
-          Copy-Item -Recurse profiles roms images layouts release-win/
+          Copy-Item -Recurse -Path profiles,roms,images,layouts -Destination release-win/
           $docs = @('README.md','LICENSE','CHANGES.md','INSTALL.md','USER_GUIDE.md','ASSEMBLER_GUIDE.md','OPCODE_REFERENCE.md','MCP_GUIDE.md','SCRIPTS_GUIDE.md','logo.png')
           foreach ($f in $docs) { if (Test-Path $f) { Copy-Item $f release-win/ } }
           Compress-Archive -Path release-win/* -DestinationPath "i8080-5_CI_v${VERSION}_win64.zip" -Force
