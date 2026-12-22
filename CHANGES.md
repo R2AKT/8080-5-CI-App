@@ -1,5 +1,32 @@
 # Changelog / Журнал изменений
 
+## Unreleased (2026-12-22) — assemble8080: dual-format .obj (JSON + классический ASCII)
+
+Канонический формат .obj — JSON (`i8080-obj-v1`, без изменений, все потребители
+API не затронуты). Добавлен классический ASCII OBJ в стиле Intel HEX для
+интеропабельности и ручного осмотра:
+
+- `save_obj(path, obj, fmt='json'|'classic')`: классика — строки `:LLTTAAAA<данные><CC>`
+  + CRLF; типы записей 00=данные (≤16 Б/запись, адрес = org+offset), 01=EOF,
+  10=символ (адрес+ASCII-имя), 11=внешний символ; контрольная сумма
+  `(LL+сумма)&0xFF==0`; неизвестный fmt → ValueError.
+- `load_obj` с автоопределением: первый непробельный символ `{` → JSON, иначе
+  классика; org выводится как минимальный адрес записей 00, разрывы сегментов
+  заполняются 0x00, exports = все имена символов; мусорный файл / битая сумма /
+  отсутствие EOF → ValueError.
+- Осознанные потери классического экспорта (не выражаются HEX-стилем):
+  relocations, data_lines (аннотации MAP), case_sensitive, source; size
+  восстанавливается как len(data).
+- Файл: assemble8080/objfile.py (ObjectFile/OBJ_FORMAT_VERSION не изменились —
+  API для 12 потребителей save/load/obj_from_asm_result сохранён).
+
+Тесты: новый tests/test_obj_dual_format.py — 34 проверки (JSON round-trip всех
+полей; структура классики: LL/checksum/конкатенация/EOF/символы; round-trip +
+идемпотентность классики; end-to-end линковка классических объектов через link и
+link_from_script с COMFILE; ошибки). Добавлен в run_tests.py. План:
+docs/superpowers/plans/2026-12-22-obj-dual-format.md. Документация:
+ASSEMBLER_GUIDE.md §7.2 (таблица форматов классики).
+
 ## Unreleased (2026-12-21) — assemble8080: нативная поддержка MACRO-80 и TDL
 
 Нативная сборка реальных исходников CP/M двух диалектов БЕЗ внешнего конвертера

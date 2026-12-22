@@ -49,40 +49,94 @@ class ObjectFile:
         return None
 
 
-def save_obj(path: str, obj: ObjectFile):
-    """Save object file to disk (JSON)."""
-    d = {
-        "format": OBJ_FORMAT_VERSION,
-        "name": obj.name,
-        "source": obj.source,
-        "org": obj.org,
-        "size": obj.size,
-        "data": obj.data.hex(),
-        "symbols": obj.symbols,
-        "exports": obj.exports,
-        "imports": obj.imports,
-        "relocations": [
-            {"offset": r.offset, "size": r.size, "symbol": r.symbol, "addend": r.addend}
-            for r in obj.relocations
-        ],
-        "data_lines": [
-            {"offset": o, "size": s, "src": t}
-            for (o, s, t) in obj.data_lines
-        ],
-        "case_sensitive": obj.case_sensitive,
-    }
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(d, f, indent=2)
+def save_obj(path: str, obj: ObjectFile, fmt: str = 'json'):
+    """Save object file to disk.
+
+    fmt='json'    — канонический формат i8080-obj-v1 (полная информация);
+    fmt='classic' — классический ASCII OBJ (Intel HEX-стиль, см. ниже);
+                    relocations/data_lines/case_sensitive/source не выражаются.
+    """
+    if fmt == 'json':
+        d = {
+            "format": OBJ_FORMAT_VERSION,
+            "name": obj.name,
+            "source": obj.source,
+            "org": obj.org,
+            "size": obj.size,
+            "data": obj.data.hex(),
+            "symbols": obj.symbols,
+            "exports": obj.exports,
+            "imports": obj.imports,
+            "relocations": [
+                {"offset": r.offset, "size": r.size, "symbol": r.symbol, "addend": r.addend}
+                for r in obj.relocations
+            ],
+            "data_lines": [
+                {"offset": o, "size": s, "src": t}
+                for (o, s, t) in obj.data_lines
+            ],
+            "case_sensitive": obj.case_sensitive,
+        }
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(d, f, indent=2)
+    elif fmt == 'classic':
+        text = _classic_encode(obj)
+        with open(path, 'w', encoding='ascii', newline='') as f:
+            f.write(text)
+    else:
+        raise ValueError(f'Unknown object format: {fmt}')
 
 
-def load_obj(path: str) -> ObjectFile:
-    """Load object file from disk (JSON)."""
-    with open(path, 'r', encoding='utf-8') as f:
-        d = json.load(f)
-    
+# ---------------------------------------------------------------------------
+# Классический OBJ: ASCII-строки :LLTTAAAA<data…><CC> + CRLF (стиль Intel HEX).
+#   LL — число байтов записи после LL (тип + адрес + данные);
+#   CC — контрольная сумма: (LL + сумма байтов записи) & 0xFF == 0;
+#   типы: 00 = данные (AAAA = абсолютный адрес первого байта),
+#         01 = EOF (AAAA = 0000), 10 = символ (AAAA = адрес, данные = ASCII-имя),
+#         11 = внешний символ (AAAA = 0000, данные = имя).
+# ---------------------------------------------------------------------------
+
+CLASSIC_DATA_REC = 0x00
+CLASSIC_EOF_REC = 0x01
+CLASSIC_SYMBOL_REC = 0x10
+CLASSIC_EXTERN_REC = 0x11
+CLASSIC_MAX_DATA = 16  # байт данных на запись type-00
+
+
+def _classic_line(rtype: int, addr: int, payload: bytes) -> str:
+    """Собрать одну строку записи классического OBJ."""
+    body = bytes([rtype]) + (addr & 0xFFFF).to_bytes(2, 'big') + payload
+    ll = len(body)
+    cc = (-(ll + sum(body))) & 0xFF
+    hexstr = ''.join(f'{b:02X}' for b in [ll] + list(body) + [cc])
+    return ':' + hexstr
+
+
+def _classic_encode(obj: ObjectFile) -> str:
+    """ObjectFile → текст классического OBJ."""
+    lines = []
+    for i in range(0, len(obj.data), CLASSIC_MAX_DATA):
+        chunk = obj.data[i:i + CLASSIC_MAX_DATA]
+        lines.append(_classic_line(CLASSIC_DATA_REC, obj.org + i, chunk))
+    for name in sorted(obj.symbols):
+        payload = name.encode('ascii', 'replace')
+        lines.append(_classic_line(CLASSIC_SYMBOL_REC,
+                                   obj.org + obj.symbols[name], payload))
+    for name in obj.imports:
+        lines.append(_classic_line(CLASSIC_EXTERN_REC, 0,
+                                   name.encode('ascii', 'replace')))
+    lines.append(_classic_line(CLASSIC_EOF_REC, 0, b''))
+    return '\r\n'.join(lines) + '\r\n'
+
+
+def _load_obj_json(text: str) -> ObjectFile:
+    """Разбор канонического JSON (i8080-obj-v1)."""
+    d = json.loads(text)
+    if not isinstance(d, dict):
+        raise ValueError('JSON object file: not a JSON object')
     if d.get("format") != OBJ_FORMAT_VERSION:
         raise ValueError(f"Unsupported object format: {d.get('format')}")
-    
+
     obj = ObjectFile(
         name=d.get("name", ""),
         source=d.get("source", ""),
@@ -104,6 +158,95 @@ def load_obj(path: str) -> ObjectFile:
             addend=r.get("addend", 0),
         ))
     return obj
+
+
+def _load_obj_classic(text: str, name: str = "") -> ObjectFile:
+    """Разбор классического ASCII OBJ (Intel HEX-стиль).
+
+    org выводится как минимальный адрес записей type-00; разрывы между
+    сегментами заполняются 0x00; relocations/data_lines/case_sensitive
+    не выражаются форматом → пустые/False.
+    """
+    segments = []    # (addr, bytes)
+    sym_addrs = []   # (name, absolute addr)
+    imports = []
+    seen_eof = False
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if not line.startswith(':'):
+            raise ValueError(
+                f'Classic OBJ: line does not start with ":" : {line[:24]!r}')
+        try:
+            b = bytes.fromhex(line[1:])
+        except ValueError:
+            raise ValueError(
+                f'Classic OBJ: non-hex characters in line: {line[:24]!r}')
+        if len(b) < 4 or len(b) - 2 != b[0]:
+            raise ValueError('Classic OBJ: invalid record length (LL)')
+        rtype = b[1]
+        addr = (b[2] << 8) | b[3]
+        payload = b[4:-1]
+        cc = b[-1]
+        if (b[0] + sum(b[1:-1]) + cc) & 0xFF != 0:
+            raise ValueError('Classic OBJ: invalid checksum')
+        if rtype == CLASSIC_DATA_REC:
+            segments.append((addr, payload))
+        elif rtype == CLASSIC_EOF_REC:
+            seen_eof = True
+        elif rtype == CLASSIC_SYMBOL_REC:
+            sym_addrs.append((payload.decode('ascii', 'replace'), addr))
+        elif rtype == CLASSIC_EXTERN_REC:
+            imports.append(payload.decode('ascii', 'replace'))
+        else:
+            raise ValueError(f'Classic OBJ: unknown record type {rtype:02X}')
+
+    if not seen_eof:
+        raise ValueError('Classic OBJ: missing EOF record (type 01)')
+
+    if segments:
+        org = min(a for a, _ in segments)
+        end = max(a + len(d) for a, d in segments)
+        buf = bytearray(end - org)
+        for a, d in sorted(segments):
+            buf[a - org: a - org + len(d)] = d
+        data = bytes(buf)
+    else:
+        org = 0
+        data = b''
+
+    symbols = {n: a - org for n, a in sym_addrs}
+    return ObjectFile(
+        name=name,
+        source='',
+        org=org,
+        size=len(data),
+        data=data,
+        symbols=symbols,
+        exports=sorted(symbols),
+        imports=imports,
+        relocations=[],
+        data_lines=[],
+        case_sensitive=False,
+    )
+
+
+def load_obj(path: str) -> ObjectFile:
+    """Load object file from disk (JSON i8080-obj-v1 или классический ASCII).
+
+    Формат определяется автоматически: файл, начинающийся с '{', — JSON;
+    иначе — классический ASCII OBJ.
+    """
+    with open(path, 'r', encoding='utf-8') as f:
+        text = f.read()
+    stripped = text.lstrip()
+    if not stripped:
+        raise ValueError(f'Empty object file: {path}')
+    if stripped.startswith('{'):
+        return _load_obj_json(text)
+    return _load_obj_classic(text, os.path.splitext(os.path.basename(path))[0])
 
 
 def obj_from_asm_result(result, source_name: str = "") -> ObjectFile:

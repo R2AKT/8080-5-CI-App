@@ -1,9 +1,9 @@
 # СРЕЗ ПРОЕКТА (PROJECT SNAPSHOT)
 
-> Сгенерировано: 2026-12-21 17:27:21
+> Сгенерировано: 2026-12-22 10:52:14
 > Корень проекта: `c:\Мега-80\8080-5 CI\i8080-5_CI-AI-analysis`
-> Код: 126 файлов, 35394 строк
-> Тесты: 94 файлов, 16036 строк
+> Код: 126 файлов, 35538 строк
+> Тесты: 95 файлов, 16219 строк
 > Профили: 23 файлов, 987 строк
 
 ---
@@ -227,7 +227,7 @@
 │   ├── linker.py  [379 строк]
 │   ├── mapfile.py  [165 строк]
 │   ├── numbers.py  [84 строк]
-│   ├── objfile.py  [160 строк]
+│   ├── objfile.py  [303 строк]
 │   ├── preprocessor.py  [1002 строк]
 │   └── symbols.py  [77 строк]
 ├── assembler_example/
@@ -283,7 +283,8 @@
 │   │   └── SUMMARY.md  [39 строк]
 │   ├── superpowers/
 │   │   └── plans/
-│   │       └── 2026-12-21-assemble8080-m80-tdl.md  [106 строк]
+│   │       ├── 2026-12-21-assemble8080-m80-tdl.md  [106 строк]
+│   │       └── 2026-12-22-obj-dual-format.md  [62 строк]
 │   ├── CPM_ACCEPTANCE_TASKS.md  [64 строк]
 │   ├── CPM_COM_LAUNCH_CROSSCHECK_20261214.md  [52 строк]
 │   ├── CPM_DEEP_AUDIT_20261215.md  [288 строк]
@@ -541,6 +542,7 @@
 │   ├── test_mcp_client.py  [135 строк]
 │   ├── test_memory_bus.py  [28 строк]
 │   ├── test_memory_models.py  [153 строк]
+│   ├── test_obj_dual_format.py  [183 строк]
 │   ├── test_ori_equ.py  [86 строк]
 │   ├── test_port_invert.py  [201 строк]
 │   ├── test_quasi_disk.py  [419 строк]
@@ -615,7 +617,7 @@
 ├── ANALYSIS_ASSEMBLER.md  [341 строк]
 ├── ANALYSIS_REPORT_2026-11-11.md  [95 строк]
 ├── ASSEMBLER_AUDIT_REPORT.md  [177 строк]
-├── ASSEMBLER_GUIDE.md  [1413 строк]
+├── ASSEMBLER_GUIDE.md  [1434 строк]
 ├── audit_cycle1.py  [135 строк]
 ├── audit_cycle1b.py  [123 строк]
 ├── audit_cycle1c.py  [117 строк]
@@ -623,7 +625,7 @@
 ├── audit_cycle3.py  [206 строк]
 ├── audit_cycle4.py  [153 строк]
 ├── build_linux.sh  [42 строк]
-├── CHANGES.md  [3296 строк]
+├── CHANGES.md  [3323 строк]
 ├── claude_desktop_config.json  [7 строк]
 ├── clean_pycache.py  [87 строк]
 ├── config.json  [10 строк]
@@ -650,14 +652,14 @@
 ├── micro-80_bp_preset.json  [77 строк]
 ├── NOTES.md  [597 строк]
 ├── OPCODE_REFERENCE.md  [781 строк]
-├── PROJECT_SNAPSHOT.md  [61814 строк]
+├── PROJECT_SNAPSHOT.md  [62236 строк]
 ├── pyproject.toml  [61 строк]
 ├── README.md  [408 строк]
 ├── RELEASE_AUDIT_REPORT.md  [78 строк]
 ├── RELEASE_AUDIT_TASKS.md  [80 строк]
 ├── RELEASE_REMEDIATION_TASKS.md  [9 строк]
 ├── requirements.txt  [22 строк]
-├── run_tests.py  [121 строк]
+├── run_tests.py  [122 строк]
 ├── SCRIPTS_GUIDE.md  [551 строк]
 ├── USER_GUIDE.html  [1475 строк]
 ├── USER_GUIDE.md  [1453 строк]
@@ -900,7 +902,7 @@
 
 ---
 
-### `run_tests.py` (121 строк)
+### `run_tests.py` (122 строк)
 
 > Run all unit tests as scripts and collect results.
 
@@ -1077,7 +1079,7 @@
 
 ---
 
-### `assemble8080/objfile.py` (160 строк)
+### `assemble8080/objfile.py` (303 строк)
 
 > Object file format for i8080-5 CI linker.
 
@@ -1094,12 +1096,16 @@
   - Parsed object file.
   - Методы (1): symbol_address(self, name)
 
-**Функции (3):**
-- `save_obj(path, obj)`
+**Функции (7):**
+- `save_obj(path, obj, fmt)`
+- `_classic_line(rtype, addr, payload)`
+- `_classic_encode(obj)`
+- `_load_obj_json(text)`
+- `_load_obj_classic(text, name)`
 - `load_obj(path)`
 - `obj_from_asm_result(result, source_name)`
 
-**Константы:** OBJ_FORMAT_VERSION
+**Константы:** OBJ_FORMAT_VERSION, CLASSIC_DATA_REC, CLASSIC_EOF_REC, CLASSIC_SYMBOL_REC, CLASSIC_EXTERN_REC, CLASSIC_MAX_DATA
 
 ---
 
@@ -7816,7 +7822,7 @@ print(f"Tables: {body_html.count('<table>')}")
 ```
 <!-- END FILE: md2html.py -->
 
-### `run_tests.py` (121 строк)
+### `run_tests.py` (122 строк)
 
 <!-- FILE: run_tests.py -->
 ```python
@@ -7853,6 +7859,7 @@ unit_tests = [
     'tests/test_cpm_unknown_cmd.py', 'tests/test_cpm_dump_ch.py',
     'tests/test_cpm_acceptance.py', 'tests/test_assembler_gaps.py',
     'tests/test_assembler_m80_tdl.py',
+    'tests/test_obj_dual_format.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
@@ -11074,7 +11081,7 @@ class NumberParser:
 ```
 <!-- END FILE: assemble8080/numbers.py -->
 
-### `assemble8080/objfile.py` (160 строк)
+### `assemble8080/objfile.py` (303 строк)
 
 <!-- FILE: assemble8080/objfile.py -->
 ```python
@@ -11129,40 +11136,94 @@ class ObjectFile:
         return None
 
 
-def save_obj(path: str, obj: ObjectFile):
-    """Save object file to disk (JSON)."""
-    d = {
-        "format": OBJ_FORMAT_VERSION,
-        "name": obj.name,
-        "source": obj.source,
-        "org": obj.org,
-        "size": obj.size,
-        "data": obj.data.hex(),
-        "symbols": obj.symbols,
-        "exports": obj.exports,
-        "imports": obj.imports,
-        "relocations": [
-            {"offset": r.offset, "size": r.size, "symbol": r.symbol, "addend": r.addend}
-            for r in obj.relocations
-        ],
-        "data_lines": [
-            {"offset": o, "size": s, "src": t}
-            for (o, s, t) in obj.data_lines
-        ],
-        "case_sensitive": obj.case_sensitive,
-    }
-    with open(path, 'w', encoding='utf-8') as f:
-        json.dump(d, f, indent=2)
+def save_obj(path: str, obj: ObjectFile, fmt: str = 'json'):
+    """Save object file to disk.
+
+    fmt='json'    — канонический формат i8080-obj-v1 (полная информация);
+    fmt='classic' — классический ASCII OBJ (Intel HEX-стиль, см. ниже);
+                    relocations/data_lines/case_sensitive/source не выражаются.
+    """
+    if fmt == 'json':
+        d = {
+            "format": OBJ_FORMAT_VERSION,
+            "name": obj.name,
+            "source": obj.source,
+            "org": obj.org,
+            "size": obj.size,
+            "data": obj.data.hex(),
+            "symbols": obj.symbols,
+            "exports": obj.exports,
+            "imports": obj.imports,
+            "relocations": [
+                {"offset": r.offset, "size": r.size, "symbol": r.symbol, "addend": r.addend}
+                for r in obj.relocations
+            ],
+            "data_lines": [
+                {"offset": o, "size": s, "src": t}
+                for (o, s, t) in obj.data_lines
+            ],
+            "case_sensitive": obj.case_sensitive,
+        }
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(d, f, indent=2)
+    elif fmt == 'classic':
+        text = _classic_encode(obj)
+        with open(path, 'w', encoding='ascii', newline='') as f:
+            f.write(text)
+    else:
+        raise ValueError(f'Unknown object format: {fmt}')
 
 
-def load_obj(path: str) -> ObjectFile:
-    """Load object file from disk (JSON)."""
-    with open(path, 'r', encoding='utf-8') as f:
-        d = json.load(f)
-    
+# ---------------------------------------------------------------------------
+# Классический OBJ: ASCII-строки :LLTTAAAA<data…><CC> + CRLF (стиль Intel HEX).
+#   LL — число байтов записи после LL (тип + адрес + данные);
+#   CC — контрольная сумма: (LL + сумма байтов записи) & 0xFF == 0;
+#   типы: 00 = данные (AAAA = абсолютный адрес первого байта),
+#         01 = EOF (AAAA = 0000), 10 = символ (AAAA = адрес, данные = ASCII-имя),
+#         11 = внешний символ (AAAA = 0000, данные = имя).
+# ---------------------------------------------------------------------------
+
+CLASSIC_DATA_REC = 0x00
+CLASSIC_EOF_REC = 0x01
+CLASSIC_SYMBOL_REC = 0x10
+CLASSIC_EXTERN_REC = 0x11
+CLASSIC_MAX_DATA = 16  # байт данных на запись type-00
+
+
+def _classic_line(rtype: int, addr: int, payload: bytes) -> str:
+    """Собрать одну строку записи классического OBJ."""
+    body = bytes([rtype]) + (addr & 0xFFFF).to_bytes(2, 'big') + payload
+    ll = len(body)
+    cc = (-(ll + sum(body))) & 0xFF
+    hexstr = ''.join(f'{b:02X}' for b in [ll] + list(body) + [cc])
+    return ':' + hexstr
+
+
+def _classic_encode(obj: ObjectFile) -> str:
+    """ObjectFile → текст классического OBJ."""
+    lines = []
+    for i in range(0, len(obj.data), CLASSIC_MAX_DATA):
+        chunk = obj.data[i:i + CLASSIC_MAX_DATA]
+        lines.append(_classic_line(CLASSIC_DATA_REC, obj.org + i, chunk))
+    for name in sorted(obj.symbols):
+        payload = name.encode('ascii', 'replace')
+        lines.append(_classic_line(CLASSIC_SYMBOL_REC,
+                                   obj.org + obj.symbols[name], payload))
+    for name in obj.imports:
+        lines.append(_classic_line(CLASSIC_EXTERN_REC, 0,
+                                   name.encode('ascii', 'replace')))
+    lines.append(_classic_line(CLASSIC_EOF_REC, 0, b''))
+    return '\r\n'.join(lines) + '\r\n'
+
+
+def _load_obj_json(text: str) -> ObjectFile:
+    """Разбор канонического JSON (i8080-obj-v1)."""
+    d = json.loads(text)
+    if not isinstance(d, dict):
+        raise ValueError('JSON object file: not a JSON object')
     if d.get("format") != OBJ_FORMAT_VERSION:
         raise ValueError(f"Unsupported object format: {d.get('format')}")
-    
+
     obj = ObjectFile(
         name=d.get("name", ""),
         source=d.get("source", ""),
@@ -11184,6 +11245,95 @@ def load_obj(path: str) -> ObjectFile:
             addend=r.get("addend", 0),
         ))
     return obj
+
+
+def _load_obj_classic(text: str, name: str = "") -> ObjectFile:
+    """Разбор классического ASCII OBJ (Intel HEX-стиль).
+
+    org выводится как минимальный адрес записей type-00; разрывы между
+    сегментами заполняются 0x00; relocations/data_lines/case_sensitive
+    не выражаются форматом → пустые/False.
+    """
+    segments = []    # (addr, bytes)
+    sym_addrs = []   # (name, absolute addr)
+    imports = []
+    seen_eof = False
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if not line.startswith(':'):
+            raise ValueError(
+                f'Classic OBJ: line does not start with ":" : {line[:24]!r}')
+        try:
+            b = bytes.fromhex(line[1:])
+        except ValueError:
+            raise ValueError(
+                f'Classic OBJ: non-hex characters in line: {line[:24]!r}')
+        if len(b) < 4 or len(b) - 2 != b[0]:
+            raise ValueError('Classic OBJ: invalid record length (LL)')
+        rtype = b[1]
+        addr = (b[2] << 8) | b[3]
+        payload = b[4:-1]
+        cc = b[-1]
+        if (b[0] + sum(b[1:-1]) + cc) & 0xFF != 0:
+            raise ValueError('Classic OBJ: invalid checksum')
+        if rtype == CLASSIC_DATA_REC:
+            segments.append((addr, payload))
+        elif rtype == CLASSIC_EOF_REC:
+            seen_eof = True
+        elif rtype == CLASSIC_SYMBOL_REC:
+            sym_addrs.append((payload.decode('ascii', 'replace'), addr))
+        elif rtype == CLASSIC_EXTERN_REC:
+            imports.append(payload.decode('ascii', 'replace'))
+        else:
+            raise ValueError(f'Classic OBJ: unknown record type {rtype:02X}')
+
+    if not seen_eof:
+        raise ValueError('Classic OBJ: missing EOF record (type 01)')
+
+    if segments:
+        org = min(a for a, _ in segments)
+        end = max(a + len(d) for a, d in segments)
+        buf = bytearray(end - org)
+        for a, d in sorted(segments):
+            buf[a - org: a - org + len(d)] = d
+        data = bytes(buf)
+    else:
+        org = 0
+        data = b''
+
+    symbols = {n: a - org for n, a in sym_addrs}
+    return ObjectFile(
+        name=name,
+        source='',
+        org=org,
+        size=len(data),
+        data=data,
+        symbols=symbols,
+        exports=sorted(symbols),
+        imports=imports,
+        relocations=[],
+        data_lines=[],
+        case_sensitive=False,
+    )
+
+
+def load_obj(path: str) -> ObjectFile:
+    """Load object file from disk (JSON i8080-obj-v1 или классический ASCII).
+
+    Формат определяется автоматически: файл, начинающийся с '{', — JSON;
+    иначе — классический ASCII OBJ.
+    """
+    with open(path, 'r', encoding='utf-8') as f:
+        text = f.read()
+    stripped = text.lstrip()
+    if not stripped:
+        raise ValueError(f'Empty object file: {path}')
+    if stripped.startswith('{'):
+        return _load_obj_json(text)
+    return _load_obj_classic(text, os.path.splitext(os.path.basename(path))[0])
 
 
 def obj_from_asm_result(result, source_name: str = "") -> ObjectFile:
@@ -39129,10 +39279,37 @@ class TapeWidget(QWidget):
 
 ■ РАЗДЕЛ 4: ИЗМЕНЕНИЯ РЕФАКТОРИНГА
 
-Источник: `CHANGES.md` (3296 строк)
+Источник: `CHANGES.md` (3323 строк)
 
 ```markdown
 # Changelog / Журнал изменений
+
+## Unreleased (2026-12-22) — assemble8080: dual-format .obj (JSON + классический ASCII)
+
+Канонический формат .obj — JSON (`i8080-obj-v1`, без изменений, все потребители
+API не затронуты). Добавлен классический ASCII OBJ в стиле Intel HEX для
+интеропабельности и ручного осмотра:
+
+- `save_obj(path, obj, fmt='json'|'classic')`: классика — строки `:LLTTAAAA<данные><CC>`
+  + CRLF; типы записей 00=данные (≤16 Б/запись, адрес = org+offset), 01=EOF,
+  10=символ (адрес+ASCII-имя), 11=внешний символ; контрольная сумма
+  `(LL+сумма)&0xFF==0`; неизвестный fmt → ValueError.
+- `load_obj` с автоопределением: первый непробельный символ `{` → JSON, иначе
+  классика; org выводится как минимальный адрес записей 00, разрывы сегментов
+  заполняются 0x00, exports = все имена символов; мусорный файл / битая сумма /
+  отсутствие EOF → ValueError.
+- Осознанные потери классического экспорта (не выражаются HEX-стилем):
+  relocations, data_lines (аннотации MAP), case_sensitive, source; size
+  восстанавливается как len(data).
+- Файл: assemble8080/objfile.py (ObjectFile/OBJ_FORMAT_VERSION не изменились —
+  API для 12 потребителей save/load/obj_from_asm_result сохранён).
+
+Тесты: новый tests/test_obj_dual_format.py — 34 проверки (JSON round-trip всех
+полей; структура классики: LL/checksum/конкатенация/EOF/символы; round-trip +
+идемпотентность классики; end-to-end линковка классических объектов через link и
+link_from_script с COMFILE; ошибки). Добавлен в run_tests.py. План:
+docs/superpowers/plans/2026-12-22-obj-dual-format.md. Документация:
+ASSEMBLER_GUIDE.md §7.2 (таблица форматов классики).
 
 ## Unreleased (2026-12-21) — assemble8080: нативная поддержка MACRO-80 и TDL
 
@@ -42433,7 +42610,7 @@ Menu title and items update on language switch.
 
 ■ РАЗДЕЛ 5: ТЕСТЫ
 
-Всего тестовых файлов: 94, строк: 16036
+Всего тестовых файлов: 95, строк: 16219
 
 ### `tests/PPI_3D_8x8x8_Flame.py` (224 строк)
 
@@ -55249,6 +55426,196 @@ else:
 ```
 <!-- END FILE: tests/test_memory_models.py -->
 
+### `tests/test_obj_dual_format.py` (183 строк)
+
+<!-- FILE: tests/test_obj_dual_format.py -->
+```python
+# -*- coding: utf-8 -*-
+r"""Тесты dual-format .obj в assemble8080 (2026-12-22).
+
+Канонический формат — JSON (i8080-obj-v1). Классический ASCII-формат —
+суперсет Intel HEX-стиля: строки :LLTTAAAA<data…><CC> (CRLF), типы записей:
+00 = данные (AAAA = абсолютный адрес первого байта), 01 = EOF,
+10 = определение символа (AAAA = адрес, data = ASCII-имя), 11 = внешний символ.
+LL = число байтов записи после LL; CC = (-sum(байтов записи)) & 0xFF.
+"""
+import os
+import sys
+import json
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from assemble8080 import (assemble, obj_from_asm_result, save_obj, load_obj,
+                          link, link_from_script)
+
+_passed = 0
+_failed = 0
+
+
+def check(name, cond):
+    global _passed, _failed
+    if cond:
+        _passed += 1
+        print(f'  \u2705 PASS: {name}')
+    else:
+        _failed += 1
+        print(f'  \u274c FAIL: {name}')
+
+
+def section(title):
+    print(f'\n== {title} ==')
+
+
+def parse_hex_line(line):
+    """Строка классики → байты [LL, TT, A1, A2, data…, CC]."""
+    return bytes.fromhex(line[1:].strip())
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix='obj_dual_')
+
+    # --- Фикстуры: два модуля, собранные реальным ассемблером ---
+    src1 = '        ORG 0\nSTART:  DB 1,2,3\n        PUBLIC START\n        END\n'
+    src2 = '        ORG 0\nDATA:   DW 0ABH\n        EXTRN START\n        END\n'
+    r1 = assemble(src1)
+    r2 = assemble(src2)
+    check('фикстуры: оба модуля ассемблируются', r1.success and r2.success)
+    o1 = obj_from_asm_result(r1, 'm1.asm')
+    o2 = obj_from_asm_result(r2, 'm2.asm')
+
+    section('1. JSON — канонический формат (обратная совместимость)')
+    p_json = os.path.join(tmp, 'm1.json.obj')
+    save_obj(p_json, o1)
+    txt = open(p_json, encoding='utf-8').read()
+    check('JSON: файл начинается с {', txt.lstrip().startswith('{'))
+    check('JSON: содержит версию i8080-obj-v1', 'i8080-obj-v1' in txt)
+    o1b = load_obj(p_json)
+    check('JSON round-trip: org', o1b.org == o1.org)
+    check('JSON round-trip: data', o1b.data == o1.data)
+    check('JSON round-trip: symbols', o1b.symbols == o1.symbols)
+    check('JSON round-trip: exports/imports',
+          o1b.exports == o1.exports and o1b.imports == o1.imports)
+    check('JSON round-trip: relocations/data_lines/case_sensitive',
+          o1b.relocations == o1.relocations
+          and o1b.data_lines == o1.data_lines
+          and o1b.case_sensitive == o1.case_sensitive)
+    check('JSON round-trip: name/source', o1b.name == o1.name and o1b.source == o1.source)
+
+    section('2. Классический формат — структура записи')
+    p_cls = os.path.join(tmp, 'm1c.obj')
+    save_obj(p_cls, o1, fmt='classic')
+    ctxt = open(p_cls, encoding='ascii').read()
+    lines = [l for l in ctxt.splitlines() if l.strip()]
+    check('Classic: все строки начинаются с :', all(l.startswith(':') for l in lines))
+    check('Classic: LL = длина записи после LL',
+          all(len(parse_hex_line(l)) - 2 == parse_hex_line(l)[0] for l in lines))
+    check('Classic: checksum всех строк валиден',
+          all(sum(parse_hex_line(l)) & 0xFF == 0 for l in lines))
+    data_recs, sym_recs, ext_recs = [], [], []
+    eof_seen = False
+    for l in lines:
+        b = parse_hex_line(l)
+        t = b[1]
+        if t == 0x00:
+            data_recs.append(((b[2] << 8) | b[3], b[4:-1]))
+        elif t == 0x01:
+            eof_seen = True
+        elif t == 0x10:
+            sym_recs.append(((b[2] << 8) | b[3], bytes(b[4:-1]).decode('ascii')))
+        elif t == 0x11:
+            ext_recs.append(bytes(b[4:-1]).decode('ascii'))
+        else:
+            check(f'Classic: неизвестный тип записи {t:02X}', False)
+    check('Classic: конкатенация type-00 == data модуля',
+          b''.join(d for _, d in sorted(data_recs)) == o1.data)
+    check('Classic: адреса type-00 начинаются с org',
+          data_recs and sorted(a for a, _ in data_recs)[0] == o1.org)
+    check('Classic: есть запись EOF (type 01)', eof_seen)
+    check('Classic: символ START записан (type 10)',
+          any(n == 'START' for _, n in sym_recs))
+    check('Classic: адрес символа START == org+offset',
+          any(a == o1.org + o1.symbols['START'] and n == 'START' for a, n in sym_recs))
+    check('Classic: у модуля без EXTRN нет type-11', ext_recs == [])
+
+    section('3. Классический формат — round-trip и идемпотентность')
+    p2 = os.path.join(tmp, 'm2c.obj')
+    save_obj(p2, o2, fmt='classic')
+    o2b = load_obj(p2)
+    check('Classic round-trip: org', o2b.org == o2.org)
+    check('Classic round-trip: data', o2b.data == o2.data)
+    check('Classic round-trip: symbols', o2b.symbols == o2.symbols)
+    check('Classic round-trip: imports', sorted(o2b.imports) == sorted(o2.imports))
+    check('Classic round-trip: DATA в exports', 'DATA' in o2b.exports)
+    p2b = os.path.join(tmp, 'm2c2.obj')
+    save_obj(p2b, o2b, fmt='classic')
+    check('Classic: повторная запись идемпотентна',
+          open(p2b, encoding='ascii').read() == open(p2, encoding='ascii').read())
+    p1c = os.path.join(tmp, 'm1c2.obj')
+    save_obj(p1c, load_obj(p_cls), fmt='classic')
+    check('Classic: load→save идентичен исходной классике',
+          open(p1c, encoding='ascii').read() == ctxt)
+
+    section('4. End-to-end: линковка классических объектов')
+    o1c = load_obj(p_cls)
+    res = link([o1c, o2b], origin=0x100, size=0x1000, fill=0x00, trim=True)
+    check('Link из классики: success без ошибок', res.success and not res.errors)
+    check('Link из классики: COM-байты без хвоста',
+          len(res.binary) == 0x105 and bytes(res.binary)[0x100:0x105] == b'\x01\x02\x03\xab\x00')
+    check('Link из классики: START=0x100, DATA=0x103',
+          res.symbols.get('START') == 0x100 and res.symbols.get('DATA') == 0x103)
+
+    out_bin = os.path.join(tmp, 'out.bin')
+    out_map = os.path.join(tmp, 'out.map')
+    lnk = os.path.join(tmp, 'test.lnk')
+    with open(lnk, 'w', encoding='utf-8') as f:
+        f.write(f'INPUT {p_cls} {p2}\n'
+                f'OUTPUT {out_bin}\n'
+                f'MAP {out_map}\n'
+                f'ORIGIN 0x0100\n'
+                f'SIZE 0x1000\n'
+                f'FILL 0x00\n'
+                f'COMFILE\n')
+    lr = link_from_script(lnk)
+    check('link_from_script с классикой: success', lr.success and not lr.errors)
+    check('link_from_script: байты выхода верны',
+          open(out_bin, 'rb').read()[0x100:0x105] == b'\x01\x02\x03\xab\x00')
+    check('link_from_script: MAP записан и непустой', os.path.getsize(out_map) > 0)
+
+    section('5. Ошибки')
+    p_bad = os.path.join(tmp, 'bad.obj')
+    with open(p_bad, 'w', encoding='utf-8') as f:
+        f.write('hello world\nnot hex at all\n')
+    try:
+        load_obj(p_bad)
+        check('Мусорный файл → ValueError', False)
+    except ValueError:
+        check('Мусорный файл → ValueError', True)
+
+    p_ver = os.path.join(tmp, 'ver.obj')
+    with open(p_ver, 'w', encoding='utf-8') as f:
+        json.dump({'format': 'i8080-obj-v0', 'data': ''}, f)
+    try:
+        load_obj(p_ver)
+        check('JSON неверной версии → ValueError', False)
+    except ValueError:
+        check('JSON неверной версии → ValueError', True)
+
+    try:
+        save_obj(os.path.join(tmp, 'x.obj'), o1, fmt='xml')
+        check('Неизвестный fmt → ValueError', False)
+    except ValueError:
+        check('Неизвестный fmt → ValueError', True)
+
+    print(f'\nИТОГО: {_passed + _failed} проверок, {_passed} passed, {_failed} failed')
+    return 1 if _failed else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
+```
+<!-- END FILE: tests/test_obj_dual_format.py -->
+
 ### `tests/test_ori_equ.py` (86 строк)
 
 <!-- FILE: tests/test_ori_equ.py -->
@@ -62233,4 +62600,4 @@ EXPECTED_SHA = {"micro80_cpm.img": "e967f4b98ce92761a2d37b52997679685662ce06714b
 
 ---
 
-*Конец среза. Сгенерировано 2026-12-21 17:27:21.*
+*Конец среза. Сгенерировано 2026-12-22 10:52:14.*
