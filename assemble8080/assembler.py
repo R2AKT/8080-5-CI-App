@@ -1495,7 +1495,11 @@ class Assembler:
             success=len(self.errors) == 0,
             binary=bytes(self.binary[:self._write_pos]) if self._write_pos < len(self.binary) else bytes(self.binary),
             symbols=_symbols_out,
-            origin=self.origin,
+            # origin = адрес байта 0 бинарного образа (_base_offset), а не адрес
+            # первого ORG: если код размещался ДО первого ORG (классика: код с
+            # адреса 0, затем ORG OVERLY выше), метки ранней части имеют адреса
+            # ниже первого ORG и не должны отбрасываться в obj (offset = addr - origin).
+            origin=self._base_offset,
             errors=list(self.errors),
             warnings=list(self.warnings),
             listing=list(self.listing),

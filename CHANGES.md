@@ -24,6 +24,18 @@
 - Тесты: секция 6 tests/test_assembler_vedit_tdl.py (2 проверки: комментарий с
   апострофом/скобкой; варианты ;don't / ;say "hi" / ;arr[0]) — 35/35; шлюз
   55 файла / 1635 проверок / 0 провалов; VT100 smoke 33/33.
+- Фикс origin в obj: `result.origin` = фактический старт бинарного образа
+  (`_base_offset`), а не адрес первого ORG — метки, размещённые ДО первого ORG
+  (код с адреса 0..N, затем ORG выше), больше не отбрасываются в
+  obj_from_asm_result (offset = addr - origin >= 0). Регрессия veditd1: было
+  31/568 меток в obj, стало 555; линковка 34 модулей VEDIT — 142 unresolved
+  (было 411), ACRVTBT/PYLINE/PYLLEN/STLINE/MMLLEN/SCRBAS/HLPCNT на месте.
+- tools/cpm_paths.py — копия хелпера путей из CP_M (завершает зеркало tools/):
+  rebuild_bins_from_intel.py с --root <app-каталог CP_M> даёт PASS 5/5
+  (бинарники побайратно идентичны поставочным, origin 0xDA00/0xDB00/0xF500/0xF600).
+- Тесты: секция 7 tests/test_assembler_vedit_tdl.py (4 проверки: код по адресам
+  0..N + ORG выше → все метки выживают в obj со смещениями addr - origin) —
+  39/39; шлюз 55 файла / 1639 проверок / 0 провалов; VT100 smoke 33/33.
 
 ## v2.2.0 (2026-12-22)
 

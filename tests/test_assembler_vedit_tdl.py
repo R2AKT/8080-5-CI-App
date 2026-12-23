@@ -24,6 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from assemble8080 import assemble  # noqa: E402
+from assemble8080.objfile import obj_from_asm_result  # noqa: E402
 
 _passed = 0
 _failed = 0
@@ -338,6 +339,36 @@ L1:    MVI A,9
           r2.success and not r2.errors and 'L1' in r2.symbols)
 
 
+def test_origin_below_first_org_labels():
+    """Секция 7: ORG после кода — метки ниже первого ORG выживают в obj.
+
+    Регрессия: result.origin равнялся адресу первого ORG; если код размещался
+    ДО первого ORG (код с адреса 0..N, затем ORG выше), метки с адресами ниже
+    origin отбрасывались в obj_from_asm_result (offset = addr - origin < 0).
+    Фикс: origin = фактический старт бинарного образа (_base_offset).
+    """
+    section('7. ORG после блока кода: все метки выживают в obj')
+    src = r'''
+START:  NOP
+        DB 1, 2, 3
+DATA:   DW START
+        ORG 0400H
+HIGH:   NOP
+        END
+'''
+    r = assemble(src, cpu_type='i8080')
+    check('assemble: success, origin = фактический старт образа (0)',
+          r.success and not r.errors and r.origin == 0)
+    obj = obj_from_asm_result(r, 'origin_test.asm')
+    check('obj: START/DATA/HIGH все выжили (нет потерь ниже origin)',
+          all(s in obj.symbols for s in ('START', 'DATA', 'HIGH')),
+          )
+    check('obj: смещения согласованы с данными (START=0, HIGH=0x400)',
+          obj.symbols.get('START') == 0 and obj.symbols.get('HIGH') == 0x400)
+    check('obj: org=0, размер покрывает разрыв до ORG (>= 0x401)',
+          obj.org == 0 and obj.size >= 0x401)
+
+
 def main():
     test_bracket_if_guard()
     test_numeric_local_labels()
@@ -346,6 +377,7 @@ def main():
     test_plain_intel_regression()
     test_macro_expansion_arch()
     test_comment_aware_bracket_if()
+    test_origin_below_first_org_labels()
     total = _passed + _failed
     print(f'\nИТОГО: {total} проверок, {_passed} passed, {_failed} failed')
     return 1 if _failed else 0
