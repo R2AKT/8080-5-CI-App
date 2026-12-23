@@ -430,14 +430,13 @@ else:
 
 ## 8. Скрипты автоматизации, тестов и сборки
 
-Помимо встроенных скриптов вкладки «Скрипты», в корне проекта и в каталоге `tests/` есть консольные скрипты для автоматизации: запуск тестов, сборка примеров, генерация документов и референсов, а также CLI-ассемблер. Все команды выполняются из корня проекта.
+Помимо встроенных скриптов вкладки «Скрипты», в корне проекта, в каталогах `tests/` и `tools/` есть консольные скрипты для автоматизации: запуск тестов, пересборка бинарников, генерация среза проекта, а также CLI-ассемблер. Все команды выполняются из корня проекта.
 
 ### 8.1. Запуск тестов
 
 | Скрипт | Назначение | Запуск |
 |---|---|---|
-| `run_tests.py` | Запускает 34 автономных unit-теста (без `api`) и сводит результат по ✅/❌. Базовый результат: 921 проверка пройдено, 0 провалов, 0 ошибок. | `python run_tests.py` |
-| `_run_all_tests.py` | Полный цикл: (1) все автономные тесты в `tests/`, (2) интерактивные `api`-сниппеты через `run_api_snippets.py`. | `python _run_all_tests.py` |
+| `run_tests.py` | Шлюз: 55 автономных тест-файлов (без `api`), сводка по ✅/❌. Базовый результат: 1639 проверок пройдено, 0 провалов, 0 ошибок. | `python run_tests.py` |
 | `tests/run_api_snippets.py` | Harness для 17 интерактивных `api`-сниппетов: загружает профиль `full`, создаёт `MainWindow` + `AutomationAPI` и выполняет каждый сниппет. | `python tests/run_api_snippets.py` |
 | `tests/test_roundtrip_256.py` | Round-trip: assemble → disassemble → re-assemble → сравнение байтов для всех 256 опкодов (i8080 + i8085), по умолчанию 3 цикла. | `python tests/test_roundtrip_256.py [N]` |
 | `tests/test_bin_compare.py` | Сравнение вывода ассемблера с 15 референсными файлами, сгенерированными реальным zasm (байт-в-байт). | `python tests/test_bin_compare.py` |
@@ -445,11 +444,8 @@ else:
 Примеры:
 
 ```bash
-# Только unit-тесты (34 скрипта, 921 проверка)
+# Все автономные тесты (55 файлов, 1639 проверок)
 python run_tests.py
-
-# Полный цикл (автономные тесты + api-сниппеты)
-python _run_all_tests.py
 
 # Round-trip 256 опкодов, 3 цикла
 python tests/test_roundtrip_256.py
@@ -462,9 +458,10 @@ python tests/test_bin_compare.py
 
 | Скрипт | Назначение | Запуск |
 |---|---|---|
-| `build_snapshot.py` | Регенерирует `PROJECT_SNAPSHOT.md` — монолитный срез проекта (дерево, AST-описание модулей, полный код ключевых файлов, тесты, профили). | `python build_snapshot.py [project_root] [output_file]` |
-| `gen_refs.py` | Генерирует референсные `.bin`/`.rom` файлы реальным компилятором zasm (`c:\zasm\zasm.exe`) для 15 исходников в `ASM_FOR_TEST/`. | `python gen_refs.py` |
-| `md2html.py` | Конвертация Markdown в HTML со sticky-навигацией, CSS и адаптивным дизайном. | `python md2html.py [input.md] [output.html]` |
+| `build_snapshot.py` | Обновляет срез `PROJECT_SNAPSHOT.md`: шапка статистики (код/тесты/профили) и дерево проекта (Раздел 1); описательные разделы сохраняются. | `python build_snapshot.py [project_root] [output_file]` |
+| `tools/rebuild_bins_from_intel.py` | Пересборка бинарных артефактов CP/M из исходников Intel 8080 (5 вариантов; базовый результат PASS 5/5, байт-в-байт с поставочными). | `python tools\rebuild_bins_from_intel.py --root <app-каталог CP_M>` |
+| `tools/verify_intel_conversion.py` | Проверка конвертации Z80→Intel 8080 (побайтовое сравнение с поставочными бинами). | `python tools\verify_intel_conversion.py --root <корень CP_M>` |
+| `tools/cpm_paths.py` | Хелпер путей для tools/ (`resolve_root`/`optional_dir`/`require_dir`) — модуль, не CLI. | — |
 | `clean_pycache.py` | Удаляет Python-кеш (`__pycache__/`, `*.pyc`, `*.pyo`) из дерева проекта. | `python clean_pycache.py [путь] [--dry-run]` |
 
 Примеры:
@@ -473,11 +470,8 @@ python tests/test_bin_compare.py
 # Пересоздать срез проекта
 python build_snapshot.py
 
-# Сгенерировать референсы zasm
-python gen_refs.py
-
-# HTML из Markdown
-python md2html.py README.md
+# Пересобрать бинарники CP/M из Intel-исходников (корень CP_M)
+python tools\rebuild_bins_from_intel.py --root c:\AI\CP_M\8080-5-CI-App
 
 # Очистить кеш (предпросмотр без удаления)
 python clean_pycache.py --dry-run

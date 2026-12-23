@@ -562,6 +562,9 @@ DB __date__, __TIME__        ; build date / time
 <tr><td>Conditional (no <code>#</code>)</td><td><code>IF expr</code> / <code>ELSE</code> / <code>ENDIF</code></td></tr>
 <tr><td>Macro</td><td><code>NAME MACRO [params]</code> … <code>ENDM</code></td></tr>
 <tr><td>Repeat block</td><td><code>REPT n</code> … <code>ENDM</code></td></tr>
+<tr><td>TDL macro</td><td><code>.DEFINE NAME [params] = [body]</code> (TDL / Digital Research)</td></tr>
+<tr><td>TDL conditional</td><td><code>IF/IFNOT/IFE/IFN expr, [ branch ]</code> (square brackets, multi-line)</td></tr>
+<tr><td>TDL prompt</td><td><code>SYM =\ 'text'</code> (multi-line string → EQU 0)</td></tr>
 </table>
 <p><strong>Macros</strong> support parameters referenced as <code>&PARAM</code>, <code>%PARAM</code>, <code>#PARAM</code>, or <code>\PARAM</code> (zasm style):</p>
 <pre><code>DELAY MACRO N
@@ -573,6 +576,7 @@ ENDM
 DELAY 10        ; expands with N = 10
 </code></pre>
 <p><strong>zasm compatibility:</strong> <code>#target</code>, <code>#charset</code>, <code>XDEF</code>/<code>XREF</code>/<code>SECTION</code>, <code>.asm8080</code>, and the <code><...></code> line wrapper are recognized.</p>
+<p><strong>TDL dialect (Digital Research):</strong> macros <code>.DEFINE</code> with a body in square brackets (<code>.LOCAL</code> local labels, <code>^</code> escape, NUL default arguments), bracket conditionals <code>IF/IFNOT/IFE/IFN expr, [ branch ]</code> with bracket-balance and <code>;</code>-comment awareness, prompt assignment <code>SYM =\ 'text'</code>, <code>.OPSYN</code> aliases, bracket literals <code>[CR]</code>/<code>[0FFH]</code>, <code>DSW</code>/<code>DC</code>/<code>DCS</code>, numeric local labels <code>.0:</code>/<code>.NAME:</code>. Undefined TDL pseudo-ops are accepted as no-ops with a warning. See ASSEMBLER_GUIDE.md §5.11.</p>
 <h3 id="811-loading-into-memory--загрузка-в-память">8.11. Loading into Memory / Загрузка в память</h3>
 <p><strong>"Assemble & Load"</strong> assembles the code and writes the binary into the emulator memory at the <code>ORG</code> address, then sets the emulator PC to that address. After that you can debug it in the <strong>Emulator</strong> tab (F5 to run, F11 to step).</p>
 <p>The <strong>Disassembler</strong> tab range (start/length) is automatically updated to cover the full loaded binary, so the whole program is visible without manually adjusting the range (same behaviour as the Emulator view).</p>
@@ -725,6 +729,9 @@ DB __date__, __TIME__        ; дата / время сборки
 <tr><td>Условие (без <code>#</code>)</td><td><code>IF expr</code> / <code>ELSE</code> / <code>ENDIF</code></td></tr>
 <tr><td>Макрос</td><td><code>NAME MACRO [параметры]</code> … <code>ENDM</code></td></tr>
 <tr><td>Повтор блока</td><td><code>REPT n</code> … <code>ENDM</code></td></tr>
+<tr><td>Макрос TDL</td><td><code>.DEFINE NAME [параметры] = [тело]</code> (TDL / Digital Research)</td></tr>
+<tr><td>Условие TDL</td><td><code>IF/IFNOT/IFE/IFN expr, [ ветвь ]</code> (квадратные скобки, многострочное)</td></tr>
+<tr><td>Промпт TDL</td><td><code>SYM =\ 'текст'</code> (многострочная строка → EQU 0)</td></tr>
 </table>
 <p><strong>Макросы</strong> поддерживают параметры, ссылаемые как <code>&PARAM</code>, <code>%PARAM</code>, <code>#PARAM</code> или <code>\PARAM</code> (стиль zasm):</p>
 <pre><code>DELAY MACRO N
@@ -736,6 +743,7 @@ ENDM
 DELAY 10        ; разворачивается с N = 10
 </code></pre>
 <p><strong>Совместимость с zasm:</strong> распознаются <code>#target</code>, <code>#charset</code>, <code>XDEF</code>/<code>XREF</code>/<code>SECTION</code>, <code>.asm8080</code> и обёртка строки <code><...></code>.</p>
+<p><strong>Диалект TDL (Digital Research):</strong> макросы <code>.DEFINE</code> с телом в квадратных скобках (<code>.LOCAL</code> локальные метки, escape <code>^</code>, NUL-аргументы по умолчанию), скобочные условия <code>IF/IFNOT/IFE/IFN expr, [ ветвь ]</code> с учётом баланса скобок и <code>;</code>-комментариев, промпт-присваивание <code>SYM =\ 'текст'</code>, алиасы <code>.OPSYN</code>, литералы в скобках <code>[CR]</code>/<code>[0FFH]</code>, <code>DSW</code>/<code>DC</code>/<code>DCS</code>, числовые локальные метки <code>.0:</code>/<code>.NAME:</code>. Неопределённые TDL псевдо-опкоды допускаются как no-op с предупреждением. См. ASSEMBLER_GUIDE.md §5.11.</p>
 <h3 id="811-загрузка-в-память">8.11. Загрузка в память</h3>
 <p><strong>«Ассемблировать и загрузить»</strong> собирает код и записывает бинарник в память эмулятора по адресу <code>ORG</code>, затем устанавливает PC эмулятора на этот адрес. После этого его можно отлаживать на вкладке <strong>«Эмулятор»</strong> (F5 — запуск, F11 — шаг).</p>
 <p>Диапазон вкладки <strong>«Дизассемблер»</strong> (начало/длина) автоматически обновляется на весь загруженный бинарник, поэтому вся программа видна без ручной настройки диапазона (то же поведение, что и во вкладке «Эмулятор»).</p>
