@@ -496,6 +496,10 @@ class ExpressionParser:
             # Заменяем $ на текущий адрес (только standalone $, не $N)
             expr = re.sub(r'\$(?!\d)', str(self.pc), expr)
 
+            # TDL: одиночная '.' = текущая позиция (напр. 'WSTSIZ = . - STATWW').
+            # Не трогает '.' внутри чисел (3.14), имён (.LOOP) и меток (..1).
+            expr = re.sub(r'(?<![\w.])\.(?![\w.])', str(self.pc), expr)
+
             # Заменяем операторы
             expr = expr.replace('&&', ' and ')
             expr = expr.replace('||', ' or ')

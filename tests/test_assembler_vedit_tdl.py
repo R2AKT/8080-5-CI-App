@@ -369,6 +369,72 @@ HIGH:   NOP
           obj.org == 0 and obj.size >= 0x401)
 
 
+def test_comment_not_expanded():
+    """Секция 8: макросы/#define НЕ раскрываются внутри ;-комментариев (баг №3)."""
+    section('8. Комментарий не раскрывается: макросы/#define в тексте комментария')
+    from assemble8080.preprocessor import Preprocessor
+    src = '\n'.join([
+        '#define MYVAL 7',
+        '.DEFINE LOOP[X] =',
+        '[DCX B',
+        ' MOV A,B',
+        ' ORA C',
+        ' JNZ X]',
+        '; per loop — слово loop в комментарии не должно раскрываться',
+        'ORG 0',
+        'START:  NOP        ; one loop? — фиктивного тела LOOP здесь нет',
+        '        NOP        ; use loop count, MYVAL остаётся словом',
+        '        END',
+    ])
+    pp = Preprocessor()
+    out = '\n'.join(t[0] for t in pp.process(src))
+    check('комментарии сохранены дословно (per loop / one loop? / MYVAL)',
+          'per loop' in out and 'one loop?' in out and 'MYVAL' in out)
+    check('нет фиктивного тела LOOP в комментариях (DCX/ORA/JNZ)',
+          'DCX' not in out and 'ORA' not in out and 'JNZ' not in out)
+    check('#define MYVAL не подставлен в комментарий (слово MYVAL выжило)',
+          'MYVAL' in out and '\n7\n' not in out)
+    r = assemble(src, cpu_type='i8080')
+    check('сквозная сборка commented-источника без ошибок', r.success and not r.errors)
+    r2 = assemble("ORG 0\n  DB ';',09H\n  END\n", cpu_type='i8080')
+    check('DB ";",09H — кавычки/комментарий не ломают данные',
+          r2.success and not r2.errors and bytes(r2.binary) == b'\x3b\x09')
+
+
+
+
+
+def test_dot_expression():
+    """Секция 9: ExpressionParser — одиночная '.' как текущая позиция (баг №4, TDL)."""
+    section('9. TDL-выражения: одиночная точка = текущая позиция')
+    from assemble8080.assembler import ExpressionParser
+    p = ExpressionParser(symbols={'STATWW': 544}, defines={})
+    p.pc = 567
+    check("parse('. - STATWW') == 23", p.parse('. - STATWW') == 23)
+    p.pc = 567
+    check("parse('.') == 567", p.parse('.') == 567)
+    # '.' внутри чисел и имён не подменяется позицией
+    p.pc = 567
+    check("parse('3.14') == 314 (точка в числе снята safe-фильтром — существующее поведение, точечное правило не мешает)",
+          p.parse('3.14') == 314)
+    p.pc = 567
+    check("parse('.LOOP + 1') == 1 (имя .LOOP → неизвестный идентификатор = 0)",
+          p.parse('.LOOP + 1') == 1)
+    # сквозной пример из veditv4: WSTSIZ = . - STATWW
+    src = '\n'.join([
+        "STATWW:  DS 1",
+        "         ORG 0227H",
+        "WSTSIZ = . - STATWW",
+        "         DS WSTSIZ",
+        "         END",
+    ])
+    r = assemble(src, cpu_type='i8080')
+    check('сквозной: WSTSIZ = . - STATWW вычисляется без ошибок',
+          r.success and not r.errors)
+    size = r.symbols.get('WSTSIZ')
+    check(f'WSTSIZ == 0x227 (не 64992 из бага; получено {size})', size == 0x227)
+
+
 def main():
     test_bracket_if_guard()
     test_numeric_local_labels()
@@ -378,6 +444,8 @@ def main():
     test_macro_expansion_arch()
     test_comment_aware_bracket_if()
     test_origin_below_first_org_labels()
+    test_comment_not_expanded()
+    test_dot_expression()
     total = _passed + _failed
     print(f'\nИТОГО: {total} проверок, {_passed} passed, {_failed} failed')
     return 1 if _failed else 0

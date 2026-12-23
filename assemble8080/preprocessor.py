@@ -630,9 +630,28 @@ class Preprocessor:
             "Несбалансированные скобки тела макроса: нет закрывающей ']'",
             self._line_num)
 
+    @staticmethod
+    def _split_code_comment(s):
+        """Отделить код от ;-комментария; кавычки учитываются (DB ';',09H)."""
+        in_q = False
+        q = None
+        for i, ch in enumerate(s):
+            if in_q:
+                if ch == q:
+                    in_q = False
+            elif ch in ('"', "'"):
+                in_q = True
+                q = ch
+            elif ch == ';':
+                return s[:i], ';', s[i + 1:]
+        return s, '', ''
+
     def _substitute(self, line):
         """Подставить #define и макросы в строку. Поддерживает вложенные макросы."""
-        result = line
+        # Подстановки выполняем только по коду: комментарий сохраняется дословно
+        # (иначе слова-имена макросов в тексте комментария внедряли бы его тело).
+        _code, _sep, _comment = self._split_code_comment(line)
+        result = _code
         for _depth in range(16):  # Макс. 16 уровней вложенности (защита рекурсии)
             old_result = result
             # Подстановка #define (от длинных к коротким)
@@ -659,7 +678,7 @@ class Preprocessor:
                     break  # Перезапуск цикла после расширения
             if not expanded and result == old_result:
                 break
-        return result
+        return result + _sep + _comment
 
     # =============================================
     # ОБРАБОТКА МАКРОСОВ
