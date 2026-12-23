@@ -446,6 +446,9 @@ DB __date__, __TIME__        ; build date / time
 | Conditional (no `#`) | `IF expr` / `ELSE` / `ENDIF` |
 | Macro | `NAME MACRO [params]` … `ENDM` |
 | Repeat block | `REPT n` … `ENDM` |
+| TDL macro | `.DEFINE NAME [P1, P2] = [BODY]` … `]` (with `.LOCAL`, `^` escapes) |
+| TDL conditional | `IF/IFNOT/IFE/IFN EXPR, [ branch ]` |
+| TDL prompt | `SYM =\ 'text'` → `SYM EQU 0` |
 
 **Macros** support parameters referenced as `&PARAM`, `%PARAM`, `#PARAM`, or `\PARAM` (zasm style):
 
@@ -460,6 +463,8 @@ DELAY 10        ; expands with N = 10
 ```
 
 **zasm compatibility:** `#target`, `#charset`, `XDEF`/`XREF`/`SECTION`, `.asm8080`, and the `<...>` line wrapper are recognized.
+
+**TDL dialect (Digital Research):** `.DEFINE` macros with bracketed bodies (`.LOCAL` → unique labels on each expansion, `^` escapes, unpaired quotes tolerated), bracketed conditionals `IF EXPR, [ ... ]` (empty/unclosed branches safe), prompts `SYM =\ 'text'` → `EQU 0`, bracket literals `[CR]`/`[0FFH]`, `.OPSYN` alias table (`.LOC→ORG`, `.BLKB→DS`, `.ASCII→DC`, …), `DSW`/`DC`/`DCS`, numeric local labels `.0:`/`..NAME:`. TDL pseudo-ops not defined in the macro library (LD16/ST16/LES/STES/ST8/LDED/… and VEDIT module names) are accepted as no-ops with a warning. Details — ASSEMBLER_GUIDE.md §5.11.
 
 ### 8.11. Loading into Memory / Загрузка в память
 
@@ -644,6 +649,9 @@ DB __date__, __TIME__        ; дата / время сборки
 | Условие (без `#`) | `IF expr` / `ELSE` / `ENDIF` |
 | Макрос | `NAME MACRO [параметры]` … `ENDM` |
 | Повтор блока | `REPT n` … `ENDM` |
+| Макрос TDL | `.DEFINE NAME [P1, P2] = [BODY]` … `]` (с `.LOCAL`, `^`-escape) |
+| Условие TDL | `IF/IFNOT/IFE/IFN EXPR, [ ветвь ]` |
+| Промпт TDL | `SYM =\ 'текст'` → `SYM EQU 0` |
 
 **Макросы** поддерживают параметры, ссылаемые как `&PARAM`, `%PARAM`, `#PARAM` или `\PARAM` (стиль zasm):
 
@@ -658,6 +666,8 @@ DELAY 10        ; разворачивается с N = 10
 ```
 
 **Совместимость с zasm:** распознаются `#target`, `#charset`, `XDEF`/`XREF`/`SECTION`, `.asm8080` и обёртка строки `<...>`.
+
+**Диалект TDL (Digital Research):** макросы `.DEFINE` с телами в скобках (`.LOCAL` → уникальные метки при каждом раскрытии, `^`-escape, непарная кавычка терпима), скобочные условия `IF EXPR, [ ... ]` (пустая/незакрытая ветвь безопасна), промпты `SYM =\ 'текст'` → `EQU 0`, скобочные литералы `[CR]`/`[0FFH]`, таблица алиасов `.OPSYN` (`.LOC→ORG`, `.BLKB→DS`, `.ASCII→DC`, …), `DSW`/`DC`/`DCS`, числовые локальные метки `.0:`/`..NAME:`. TDL псевдо-опкоды, не определённые в библиотеке макросов (LD16/ST16/LES/STES/ST8/LDED/… и имена модулей VEDIT), принимаются как no-op с предупреждением. Подробности — ASSEMBLER_GUIDE.md, §5.11.
 
 ### 8.11. Загрузка в память
 

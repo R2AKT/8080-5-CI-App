@@ -48,7 +48,7 @@
 
 **EN:**
 - **Dual CPU: i8080 + i8085** — selectable CPU type; i8085 adds SIM/RIM, DSUB, ARHL, RDEL, LDHI/LDSI, RSTV, SHLX, JNK, LHLX, JK
-- **Assembler** — built-in two-pass i8080/i8085 assembler with preprocessor (macros, includes, conditionals), syntax highlighting, load-to-memory, object files, a linker (EXPORT/IMPORT, relocations, map files), and archive libraries (.lib)
+- **Assembler** — built-in two-pass i8080/i8085 assembler with MACRO-80 and TDL (Digital Research) dialects: preprocessor (macros, includes, conditionals, .DEFINE/.LOCAL), syntax highlighting, load-to-memory, object files in three formats (JSON i8080-obj-v1, classic ASCII, OMF-80 lite), a linker (EXPORT/IMPORT, relocations, map files, COM-trim), and archive libraries (.lib)
 - **CLI Assembler** — headless command-line assembler `python -m assemble8080` (no GUI required)
 - **VS Code Plugin** — `i8080-ci-vscode` extension with an MCP client for the headless server
 - **i8080/i8085 CPU Emulator** — full 256-instruction set including undocumented instructions
@@ -60,7 +60,7 @@
 
 **RU:**
 - **Два CPU: i8080 + i8085** — выбор типа CPU; i8085 добавляет SIM/RIM, DSUB, ARHL, RDEL, LDHI/LDSI, RSTV, SHLX, JNK, LHLX, JK
-- **Ассемблер** — встроенный двухпроходный ассемблер i8080/i8085 с препроцессором (макросы, include, условия), подсветкой синтаксиса, загрузкой в память, объектными файлами, линковщиком (EXPORT/IMPORT, переносы, map-файлы) и архивными библиотеками (.lib)
+- **Ассемблер** — встроенный двухпроходный ассемблер i8080/i8085 с диалектами MACRO-80 и TDL (Digital Research): препроцессор (макросы, include, условия, .DEFINE/.LOCAL), подсветка синтаксиса, загрузка в память, объектные файлы в трёх форматах (JSON i8080-obj-v1, классический ASCII, OMF-80 lite), линковщик (EXPORT/IMPORT, переносы, map-файлы, COM-трим) и архивные библиотеки (.lib)
 - **Ассемблер из командной строки** — автономный CLI-ассемблер `python -m assemble8080` (без GUI)
 - **Плагин VS Code** — расширение `i8080-ci-vscode` с MCP-клиентом для headless-сервера
 - **Эмулятор i8080/i8085 CPU** — полный набор из 256 инструкций, включая недокументированные
