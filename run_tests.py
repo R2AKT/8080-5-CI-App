@@ -35,6 +35,7 @@ unit_tests = [
     'tests/test_omf80_obj.py',
     'tests/test_cpm_surface.py',
     'tests/test_assembler_vedit_tdl.py',
+    'tests/test_assembler_native_fixtures.py',
     'tests/test_system_profiles.py', 'tests/test_config.py',
     'tests/test_port_invert.py', 'tests/test_shadow_rom.py',
     'tests/test_system_integration.py', 'tests/test_wait_cf_ide.py',
