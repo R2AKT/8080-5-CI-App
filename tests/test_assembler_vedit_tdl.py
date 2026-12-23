@@ -295,6 +295,49 @@ MSG     EQU 200H
           bytes(r.binary) == expected)
 
 
+def test_comment_aware_bracket_if():
+    """Секция 6: скобочный IF разбирается с учётом ;-комментариев.
+
+    Регрессия (VEDIT veditv4.asm:745): апостроф в комментарии («; can't»)
+    открывал «незакрытую строку» в _split_bracket_branches → закрывающая ']'
+    поглощалась как содержимое строки → branches пустел → весь блок
+    IF WINDOO, [...] отбрасывался (на линковке — Undefined reference к
+    ~75 символам блока).
+    """
+    section('6. Скобочный IF: ;-комментарии (апостроф/кавычка/скобка)')
+    src = r'''
+        ORG 0100H
+WINDOO EQU 1
+        IF WINDOO, [
+WINREG: MVI A,1
+        ; it can't break
+        ; unclosed [ bracket in comment
+WIZOOM: MVI A,2
+        ]
+SWBACK: LXI H,5
+        END
+'''
+    r = assemble(src, cpu_type='i8080')
+    check('комментарий с апострофом/скобкой — блок не отброшен '
+          '(WINREG/WIZOOM/SWBACK на месте)',
+          r.success and not r.errors
+          and all(s in r.symbols for s in ('WINREG', 'WIZOOM', 'SWBACK')))
+    src2 = r'''
+        ORG 0100H
+N      EQU 0
+        IFNOT N, [
+        ;don't
+        ;say "hi"
+        ;arr[0]
+L1:    MVI A,9
+        ]
+        END
+'''
+    r2 = assemble(src2, cpu_type='i8080')
+    check("варианты ;don't / ;say \"hi\" / ;arr[0] — ветвь жива (L1)",
+          r2.success and not r2.errors and 'L1' in r2.symbols)
+
+
 def main():
     test_bracket_if_guard()
     test_numeric_local_labels()
@@ -302,6 +345,7 @@ def main():
     test_prompt_no_space_multiline()
     test_plain_intel_regression()
     test_macro_expansion_arch()
+    test_comment_aware_bracket_if()
     total = _passed + _failed
     print(f'\nИТОГО: {total} проверок, {_passed} passed, {_failed} failed')
     return 1 if _failed else 0

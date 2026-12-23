@@ -843,7 +843,12 @@ class Preprocessor:
 
     @staticmethod
     def _bracket_balance(s):
-        """Баланс [ ] вне кавычек — для скобочных IF-блоков (TDL/M80)."""
+        """Баланс [ ] вне кавычек и ;-комментариев (TDL/M80 скобочные IF).
+
+        На ';' вне кавычек подсчёт прекращается — остаток строки комментарий,
+        его скобки/кавычки не влияют на баланс (репро: «;(Probably can't
+        happen...)» в veditv4.asm).
+        """
         d = 0
         in_q = False
         q = None
@@ -854,6 +859,9 @@ class Preprocessor:
             elif ch in ('"', "'"):
                 in_q = True
                 q = ch
+            elif ch == ';':
+                # комментарий до конца строки — скобки не считаем
+                break
             elif ch == '[':
                 d += 1
             elif ch == ']':
@@ -873,7 +881,14 @@ class Preprocessor:
         depth = 1  # внутри первой ветви (её '[' уже съеден регуляркой)
         in_q = False
         q = None
+        in_comment = False
         for ch in rest:
+            if in_comment:
+                # в комментарии скобки/кавычки не учитываем; выход — на '\n'
+                cur.append(ch)
+                if ch == '\n':
+                    in_comment = False
+                continue
             if in_q:
                 cur.append(ch)
                 if ch == q:
@@ -882,6 +897,9 @@ class Preprocessor:
             if ch in ('"', "'"):
                 in_q = True
                 q = ch
+                cur.append(ch)
+            elif ch == ';':
+                in_comment = True
                 cur.append(ch)
             elif ch == '[':
                 if depth == 0:
