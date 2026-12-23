@@ -33,6 +33,34 @@ from .preprocessor import Preprocessor, PreprocessorError
 
 
 # =============================================================
+# TDL ПСЕВДО-ОПКОДЫ (VEDIT)
+# =============================================================
+
+# Псевдо-опкоды, встречающиеся в TDL-источниках VEDIT, но не заданные
+# в 808macro.asm. Распознаются как no-op с предупреждением; при желании
+# семантику можно задать через .DEFINE в 808macro.asm.
+TDL_PSEUDO_OPS = frozenset({
+    # 16-битные загрузки/сохранения и установка указателей (стиль p86macro)
+    'LD16', 'LD16$', 'ST16', 'LES', 'STES', 'STDS',
+    'MOV%ES', 'CPI%ES', 'MVI%ES', 'MVHL%ES',
+    # Прочие %-псевдо-опы VEDIT (не заданы в 808macro.asm)
+    'CMP%ES', 'LDX%ES', 'MVDE%ES', 'LD%ES', 'ST16%CS', 'MVIM%CS',
+    'ADJ%HL', 'ZER%HL', 'CHK%HL', 'LD5%HL', 'ST5%HL',
+    'SV%BDH', 'SV%BD', 'SV%ALL', 'RET%NZ', 'RET%Z', 'IO%NZ', 'DE%EOL',
+    'C%Z%NZ', 'XOSTACK',
+    # Маркеры начала/конца процедуры (стиль p86macro: BPROC NAME / EPROC NAME)
+    'BPROC', 'EPROC',
+    # Макросы p86macro/TDL с операндами (в 808-слое не заданы — no-op)
+    'ST8', 'STES$', 'LDED', 'LDED$',
+    # Имена модулей VEDIT, встречающиеся как самостоятельные псевдоинструкции
+    'OUTCHA', 'OUTATT', 'OUTNCH', 'PRWORD', 'NEWLIN', 'VEDCMD', 'WTSCRL',
+    'VSTART', 'MSGHND', 'BCMD', 'XTSTACK', 'INIT0', 'FNFBRK', 'GETNUM',
+    'MAKCPY', 'FRSTBF', 'SETPAT', 'PSHCHR', 'REPEAT', 'IDENT', 'SBTTL',
+    'INSERT', 'XLIST', 'PRNTX', 'VERSION', 'CRDOW7',
+})
+
+
+# =============================================================
 # РЕЗУЛЬТАТ СБОРКИ
 # =============================================================
 
@@ -416,7 +444,8 @@ class ExpressionParser:
                 if name in self.symbols:
                     return str(self.symbols[name])
                 return name
-            expr = re.sub(r'\b[A-Za-z_][A-Za-z0-9_]*\b', _sub_sym, expr)
+            expr = re.sub(r'(?<![A-Za-z0-9_])\.?[A-Za-z_][A-Za-z0-9_$%]*\b',
+                          _sub_sym, expr)
         # Обработка HIGH / LOW
         expr = self._process_high_low(expr)
         # Вычисление
@@ -496,7 +525,8 @@ class ExpressionParser:
                 if name in ('and', 'or', 'not', 'True', 'False'):
                     return name
                 return '0'
-            expr = re.sub(r'\b[A-Za-z_][A-Za-z0-9_]*\b', _replace_ident, expr)
+            expr = re.sub(r'(?<![A-Za-z0-9_])\.?[A-Za-z_][A-Za-z0-9_$%]*\b',
+                          _replace_ident, expr)
 
             # Разрешаем только безопасные символы
             safe = re.sub(r'[^0-9+\-*/%<>()&|^~\s\x01\x02\x03]', '', expr)
@@ -629,11 +659,15 @@ class Assembler:
           - Двойное двоеточие (глобальная метка):   START::
         """
         # Двойное двоеточие (глобальная метка)
-        m = re.match(r'^([A-Za-z_][A-Za-z0-9_$]*)::\s*(.*)', line)
+        m = re.match(r'^([A-Za-z_][A-Za-z0-9_$%]*)::\s*(.*)', line)
         if m:
             return m.group(1), True, m.group(2)
         # Одинарное двоеточие (локальная метка)
-        m = re.match(r'^([A-Za-z_][A-Za-z0-9_$]*)\s*:\s*(.*)', line)
+        m = re.match(r'^([A-Za-z_][A-Za-z0-9_$%]*)\s*:\s*(.*)', line)
+        if m:
+            return m.group(1), False, m.group(2)
+        # Точечные локальные метки (TDL): .0:, .1:, .N:, ..NAME:, .NAME:
+        m = re.match(r'^(\.{1,2}[A-Za-z0-9_][A-Za-z0-9_$%]*)\s*:\s*(.*)', line)
         if m:
             return m.group(1), False, m.group(2)
         # ASxxxx: $N local label (with colon)
@@ -645,11 +679,19 @@ class Assembler:
         if m:
             return f'${m.group(1)}', False, m.group(2)
         # Метка без двоеточия (для совместимости)
-        m = re.match(r'^([A-Za-z_][A-Za-z0-9_$]*)\s+(.*)', line)
+        m = re.match(r'^([A-Za-z_][A-Za-z0-9_$%]*)\s+(.*)', line)
         if m:
             candidate = m.group(1).upper()
             # Проверяем, что это не мнемоника
-            if candidate not in ALL_MNEMONICS and candidate not in ('ORG', 'DB', 'DW', 'DS', 'EQU', 'END', 'DM', 'BYTE', 'WORD', 'DEFL', 'REPT', 'ENDM', 'XDEF', 'XREF', 'SECTION', 'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR', 'MACRO', 'ENDM', 'CPU', 'ASEG', 'TITLE', 'DEF', 'EXPORT', 'IMPORT', 'EXTERN', 'PUBLIC', 'ASM8080', 'ASM8085', 'INCBIN', '.INCBIN', 'EXTRN', 'DC', 'DCS', 'DSW', 'CSEG', 'DSEG', 'BSEG', 'PAGE', 'PABS', 'PHEX', 'LADDR', 'SALL', 'I8080', 'GLOBL', 'AREA', 'MODULE', 'LIST', 'NLIST'):
+            if candidate in TDL_PSEUDO_OPS:
+                # Псевдо-опкод становится меткой, только если за ним стоит
+                # директива (например, VERSION EQU 0); иначе вся строка —
+                # псевдоинструкция (no-op в диспетчере).
+                if re.match(r'^(EQU|=|DEFL|DEF|DB|DW|DM|DS|DSW|DC|DCS|ORG)\b',
+                            m.group(2), re.IGNORECASE):
+                    return m.group(1), False, m.group(2)
+            elif candidate not in ALL_MNEMONICS and candidate not in TDL_PSEUDO_OPS \
+                and candidate not in ('ORG', 'DB', 'DW', 'DS', 'EQU', 'END', 'DM', 'BYTE', 'WORD', 'DEFL', 'REPT', 'ENDM', 'XDEF', 'XREF', 'SECTION', 'IF', 'ENDIF', 'ELSE', 'LOCAL', 'ENDLOCAL', 'ERROR', 'MACRO', 'ENDM', 'CPU', 'ASEG', 'TITLE', 'DEF', 'EXPORT', 'IMPORT', 'EXTERN', 'PUBLIC', 'ASM8080', 'ASM8085', 'INCBIN', '.INCBIN', 'EXTRN', 'DC', 'DCS', 'DSW', 'CSEG', 'DSEG', 'BSEG', 'PAGE', 'PABS', 'PHEX', 'LADDR', 'SALL', 'I8080', 'GLOBL', 'AREA', 'MODULE', 'LIST', 'NLIST'):
                 return m.group(1), False, m.group(2)
         # Метки нет
         return None, False, line
@@ -727,6 +769,27 @@ class Assembler:
             if mnemonic.startswith('.'):
                 mnemonic = mnemonic[1:]
             operand = parts[1] if len(parts) > 1 else ''
+
+            # TDL псевдо-опкоды (VEDIT): no-op с предупреждением
+            if mnemonic in TDL_PSEUDO_OPS:
+                self.warnings.append(
+                    f"L{line_num}: ТDL-псевдо-опкод '{mnemonic}' — no-op "
+                    f"(задайте семантику в 808macro.asm)")
+                continue
+
+            # TDL: висячие закрывающие скобки скобочного IF/REPT — no-op
+            if mnemonic in (']', ')'):
+                continue
+
+            # TDL: дисбалансная хвостовая скобка в операнде (закрывающая
+            # скобка, приклеенная к вызову макроса, напр. 'H)') — обрезать,
+            # иначе валидация регистра/пары падает. Сбалансированные '(HL)'
+            # не затрагиваются.
+            if operand:
+                _sani = operand.rstrip(')]').strip()
+                if _sani and (operand.count(')') > operand.count('(')
+                              or operand.count(']') > operand.count('[')):
+                    operand = _sani
 
             # Директивы типа процессора: .8080/.8085/.asm8080/.asm8085/CPU
             if mnemonic in ('8080', 'ASM8080'):
@@ -866,7 +929,7 @@ class Assembler:
                 continue
 
             # EQU — присваивает символ (формат "метка: EQU значение")
-            if mnemonic in ('EQU', '.EQU', 'DEFL', '=', 'DEF', '.DEF'):
+            if mnemonic in ('EQU', '.EQU', 'DEFL', '=', '==', 'DEF', '.DEF'):
                 if label:
                     self.expr_parser.pc = location
                     # Check if all symbols in expression are defined
@@ -990,6 +1053,17 @@ class Assembler:
                             size = 2
                 location += size
                 self.pc = location
+            elif (mnemonic not in ALL_MNEMONICS
+                    and re.match(r'^\.{0,2}[A-Za-z0-9_][A-Za-z0-9_$%]*\)?\]?$',
+                                 mnemonic)):
+                # Неизвестная мнемоника-идентификатор (TDL-макрос/процедура,
+                # не заданная в 808macro.asm): no-op с предупреждением и
+                # байтом-заглушкой (сборка не падает).
+                self.warnings.append(
+                    f"L{line_num}: мнемоника '{mnemonic}' не определена — no-op "
+                    f"(TDL-макрос/метка; задайте семантику в 808macro.asm)")
+                location += 1
+                self.pc = location
             else:
                 # Неизвестная инструкция
                 self._error(line_num, f"Неизвестная мнемоника: {mnemonic}")
@@ -1092,6 +1166,27 @@ class Assembler:
                 mnemonic = mnemonic[1:]
             operand = parts[1] if len(parts) > 1 else ''
 
+            # TDL псевдо-опкоды (VEDIT): no-op с предупреждением
+            if mnemonic in TDL_PSEUDO_OPS:
+                self.warnings.append(
+                    f"L{line_num}: ТDL-псевдо-опкод '{mnemonic}' — no-op "
+                    f"(задайте семантику в 808macro.asm)")
+                continue
+
+            # TDL: висячие закрывающие скобки скобочного IF/REPT — no-op
+            if mnemonic in (']', ')'):
+                continue
+
+            # TDL: дисбалансная хвостовая скобка в операнде (закрывающая
+            # скобка, приклеенная к вызову макроса, напр. 'H)') — обрезать,
+            # иначе валидация регистра/пары падает. Сбалансированные '(HL)'
+            # не затрагиваются.
+            if operand:
+                _sani = operand.rstrip(')]').strip()
+                if _sani and (operand.count(')') > operand.count('(')
+                              or operand.count(']') > operand.count('[')):
+                    operand = _sani
+
             # ORG
             if mnemonic in ('ORG', '.ORG'):
                 self.expr_parser.pc = location
@@ -1186,7 +1281,7 @@ class Assembler:
                 continue
 
             # EQU/DEF — обновляем символ (для REPT с переопределением)
-            if mnemonic in ('EQU', '.EQU', 'DEFL', '=', 'DEF', '.DEF'):
+            if mnemonic in ('EQU', '.EQU', 'DEFL', '=', '==', 'DEF', '.DEF'):
                 if label:
                     self.expr_parser.pc = location
                     value = self.expr_parser.parse(operand, line_num)
@@ -1348,6 +1443,16 @@ class Assembler:
                 else:
                     self._write(bytearray(size))
                     location += size
+                self.pc = location
+            elif (mnemonic not in ALL_MNEMONICS
+                    and re.match(r'^\.{0,2}[A-Za-z0-9_][A-Za-z0-9_$%]*\)?\]?$',
+                                 mnemonic)):
+                # Неизвестная мнемоника-идентификатор: no-op + байт-заглушка.
+                self.warnings.append(
+                    f"L{line_num}: мнемоника '{mnemonic}' не определена — no-op "
+                    f"(TDL-макрос/метка; задайте семантику в 808macro.asm)")
+                self._write(bytes([0x00]))
+                location += 1
                 self.pc = location
             else:
                 self._error(line_num, f"Неизвестная мнемоника: {mnemonic}")

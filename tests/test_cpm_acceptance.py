@@ -226,8 +226,13 @@ mismatch = [(a, bs) for (a, bs) in lines if a + len(bs) <= len(img_ch)
             and bs != list(img_ch[a:a + len(bs)])]
 check("[B3] все строки дампа == байты CH.COM в образе (адрес = смещение файла)",
       mismatch, [])
-src_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                        "_ref_micro80", "github", "com", "CH.COM")
+# Каталог _ref_micro80 мог быть перенесён в c:\AI\CP_M (реорганизация 2026-12-22)
+_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_candidates = [
+    os.path.join(_root, "_ref_micro80", "github", "com", "CH.COM"),
+    r"c:\AI\CP_M\ref_micro80\github\com\CH.COM",
+]
+src_path = next((c for c in _candidates if os.path.exists(c)), _candidates[0])
 with open(src_path, 'rb') as f:
     src_ch = f.read()
 check("[B3] байты CH.COM в образе == исходный файл _ref_micro80/github/com/CH.COM",

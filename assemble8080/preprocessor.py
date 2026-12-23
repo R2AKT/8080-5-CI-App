@@ -33,6 +33,7 @@ class Preprocessor:
         self.target = "bin"  # #target: rom or bin
         self._equ_vals = {}     # EQU/DEF-литералы предскана (для условий IF)
         self._opsyn_aliases = {}  # .OPSYN: {ИМЯ: цель} — алиасы директив/мнемоник (TDL)
+        self._local_seq = 0     # счётчик уникальных меток .LOCAL при раскрытии макросов
 
     # =============================================
     # ГЛАВНЫЙ ВХОД
@@ -48,11 +49,12 @@ class Preprocessor:
         self.macros = {}   # ← Сбрасываем макросы
         self.path_dirs = []  # ← Сбрасываем #path
         self._opsyn_aliases = {}  # ← Сбрасываем .OPSYN-алиасы
+        self._local_seq = 0  # ← Сбрасываем счётчик .LOCAL
         lines = source.split('\n')
-        # Расширить REPT/ENDM блоки
-        lines = self._expand_rept(lines, filename)
         # Предскан EQU/DEF: символы доступны в условиях IF/IFDEF до своего объявления
         self._prescan_equ(lines)
+        # Расширить REPT/ENDM блоки (счётчик REPT может ссылаться на EQU-символы)
+        lines = self._expand_rept(lines, filename)
         result = []
         self._process_lines(lines, filename, result, depth=0)
         return result
@@ -165,11 +167,22 @@ class Preprocessor:
                     elif_accepted.pop()
                 i += 1
                 continue
-            # === Скобочный условный блок IF/IFNOT/.IFE cond, [ .. ] [ .. ] (TDL/M80) ===
+            # === Скобочный условный блок IF/IFNOT/IFN/IFE cond, [ .. ] [ .. ] (TDL/M80) ===
             # Утверждение может занимать несколько строк; ветви — верхнеуровневые [ .. ].
             # Ветвь выбирается по условию и обрабатывается рекурсивно (вложенность допустима).
-            m_braf = re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE)
+            # Опциональная метка перед IF (NEXTLF: IF POLLING, [) сохраняется отдельной строкой.
+            m_braf = re.match(
+                r'^(?:(?:\.{0,2})?[A-Za-z0-9_][A-Za-z0-9_$%]*\s*:\s*)?'
+                r'\.?(IFNOT|IFN|IFE|IF)\b', stripped, re.IGNORECASE)
             if m_braf and skip_depth == 0 and re.search(r',\s*\[', stripped):
+                _blabel = re.match(
+                    r'^((?:\.{0,2})?[A-Za-z0-9_][A-Za-z0-9_$%]*)\s*:', stripped)
+                if _blabel:
+                    result.append(
+                        (_blabel.group(1) + ':', self._line_num, filename))
+                    stripped = re.sub(
+                        r'^(?:\.{0,2})?[A-Za-z0-9_][A-Za-z0-9_$%]*\s*:\s*',
+                        '', stripped)
                 stmt = [stripped]
                 j = i + 1
                 _bdepth = self._bracket_balance(stripped)
@@ -178,8 +191,8 @@ class Preprocessor:
                     stmt.append(_nxt)
                     _bdepth += self._bracket_balance(_nxt)
                     j += 1
-                _full = ' '.join(stmt)
-                m2 = re.match(r'^\.?(IF|IFNOT|IFE)\s+(.+?)\s*,\s*\[(.*)$',
+                _full = '\n'.join(stmt)
+                m2 = re.match(r'^\.?(IF|IFNOT|IFN|IFE)\s+(.+?)\s*,\s*\[(.*)$',
                               _full, re.IGNORECASE | re.DOTALL)
                 if m2:
                     _kind = m2.group(1).upper()
@@ -193,8 +206,11 @@ class Preprocessor:
                         _value = False
                     if _kind == 'IFNOT':
                         _value = not _value
-                    _chosen = _branches[0] if _value else (
-                        _branches[1] if len(_branches) > 1 else '')
+                    # Пустой список ветвей (незакрытая скобка) допустим:
+                    # пустая ветвь = пустое содержимое, сборка не падает.
+                    _chosen = '' if not _branches else (
+                        _branches[0] if _value else (
+                            _branches[1] if len(_branches) > 1 else ''))
                     if _chosen:
                         _saved_ln = self._line_num
                         self._line_num = 0
@@ -206,8 +222,8 @@ class Preprocessor:
                 continue
             # === IF / ENDIF / ELSE без # (условная сборка) ===
             # ВАЖНО: до проверки skip_depth, чтобы вложенные IF/ENDIF работали
-            if re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE):
-                _if_kind = re.match(r'^\.?(IF|IFNOT|IFE)\b', stripped, re.IGNORECASE).group(1).upper()
+            if re.match(r'^\.?(IFNOT|IFN|IFE|IF)\b', stripped, re.IGNORECASE):
+                _if_kind = re.match(r'^\.?(IFNOT|IFN|IFE|IF)\b', stripped, re.IGNORECASE).group(1).upper()
                 condition = re.sub(r'^\.?(?:IF|IFNOT|IFE)\b\.?\s*', '', stripped, flags=re.IGNORECASE).strip()
                 if ';' in condition:
                     condition = condition.split(';')[0].strip()
@@ -269,11 +285,23 @@ class Preprocessor:
             # === Промпт-присваивание SYM =\ 'текст вопроса' (MACRO-80 interactive) ===
             # Best-effort: конфигурационные флаги могут быть не определены → 0.
             m_prompt = re.match(
-                r'^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\\?\s*[\'"].+[\'"]\s*(?:;.*)?$', stripped)
+                r'^([A-Za-z_][A-Za-z0-9_$%]*)\s*=\s*\\?\s*([\'"])', stripped)
             if m_prompt:
-                self.defines[m_prompt.group(1).upper()] = '0'
+                _q = m_prompt.group(2)
+                _end = i
+                if _q not in stripped[m_prompt.end():]:
+                    # Многострочный промпт: поглощаем строки до строки,
+                    # заканчивающейся закрывающей кавычкой (или до EOF).
+                    _j = i + 1
+                    while _j < len(lines):
+                        _s = lines[_j].strip()
+                        _end = _j
+                        if _s.endswith(_q):
+                            break
+                        _j += 1
+                self._equ_vals.setdefault(m_prompt.group(1).upper(), 0)
                 result.append((m_prompt.group(1) + ' EQU 0', self._line_num, filename))
-                i += 1
+                i = _end + 1
                 continue
             # === SET NAME=expr — присваивание символа (M80), строка не попадает в вывод ===
             m_set = re.match(r'^SET\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$', stripped, re.IGNORECASE)
@@ -360,8 +388,9 @@ class Preprocessor:
                 i += 1
                 continue
             # === .DEFINE NAME[арг] = тело — TDL-макрос (регистрация в self.macros) ===
-            # Тело может быть однострочным ([JMP X]) или многострочным — до строки,
-            # заканчивающейся ']'. Имена могут содержать % и $ (CPI%M, MVIW$).
+            # Тело собирает _scan_define_body: баланс [''], строки '...',
+            # комментарии ';', escape '^'. Имена могут содержать % и $ (CPI%M,
+            # MVIW$). Тело может быть однострочным ([JMP X]) или многострочным.
             m_def = re.match(r'^\.?DEFINE\s+([A-Za-z_][\w$%]*)(\[[^\]]*\])?\s*=(.*)$',
                              stripped, re.IGNORECASE)
             if m_def:
@@ -369,28 +398,46 @@ class Preprocessor:
                 _dparams = []
                 if m_def.group(2):
                     _dparams = [p.strip() for p in m_def.group(2)[1:-1].split(',') if p.strip()]
-                _dbody = []
                 _drest = m_def.group(3).strip()
-                _dj = i + 1
-                if _drest.endswith(']'):
-                    _dbody.append(_drest)
-                else:
-                    if _drest:
-                        _dbody.append(_drest)
-                    while _dj < len(lines):
-                        _b = lines[_dj].strip()
-                        _dbody.append(_b)
-                        if _b.endswith(']'):
+                # Тело может начаться со следующей строки и быть многострочным —
+                # приложить все оставшиеся строки; сканер сам найдёт парную ']'.
+                _scan_text = _drest
+                if '[' not in _scan_text:
+                    for _j in range(i + 1, len(lines)):
+                        _scan_text += '\n' + lines[_j].strip()
+                _bpos = _scan_text.find('[')
+                if _bpos >= 0:
+                    try:
+                        _dbody, _sp = self._scan_define_body(_scan_text, _bpos)
+                        # Сколько строк поглощено телом (по new_pos сканера)
+                        _used = _scan_text.count('\n', 0, _sp)
+                        i += _used
+                    except PreprocessorError:
+                        # Fallback: построчная эвристика «строка, оканчивающаяся ]»
+                        _dbody = _drest
+                        _dj = i + 1
+                        while _dj < len(lines):
+                            _b = lines[_dj].strip()
+                            _dbody += '\n' + _b
+                            if _b.endswith(']'):
+                                break
                             _dj += 1
-                            break
+                        else:
+                            raise PreprocessorError(
+                                f".DEFINE {_dname}: нет закрывающей ]",
+                                self._line_num)
+                        i = _dj
+                else:
+                    # Тело без скобок вообще (lenient): до пустой строки
+                    _dbody = _drest
+                    _dj = i + 1
+                    while _dj < len(lines) and lines[_dj].strip():
+                        _dbody += '\n' + lines[_dj].strip()
                         _dj += 1
-                    else:
-                        raise PreprocessorError(
-                            f".DEFINE {_dname}: нет закрывающей ]", self._line_num)
                     i = _dj - 1
                 # Снять внешние скобки [ .. ] с каждого тела
                 _clean = []
-                for _b in _dbody:
+                for _b in _dbody.split('\n'):
                     _b = _b.strip()
                     if _b.startswith('['):
                         _b = _b[1:]
@@ -512,10 +559,81 @@ class Preprocessor:
             value = re.sub(r';.*$', '', value).strip()
             self.defines[name] = value
 
+    def _scan_define_body(self, text, pos):
+        """Собрать тело макроса/ветки state-machine'ом с балансировкой скобок.
+
+        text[pos] == '[' — начало тела. Состояния: NORM / STR ('...' строка) /
+        COMM (после ';'). Скобки внутри строк и комментариев не учитываются.
+        '^' — escape: следующий символ (';', '[', ']', ',', '^') вставляется
+        литералом без '^'. Непарная кавычка закрывается переводом строки
+        (lenient — в TDL встречается `CALL DSBC'X`); ']' внутри такой кавычки
+        закрывает тело. Возвращает (body, new_pos).
+        """
+        if pos >= len(text) or text[pos] != '[':
+            raise PreprocessorError("Ожидается '[' в начале тела макроса",
+                                    self._line_num)
+        depth = 0
+        i = pos
+        state = 'NORM'
+        out = []
+        while i < len(text):
+            ch = text[i]
+            if state == 'NORM':
+                if ch == '^' and i + 1 < len(text):
+                    out.append(text[i + 1])  # escape: литерал без '^'
+                    i += 2
+                    continue
+                if ch == "'":
+                    state = 'STR'
+                    out.append(ch)
+                elif ch == ';':
+                    state = 'COMM'
+                    out.append(ch)
+                elif ch == '[':
+                    depth += 1
+                    out.append(ch)
+                elif ch == ']':
+                    depth -= 1
+                    if depth == 0:
+                        return ''.join(out), i + 1
+                    out.append(ch)
+                else:
+                    out.append(ch)
+                i += 1
+            elif state == 'STR':
+                if ch == '^' and i + 1 < len(text):
+                    out.append(text[i + 1])
+                    i += 2
+                    continue
+                if ch == ']':
+                    depth -= 1
+                    if depth == 0:
+                        return ''.join(out), i + 1
+                    out.append(ch)
+                elif ch == "'":
+                    state = 'NORM'
+                    out.append(ch)
+                elif ch == '\n':
+                    state = 'NORM'  # lenient: конец строки закрывает кавычку
+                    out.append(ch)
+                else:
+                    out.append(ch)
+                i += 1
+            else:  # COMM — до конца строки
+                if ch == '\n':
+                    state = 'NORM'
+                    out.append(ch)
+                else:
+                    out.append(ch)
+                i += 1
+        raise PreprocessorError(
+            "Несбалансированные скобки тела макроса: нет закрывающей ']'",
+            self._line_num)
+
     def _substitute(self, line):
         """Подставить #define и макросы в строку. Поддерживает вложенные макросы."""
         result = line
-        for _depth in range(10):  # Макс. 10 уровней вложенности
+        for _depth in range(16):  # Макс. 16 уровней вложенности (защита рекурсии)
             old_result = result
             # Подстановка #define (от длинных к коротким)
             # Split by quotes to avoid substituting inside strings
@@ -619,6 +737,34 @@ class Preprocessor:
                 break
         args_str = args_str[:_cut].strip()
         args = self._split_macro_args(args_str)
+        # Аргумент, обёрнутый в [...], теряет внешние скобки (TDL: CLR [MSG]);
+        # пропущенный аргумент — NUL ('0'), чтобы имя параметра не оставалось
+        # в развёрнутом теле литералом.
+        args = [a[1:-1].strip() if a.startswith('[') and a.endswith(']') else a
+                for a in args]
+        if params:
+            args = (args + ['0'] * len(params))[:len(params)]
+
+        # .LOCAL L1, L2 — при КАЖДОМ раскрытии указанные имена меток заменяются
+        # уникальными идентификаторами (защита от дублей при многократном вызове);
+        # сама строка .LOCAL из тела удаляется. Голый .LOCAL — no-op.
+        body = list(body)
+        _loc_names = []
+        _kept_body = []
+        for _bl in body:
+            _mloc = re.match(r'^\s*\.?LOCAL\s*(.*)$', _bl, re.IGNORECASE)
+            if _mloc:
+                _loc_names.extend(p.strip() for p in _mloc.group(1).split(',')
+                                  if p.strip())
+                continue
+            _kept_body.append(_bl)
+        body = _kept_body
+        for _ln in _loc_names:
+            self._local_seq += 1
+            _uniq = '_%s_L%d' % (macro_name.upper(), self._local_seq)
+            _lnpat = re.compile(r'(?<![\w$%])' + re.escape(_ln) + r'(?![\w$%])',
+                                re.IGNORECASE)
+            body = [_lnpat.sub(_uniq, _bl) for _bl in body]
 
         # Плейсхолдеры для защиты значений аргументов от повторной подстановки
         placeholders = {}
@@ -763,29 +909,69 @@ class Preprocessor:
     # =============================================
     
     def _expand_rept(self, lines, filename):
-        """Расширить блоки REPT n ... ENDM в n копий. Поддерживает .REPT."""
+        """Расширить блоки REPT: форма «REPT n ... ENDM» и «REPT expr,( ... )».
+
+        Счётчик — число или выражение; если выражение не вычисляется (неизвестные
+        символы), тело сохраняется хотя бы один раз — REPT в ассемблере no-op,
+        сборка не должна падать. Метка перед REPT (..2: REPT 2*PTRSIZ,( ) сохраняется.
+        """
         result = []
         i = 0
         while i < len(lines):
             line = lines[i]
             stripped = line.strip()
-            m = re.match(r'^\.?REPT\s+(\d+)', stripped, re.IGNORECASE)
+            m = re.match(
+                r'^(?:\.{0,2}[A-Za-z0-9_][A-Za-z0-9_$%]*\s*:\s*)?'
+                r'\.?REPT\b\s*(.*?)\s*$', stripped, re.IGNORECASE)
             if m:
-                count = int(m.group(1))
-                # Найти ENDM
+                _cstr = m.group(1).strip()
+                _paren = _cstr.endswith('(')
+                if _paren:
+                    _cstr = _cstr[:-1].strip()
+                    if _cstr.endswith(','):
+                        _cstr = _cstr[:-1].strip()
+                if re.match(r'^\d+$', _cstr):
+                    count = int(_cstr)
+                else:
+                    try:
+                        _v = self._eval_expression(_cstr) if _cstr else None
+                        count = int(_v) if _v is not None else 1
+                    except Exception:
+                        count = 1
+                    if count <= 0:
+                        count = 1  # неизвестные символы: тело хотя бы один раз
+                count = max(0, min(count, 65535))
                 body = []
                 j = i + 1
-                while j < len(lines):
-                    if re.match(r'^\.?ENDM\b', lines[j].strip(), re.IGNORECASE):
-                        break
-                    body.append(lines[j])
-                    j += 1
-                # Расширить: count копий
-                result.append(line)  # REPT строка (будет проигнорирована ассемблером)
-                for rep in range(count):
+                if _paren:
+                    # REPT expr,( ... ) — тело до строки с закрывающей скобкой ')'
+                    while j < len(lines):
+                        _s = lines[j].strip()
+                        if _s.startswith(')'):
+                            j += 1  # одиночная закрывающая скобка — поглощена
+                            break
+                        if _s.endswith(')') and _s.count(')') > _s.count('('):
+                            # скобка приклеена к концу строки — отрезать и поглотить
+                            body.append(re.sub(r'\)\s*$', '', lines[j]).rstrip())
+                            j += 1
+                            break
+                        body.append(lines[j])
+                        j += 1
+                else:
+                    # REPT n ... ENDM
+                    while j < len(lines):
+                        if re.match(r'^\.?ENDM\b', lines[j].strip(), re.IGNORECASE):
+                            break
+                        body.append(lines[j])
+                        j += 1
+                result.append(line)  # REPT строка (no-op в ассемблере)
+                for _rep in range(count):
                     result.extend(body)
-                result.append(lines[j] if j < len(lines) else 'ENDM')  # ENDM
-                i = j + 1
+                if not _paren and j < len(lines):
+                    result.append(lines[j])  # ENDM (no-op в ассемблере)
+                    i = j + 1
+                else:
+                    i = j
             else:
                 result.append(line)
                 i += 1
