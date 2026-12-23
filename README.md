@@ -35,6 +35,11 @@
 |------------------|-------------------|
 | <img src="8080-5 CI_app_Micro-80.png" width="300"> | <img src="8080-5 CI_app_Specialist.png" width="300"> |
 
+| Micro-80 CP/M 2.2 | Micro-80 CP/M 2.2 Dump |
+|-------------------|-----------------------|
+| <img src="8080-5 CI_app_CP_M_2.2.png" width="300"> | <img src="8080-5 CI_app_CP_M_dump.png" width="300"> |
+
+
 ---
 
 ## Features / Возможности
