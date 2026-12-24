@@ -1,6 +1,7 @@
 """Тест системы прерываний (итерация 10.1)"""
 from modules.system import ComputerSystem
 
+import sys
 passed = 0
 failed = 0
 
@@ -158,3 +159,5 @@ if failed == 0:
     print(" 🎉 ИТЕРАЦИЯ 10.1 ЗАВЕРШЕНА!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

@@ -1,6 +1,7 @@
 """Тест ShadowROMRegion (итерация E3)"""
 from modules import MemoryBus, RAMRegion, ShadowROMRegion
 
+import sys
 passed = 0
 failed = 0
 
@@ -144,3 +145,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ ShadowROM ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

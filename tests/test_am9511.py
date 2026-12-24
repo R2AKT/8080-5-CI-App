@@ -1,4 +1,5 @@
 """Тест AM9511 APU (итерация E7)"""
+import sys
 from modules.memory.memory_bus import MemoryBus
 from modules.io.am9511 import AM9511
 
@@ -249,3 +250,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ AM9511 ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

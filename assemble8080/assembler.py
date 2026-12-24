@@ -1810,6 +1810,11 @@ class Assembler:
         if re.match(r'^(?:\$[0-9]+|[A-Za-z_][A-Za-z0-9_]*)$', expr_str):
             in_defines = any(expr_str.lower() == d.lower() for d in self.defines)
             if self._sym_key(expr_str) not in self.symbols and not in_defines:
+                # H04-D001: hex/B/Q/D-литералы с суффиксом (AAH, ABCDH, 1011B)
+                # не должны считаться неопределённой меткой — сначала parse_number
+                num = parse_number(expr_str)
+                if num is not None:
+                    return num
                 # Warning, не error: файл может быть "нижним" (включается в другой)
                 self.warnings.append(f"L{line_num}: Неопределённая метка: {expr_str}")
                 return 0

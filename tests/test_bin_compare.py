@@ -124,3 +124,5 @@ for ref_name in REFS:
 
 print("=" * 70)
 print(f"Итог: {passed} совпало, {failed} различий")
+
+sys.exit(1 if failed else 0)

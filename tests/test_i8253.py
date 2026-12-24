@@ -2,6 +2,7 @@
 from modules.memory.memory_bus import MemoryBus
 from modules.io import I8253
 
+import sys
 passed = 0
 failed = 0
 
@@ -196,3 +197,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ I8253 ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

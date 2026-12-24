@@ -1,4 +1,5 @@
 """Тест интеграции системы (итерация 10.4)"""
+import sys
 from modules.system import ComputerSystem
 from modules.config.system_profiles import get_profile_names
 
@@ -167,3 +168,5 @@ if failed == 0:
     print(" \u2705 ВСЕ ТЕСТЫ ИНТЕГРАЦИИ ПРОЙДЕНЫ!")
 else:
     print(" \u274c Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

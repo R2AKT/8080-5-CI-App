@@ -290,18 +290,27 @@ class I8080Emulator(QObject):
         # Флаг Carry (заём) — инвертирован для вычитания
         self.flag_cy = result < 0
         
-        # Флаг Auxiliary Carry (заём из бита 4 в бит 3)
-        self.flag_ac = ((old_a & 0x0F) - (value & 0x0F) - carry_in) < 0
+        # Флаг Auxiliary Carry — no-borrow (Intel 9800301-04):
+        # AC=1 при отсутствии полубайтового заёма
+        self.flag_ac = (old_a & 0x0F) >= ((value & 0x0F) + carry_in)
         
         # Результат
         self.a = result & 0xFF
         self.set_flags(self.a)
         
     def _alu_and(self, value) -> None:
-        """Логическое И (для ANA, ANI)"""
+        """Логическое И (для ANA, ANI)
+
+        AC по Intel 9800301-04:
+        - 8085: auxiliary flag всегда ON;
+        - 8080: AC = логическое ИЛИ бита 3 исходных A и операнда.
+        """
+        old_a = self.a
         self.a &= value
-        # AC устанавливается, если бит 3 РЕЗУЛЬТАТА = 1 (по спецификации 8080)
-        self.flag_ac = bool(self.a & 0x08)
+        if self.cpu_type == 'i8085':
+            self.flag_ac = True
+        else:
+            self.flag_ac = bool((old_a | value) & 0x08)
         self.flag_cy = False
         self.set_flags(self.a)
         
@@ -325,7 +334,8 @@ class I8080Emulator(QObject):
         result = self.a - value
         
         self.flag_cy = result < 0
-        self.flag_ac = ((old_a & 0x0F) - (value & 0x0F)) < 0
+        # AC no-borrow (Intel 9800301-04): AC=1 при отсутствии полубайтового заёма
+        self.flag_ac = (old_a & 0x0F) >= (value & 0x0F)
         
         result &= 0xFF
         self.set_flags(result)
@@ -433,7 +443,8 @@ class I8080Emulator(QObject):
             new_val = (old_val - 1) & 0xFF
             self.set_reg(regs[reg_idx], new_val)
             self.set_flags(new_val)
-            self.flag_ac = (old_val & 0x0F) == 0x00
+            # AC=1 при отсутствии полубайтового заёма (Intel 9800301-04)
+            self.flag_ac = (old_val & 0x0F) != 0x00
             
         # INX rp
         elif opcode in [0x03, 0x13, 0x23, 0x33]:

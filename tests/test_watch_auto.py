@@ -8,6 +8,8 @@ from assemble8080.objfile import obj_from_asm_result
 from assemble8080.linker import link
 from assemble8080.mapfile import parse_map
 
+# H01-D005: offscreen по умолчанию — тест безопасен при автономном запуске
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 from PySide6.QtCore import Qt
 from i8080_ci.models.watch_model import WatchModel
 

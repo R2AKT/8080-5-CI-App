@@ -2,6 +2,7 @@
 from modules.memory.memory_bus import MemoryBus, RAMRegion
 from modules.io import I8257
 
+import sys
 passed = 0
 failed = 0
 
@@ -189,3 +190,5 @@ if failed == 0:
     print("    (AM9511, CF IDE → CPU)")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

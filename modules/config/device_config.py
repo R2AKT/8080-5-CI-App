@@ -68,8 +68,9 @@ class DeviceConfig:
         try:
             data = tomllib.loads(toml_string)
             self._parse(data)
-        except Exception:
+        except Exception as e:
             # При ошибке парсинга создаём пустую конфигурацию
+            print(f"⚠ Ошибка разбора TOML: {e} — создана пустая конфигурация")
             self.system_name = "Empty System"
             self.cpu = "i8080"
             self.clock_mhz = 2

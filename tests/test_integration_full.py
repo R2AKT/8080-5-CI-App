@@ -4,6 +4,7 @@ from modules.io.i8257 import I8237
 from modules.io.i8253 import I8253
 from modules.io.am9511 import AM9511
 
+import sys
 passed = 0
 failed = 0
 
@@ -271,3 +272,5 @@ if failed == 0:
     print("    (графическая отрисовка дисплеев в GUI)")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

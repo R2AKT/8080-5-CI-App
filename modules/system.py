@@ -35,7 +35,7 @@ class _IOPortsAdapter:
     def __setitem__(self, port: int, value: int) -> None:         # OUT → io_ports[port] = value
         self.bus.io_write(port, value)
 
-    def __contains__(self, port: int) -> int:               # port in io_ports
+    def __contains__(self, port: int) -> bool:              # port in io_ports
         return port in self.bus.io_devices
 
 class ComputerSystem:
@@ -71,7 +71,7 @@ class ComputerSystem:
                 else:
                     image_path = image_file
                 if not os.path.isfile(image_path):
-                    errors.append(f"Файл образа не найден: {image_file}")
+                    print(f"⚠ Файл образа не найден: {image_file} — регион загрузится пустым")
         
         # Проверяем файлы устройств
         for dev_config in self.config.devices:
@@ -85,7 +85,7 @@ class ComputerSystem:
                 else:
                     image_path = image_file
                 if not os.path.isfile(image_path):
-                    errors.append(f"Файл образа устройства не найден: {image_file}")
+                    print(f"⚠ Файл образа устройства не найден: {image_file} — будет создан при загрузке")
         
         return errors
 
@@ -152,26 +152,48 @@ class ComputerSystem:
             if hasattr(self.cpu, 'io_ports'):
                 self.cpu.io_ports = _IOPortsAdapter(self.bus)
 
-        # Создаём и регистрируем память
+        # Создаём и регистрируем память (один раз; MMIO — в отдельный список)
+        from modules.memory.mmio import MMIORegion
         for mem_config in self.config.memory_regions:
             region = DeviceFactory.create_memory_region(mem_config)
-            if region is not None:
+            if region is None:
+                continue
+            if isinstance(region, MMIORegion):
+                self.bus.add_mmio_region(region)
+            else:
                 self.bus.register_memory(region)
-                self.memory_regions.append(region)
+            self.memory_regions.append(region)
+
+        # Предупреждение о пересечении регионов памяти
+        for _i in range(len(self.memory_regions)):
+            for _j in range(_i + 1, len(self.memory_regions)):
+                _r1, _r2 = self.memory_regions[_i], self.memory_regions[_j]
+                if not (hasattr(_r1, "start") and hasattr(_r2, "start")):
+                    continue
+                if _r1.start <= _r2.end and _r2.start <= _r1.end:
+                    print(f"⚠ Пересечение регионов памяти: '{_r1.name}' "
+                          f"[{_r1.start:#06x}-{_r1.end:#06x}] и '{_r2.name}' "
+                          f"[{_r2.start:#06x}-{_r2.end:#06x}]")
 
         # Создаём и регистрируем устройства
         for dev_config in self.config.devices:
             device = DeviceFactory.create_device(dev_config, memory_bus=self.bus)
+            dev_type = dev_config.get("type", "")
+            dev_name = dev_config.get("name", dev_type)
+            if device is None:
+                print(f"⚠ Неизвестный тип устройства: '{dev_type}' — устройство пропущено")
             if device is not None:
-                name = dev_config.get("name", dev_config.get("type", "unknown"))
+                name = dev_name
                 self.devices[name] = device
 
                 # Применяем дополнительные параметры
                 self._apply_device_params(device, dev_config)
 
+                # Подключаем шину памяти для DMA-устройств (передача без check_dma)
+                if hasattr(device, 'set_memory_bus'):
+                    device.set_memory_bus(self.bus)
+
                 # === Регистрация на шине IO (для устройств с портами) ===
-                dev_type = dev_config.get("type", "")
-                dev_name = dev_config.get("name", "")
                 if hasattr(device, 'io_read') and getattr(device, 'base_port', -1) >= 0:
                     num_ports = DeviceFactory.get_port_count(dev_type)
                     for offset in range(num_ports):
@@ -240,21 +262,6 @@ class ComputerSystem:
                 if device:
                     device.connect_to_bus(self.bus)
 
-        # === Обработка регионов памяти ===
-        from modules.memory.mmio import MMIORegion
-
-        for mem_config in self.config.memory_regions:
-            region = DeviceFactory.create_memory_region(mem_config)
-            if region is None:
-                continue
-
-            if isinstance(region, MMIORegion):
-                # MMIO-регионы — отдельный список
-                self.bus.add_mmio_region(region)
-            # else:
-                # # Обычные регионы
-                # self.bus.add_region(region)
-
         # === Связывание устройств с MMIO-регионами ===
         for region in self.bus._mmio_regions:
             device_name = region._device_name
@@ -269,12 +276,17 @@ class ComputerSystem:
 
     def _apply_device_params(self, device: object, config: dict) -> None:
         """Применение дополнительных параметров устройства"""
-        # Подключение образа диска (для CFIDE, CH376S)
-        if "disk_image" in config and hasattr(device, 'set_disk_image'):
-            device.set_disk_image(
-                config["disk_image"],
-                size_mb=config.get("disk_size_mb", 32)
-            )
+        # Подключение образа диска (для CFIDE, CH376S): disk_image/image_file/file.
+        # Образ создаётся автоматически (документация: файл создаётся при отсутствии).
+        img = config.get("disk_image") or config.get("image_file") or config.get("file")
+        if img and hasattr(device, 'set_disk_image'):
+            try:
+                img_dir = os.path.dirname(img)
+                if img_dir:
+                    os.makedirs(img_dir, exist_ok=True)
+                device.set_disk_image(img, size_mb=config.get("disk_size_mb", 32))
+            except OSError as e:
+                print(f"⚠ Образ диска '{img}' не создан: {e}")
 
         # Путь к файлу NVM (для 512ВИ1)
         if "nvm_file" in config and hasattr(device, 'set_nvm_file'):
@@ -443,7 +455,7 @@ class ComputerSystem:
         """Проверка прерываний от всех устройств.
         Вызывается после каждой инструкции CPU."""
         if self.cpu is None:
-            return
+            return False
 
         for name, device in self.devices.items():
             if not hasattr(device, 'has_interrupt'):
@@ -477,7 +489,8 @@ class ComputerSystem:
         """Проверка активных DMA-запросов.
         Вызывается перед выполнением инструкций.
         Возвращает True, если CPU должен быть приостановлен (HOLD)."""
-        dma_devices = self.get_devices_by_type("I8237")
+        dma_devices = [d for d in self.devices.values()
+                       if type(d).__name__ in ('I8257', 'I8237')]
         for dma in dma_devices:
             if hasattr(dma, 'is_active') and dma.is_active():
                 # Выполняем передачу

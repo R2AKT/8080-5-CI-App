@@ -2,6 +2,7 @@
 from modules.system import ComputerSystem
 from modules.io.i8255 import I8255
 
+import sys
 passed = 0
 failed = 0
 
@@ -278,3 +279,5 @@ if failed == 0:
     print(" 🎉 ИТЕРАЦИЯ 9.3 ЗАВЕРШЕНА!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

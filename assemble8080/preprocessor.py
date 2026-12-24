@@ -435,6 +435,21 @@ class Preprocessor:
                         _dbody += '\n' + lines[_dj].strip()
                         _dj += 1
                     i = _dj - 1
+                # H05-F3: построчная форма тела (каждая строка в своих [..]):
+                # _scan_define_body останавливается на первой ']' — добираем
+                # последующие строки-скобки до первой строки без обрамления.
+                # Каноническая форма (одна пара скобок на всё тело, содержит
+                # '\n') не затрагивается.
+                if _dbody and '\n' not in _dbody:
+                    _j = i + 1
+                    while _j < len(lines):
+                        _s = lines[_j].strip()
+                        if _s.startswith('[') and _s.endswith(']'):
+                            _dbody += '\n' + _s
+                            _j += 1
+                        else:
+                            break
+                    i = _j - 1
                 # Снять внешние скобки [ .. ] с каждого тела
                 _clean = []
                 for _b in _dbody.split('\n'):
@@ -660,13 +675,17 @@ class Preprocessor:
             _parts = re.split(_qpat, result)
             for _pi in range(0, len(_parts), 2):  # Even indices = unquoted
                 for name in sorted(self.defines.keys(), key=len, reverse=True):
-                    if name in _parts[_pi]:
+                    # H05-F2: подстановка регистронезависимая (согласовано с
+                    # #ifdef/#ifndef и case-insensitive ассемблером по умолчанию):
+                    # #define cnt 10 подставится и в MVI A,CNT
+                    if name.lower() in _parts[_pi].lower():
                         _val = str(self.defines[name])
                         if not re.match(r'^(0[xX][0-9a-fA-F]+|\d+)$', _val):
                             if not (_val.startswith('(') and _val.endswith(')')):
                                 _val = f'({_val})'
                         pattern = r'\b' + re.escape(name) + r'\b'
-                        _parts[_pi] = re.sub(pattern, _val, _parts[_pi])
+                        _parts[_pi] = re.sub(pattern, lambda _m, v=_val: v,
+                                             _parts[_pi], flags=re.IGNORECASE)
                 result = ''.join(_parts)
             # Подстановка макросов (имена могут содержать $ и %)
             expanded = False
@@ -732,9 +751,16 @@ class Preprocessor:
         return i
 
     def _expand_macro(self, line, macro_name, params, body):
-        r"""Развернуть макрос в строке. Поддерживает &PARAM, %PARAM, #PARAM, \PARAM (zasm)."""
-        # Ищем вызов макроса с параметрами (имена могут содержать $ и %)
-        pattern = r'(?<![\w$%])' + re.escape(macro_name) + r'(?![\w$%])\s*(.*)'
+        r"""Развернуть макрос в строке. Поддерживает &PARAM, %PARAM, #PARAM, \PARAM (zasm).
+
+        H05-F4 (задокументировано по решению HEAD): имена параметров не должны
+        совпадать с именами регистров (A, B, C, D, E, H, L, M, PSW) — подстановка
+        \bPARAM\b регистронезависимая и заменит и имя регистра в теле макроса.
+        """
+        # Ищем вызов макроса с параметрами (имена могут содержать $ и %).
+        # H05-F1: [ \t]* — только пробелы/табы той же строки; перевод строки и
+        # последующие строки многострочного результата не поглощаются.
+        pattern = r'(?<![\w$%])' + re.escape(macro_name) + r'(?![\w$%])[ \t]*(.*)'
         m = re.search(pattern, line, re.IGNORECASE)
         if not m:
             return line
@@ -816,9 +842,12 @@ class Preprocessor:
                 result = result.replace(ph, args[j])
             expanded.append(result)
 
-        # Заменяем вызов макроса на развёрнутое тело
+        # Заменяем вызов макроса на развёрнутое тело; остаток после конца
+        # совпадения (перевод строки + последующие строки многострочного
+        # результата) сохраняем — иначе вложенные макросы теряли бы строки
+        # (H05-F1).
         prefix = line[:m.start()]
-        return prefix + '\n'.join(expanded)
+        return prefix + '\n'.join(expanded) + line[m.end():]
 
     def _split_macro_args(self, args_str):
         """Разбить аргументы макроса по запятым, учитывая <...> и кавычки."""

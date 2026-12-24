@@ -67,10 +67,12 @@ emu4.sid = 1  # Устанавливаем SID
 emu4.irq_mask = 0x05  # Маска: 7.5 и 5.5
 emu4.irq_enabled_85 = True
 emu4.step()  # RIM
-check("8085: RIM выполнен (A содержит маску)", emu4.a & 0x08, 0x08)  # Бит 3: MSE
+check("8085: RIM выполнен (MSE)", emu4.a & 0x02, 0x02)  # Бит 1: MSE (раскладка test_8085: SID=бит7, pending=биты6-2, MSE=бит1, IFF1=бит0)
 check("8085: A содержит SID", emu4.a & 0x80, 0x80)  # Бит 7: SID
 
 # === Итог ===
 print("\n" + "=" * 50)
 print(f" РЕЗУЛЬТАТ: {passed} пройдено, {failed} провалено")
 print("=" * 50)
+
+sys.exit(1 if failed else 0)

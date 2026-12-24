@@ -1,6 +1,7 @@
 """Тест PagedRegion, SegmentedRegion, SegmentedPagedRegion (итерация E2)"""
 from modules import MemoryBus, PagedRegion, SegmentedRegion, SegmentedPagedRegion
 
+import sys
 passed = 0
 failed = 0
 
@@ -151,3 +152,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

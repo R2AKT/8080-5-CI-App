@@ -4,6 +4,7 @@ import tempfile
 from modules.memory.memory_bus import MemoryBus
 from modules.io.ch376s import CH376S
 
+import sys
 passed = 0
 failed = 0
 
@@ -337,3 +338,5 @@ if failed == 0:
     print(" 🎉 ИТЕРАЦИЯ E6 ЗАВЕРШЕНА!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

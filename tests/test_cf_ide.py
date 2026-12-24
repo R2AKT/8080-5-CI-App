@@ -4,6 +4,7 @@ import tempfile
 from modules.memory.memory_bus import MemoryBus
 from modules.io.cf_ide import CFIDE
 
+import sys
 passed = 0
 failed = 0
 
@@ -253,3 +254,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ CF IDE ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

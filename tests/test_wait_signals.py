@@ -2,6 +2,7 @@
 from modules.system import ComputerSystem
 from modules.io.am9511 import AM9511
 
+import sys
 passed = 0
 failed = 0
 
@@ -181,3 +182,5 @@ if failed == 0:
     print("    Следующий шаг: WAIT для CF IDE")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

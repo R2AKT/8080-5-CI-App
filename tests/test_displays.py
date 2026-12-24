@@ -4,6 +4,7 @@ from modules.io.lcd1602 import LCD1602
 from modules.io.lcd2004 import LCD2004
 from modules.io.tft8080 import TFT8080
 
+import sys
 passed = 0
 failed = 0
 
@@ -166,3 +167,5 @@ if failed == 0:
     print(" 🎉 ИТЕРАЦИЯ 8 ЗАВЕРШЕНА!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

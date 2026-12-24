@@ -4,6 +4,7 @@ import tempfile
 from modules.memory.memory_bus import MemoryBus
 from modules.io.i8272 import I8272
 
+import sys
 passed = 0
 failed = 0
 
@@ -201,3 +202,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ ОБРАЗОВ ДИСКОВ ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

@@ -32,6 +32,7 @@ EXCLUDE = {
     'basic disassembly-source.mac',
     'z_zappleasm.asm', 'z_zappleasm.original.asm',
     'axa.asm',
+    'rom.asm',  # Z80-диалект: LD HL,im / jp / di / ret.i / .incbin — вне 8080-диалекта теста
 }
 
 

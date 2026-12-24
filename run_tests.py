@@ -44,6 +44,17 @@ unit_tests = [
     'tests/test_hex_tail.py',
     'tests/test_watch_ds.py',
     'tests/test_tape_widget.py',
+    # H01-D001: ранее существующие, но незарегистрированные тесты
+    'tests/test_alus_imm_verify.py', 'tests/test_asm8080-8085.py',
+    'tests/test_asm_for_test.py', 'tests/test_assembler_include.py',
+    'tests/test_assembler_linker.py', 'tests/test_bin_compare.py',
+    'tests/test_disasm_layout.py', 'tests/test_disasm_range_autoload.py',
+    'tests/test_equ_filter.py', 'tests/test_gui_smoke.py',
+    'tests/test_invert_port_range.py', 'tests/test_map_autoload.py',
+    'tests/test_map_autoload_v2.py', 'tests/test_map_emu_immediate.py',
+    'tests/test_mcp_client.py', 'tests/test_ori_equ.py',
+    'tests/test_roundtrip_256.py', 'tests/test_set_symbols_check.py',
+    'tests/test_system.py',
 ]
 
 # Split expected vs missing: a missing test file must NOT be a silent skip

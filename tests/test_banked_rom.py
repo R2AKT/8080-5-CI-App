@@ -114,3 +114,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ BankedROMRegion ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

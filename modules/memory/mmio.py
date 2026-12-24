@@ -48,6 +48,9 @@ class MMIORegion:
             "mappings_count": len(self.mappings),
         }
 
+    def reset(self):
+        """Сброс: MMIO-регион не хранит состояния — сбрасывать нечего."""
+
     def contains(self, addr):
         """Проверка, содержит ли регион адрес.
         Возвращает False — MMIO обрабатывается через _mmio_index,

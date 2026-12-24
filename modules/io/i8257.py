@@ -138,6 +138,10 @@ class I8257(IODevice):
         # Порт 10: Регистр запросов
         elif offset == 10:
             self.request_register = value & 0xFF
+            # Программный запрос: активация каналов (пайплайн DREQ)
+            for _ch in range(4):
+                if value & (1 << _ch):
+                    self.request_dma(_ch)
         # Порт 11: Регистр маски (один бит)
         elif offset == 11:
             bit = (value >> 2) & 0x03
@@ -158,6 +162,10 @@ class I8257(IODevice):
         # Порт 15: Регистр запросов (все биты)
         elif offset == 15:
             self.request_register = value & 0x0F
+            # Программный запрос: активация каналов (пайплайн DREQ)
+            for _ch in range(4):
+                if value & (1 << _ch):
+                    self.request_dma(_ch)
         
     def _parse_mode_register(self):
         """Парсинг регистра режима"""

@@ -2,6 +2,7 @@
 from modules.memory.memory_bus import MemoryBus
 from modules.io import IODevice, I8259, I8259A
 
+import sys
 passed = 0
 failed = 0
 
@@ -136,3 +137,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ 8259/8259A ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)

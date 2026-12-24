@@ -3,6 +3,7 @@ from modules.memory.memory_bus import MemoryBus, RAMRegion
 #from modules.io.i8257 import I8237
 from modules.io import I8237
 
+import sys
 passed = 0
 failed = 0
 
@@ -201,3 +202,5 @@ if failed == 0:
     print(" ✅ ВСЕ ТЕСТЫ DMA ПРОЙДЕНЫ!")
 else:
     print(" ❌ Есть проваленные тесты.")
+
+sys.exit(1 if failed else 0)
