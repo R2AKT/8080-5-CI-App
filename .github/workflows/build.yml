@@ -20,6 +20,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Create GitHub release (idempotent)
         run: |
           if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
