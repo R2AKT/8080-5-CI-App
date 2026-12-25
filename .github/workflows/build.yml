@@ -2,8 +2,9 @@ name: build
 
 # Сборка портативных бинарников для Linux, Windows, macOS (PyInstaller one-file)
 # Запуск: автоматически при теге v* или вручную (Actions → Run workflow).
-# Результат: артефакты i8080-5_CI_{linux_x86_64|win64|macos_universal2}
-# При теге v* архивы также прикрепляются к GitHub-релизу (gh release upload).
+# Результат: артефакты i8080-5_CI_{linux_x86_64|win64|macos}
+# При теге v* сначала создаётся GitHub-релиз (задача create-release), затем
+# архивы прикрепляются к нему (gh release upload --clobber).
 
 on:
   workflow_dispatch:
@@ -15,7 +16,21 @@ permissions:
   contents: write
 
 jobs:
+  create-release:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub release (idempotent)
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Portable binaries for Linux, Windows and macOS; assets are attached by the build jobs."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build-linux:
+    needs: create-release
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,6 +70,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   build-windows:
+    needs: create-release
+    if: ${{ !cancelled() }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -90,7 +107,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   build-macos:
+    needs: create-release
+    if: ${{ !cancelled() }}
     runs-on: macos-latest
+    # macos-latest = arm64 runner -> бинарник Apple Silicon
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -115,15 +135,15 @@ jobs:
                    SCRIPTS_GUIDE.md logo.png; do
             [ -f "$f" ] && cp "$f" release-mac/
           done
-          tar czf "i8080-5_CI_v${VERSION}_macos_universal2.tar.gz" -C release-mac .
+          tar czf "i8080-5_CI_v${VERSION}_macos.tar.gz" -C release-mac .
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: i8080-5_CI_macos_universal2
-          path: i8080-5_CI_v*_macos_universal2.tar.gz
+          name: i8080-5_CI_macos
+          path: i8080-5_CI_v*_macos.tar.gz
 
       - name: Attach to GitHub release
         if: startsWith(github.ref, 'refs/tags/')
-        run: gh release upload "${GITHUB_REF_NAME}" i8080-5_CI_v*_macos_universal2.tar.gz --clobber
+        run: gh release upload "${GITHUB_REF_NAME}" i8080-5_CI_v*_macos.tar.gz --clobber
         env:
           GH_TOKEN: ${{ github.token }}

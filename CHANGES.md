@@ -1,6 +1,18 @@
 # Changelog / Журнал изменений
 
-## Unreleased (2026-12-23)
+## v2.2.0 (2026-12-25)
+
+### Аудит H01–H17 (2026-12-24) — исправления CPU/ассемблера/препроцессора/линковщика/устройств
+
+- **H03 (CPU)**: AC-флаги по Intel 9800301-04 — SUB/CMP no-borrow, ANA 8085 AC=ON / 8080 AC=OR битов 3, DCR AC; уведомление о некодументированных командах в OPCODE_REFERENCE.md (JMP 0xCB / RET 0xD9 / CALL a16 0xDD,0xED,0xFD; 8085 DSUB/ARHL/RSTV/SHLX/LHLX/RIM/SIM).
+- **H04 (ISA)**: assembler.py — hex-литералы с буквы (AAH/ABCDH/DEADH) больше не матчатся как идентификаторы.
+- **H05 (препроцессор)**: вложенные макросы (_expand_macro), регистронезависимый #define, многострочный .DEFINE.
+- **H06 (выражения)**: ExpressionParser — SHL/SHR через regex-подстановку в << / >>.
+- **H07 (линковщик)**: внешние релокации JMP/CALL external; exports/imports в JSON i8080-obj-v1.
+- **H08 (устройства)**: DMA-pipeline check_dma (I8257+I8237, request-порты 10/15), MMIORegion.reset(), auto-create образов CF (disk_image/image_file/file + makedirs), предупреждения при битом TOML / неизвестном типе устройства / пересечении памяти.
+- **H17 (профиль)**: vector06c.toml — AY-3-8910 помечен как placeholder (реализация — отдельный проект).
+- **H01 (тесты)**: run_tests.py — зарегистрировано 19 ранее неучтённых тестов; шлюз 74 файла / 1866 passed / 0 failed.
+- **CI**: build.yml — задача create-release (идемпотентное создание GitHub-релиза при теге v*), build-задачи зависят от неё; macOS-артефакт переименован (arm64).
 
 ### assemble8080: архитектура раскрытия макросов — сканер тел .DEFINE, .LOCAL, ^-escape (2026-12-23)
 

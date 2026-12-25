@@ -1,7 +1,7 @@
 """Project version and build information."""
 
 __version__ = "2.2.0"
-__build__ = "20261222"
+__build__ = "20261225"
 __app_name__ = "i8080-5 CI"
 
 def get_version_string():
